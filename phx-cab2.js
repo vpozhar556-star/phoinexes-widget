@@ -256,7 +256,7 @@
       '</div>' +
       '<div class="r3">' +
         '<div class="c team"><div class="orbit"><svg viewBox="0 0 160 160"></svg><div class="ctr"><b>' + pt + '</b><span>' + T.prt + '</span></div></div>' +
-          '<div class="lg"><b class="tt">' + T.orbit + '</b><div class="row"><i></i><b class="o">' + pa + '</b> ' + T.on + '<em>' + pct(pa) + '</em></div><div class="row n"><i></i>' + pn + ' ' + T.off + '<em>' + pct(pn) + '</em></div><div class="row t">' + T.turn + ' <b>' + esc2(turnV) + '</b></div><a href="/partner/">' + T.open + '</a></div></div>' +
+          '<div class="lg"><b class="tt">' + T.orbit + '</b><div class="row"><i></i><b class="o">' + pa + '</b> ' + T.on + '<em>' + pct(pa) + '</em></div><div class="row n"><i></i>' + pn + ' ' + T.off + '<em>' + pct(pn) + '</em></div><div class="row t">' + (RU ? 'Оборот' : 'Turnover') + ' <b>' + esc2(turnV) + '</b></div><a href="/partner/">' + T.open + '</a></div></div>' +
         '<div class="c inc"><div class="ttl"><span>' + T.inc + '</span><small>' + T.fromA + '</small></div><div class="tl">' +
           [T.d1, T.d7, T.d30].map(function (l, i) { return '<div><span>' + l + '</span><b>' + esc2(inc[i] || '$0') + '</b><div class="phx-ib"><i></i></div></div>'; }).join('') +
         '</div><div class="coin"><img alt=""><div class="nm"><b></b><span></span></div><b class="pr"></b><span class="chg"></span><svg viewBox="0 0 160 40" preserveAspectRatio="none"><path/></svg></div></div>' +
