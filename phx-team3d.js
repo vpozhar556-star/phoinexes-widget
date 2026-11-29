@@ -505,7 +505,36 @@
     } catch (e) {}
 
     /* ▲: referral payments you received from this partner (your own history, read-only) */
-    var payers = [], flow = null, next = 0;
+    var payers = [], flow = null, next = 0, queue = [], SK = 'phxSeenPay:' + me, seen = {};
+    try { seen = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) {}
+    /* the impulse runs only for a NEW referral payout (last 24 h, not shown before on this device) — no replays */
+    var enqueue = function (rows) {
+      rows.forEach(function (r) {
+        var n = byName[r.user], m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(r.date || '');
+        if (!n || n === root || !m) return;
+        var t = Date.UTC(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)), k = r.date + '|' + r.user + '|' + r.amt;
+        if (Date.now() - t > 864e5 || seen[k] || queue.some(function (q) { return q.k === k; })) return;
+        var a = parseFloat(r.amt) || 0, cur = String(r.amt).split(' ').pop();
+        queue.push({ n: n, k: k, t: t, lbl: /^(USDT|USD|\$)$/i.test(cur) ? '+' + mny(a) : '+' + fmtO(r.amt) });
+      });
+      queue.sort(function (a, b) { return a.t - b.t; }); queue = queue.slice(-15); queue.forEach(function (it) { ensure(it.n); });
+      if (queue.length) { dirty = true; if (typeof kick === 'function') kick(); }
+    };
+    var parseTx = function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), out = [];
+      [].forEach.call(d.querySelectorAll('.historyTable .accordItem'), function (it) {
+        var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
+        var u = [].filter.call(it.querySelectorAll('.accordContent .item'), function (x) { return /user|пользов/i.test((x.querySelector('.cabLabel') || {}).textContent || ''); })[0];
+        out.push({ date: v[2] || '', amt: v[3] || '', user: u ? ((u.querySelector('.cabValue span') || {}).textContent || '').trim() : '' });
+      });
+      return out;
+    };
+    /* while the page is open: check the newest referral payouts once a minute */
+    setInterval(function () {
+      if (document.hidden) return;
+      fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=REFERRAL&Filter%5Bstatus%5D=COMPLETED&page=1', { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) { enqueue(parseTx(h)); }).catch(function () {});
+    }, 60000);
     var useRows = function (rows) {
       rows.forEach(function (r) {
         var n = byName[r.user], a = parseFloat(r.amt) || 0, cur = String(r.amt).split(' ').pop();
@@ -516,6 +545,7 @@
       N.forEach(function (n) { if (n.incN) payers.push(n); });
       if (BIG) { payers.sort(function (a, b) { return (b.inc || 0) - (a.inc || 0) || b.incN - a.incN; }); payers = payers.slice(0, 40); }
       payers.forEach(function (n) { ensure(n); LBL[n.id] = 1; addMark(n, 'u', '▲ ' + (n.inc ? '+' + mny(n.inc) : n.incO)); });
+      enqueue(rows);
       dirty = true; if (typeof kick === 'function') kick();
     };
     var CK = 'phxRefTx', cached = null;
@@ -545,20 +575,19 @@
       view.appendChild(b); setTimeout(function () { b.remove(); }, 3000);
     };
     flowDraw = function (now) {
-      if (RM || !payers.length) return;
+      if (RM || (!flow && !queue.length)) return;
       if (!flow) {
         if (!next) next = now + 2500;
         if (now < next) return;
-        var cand = payers.filter(function (n) { return chainOf(n).every(vis); });
-        next = now + 7000 + Math.random() * 7000;
-        if (!cand.length) return;
-        var n = cand[Math.floor(Math.random() * cand.length)];
-        flow = { n: n, ch: chainOf(n), t0: now, seg: 650 };
+        var it = queue.shift(); next = now + 4000;
+        seen[it.k] = 1; try { localStorage.setItem(SK, JSON.stringify(seen)); } catch (e) {}
+        if (!chainOf(it.n).every(vis)) return;
+        flow = { n: it.n, ch: chainOf(it.n), t0: now, seg: 650, lbl: it.lbl };
       }
       var f = flow, k = (now - f.t0) / f.seg, i = Math.floor(k), t = k - i;
       if (i >= f.ch.length - 1) {
         var rpp = P[root.id]; flash(rpp, 1, false, 2.4);
-        bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), '<span class="ic">▲</span><span class="tx"><b>' + (f.n.inc ? '+' + mny(f.n.inc) : f.n.incO).replace(/[<>&]/g, '') + '</b><small>' + T2.ref + ' · ' + T2.from + ' ' + f.n.name.replace(/[<>&]/g, '') + '</small></span>');
+        bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), '<span class="ic">▲</span><span class="tx"><b>' + String(f.lbl).replace(/[<>&]/g, '') + '</b><small>' + T2.ref + ' · ' + T2.from + ' ' + f.n.name.replace(/[<>&]/g, '') + '</small></span>');
         flow = null; return;
       }
       var b = P[f.ch[i].id], a = P[f.ch[i + 1].id], curve = f.ch[i].par === '__root', mx = (a.X + b.X) / 2, my = (a.Y + b.Y) / 2 - 30 * a.f * zoom;
