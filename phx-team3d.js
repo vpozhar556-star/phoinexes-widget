@@ -254,15 +254,19 @@
   var draw = function (now) {
     var ph = RM ? 0 : now - t0, WL = 560;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    var shown = N.filter(vis), rp = P.__root, rr = 32 * Math.max(.55, Math.min(1.6, rp.f * zoom));
-    /* chip -> core traces */
+    var shown = N.filter(vis), rp = P.__root, rr = 32 * Math.max(.4, Math.min(1.6, rp.f * zoom * Math.min(1, base * 1.3)));
+    /* chip -> core traces: soft curved "veiled" lines that fade toward the core */
     var c = P.__chip, ck = c.ck, chipF = 0, rootF = -1;
-    [-13, 0, 13].forEach(function (o, i) {
-      var x1 = c.X + 60 * ck, y1 = c.Y + o * ck, x2 = rp.X - rr * .9, y2 = rp.Y + o * .5;
-      g.strokeStyle = 'rgba(46,230,107,.55)'; g.lineWidth = i === 1 ? 2 : 1.2; g.shadowColor = 'rgba(46,230,107,.6)'; g.shadowBlur = 6;
-      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.shadowBlur = 0;
+    var bz = function (t, a, b, cc, d) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * cc + t * t * t * d; };
+    [-14, 0, 14].forEach(function (o, i) {
+      var x1 = c.X + 60 * ck, y1 = c.Y + o * ck, x2 = rp.X - rr * .85, y2 = rp.Y + o * .35, dx = x2 - x1;
+      var ax = x1 + dx * .35, ay = y1 + o * ck * 2.4 + (i - 1) * 5, bx = x1 + dx * .68, by = y2 - o * 1.8 - (i - 1) * 3;
+      var path = function () { g.beginPath(); g.moveTo(x1, y1); g.bezierCurveTo(ax, ay, bx, by, x2, y2); };
+      g.strokeStyle = 'rgba(46,230,107,.09)'; g.lineWidth = 7; path(); g.stroke();
+      var gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, 'rgba(46,230,107,.75)'); gr.addColorStop(.55, 'rgba(46,230,107,.32)'); gr.addColorStop(1, 'rgba(255,150,70,.18)');
+      g.strokeStyle = gr; g.lineWidth = i === 1 ? 1.5 : 1; g.shadowColor = 'rgba(46,230,107,.55)'; g.shadowBlur = 8; path(); g.stroke(); g.shadowBlur = 0;
       if (!RM) { var Pp = 4500 + hh('trace' + i, 1) * 5500, t = (ph + hh('trace' + i, 2) * Pp) % Pp;
-        if (t < 600) { var f = t / 600; spark(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, 'g'); }
+        if (t < 600) { var f = t / 600; spark(bz(f, x1, ax, bx, x2), bz(f, y1, ay, by, y2), 'g'); }
         if (t < 350) chipF = Math.max(chipF, 1 - t / 350); if (t >= 600 && t < 1050) rootF = Math.max(rootF, (t - 600) / 450); }
     });
     chipFl.style.opacity = chipF.toFixed(2);
