@@ -1,6 +1,21 @@
 /* PHOINEXES site widget — Jivo chat (Cyber Frame) + SUPPORT button + Zoom countdown.
    Edit ONLY the CONFIG block below; the site loads this file automatically. */
 (function(){
+  /* TEST MODE: ?phxtest=1 makes THIS browser load phx-widget-test.js instead of this file; ?phxtest=0 turns it off. Other visitors are not affected. */
+  if (!window.__phxTestFile) {
+    try {
+      var tq = location.search;
+      if (/[?&]phxtest=1/.test(tq)) localStorage.setItem('phxTest', '1');
+      if (/[?&]phxtest=0/.test(tq)) localStorage.removeItem('phxTest');
+      if (localStorage.getItem('phxTest') === '1') {
+        var ts = document.createElement('script');
+        ts.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-widget-test.js?v=' + Date.now();
+        ts.onerror = function(){ try { localStorage.removeItem('phxTest'); } catch (e) {} location.reload(); };
+        document.head.appendChild(ts);
+        return;
+      }
+    } catch (e) {}
+  }
   if (window.__phxWidget) return; window.__phxWidget = true;
 
   /* ===================== CONFIG ===================== */
