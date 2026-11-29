@@ -125,14 +125,8 @@
     var info = cards.map(function (c, i) { var v = c.querySelectorAll('.inner > .cabValue'); return { c: c, i: i, dep: num(v[1]), wd: num(v[2]) }; });
     var full = info.filter(function (x) { return x.dep > 0 || x.wd > 0; }).sort(function (a, b) { return b.dep - a.dep || b.wd - a.wd || a.i - b.i; });
     var empty = info.filter(function (x) { return !(x.dep > 0 || x.wd > 0); });
-    if (!empty.length) return;
+    /* always open: funded wallets on top, then the rest in the site's order */
     full.concat(empty).forEach(function (x) { list.appendChild(x.c); });
-    empty.forEach(function (x) { x.c.classList.add('phx-wl-empty'); });
-    if (!full.length) { var nt = document.createElement('div'); nt.className = 'phx-wl-note'; nt.textContent = L.noW; list.insertBefore(nt, list.firstChild); }
-    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'phx-wl-btn';
-    var paint = function () { var on = list.classList.contains('phx-wl-all'); bt.innerHTML = on ? L.hideW + ' ▴' : L.showW + ' <b>' + cards.length + '</b> ▾'; };
-    bt.addEventListener('click', function () { list.classList.toggle('phx-wl-all'); paint(); });
-    paint(); list.appendChild(bt);
   })();
 
   /* ---------- shared bar chart ---------- */
