@@ -472,3 +472,4 @@ html.phx-cab2 .cabContent.dashboard.phx-d2on{align-items:stretch!important;flex-
 .phx-d2 .hero .wave{overflow:hidden}
 @media (max-width:1300px) and (min-width:701px){.phx-d2 .k .v{font-size:38px}}
 @media (max-width:700px){.phx-d2 .k .v{font-size:36px}}
+.phx-d2 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,5,1,0) 45%,rgba(16,5,1,.22) 65%,rgba(16,5,1,.45) 85%,rgba(16,5,1,.6) 100%)}
