@@ -619,9 +619,11 @@
   q('[data-a=zout]').addEventListener('click', function () { tz = Math.max(.5, tz / 1.25); kick(); });
   q('[data-a=reset]').addEventListener('click', function () { rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; card.classList.remove('on'); kick(); });
   q('[data-a=dim]').textContent = flat ? '3D' : '2D';
+  var hintUpd = function () { var l = q('.csLg'); if (l && l.lastChild) l.lastChild.textContent = flat ? (RU ? 'Тяните — двигать карту · колесо или два пальца — масштаб · нажмите на звезду' : 'Drag to move · wheel or two fingers to zoom · tap a star') : T.hint; };
+  hintUpd();
   q('[data-a=dim]').addEventListener('click', function (e) {
     flat = !flat; try { localStorage.setItem('phxFlat', flat ? '1' : '0'); } catch (x) {}
-    e.currentTarget.textContent = flat ? '3D' : '2D'; setDim(); rx = 0; ry = 0; tz = 1; sel = null; card.classList.remove('on'); fitted = false; fit(); cam = home.slice(); tc = home.slice(); kick();
+    e.currentTarget.textContent = flat ? '3D' : '2D'; setDim(); hintUpd(); rx = 0; ry = 0; tz = 1; sel = null; card.classList.remove('on'); fitted = false; fit(); cam = home.slice(); tc = home.slice(); kick();
   });
   q('input[type=text]').addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return; e.preventDefault();
