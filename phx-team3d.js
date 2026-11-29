@@ -30,11 +30,26 @@
     var d = li.dataset, nm = d.name;
     if (!nm || byName[nm]) return;
     var n = { id: nm, name: nm, lvl: parseInt(String(d.careerSearchLevel || '').replace(/\D/g, ''), 10) || 1, up: d.upline || '',
-      act: d.status === 'Active', dep: +d.personal || 0, tov: +d.turnover || 0, pr: +d.profit || 0, reg: d.careerSearchDate || '' };
+      st: d.status || '', act: false, dep: +d.personal || 0, tov: +d.turnover || 0, pr: +d.profit || 0, reg: d.careerSearchDate || '' };
     byName[nm] = n; N.push(n);
   });
   if (N.length < 2) return;
   var root = N[0]; byName.__root = root;
+  /* the status text is translated (Active / Активный / …): learn which value means "active" from the per-level active counters */
+  (function () {
+    var need = {}, tot = 0, has = false, vals = {};
+    [].forEach.call(document.querySelectorAll('.structureLevelsList .level[data-level]'), function (l) {
+      var k = parseInt(String(l.getAttribute('data-level')).replace(/\D/g, ''), 10), a = parseInt(l.getAttribute('data-active'), 10);
+      if (k && !isNaN(a)) { need[k] = a; tot += a; has = true; } });
+    N.forEach(function (n) { if (n !== root) vals[n.st] = 1; });
+    var best = null, bs = 1e9;
+    Object.keys(vals).forEach(function (v) { var sc = 0;
+      Object.keys(need).forEach(function (k) { var c = 0; N.forEach(function (n) { if (n !== root && n.lvl === +k && n.st === v) c++; }); sc += Math.abs(c - need[k]); });
+      if (sc < bs) { bs = sc; best = v; } });
+    var re = /^\s*(active|актив|activ|aktiv|attiv|ativ)/i;
+    N.forEach(function (n) { if (n === root) return;
+      n.act = has ? (Object.keys(vals).length === 1 && tot === 0 ? false : n.st === best) : re.test(n.st); });
+  })();
   N.forEach(function (n) { if (n === root) return; n.par = n.lvl === 1 || !byName[n.up] || byName[n.up] === n ? '__root' : n.up; });
   N.forEach(function (n) { n.kids = 0; n.hasAct = false; });
   N.forEach(function (n) { if (n.par) byName[n.par].kids++; });
@@ -92,6 +107,7 @@
   '.phx-cs .csN .lb{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:2px;white-space:nowrap;text-align:left;font:600 11px/1.25 Arial,sans-serif;color:#b9b9c4;text-shadow:0 1px 3px #000;pointer-events:none;display:none}' +
   '.phx-cs .csN .lb small{display:block;font-weight:500;font-size:10px}' +
   '.phx-cs .csN.sh .lb,.phx-cs .csN:hover .lb{display:block}' +
+  '.phx-cs .csN.lf .lb{left:auto;right:100%;margin:0 2px 0 0;text-align:right}.phx-cs .csN:hover{z-index:2000!important}' +
   '.phx-cs .csN.sel i{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 16px rgba(253,110,30,.9)!important}' +
   '.phx-cs .csN.rt{width:70px;height:70px;margin:-35px 0 0 -35px}' +
   '.phx-cs .csN.rt i{width:64px;height:64px;background:radial-gradient(circle,#fff 0,#ffb07a 25%,#fd4b03 55%,#5a1400);box-shadow:0 0 46px rgba(253,90,10,.9),0 0 100px rgba(253,75,3,.4);display:flex;align-items:center;justify-content:center;font:800 12px Arial,sans-serif;color:#2a0a00;overflow:hidden}' +
@@ -107,16 +123,16 @@
   '.phx-cs .csChip .fl{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(160,255,200,.75),rgba(46,230,107,.35) 40%,transparent 70%);opacity:0}' +
   '.phx-cs .csChip>span{margin-top:4px;font:700 9px Arial,sans-serif;letter-spacing:.32em;color:rgba(46,230,107,.75)}' +
   '@keyframes phxChipG{0%,100%{box-shadow:0 0 18px rgba(46,230,107,.55),inset 0 0 18px rgba(46,230,107,.18)}50%{box-shadow:0 0 30px rgba(46,230,107,.85),inset 0 0 24px rgba(46,230,107,.3)}}' +
-  '.phx-cs .csCard{position:absolute;right:14px;top:14px;width:232px;z-index:5;padding:14px;border-radius:14px;background:rgba(12,12,16,.9);border:1px solid rgba(253,75,3,.6);box-shadow:0 0 40px rgba(253,75,3,.22);display:none;flex-direction:column;gap:6px;font:12px/1.35 Arial,sans-serif;color:#e8e8ec;cursor:default}' +
+  '.phx-cs .csCard{position:absolute;right:14px;top:14px;width:232px;z-index:3001;padding:14px;border-radius:14px;background:rgba(12,12,16,.9);border:1px solid rgba(253,75,3,.6);box-shadow:0 0 40px rgba(253,75,3,.22);display:none;flex-direction:column;gap:6px;font:12px/1.35 Arial,sans-serif;color:#e8e8ec;cursor:default}' +
   '.phx-cs .csCard.on{display:flex}' +
-  '.phx-cs .csCard .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fd4b03}' +
+  '.phx-cs .csCard .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fd4b03;padding-right:38px}' +
   '.phx-cs .csCard .nm{font-size:17px;font-weight:800;color:#fff;padding-right:34px;word-break:break-all}' +
   '.phx-cs .csCard .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;color:#9a9aa4}' +
   '.phx-cs .csCard .g div{padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.05)}.phx-cs .csCard .g b{display:block;color:#fff;font-size:13px}' +
   '.phx-cs .csCard .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:400 18px/1 Arial,sans-serif;cursor:pointer}' +
   '.phx-cs .csCard .tb{min-height:40px;border-radius:10px;border:0;background:#fd4b03;color:#fff;font:700 12.5px Arial,sans-serif;cursor:pointer}' +
   '.phx-cs .csCard .tb.off{background:transparent;border:1px solid #fd4b03}.phx-cs .csCard .tb[disabled]{opacity:.5;cursor:default}' +
-  '.phx-cs .csLg{position:absolute;left:14px;bottom:12px;z-index:4;display:flex;flex-wrap:wrap;gap:14px;font:11px Arial,sans-serif;color:#9a9aa4;pointer-events:none}' +
+  '.phx-cs .csLg{position:absolute;left:10px;bottom:10px;z-index:3000;display:flex;flex-wrap:wrap;gap:14px;padding:5px 10px;border-radius:9px;background:rgba(8,8,12,.78);font:11px Arial,sans-serif;color:#9a9aa4;pointer-events:none}' +
   '@media (max-width:700px){.phx-cs .csV{height:440px}.phx-cs .csCard{left:8px;right:8px;top:auto;bottom:8px;width:auto}.phx-cs .csLg{display:none}.phx-cs .csTools input[type=text]{width:120px}}' +
   '@media (prefers-reduced-motion:reduce){.phx-cs .csChip .core{animation:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -143,7 +159,7 @@
   var view = q('.csV'), cv = q('canvas'), g = cv.getContext('2d'), chipEl = q('.csChip'), chipFl = q('.csChip .fl'), card = q('.csCard');
   N.forEach(function (n) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'csN' + (n === root ? ' rt' : '');
-    var size = n === root ? 64 : n.lvl === 1 ? (n.act ? 20 : 12) : (n.act ? 13 : 8);
+    var size = n === root ? 64 : n.lvl === 1 ? (n.act ? 20 : 12) : (n.act ? 13 : 8); n.sz = size;
     var dot = document.createElement('i');
     if (n !== root) { dot.style.width = dot.style.height = size + 'px';
       dot.style.background = n.act ? (n.lvl === 1 ? 'radial-gradient(circle,#fff,#ff8a4c 45%,#c43800)' : '#ffb07a') : (n.lvl === 1 ? 'radial-gradient(circle,#e8e8ec,#6a6a74)' : '#9a9aa4');
@@ -182,6 +198,31 @@
   var hh = function (s, k) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) % 100003; var v = Math.sin(x * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
   var loc = function (id, ph) { var Pp = 5500 + hh(id, 1) * 6500; return (ph + hh(id, 2) * Pp) % Pp; };
 
+  /* labels never cover other stars, the chip or each other: flip to the left side, else hide (still shown on hover) */
+  var hit = function (a, b) { return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; };
+  var declutter = function (c, ck) {
+    var vs = N.filter(vis), obs = [], done = [];
+    vs.forEach(function (n) { var p = P[n.id], r;
+      if (n === root) { var rs = Math.max(.55, Math.min(1.6, p.f * zoom)); r = 35 * rs; obs.push([p.X - r, p.Y - r, p.X + r, p.Y + r + 30, n]); }
+      else { r = (n.sz || 10) * Math.max(.45, Math.min(2.2, p.f * zoom * Math.sqrt(base * 1.4))) / 2 + 3; obs.push([p.X - r, p.Y - r, p.X + r, p.Y + r, n]); } });
+    obs.push([c.X - 75 * ck, c.Y - 72 * ck, c.X + 75 * ck, c.Y + 80 * ck, null]);
+    var cand = vs.filter(function (n) { return n !== root && n.el.classList.contains('sh'); });
+    cand.sort(function (a, b) { return (b.id === sel) - (a.id === sel) || (b.act - a.act) || (a.lvl - b.lvl) || (P[a.id].z - P[b.id].z); });
+    cand.forEach(function (n) {
+      var p = P[n.id], el = n.el;
+      if (!n.lw) { el.classList.remove('lf'); n.lw = el.lastChild.offsetWidth || 70; n.lh = el.lastChild.offsetHeight || 28; }
+      var sides = [[p.X + 17, p.Y - n.lh / 2, p.X + 17 + n.lw, p.Y + n.lh / 2], [p.X - 17 - n.lw, p.Y - n.lh / 2, p.X - 17, p.Y + n.lh / 2]], ok = -1;
+      for (var k = 0; k < 2 && ok < 0; k++) {
+        var R = sides[k], bad = R[0] < 2 || R[2] > W - 2;
+        for (var i = 0; !bad && i < obs.length; i++) if (obs[i][4] !== n && hit(R, obs[i])) bad = true;
+        for (i = 0; !bad && i < done.length; i++) if (hit(R, done[i])) bad = true;
+        if (!bad) ok = k;
+      }
+      if (ok < 0 && n.id === sel) ok = 0;
+      el.classList.toggle('lf', ok === 1);
+      if (ok < 0) el.classList.remove('sh'); else done.push(sides[ok]);
+    });
+  };
   var layoutDom = function () {
     N.forEach(function (n) { P[n.id] = proj(n.p); });
     var many = N.filter(vis).length > 22;
@@ -200,6 +241,7 @@
     var c = proj(CHIP), ck = Math.max(.35, Math.min(1.3, c.f * zoom * Math.min(1, base * 1.25)));
     chipEl.style.transform = 'translate3d(' + c.X.toFixed(1) + 'px,' + c.Y.toFixed(1) + 'px,0) scale(' + ck.toFixed(3) + ')';
     chipEl.style.zIndex = String(Math.round(1000 - c.z)); P.__chip = c; P.__chip.ck = ck;
+    declutter(c, ck);
   };
 
   var draw = function (now) {
