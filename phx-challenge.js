@@ -80,7 +80,7 @@
   '#phx-ch .chX{position:absolute;top:2.2cqw;right:2.2cqw;width:6.4cqw;height:6.4cqw;border-radius:50%;border:.25cqw solid rgba(255,140,60,.6);background:rgba(0,0,0,.55);color:#fff;font:400 4.6cqw/1 Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;opacity:0;animation:phxChFade .6s ease 6.1s both}' +
   '#phx-ch .chX:hover{background:rgba(255,90,0,.55)}' +
   '#phx-ch .chLines{position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(0deg,rgba(255,150,80,.09) 0,rgba(255,150,80,.09) 1px,transparent 1px,transparent 3px);mix-blend-mode:screen;animation:phxChLines 2.4s ease both,phxChRoll 6s linear infinite}' +
-  '#phx-ch .chScan{position:absolute;left:0;right:0;height:1px;top:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,150,70,0),rgba(255,205,160,.8) 20%,rgba(255,205,160,.8) 80%,rgba(255,150,70,0));box-shadow:0 0 6px rgba(255,130,50,.4);opacity:0;z-index:8}' +
+  '#phx-ch .chScan{display:none!important}' +
   '#phx-ch .chSheen{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,230,190,.16) 50%,transparent 60%);background-size:250% 100%;animation:phxChSheen 5s ease-in-out 7.2s infinite}' +
   '#phx-ch.out .chCard{animation:phxChOut .45s cubic-bezier(.6,0,.8,.4) both}#phx-ch.out .chBd,#phx-ch.out .chWrap::before{animation:phxChFadeOut .45s ease both}' +
   '@keyframes phxChFade{from{opacity:0}to{opacity:1}}@keyframes phxChFadeOut{to{opacity:0}}' +
@@ -195,10 +195,11 @@
       var scr = function(el, ms){
         var fin = el.textContent, n = fin.length; if (!n || el.children.length) return;
         setTimeout(function(){
-          var s0 = performance.now();
+          var s0 = performance.now(), lt = 0;
           var tick = function(now){
             if (closed) return;
-            var q = Math.min(1, (now - s0) / 1000), k = Math.floor(q * n), s = fin.slice(0, k);
+            var q = Math.min(1, (now - s0) / 2200), k = Math.floor(q * n), s = fin.slice(0, k);
+            if (q < 1 && now - lt < 60) { requestAnimationFrame(tick); return; } lt = now;
             for (var j = k; j < n; j++) s += fin.charAt(j) === ' ' ? ' ' : rnd();
             el.textContent = q < 1 ? s : fin;
             if (q < 1) requestAnimationFrame(tick);
