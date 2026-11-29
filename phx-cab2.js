@@ -155,6 +155,19 @@
   if (location.pathname.indexOf('/partner/') !== 0) return;
   var modal = document.getElementById('modal-structure');
 
+  /* ---------- «Моя команда»: "My structure" button under the latest-partners list; share of active partners ---------- */
+  (function () {
+    var bc = document.querySelector('.cabContent > .btnContainer'), btn = bc && bc.querySelector('[data-micromodal-trigger="modal-structure"]'), sl = document.querySelector('.cabContent .structureLatest');
+    if (btn && sl) { btn.classList.add('phx-allbtn'); sl.appendChild(btn); bc.classList.add('phx-moved'); }
+    var pi = document.querySelector('.rankInfo .partnersInfo'); if (!pi || pi.querySelector('.phx-share')) return;
+    var num = function (s) { return parseInt(String((pi.querySelector(s + ' .cabValue') || {}).textContent || '').replace(/\D/g, ''), 10) || 0; };
+    var a = num('.infoItem.active'), n = num('.infoItem.inactive'), t = a + n, pc = t ? a / t * 100 : 0;
+    var d = document.createElement('div'); d.className = 'phx-share';
+    d.innerHTML = '<div class="t"><span>' + (RU ? 'Активность структуры' : 'Structure activity') + '</span><span><b>' + pc.toFixed(1) + '%</b> · ' + a + ' / ' + t + '</span></div><div class="bar"><i style="width:0"></i></div>';
+    pi.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.querySelector('i').style.width = pc + '%'; }); });
+  })();
+
   /* ---------- «Моя команда»: link activity (new partners per day + daily clicks counted on this device) ---------- */
   (function () {
     var ic = document.querySelector('.cabContent .icon-clicks'), pan = ic && ic.closest('.cabPanel'); if (!pan || !modal) return;
