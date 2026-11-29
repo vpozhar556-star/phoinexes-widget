@@ -85,6 +85,18 @@
     });
   }
   N.forEach(function (n) { if (!n.p) n.p = [0, 0, 0]; });
+  /* big structures: only the most important stars become buttons (with labels); the rest is light "dust" drawn on the canvas */
+  var CAP = +(/[?&]phxcap=(\d+)/.exec(location.search) || [])[1] || (window.innerWidth < 700 ? 90 : 180), BIG = N.length - 1 > CAP, keep = { __root: 1 }, kept = 1;
+  var addChain = function (n) { while (n && !keep[n.id]) { keep[n.id] = 1; kept++; n = n.par ? byName[n.par] : null; } };
+  if (BIG) {
+    var score = function (n) { return (n.act ? 1e12 : 0) + (n.hasAct ? 1e10 : 0) + n.dep * 100 + n.kids; };
+    l1.slice().sort(function (a, b) { return score(b) - score(a); }).slice(0, Math.round(CAP * .3)).forEach(addChain);
+    var rest = N.filter(function (n) { return !keep[n.id]; }).sort(function (a, b) { return score(b) - score(a); });
+    for (var ri = 0; ri < rest.length && kept < CAP; ri++) addChain(rest[ri]);
+  } else N.forEach(function (n) { keep[n.id] = 1; });
+  var dustA = [], dustI = [];
+  if (BIG) { var dmax = window.innerWidth < 700 ? 500 : 1400, dl = N.filter(function (n) { return !keep[n.id]; }), dstep = Math.max(1, dl.length / dmax);
+    for (var di = 0; di < dl.length; di += dstep) { var dn = dl[Math.floor(di)]; (dn.act ? dustA : dustI).push(dn); } }
   var CHIP = [root.p[0] - 165, 0, 0], SRV = [CHIP[0] - 150, 0, 0], devRows = null;
   /* visitor's country for the "server" node: from the device time zone, else from the browser language (nothing is sent anywhere) */
   var CC = (function () {
@@ -278,7 +290,8 @@
       clearTimeout(tmr); tmr = setTimeout(function () { chipEl.classList.remove('locked'); if (cap) cap.textContent = capTxt; }, 2600);
     });
   })();
-  N.forEach(function (n) {
+  var E = [], mk = function (n) {
+    if (n.el) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'csN' + (n === root ? ' rt' : '');
     var size = n === root ? 64 : n.lvl === 1 ? (n.act ? 20 : 12) : (n.act ? 13 : 8); n.sz = size;
     var dot = document.createElement('i');
@@ -293,14 +306,17 @@
     b.appendChild(lb);
     b.setAttribute('aria-label', n === root ? T.you : n.name + ', ' + T.lvl + ' ' + n.lvl + ', ' + (n.act ? T.act : T.inact));
     b.addEventListener('click', function () { if (moved > 6) return; pick(n); });
-    view.appendChild(b); n.el = b;
-  });
+    view.appendChild(b); n.el = b; E.push(n);
+  };
+  N.forEach(function (n) { if (keep[n.id]) mk(n); });
+  var ensure = function (n) { while (n) { if (!n.el) { mk(n); n.lw = 0; } n = n.par ? byName[n.par] : null; } };
+  var LBL = {}; if (BIG) E.filter(function (n) { return n !== root && n.act; }).sort(function (a, b) { return b.dep - a.dep; }).slice(0, 40).forEach(function (n) { LBL[n.id] = 1; });
 
   /* ---------- state ---------- */
   var W = 0, H = 0, dpr = 1, rx = 0, ry = 0, zoom = 1, tz = 1, cam = [0, 0, 0], tc = [0, 0, 0], home = [0, 0, 0], fitted = false, base = 1;
   var only = true, team = null, sel = null, dirty = true, moved = 0, drag = null, ptrs = {}, pinch = 0;
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), visible = true, raf = 0, t0 = performance.now();
-  var vis = function (n) { return n === root || (team && inTeam(n, team)) || (only ? n.hasAct : true); };
+  var vis = function (n) { return !!n.el && (n === root || (team && inTeam(n, team)) || (only ? n.hasAct : true)); };
   var size = function () {
     var r = view.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -308,7 +324,7 @@
   };
   var fit = function () {
     /* frame the visible stars + chip: centre on their bounding box so small screens use the full width */
-    var x0 = 1e9, x1 = -1e9, my = 1; N.filter(vis).concat([{ p: CHIP }, { p: SRV }]).forEach(function (n) { x0 = Math.min(x0, n.p[0]); x1 = Math.max(x1, n.p[0]); my = Math.max(my, Math.abs(n.p[1]), Math.abs(n.p[2])); });
+    var x0 = 1e9, x1 = -1e9, my = 1; E.filter(vis).concat([{ p: CHIP }, { p: SRV }]).forEach(function (n) { x0 = Math.min(x0, n.p[0]); x1 = Math.max(x1, n.p[0]); my = Math.max(my, Math.abs(n.p[1]), Math.abs(n.p[2])); });
     home = [(x0 + x1) / 2, 0, 0];
     base = Math.min((W / 2 - 75) / ((x1 - x0) / 2 + 40), (H / 2 - 40) / (my + 40), 1.6); dirty = true;
     if (!sel) { tc = home.slice(); if (!fitted) cam = home.slice(); } fitted = true;
@@ -325,7 +341,7 @@
   /* labels never cover other stars, the chip or each other: flip to the left side, else hide (still shown on hover) */
   var hit = function (a, b) { return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; };
   var declutter = function (c, ck) {
-    var vs = N.filter(vis), obs = [], done = [], rootLb = null;
+    var vs = E.filter(vis), obs = [], done = [], rootLb = null;
     vs.forEach(function (n) { var p = P[n.id], r;
       if (n === root) { var rs = Math.max(.4, Math.min(1.6, p.f * zoom * Math.min(1, base * 1.3))); r = 35 * rs; obs.push([p.X - r, p.Y - r, p.X + r, p.Y + r, n]);
         var rw = (root.rlw = root.rlw || root.el.lastChild.offsetWidth || 90) / 2 + 2; rootLb = [p.X - rw, p.Y + 35 + 8, p.X + rw, p.Y + 35 + 26]; }
@@ -352,9 +368,9 @@
     });
   };
   var layoutDom = function () {
-    N.forEach(function (n) { P[n.id] = proj(n.p); });
-    var many = N.filter(vis).length > 22;
-    N.forEach(function (n) {
+    E.forEach(function (n) { P[n.id] = proj(n.p); });
+    var many = E.filter(vis).length > 22;
+    E.forEach(function (n) {
       var v = vis(n), p = P[n.id], el = n.el;
       if (!v) { el.style.display = 'none'; return; }
       el.style.display = 'flex';
@@ -363,7 +379,7 @@
       el.firstChild.style.transform = 'scale(' + s.toFixed(3) + ')';
       el.style.zIndex = String(Math.round(1000 - p.z));
       el.style.opacity = n === root ? '1' : Math.max(.3, Math.min(1, (p.f - .55) * 1.9)).toFixed(2);
-      el.classList.toggle('sh', n !== root && (n.act || n.id === sel || (!many && (n.lvl <= 2 || team))));
+      el.classList.toggle('sh', n !== root && ((n.act && (!BIG || LBL[n.id] || n.lvl === 1)) || n.id === sel || (!many && (n.lvl <= 2 || team))));
       el.classList.toggle('sel', n.id === sel);
     });
     var c = proj(CHIP), ck = Math.max(.35, Math.min(1.3, c.f * zoom * Math.min(1, base * 1.25)));
@@ -377,7 +393,7 @@
   var draw = function (now) {
     var ph = RM ? 0 : now - t0, WL = 560;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    var shown = N.filter(vis), rp = P.__root, rr = 32 * Math.max(.4, Math.min(1.6, rp.f * zoom * Math.min(1, base * 1.3)));
+    var shown = E.filter(vis), rp = P.__root, rr = 32 * Math.max(.4, Math.min(1.6, rp.f * zoom * Math.min(1, base * 1.3)));
     /* chip -> core traces: soft curved "veiled" lines that fade toward the core */
     var c = P.__chip, ck = c.ck, chipF = 0, rootF = -1;
     /* server (visitor's country) -> chip: dashed data line with flowing packets */
@@ -401,6 +417,11 @@
         if (t < 350) chipF = Math.max(chipF, 1 - t / 350); if (t >= 600 && t < 1050) rootF = Math.max(rootF, (t - 600) / 450); }
     });
     chipFl.style.opacity = chipF.toFixed(2);
+    /* dust: the partners that are not drawn as stars */
+    if (dustA.length || dustI.length) {
+      var dd = function (arr, col) { g.fillStyle = col; for (var i = 0; i < arr.length; i++) { var pp = proj(arr[i].p); if (pp.f < .35) continue; var s2 = Math.max(1, 1.7 * pp.f * zoom); g.fillRect(pp.X - s2 / 2, pp.Y - s2 / 2, s2, s2); } };
+      g.globalAlpha = .7; dd(dustA, '#ff9a5c'); if (!only || team) { g.globalAlpha = .35; dd(dustI, '#c8c8d2'); } g.globalAlpha = 1;
+    }
     /* links */
     shown.forEach(function (n) {
       if (!n.par) return;
@@ -466,7 +487,9 @@
         if (/^(USDT|USD|\$)$/i.test(cur)) { n.inc = (n.inc || 0) + a; } else { n.incO = (n.incO ? n.incO + ', ' : '') + '+' + fmtO(r.amt); }
         n.incN = (n.incN || 0) + 1;
       });
-      N.forEach(function (n) { if (n.incN) { payers.push(n); addMark(n, 'u', '▲ ' + (n.inc ? '+' + mny(n.inc) : n.incO)); } });
+      N.forEach(function (n) { if (n.incN) payers.push(n); });
+      if (BIG) { payers.sort(function (a, b) { return (b.inc || 0) - (a.inc || 0) || b.incN - a.incN; }); payers = payers.slice(0, 40); }
+      payers.forEach(function (n) { ensure(n); LBL[n.id] = 1; addMark(n, 'u', '▲ ' + (n.inc ? '+' + mny(n.inc) : n.incO)); });
       dirty = true; if (typeof kick === 'function') kick();
     };
     var CK = 'phxRefTx', cached = null;
@@ -558,7 +581,8 @@
   };
   q('.csCard .tb').addEventListener('click', function () {
     var n = byName[sel]; if (!n) return;
-    if (team === n.id) { team = null; tz = n === root ? 1 : 1.6; } else { team = n.id; tz = n === root ? 1 : 1.15; }
+    if (team === n.id) { team = null; tz = n === root ? 1 : 1.6; } else { team = n.id; tz = n === root ? 1 : 1.15;
+      if (BIG && n !== root) N.filter(function (m) { return !m.el && inTeam(m, n.id); }).sort(function (a, b) { return (b.act - a.act) || b.dep - a.dep; }).slice(0, 120).forEach(ensure); }
     showCard(n); kick();
   });
   q('.csCard .x').addEventListener('click', function () { card.classList.remove('on'); sel = null; team = null; tc = home.slice(); tz = 1; kick(); });
@@ -572,7 +596,7 @@
     if (e.key !== 'Enter') return; e.preventDefault();
     var s = e.target.value.trim().toLowerCase(); if (!s) return;
     var n = N.filter(function (m) { return m !== root && m.name.toLowerCase().indexOf(s) >= 0; })[0];
-    if (n) { if (!vis(n)) { only = false; q('.csChk input').checked = false; fit(); } pick(n); }
+    if (n) { ensure(n); if (!vis(n)) { only = false; q('.csChk input').checked = false; fit(); } pick(n); }
   });
   view.addEventListener('pointerdown', function (e) {
     if (e.target.closest && e.target.closest('.csCard')) return;
