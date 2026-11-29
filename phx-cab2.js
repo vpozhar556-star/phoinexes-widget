@@ -100,13 +100,16 @@
   (function () {
     var Lc = document.querySelector('.cabLeftContent'), H = document.querySelector('.cabHeader .cabHeadContent'), R = document.documentElement;
     if (!Lc || !H || !Lc.querySelector('.welcomePanel')) return;
+    /* layout position (ignores entrance animations / transforms, unlike getBoundingClientRect) */
+    var top = function (el) { var y = 0; while (el) { y += el.offsetTop || 0; el = el.offsetParent; } return y; };
     var fit = function () {
       Lc.style.removeProperty('margin-top'); R.classList.remove('phx-lift');
       if (window.innerWidth < 1025) return;
-      var d = Math.round(H.getBoundingClientRect().top - Lc.getBoundingClientRect().top);
-      if (d < 0 && d > -200) { Lc.style.setProperty('margin-top', d + 'px', 'important'); R.classList.add('phx-lift'); }
+      var d = Math.round(top(H) - top(Lc));
+      if (d < 0 && d > -300) { Lc.style.setProperty('margin-top', d + 'px', 'important'); R.classList.add('phx-lift'); }
     };
-    fit(); var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
+    fit(); setTimeout(fit, 600); setTimeout(fit, 2000); window.addEventListener('load', fit);
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
   })();
 
   /* ---------- profile card: green AI AGENT chip (same look as the PHOINEXES PULSE chip) instead of the orb ---------- */
