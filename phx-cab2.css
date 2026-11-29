@@ -214,3 +214,76 @@ html.phx-cab2 body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-e
 html.phx-cab2 .cabContent .phx-cs.cabPanel{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important}
 html.phx-cab2 .phx-cs .csH{order:2;padding:6px 2px 4px 30px}@media (max-width:700px){html.phx-cab2 .phx-cs .csH{padding:2px 4px 4px 6px}}
 html.phx-cab2 .phx-cs .csV{border:1px solid rgba(255,255,255,.06)}
+/* ===== «Мой офис» v2 ===== */
+html.phx-cab2 .cabContent.dashboard{display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px!important;align-items:stretch}
+html.phx-cab2 .cabContent.dashboard>.cabPanel{width:auto!important;max-width:none!important;flex:none!important;margin:0!important;min-width:0;height:auto!important;min-height:0!important;box-sizing:border-box}
+html.phx-cab2 .cabContent.dashboard .totalPanel{display:grid!important;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:22px;padding:22px!important;overflow:hidden}
+html.phx-cab2 .cabContent.dashboard .panelImage{position:relative!important;inset:auto!important;transform:none!important;width:190px!important;height:190px!important;background:none!important;grid-column:1;grid-row:1;display:flex!important;align-items:center;justify-content:center;border-radius:50%;margin:0!important;justify-self:center}
+html.phx-cab2 .cabContent.dashboard .panelImage::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 55%,rgba(253,75,3,.3),rgba(253,75,3,.07) 45%,transparent 70%)}
+html.phx-cab2 .cabContent.dashboard .panelImage::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(253,75,3,.5);box-shadow:inset 0 0 30px rgba(253,75,3,.12)}
+html.phx-cab2 .cabContent.dashboard .panelImage img{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;height:86%!important;max-width:none!important;z-index:1;filter:drop-shadow(0 10px 26px rgba(253,75,3,.35))}
+html.phx-cab2 .cabContent.dashboard .totalInfo{grid-column:2;grid-row:1;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;width:auto!important;height:auto!important;margin:0!important;position:relative;z-index:1}
+html.phx-cab2 .cabContent.dashboard .totalItem{position:relative!important;padding:15px 16px!important;border-radius:16px;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.07);min-height:96px;height:auto!important;box-sizing:border-box;overflow:hidden;width:auto!important;margin:0!important;display:flex!important;flex-direction:column;justify-content:space-between;gap:8px}
+html.phx-cab2 .cabContent.dashboard .totalItem::before,html.phx-cab2 .cabContent.dashboard .totalItem::after,html.phx-cab2 .cabContent.dashboard .totalItem .inner::before,html.phx-cab2 .cabContent.dashboard .totalItem .inner::after{display:none!important}
+html.phx-cab2 .cabContent.dashboard .totalItem .inner{display:flex!important;flex-direction:column;gap:6px;height:auto!important;padding:0 34px 0 0!important;background:none!important;border:0!important;width:auto!important;margin:0!important}
+html.phx-cab2 .cabContent.dashboard .totalItem .cabLabel{font-size:12px!important;line-height:1.3!important;color:#8f8f9a!important;letter-spacing:.03em;margin:0!important}
+html.phx-cab2 .cabContent.dashboard .totalItem .cabValue{font-size:26px!important;line-height:1.1!important;color:#fff!important;margin:0!important;font-weight:700}
+html.phx-cab2 .cabContent.dashboard .totalItem .timer{font-size:12px!important;color:#8f8f9a!important;white-space:nowrap;font-weight:400}
+html.phx-cab2 .cabContent.dashboard .totalItem .timer .val{font-size:22px;font-weight:700;color:#fff}
+.phx-oi{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(253,75,3,.12);color:#ff8a4c;border:1px solid rgba(253,75,3,.25)}
+.phx-oi svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phx-ob .t{display:flex;justify-content:space-between;gap:8px;font:11px/1.2 Arial,sans-serif;color:#8f8f9a;margin-bottom:6px}.phx-ob .t b{color:#ff8a4c}
+.phx-ob .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.phx-ob .bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#fd4b03,#ff9a5c);box-shadow:0 0 10px rgba(253,75,3,.6);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.phx-ob.tm .bar i{transition:width .9s linear}
+.phx-od{display:flex;flex-wrap:wrap;gap:6px}.phx-od i{width:10px;height:10px;border-radius:50%;background:#fd4b03;box-shadow:0 0 8px rgba(253,75,3,.8)}.phx-od i.o{background:rgba(255,255,255,.1);box-shadow:none}
+html.phx-cab2 .cabContent.dashboard .rankInfo{align-content:space-between!important}
+html.phx-cab2 .cabContent.dashboard .rankLine{flex:0 0 100%;justify-content:flex-start!important;align-items:center;gap:14px;padding:2px 2px 4px;width:auto!important;margin:0!important;height:auto!important}
+html.phx-cab2 .cabContent.dashboard .rankIcon{width:54px!important;height:auto!important;margin:0!important;filter:drop-shadow(0 0 12px rgba(253,75,3,.45))}
+html.phx-cab2 .cabContent.dashboard .rankIcon img{width:100%!important;height:auto!important}
+html.phx-cab2 .cabContent.dashboard .rankInner .cabLabel{font-size:12px!important;color:#8f8f9a!important}
+html.phx-cab2 .cabContent.dashboard .rankInner .cabValue{font-size:22px!important;color:#fff!important;text-shadow:0 0 16px rgba(253,75,3,.35)}
+html.phx-cab2 .cabContent.dashboard .incomeInfo{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;padding:16px!important;align-content:center}
+html.phx-cab2 .cabContent.dashboard .incomeInfo .cabIconItem{position:relative;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:12px 14px 12px 64px!important;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);min-height:0;height:auto!important;width:auto!important;margin:0!important;box-sizing:border-box;min-width:0}
+html.phx-cab2 .cabContent.dashboard .incomeInfo .cabIcon{left:14px!important;top:50%!important;transform:translateY(-50%)!important;border-radius:12px!important;background:rgba(253,75,3,.1)!important;color:#ff8a4c!important}
+html.phx-cab2 .cabContent.dashboard .incomeInfo .cabIcon::after{display:none!important}
+html.phx-cab2 .cabContent.dashboard .incomeInfo .cabLabel{font-size:12px!important;color:#8f8f9a!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.phx-cab2 .cabContent.dashboard .incomeInfo .cabValue{font-size:19px!important;color:#fff!important;margin:0!important}
+.phx-ib{width:100%;height:4px;border-radius:3px;background:rgba(255,255,255,.06);margin-top:6px;overflow:hidden}.phx-ib i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#fd4b03,#ff9a5c);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+html.phx-cab2 .cabContent.dashboard .chartInfo{padding:20px 22px 18px!important}
+html.phx-cab2 .cabContent.dashboard .tradingChartContainer{width:auto!important}
+html.phx-cab2 .cabContent.dashboard .tradingHead{width:auto!important}
+html.phx-cab2 .cabContent.dashboard .tradingInfo .sum{font-size:24px!important;color:#ff8a4c!important;text-shadow:0 0 16px rgba(253,75,3,.35)}
+html.phx-cab2 .cabContent.dashboard .tradingInfo .progress{display:inline-block;margin-top:4px;padding:3px 10px!important;border-radius:999px;font-size:12px!important;line-height:1.3!important}
+html.phx-cab2 .cabContent.dashboard .tradingInfo .progress.down{color:#ff6b5e!important;background:rgba(255,90,76,.1);border:1px solid rgba(255,90,76,.3)}
+html.phx-cab2 .cabContent.dashboard .tradingInfo .progress.up{color:#34d399!important;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3)}
+html.phx-cab2 .cabContent.dashboard .tradingChart{position:relative;display:flex!important;align-items:stretch;gap:6px!important;height:190px!important;width:auto!important;padding:0!important;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px)!important;background-size:100% 25%!important;border-bottom:1px solid rgba(255,255,255,.1)}
+html.phx-cab2 .cabContent.dashboard .tradingChart .column{background:transparent!important;flex:1 1 0!important;width:auto!important;min-width:0;margin:0!important;height:100%!important;cursor:default}
+html.phx-cab2 .cabContent.dashboard .tradingChart .column .inner{width:100%!important;left:0!important;right:auto!important;bottom:0!important;border-radius:6px 6px 2px 2px!important;background:linear-gradient(180deg,rgba(255,122,46,.95),rgba(253,75,3,.35) 55%,rgba(253,75,3,.04))!important;opacity:.82;transition:opacity .2s,filter .2s}
+html.phx-cab2 .cabContent.dashboard .tradingChart .column:hover .inner{opacity:1;filter:brightness(1.25)}
+.phx-tl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.phx-tl path{fill:none;stroke:#ffc29e;stroke-width:2;filter:drop-shadow(0 0 6px rgba(253,75,3,.9))}
+.phx-tl circle{fill:#fff;stroke:#fd4b03;stroke-width:3}
+@media (min-width:1025px){html.phx-cab2 .cabContent.dashboard .linkInfo{flex-wrap:nowrap!important}
+html.phx-cab2 .cabContent.dashboard .panelImage::after{animation:phxSpin 50s linear infinite}
+html.phx-cab2 .cabContent.dashboard .panelImage img{animation:phxFloat 6s ease-in-out infinite}}
+@keyframes phxSpin{to{transform:rotate(360deg)}}
+@keyframes phxFloat{50%{translate:0 -7px}}
+@media (min-width:1440px){html.phx-cab2 .cabContent.dashboard{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+html.phx-cab2 .cabContent.dashboard>.totalPanel{grid-column:1;grid-row:1}
+html.phx-cab2 .cabContent.dashboard>.rankInfo{grid-column:2;grid-row:1}
+html.phx-cab2 .cabContent.dashboard>.linkInfo{grid-column:1;grid-row:2}
+html.phx-cab2 .cabContent.dashboard>.incomeInfo{grid-column:2;grid-row:2;grid-template-columns:1fr;padding:14px!important}
+html.phx-cab2 .cabContent.dashboard>.incomeInfo .cabIconItem{padding:9px 14px 9px 64px!important}
+html.phx-cab2 .cabContent.dashboard>.chartInfo{grid-column:1/-1;grid-row:3}}
+@media (max-width:700px){html.phx-cab2 .cabContent.dashboard .totalPanel{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px!important}
+html.phx-cab2 .cabContent.dashboard .panelImage{width:140px!important;height:140px!important}
+html.phx-cab2 .cabContent.dashboard .totalInfo{grid-column:1;grid-row:2;gap:8px!important}
+html.phx-cab2 .cabContent.dashboard .totalItem{padding:12px!important;min-height:88px}
+html.phx-cab2 .cabContent.dashboard .totalItem .inner{padding-right:0!important}
+html.phx-cab2 .cabContent.dashboard .totalItem .cabValue{font-size:21px!important}
+html.phx-cab2 .cabContent.dashboard .totalItem .timer .val{font-size:17px}
+.phx-oi{display:none}
+html.phx-cab2 .cabContent.dashboard .incomeInfo{grid-template-columns:1fr}
+html.phx-cab2 .cabContent.dashboard .chartInfo{padding:16px 12px!important}
+html.phx-cab2 .cabContent.dashboard .tradingChart{gap:3px!important;height:150px!important}}
