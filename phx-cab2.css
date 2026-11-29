@@ -1,0 +1,33 @@
+/* PHOINEXES cabinet redesign «Созвездие» — common shell (test mode only, loaded by phx-widget-test.js) */
+html.phx-cab2 body{background:#050507!important}
+html.phx-cab2 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 8% 0%,rgba(253,75,3,.16),transparent 62%),radial-gradient(45% 45% at 96% 18%,rgba(110,80,255,.09),transparent 62%),radial-gradient(40% 40% at 50% 100%,rgba(253,75,3,.07),transparent 65%),radial-gradient(1.2px 1.2px at 23px 41px,rgba(255,255,255,.55),transparent 1.6px),radial-gradient(1px 1px at 97px 13px,rgba(255,255,255,.35),transparent 1.4px),radial-gradient(1.4px 1.4px at 61px 119px,rgba(255,255,255,.45),transparent 1.8px),radial-gradient(1px 1px at 151px 73px,rgba(255,255,255,.3),transparent 1.4px);background-size:auto,auto,auto,173px 173px,211px 211px,263px 263px,131px 131px}
+html.phx-cab2 .cabLeftContent,html.phx-cab2 .cabRightContent,html.phx-cab2 .cabContainer,html.phx-cab2 .cabWrapper{background:transparent!important}
+html.phx-cab2 .cabPanel,html.phx-cab2 .cabHeadContent,html.phx-cab2 .cabFooter{background:linear-gradient(160deg,rgba(26,26,32,.82),rgba(12,12,16,.82))!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:18px!important;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+html.phx-cab2 .cabFooter{background-image:none!important}
+html.phx-cab2 .cabHeadTitle{background:transparent!important;border:0!important;box-shadow:none!important}
+html.phx-cab2 .cabHeadTitle .sectionTitle{background:none!important;padding-left:0!important;color:#fff!important;text-shadow:0 0 22px rgba(253,75,3,.55)}
+html.phx-cab2 .cabHeadTitle .sectionTitle::first-letter{color:#fd4b03}
+html.phx-cab2 .cabLabel{color:#8f8f9a!important}
+html.phx-cab2 .cabValue{color:#f4f4f6!important}
+html.phx-cab2 .cabLeftContent .welcomePanel{background:radial-gradient(120% 100% at 0 0,rgba(253,75,3,.28),rgba(18,18,24,.85) 60%)!important;border:1px solid rgba(255,255,255,.07);border-radius:18px!important;height:auto!important;min-height:0!important;padding:18px 16px!important;gap:8px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+html.phx-cab2 .cabLeftContent .welcomePanel::after{display:none!important}
+html.phx-cab2 .cabLeftContent .welcomePanel .name{color:#fd4b03!important;text-shadow:0 0 16px rgba(253,75,3,.5)}
+html.phx-cab2 .cabMenuList{display:flex!important;flex-direction:column!important;gap:4px!important;margin-top:12px}
+html.phx-cab2 .cabMenuList li{width:100%!important}
+html.phx-cab2 .cabMenuList a{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important;width:100%!important;height:46px!important;min-height:0!important;padding:0 14px!important;box-sizing:border-box;background:transparent!important;border:1px solid transparent;border-radius:12px!important;color:#b4b4be!important;font-size:12px!important;text-align:left!important;transition:background .2s,color .2s}
+html.phx-cab2 .cabMenuList a:hover{background:rgba(255,255,255,.05)!important;color:#fff!important}
+html.phx-cab2 .cabMenuList a.active{background:linear-gradient(90deg,rgba(253,75,3,.3),rgba(253,75,3,.05))!important;border-color:rgba(253,75,3,.35);color:#fff!important;box-shadow:inset 3px 0 0 #fd4b03,0 0 22px rgba(253,75,3,.18)}
+html.phx-cab2 .cabMenuList .cabIcon{width:22px!important;height:22px!important;font-size:19px!important;margin:0!important;flex:none;color:inherit}
+html.phx-cab2 .cabMenuList .cabIcon::after{display:none!important}
+html.phx-cab2 .cabMenuList a.active .cabIcon{color:#fd4b03!important}
+html.phx-cab2 .balanceHead{background:radial-gradient(120% 120% at 100% 0,rgba(253,75,3,.25),rgba(18,18,24,.85) 60%)!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:18px!important}
+html.phx-cab2 .balanceHead .sum,html.phx-cab2 .balanceHead .num{color:#fd4b03!important;text-shadow:0 0 18px rgba(253,75,3,.45)}
+html.phx-cab2 .balanceCard::before,html.phx-cab2 .balanceCard::after,html.phx-cab2 .balanceCard .inner::before,html.phx-cab2 .balanceCard .inner::after{display:none!important}
+html.phx-cab2 .balanceCard .inner{clip-path:none!important;border-radius:14px!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.07)!important}
+html.phx-cab2 .balanceCard .inner:hover{border-color:rgba(253,75,3,.4)!important}
+html.phx-cab2 .linkInfo .inputContainer,html.phx-cab2 .cabMiddle input,html.phx-cab2 .cabMiddle select,html.phx-cab2 .cabMiddle textarea{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:12px!important}
+html.phx-cab2 .copyBtn{border-radius:10px!important}
+@media (min-width:1025px){html.phx-cab2 .cabPanel,html.phx-cab2 .cabHeadContent{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+html.phx-cab2 .balanceInner::before{display:none!important}
+html.phx-cab2 .balanceInner{background:transparent!important}
+html.phx-cab2 .balanceInnerHead{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.07);border-radius:14px!important;margin-top:10px}
