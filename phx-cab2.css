@@ -31,3 +31,55 @@ html.phx-cab2 .copyBtn{border-radius:10px!important}
 html.phx-cab2 .balanceInner::before{display:none!important}
 html.phx-cab2 .balanceInner{background:transparent!important}
 html.phx-cab2 .balanceInnerHead{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.07);border-radius:14px!important;margin-top:10px}
+
+/* ===== referral-link panel: fill its row, nothing overlaps ===== */
+html.phx-cab2 .cabContent .linkInfo{flex:1 1 0!important;min-width:0!important;gap:16px;align-items:flex-end}
+html.phx-cab2 .linkInfo .formItem{flex:1 1 auto;min-width:0}
+html.phx-cab2 .linkInfo .itemLabel{white-space:nowrap}
+html.phx-cab2 .linkInfo .inputContainer{width:100%;min-width:0;gap:8px}
+html.phx-cab2 .linkInfo .inputText{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;padding:0 12px}
+html.phx-cab2 .linkInfo .copyBtn,html.phx-cab2 .linkInfo .qrBtn{flex:0 0 auto}
+
+/* ===== «Моя структура» modal — constellation style ===== */
+html.phx-cab2 .structureModal .modalOverlay{background:radial-gradient(1200px 700px at 30% 20%,rgba(253,75,3,.12),transparent 60%),radial-gradient(900px 600px at 80% 90%,rgba(46,230,107,.06),transparent 60%),rgba(6,6,10,.97)!important}
+@media (min-width:1025px){html.phx-cab2 .structureModal .modalOverlay{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}}
+html.phx-cab2 .structureModal .modalPanel{background:rgba(20,20,26,.97)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:18px!important;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+html.phx-cab2 .structureModal .modalPanel::before,html.phx-cab2 .structureModal .modalPanel::after{display:none!important}
+html.phx-cab2 .structureModal .modalPanel.cabHeadTitle{background:transparent!important;border:0!important;box-shadow:none}
+html.phx-cab2 .structureModal .sectionTitle{background:none!important;text-shadow:0 0 24px rgba(253,75,3,.35)}
+html.phx-cab2 .structureModal .sectionTitle::before,html.phx-cab2 .structureModal .sectionTitle::after{display:none!important}
+html.phx-cab2 .structureModal .closeBtn{width:40px!important;height:40px!important;border-radius:12px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+html.phx-cab2 .structureModal .closeBtn:hover{background:rgba(253,75,3,.18)!important;border-color:rgba(253,75,3,.6)!important}
+html.phx-cab2 .structureModal .closeBtn .icon{font-size:18px}
+/* search */
+html.phx-cab2 .structureModal .searchPanel input{border-radius:12px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important}
+html.phx-cab2 .structureModal .searchPanel input:focus{border-color:rgba(253,75,3,.7)!important;box-shadow:0 0 0 3px rgba(253,75,3,.15)}
+html.phx-cab2 .structureModal .searchPanel .cabIcon{border-radius:10px!important;background:#fd4b03!important;color:#fff!important}
+html.phx-cab2 .structureModal .searchPanel .cabIcon::after{display:none!important}
+/* levels: round chips, number of partners under each, empty levels dimmed */
+html.phx-cab2 .structureModal .level{position:relative;cursor:pointer}
+html.phx-cab2 .structureModal .levelLabel{border-radius:14px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08);transition:background .2s,border-color .2s,box-shadow .2s;clip-path:none!important}
+html.phx-cab2 .structureModal .levelLabel::before,html.phx-cab2 .structureModal .levelLabel::after{display:none!important}
+html.phx-cab2 .structureModal .levelLabel .inner{background:transparent!important;border-radius:10px!important;color:#cfcfd6}
+html.phx-cab2 .structureModal .level:not([data-referrals="0"]) .levelLabel{background:rgba(253,75,3,.08)!important;border-color:rgba(253,75,3,.35)}
+html.phx-cab2 .structureModal .level:not([data-referrals="0"]) .levelLabel .inner{color:#fff}
+html.phx-cab2 .structureModal .level[data-referrals="0"]{opacity:.45}
+html.phx-cab2 .structureModal .level:hover .levelLabel{border-color:rgba(253,75,3,.8)}
+html.phx-cab2 .structureModal .level.active .levelLabel{background:linear-gradient(135deg,#ff7a2e,#fd4b03 60%,#c43800)!important;border-color:#ff8a4c;box-shadow:0 0 22px rgba(253,75,3,.45)}
+html.phx-cab2 .structureModal .level.active .levelLabel .inner{color:#fff}
+html.phx-cab2 .structureModal .level:not([data-referrals="0"])::after{content:attr(data-referrals);position:absolute;right:6px;top:6px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:rgba(0,0,0,.55);color:#ffb07a;font:700 10px/18px Arial,sans-serif;text-align:center;pointer-events:none}
+html.phx-cab2 .structureModal .level.active::after{color:#fff}
+/* partner cards */
+html.phx-cab2 .structureModal .textTitle{letter-spacing:.08em}
+html.phx-cab2 .structureModal .partnerCard{border-radius:14px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.07);transition:background .2s,border-color .2s;clip-path:none!important}
+html.phx-cab2 .structureModal .partnerCard::before,html.phx-cab2 .structureModal .partnerCard::after{display:none!important}
+html.phx-cab2 .structureModal .partnerCard:hover{background:rgba(253,75,3,.08)!important;border-color:rgba(253,75,3,.45)}
+html.phx-cab2 .structureModal .ava{border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 2px rgba(253,75,3,.55),0 0 14px rgba(253,75,3,.3)}
+html.phx-cab2 .structureModal .ava::before,html.phx-cab2 .structureModal .ava::after{display:none!important}
+html.phx-cab2 .structureModal .structureLatestScroll{scrollbar-width:thin;scrollbar-color:#fd4b03 rgba(255,255,255,.06)}
+html.phx-cab2 .structureModal .structureLatestScroll::-webkit-scrollbar{width:6px}
+html.phx-cab2 .structureModal .structureLatestScroll::-webkit-scrollbar-thumb{background:#fd4b03;border-radius:3px}
+/* side info panels */
+html.phx-cab2 .structureModal .dataLine{border-color:rgba(255,255,255,.07)!important}
+html.phx-cab2 .structureModal .dataLine.accent .cabValue{color:#34d399}
+html.phx-cab2 .structureModal .levelMark{border-radius:8px!important;background:rgba(253,75,3,.15)!important;color:#ffb07a!important}
