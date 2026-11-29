@@ -464,3 +464,6 @@ html.phx-cab2 .cabContent.dashboard.phx-d2on .linkInfo .qrItem{align-self:center
 .phx-d2 .inc .tl{gap:6px}.phx-d2 .inc .tl>div{padding:10px}.phx-d2 .inc .tl b{font-size:17px}
 .phx-d2 .coin{flex-wrap:wrap}.phx-d2 .coin svg{flex:1 1 100%;margin-left:0}
 .phx-lt{width:100%}}
+.phx-d2 .phx-seg>.c{padding:0;border:0;background:none;border-radius:0;overflow:visible;min-width:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.phx-d2 .turn .side>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.phx-d2 .turn .side img{display:inline-block;margin:0}
