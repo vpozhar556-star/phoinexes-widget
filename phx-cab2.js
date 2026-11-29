@@ -39,6 +39,7 @@
   '.phx-ch .ckK span{display:block;font:11px/1.3 Arial,sans-serif;color:#8f8f9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
   '.phx-ch .ckK b{display:block;margin-top:3px;font:700 18px/1.2 Arial,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
   '.phx-ch .ckK b.o{color:#ff8a4c}.phx-ch .ckK b.g{color:#34d399}' +
+  '.phx-ch .ckK b .ar{font-style:normal;font-size:12px;margin-right:6px;vertical-align:2px}.phx-ch .ckK b .ar.u{color:#34d399;text-shadow:0 0 8px rgba(52,211,153,.6)}.phx-ch .ckK b .ar.d{color:#ff5a4c;text-shadow:0 0 8px rgba(255,90,76,.6)}' +
   '.phx-ch .ckC{position:relative;height:170px;display:flex;align-items:flex-end;gap:3px;padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.07)}' +
   '.phx-ch .ckC::before{content:"";position:absolute;left:0;right:0;top:0;bottom:22px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 1px,transparent 1px 25%);pointer-events:none}' +
   '.phx-ch .ckB{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center}' +
@@ -86,7 +87,10 @@
   '@keyframes phxAgG{0%,100%{box-shadow:0 0 12px rgba(253,90,10,.55),inset 0 0 10px rgba(253,90,10,.18)}50%{box-shadow:0 0 22px rgba(253,90,10,.85),inset 0 0 14px rgba(253,90,10,.3)}}' +
   '@media (prefers-reduced-motion:reduce){.phx-agent .core{animation:none}}' +
   /* compact stat tiles; bonuses / referral payouts fill up like a glass of water toward the next goal */
-  '.cabContent>.itemPanel:not(.phx-clk){padding:14px 18px!important;min-height:0!important;height:auto!important}' +
+  '.cabContent>.itemPanel:not(.phx-clk){padding:14px 18px!important;min-height:0!important;height:auto!important;order:-1}' +
+  '.cabContent>.itemPanel.phx-lp{position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}' +
+  '.phx-lp .cabIconItem{position:relative;z-index:1}.phx-lp .gg{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:1;text-align:right;font:11px/1.35 Arial,sans-serif;color:#9a9aa4}.phx-lp .gg b{display:block;font-size:15px;color:#fff}' +
+  '.cabContent>.itemPanel.phx-lp.one{border-color:rgba(253,75,3,.8)!important;box-shadow:0 0 18px rgba(253,75,3,.25),inset 0 0 0 1px rgba(253,75,3,.35)!important}' +
   '.cabContent>.itemPanel.phx-glass{position:relative;overflow:hidden}' +
   '.phx-glass .cabIconItem{position:relative;z-index:1}' +
   '.phx-glass .gl{position:absolute;left:0;right:0;bottom:0;height:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(52,211,153,.30),rgba(52,211,153,.10));transition:height 1.8s cubic-bezier(.2,.8,.2,1)}' +
@@ -264,6 +268,20 @@
     var host = document.createElement('div'); host.className = 'phx-earn';
     var pi = rank.querySelector('.partnersInfo'); if (pi && pi.nextSibling) rank.insertBefore(host, pi.nextSibling); else rank.appendChild(host);
     var by = {}, other = {}, first = null, totalU = 0, cnt = 0, nBy = {}, oTot = {};
+    /* "Your last partner": 1 deposit (= 1 referral payout from them) -> orange outline; more -> the tile fills up step by step */
+    var lastPartner = function (rows) {
+      var pan = document.querySelector('.cabContent > .itemPanel.lastPartner'); if (!pan || pan.querySelector('.gg')) return;
+      var nm = String((pan.querySelector('.cabValue') || {}).textContent || '').trim(); if (!nm) return;
+      var n = rows.filter(function (r) { return r.user === nm; }).length;
+      pan.classList.add('phx-lp');
+      var w = RU ? (n % 10 === 1 && n % 100 !== 11 ? 'депозит' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'депозита' : 'депозитов')) : (n === 1 ? 'deposit' : 'deposits');
+      var gg = document.createElement('div'); gg.className = 'gg'; gg.innerHTML = '<b>' + n + '</b>' + w; pan.appendChild(gg);
+      if (pan.classList.contains('phx-glass') || n < 1) return;
+      if (n === 1) { pan.classList.add('one'); return; }
+      pan.classList.add('phx-glass', 'o');
+      var gl = document.createElement('div'); gl.className = 'gl'; pan.insertBefore(gl, pan.firstChild);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { gl.style.height = Math.min(100, 15 + (n - 1) * 15) + '%'; }); });
+    };
     var c = chart(host, {
       cls: 'money', title: L.earn,
       legend: '<span><i style="background:#34d399"></i>' + L.earn + ', USDT</span><span><i style="background:#ffb020"></i>' + L.earnB + '</span>',
@@ -277,10 +295,11 @@
       kpi: function (K, days, vals, bi, n) {
         var sum = vals.reduce(function (a, b) { return a + b; }, 0), nn = 0;
         days.forEach(function (x) { nn += nBy[key(x)] || 0; });
-        K[0].firstChild.textContent = L.earnT; K[0].lastChild.textContent = money(totalU);
-        K[1].firstChild.textContent = L.earnP + ' · ' + (n ? n + ' ' + L.d : L.all.toLowerCase()); K[1].lastChild.textContent = '+' + money(sum);
-        K[2].firstChild.textContent = L.earnB; K[2].lastChild.textContent = bi >= 0 ? lbl(days[bi]) + ' · ' + money(vals[bi]) : '—';
-        K[3].firstChild.textContent = L.earnN; K[3].lastChild.textContent = String(n ? nn : cnt);
+        var ar = function (up) { return '<i class="ar ' + (up ? 'u' : 'd') + '">' + (up ? '▲' : '▼') + '</i>'; };
+        K[0].firstChild.textContent = L.earnT; K[0].lastChild.innerHTML = ar(totalU > 0) + money(totalU);
+        K[1].firstChild.textContent = L.earnP + ' · ' + (n ? n + ' ' + L.d : L.all.toLowerCase()); K[1].lastChild.innerHTML = ar(sum > 0) + (sum > 0 ? '+' : '') + money(sum);
+        K[2].firstChild.textContent = L.earnB; K[2].lastChild.innerHTML = bi >= 0 ? ar(true) + lbl(days[bi]) + ' · ' + money(vals[bi]) : ar(false) + '—';
+        K[3].firstChild.textContent = L.earnN; K[3].lastChild.innerHTML = ar((n ? nn : cnt) > 0) + String(n ? nn : cnt);
       }
     });
     c.msg(L.load);
@@ -297,6 +316,7 @@
       var ex = Object.keys(oTot).map(function (k) { return '+' + (Math.round(oTot[k] * 1e4) / 1e4) + ' ' + k; }).join(', ');
       if (ex) { var sp = document.createElement('span'); sp.style.opacity = '.8'; sp.textContent = ex; host.querySelector('.ckF').appendChild(sp); }
       c.msg(cnt ? '' : L.noe); c.draw(c.n);
+      lastPartner(rows);
     };
     if (cached && cached.t > Date.now() - 10 * 60e3) { use(cached.rows); return; }
     var rows = [], base = { 'Filter[from]': '', 'Filter[to]': '', 'Filter[type]': 'REFERRAL', 'Filter[status]': 'COMPLETED' };
