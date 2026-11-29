@@ -335,12 +335,16 @@
   /* ---------- referral income: impulse from the paying partner up the chain to you, ▲ / ▼ marks ---------- */
   var flowDraw = null;
   (function () {
-    var T2 = RU ? { toYou: 'вам', from: 'от', up: 'доход от партнёра', down: 'депозит партнёра уменьшился', got: 'принёс' }
-                : { toYou: 'to you', from: 'from', up: 'income from a partner', down: 'partner deposit went down', got: 'earned you' };
+    var T2 = RU ? { toYou: 'вам', from: 'от', up: 'доход от партнёра', down: 'депозит партнёра уменьшился', got: 'принёс', ref: 'реферальный бонус' }
+                : { toYou: 'to you', from: 'from', up: 'income from a partner', down: 'partner deposit went down', got: 'earned you', ref: 'referral bonus' };
+    var fmtO = function (amt) { var p = String(amt).split(' '), v = parseFloat(p[0]) || 0; return (Math.round(v * 100) / 100) + ' ' + (p[1] || ''); };
     var st2 = document.createElement('style');
     st2.textContent = '.phx-cs .csN .lb .ar{display:block;font-weight:700;font-size:10px;line-height:1.3}.phx-cs .csN .lb .ar.u{color:#34d399}.phx-cs .csN .lb .ar.d{color:#ff5a4c}' +
-      '.phx-cs .csBub{position:absolute;left:0;top:0;z-index:2500;pointer-events:none;padding:5px 10px;border-radius:10px;background:rgba(8,20,14,.9);border:1px solid rgba(52,211,153,.6);box-shadow:0 0 18px rgba(52,211,153,.35);font:700 12px/1.2 Arial,sans-serif;color:#d9ffe9;white-space:nowrap;transform:translate(-50%,-100%);animation:phxBub 2.8s ease-out forwards}' +
-      '.phx-cs .csBub b{color:#34d399}' +
+      '.phx-cs .csBub{position:absolute;left:0;top:0;z-index:2500;pointer-events:none;display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:999px;background:linear-gradient(135deg,rgba(12,34,22,.94),rgba(6,14,10,.94));border:1px solid rgba(52,211,153,.55);box-shadow:0 0 24px rgba(52,211,153,.35),inset 0 1px 0 rgba(255,255,255,.08);white-space:nowrap;transform:translate(-50%,-100%);animation:phxBub 3s ease-out forwards}' +
+      '.phx-cs .csBub .ic{flex:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b8ffd9,#34d399 60%,#0f7a4c);color:#04130b;display:flex;align-items:center;justify-content:center;font:900 11px/1 Arial,sans-serif;box-shadow:0 0 12px rgba(52,211,153,.8)}' +
+      '.phx-cs .csBub .tx{display:flex;flex-direction:column;gap:2px}' +
+      '.phx-cs .csBub .tx b{font:800 13px/1 Arial,sans-serif;color:#fff;letter-spacing:.02em}' +
+      '.phx-cs .csBub .tx small{font:11px/1 Arial,sans-serif;color:#9be9c4}' +
       '@keyframes phxBub{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}75%{opacity:1;margin-top:-16px}100%{opacity:0;margin-top:-26px}}' +
       '@media (prefers-reduced-motion:reduce){.phx-cs .csBub{animation:none}}';
     document.head.appendChild(st2);
@@ -361,7 +365,7 @@
       rows.forEach(function (r) {
         var n = byName[r.user], a = parseFloat(r.amt) || 0, cur = String(r.amt).split(' ').pop();
         if (!n || n === root || !a) return;
-        if (/^(USDT|USD|\$)$/i.test(cur)) { n.inc = (n.inc || 0) + a; } else { n.incO = (n.incO ? n.incO + ', ' : '') + '+' + r.amt; }
+        if (/^(USDT|USD|\$)$/i.test(cur)) { n.inc = (n.inc || 0) + a; } else { n.incO = (n.incO ? n.incO + ', ' : '') + '+' + fmtO(r.amt); }
         n.incN = (n.incN || 0) + 1;
       });
       N.forEach(function (n) { if (n.incN) { payers.push(n); addMark(n, 'u', '▲ ' + (n.inc ? '+' + mny(n.inc) : n.incO)); } });
@@ -407,7 +411,7 @@
       var f = flow, k = (now - f.t0) / f.seg, i = Math.floor(k), t = k - i;
       if (i >= f.ch.length - 1) {
         var rpp = P[root.id]; flash(rpp, 1, false, 2.4);
-        bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), '<b>▲ ' + (f.n.inc ? '+' + mny(f.n.inc) : f.n.incO) + '</b> ' + T2.from + ' ' + f.n.name.replace(/[<>&]/g, ''));
+        bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), '<span class="ic">▲</span><span class="tx"><b>' + (f.n.inc ? '+' + mny(f.n.inc) : f.n.incO).replace(/[<>&]/g, '') + '</b><small>' + T2.ref + ' · ' + T2.from + ' ' + f.n.name.replace(/[<>&]/g, '') + '</small></span>');
         flow = null; return;
       }
       var b = P[f.ch[i].id], a = P[f.ch[i + 1].id], curve = f.ch[i].par === '__root', mx = (a.X + b.X) / 2, my = (a.Y + b.Y) / 2 - 30 * a.f * zoom;
