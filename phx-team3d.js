@@ -102,7 +102,10 @@
   var css = '' +
   '.cabContent .phx-cs{position:relative;padding:16px!important;display:flex;flex-direction:column;gap:12px;flex:0 0 100%!important;width:100%!important;max-width:100%!important;box-sizing:border-box}' +
   '.phx-cs .csH{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}' +
-  '.phx-cs .csT{display:flex;flex-direction:column;gap:3px}.phx-cs .csT b{font-size:16px;color:#fff}.phx-cs .csT span{font:500 12px Arial,sans-serif;color:#8d8d97}' +
+  '.phx-cs .csT{display:flex;flex-direction:column;gap:9px}.phx-cs .csT b{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.1;letter-spacing:.02em;color:#fff;text-shadow:0 0 18px rgba(253,75,3,.25)}' +
+  '.phx-cs .csT b::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#fd4b03;box-shadow:0 0 10px #fd4b03,0 0 22px rgba(253,75,3,.6)}' +
+  '.phx-cs .csT span{display:flex;flex-wrap:wrap;gap:6px}.phx-cs .csT span i{font:600 11px/1 Arial,sans-serif;font-style:normal;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#d4d4da}' +
+  '.phx-cs .csT span i.a{color:#34d399;border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}.phx-cs .csT span i.l{color:#ffb07a;border-color:rgba(253,75,3,.35);background:rgba(253,75,3,.08)}' +
   '.phx-cs .csTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}' +
   '.phx-cs .csTools input[type=text]{height:40px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid #2a2a30;background:#141418;color:#fff;font:14px Arial,sans-serif;width:150px;outline:none}' +
   '.phx-cs .csChk{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid #2a2a30;background:#141418;color:#d8d8de;font:13px Arial,sans-serif;cursor:pointer}' +
@@ -162,7 +165,7 @@
     '<div class="csCard" role="dialog"><button type="button" class="x">×</button><span class="k"></span><span class="nm"></span><span class="stt"></span><div class="g"></div><span class="upl" style="color:#9a9aa4"></span><button type="button" class="tb"></button></div>' +
     '<div class="csLg"><span><b style="color:#ff8a4c">●</b> ' + T.a1 + '</span><span><b style="color:#9a9aa4">●</b> ' + T.a0 + '</span><span><b style="color:#fd4b03">●</b> ' + T.youL + '</span><span>' + T.hint + '</span></div></div>';
   var q = function (s) { return sec.querySelector(s); };
-  q('.csT b').textContent = T.title; q('.csT span').textContent = T.sub(N.length - 1, actCount, maxLvl);
+  q('.csT b').textContent = T.title; (function () { var sp = q('.csT span'), parts = T.sub(N.length - 1, actCount, maxLvl).split(' · '), cls = ['', 'a', 'l']; sp.textContent = ''; parts.forEach(function (t, i) { var c = document.createElement('i'); c.className = cls[i] || ''; c.textContent = t; sp.appendChild(c); }); })();
   q('input[type=text]').placeholder = T.search; q('input[type=text]').setAttribute('aria-label', T.search);
   q('.csChk span').textContent = T.only;
   q('[data-a=zout]').setAttribute('aria-label', T.zout); q('[data-a=zin]').setAttribute('aria-label', T.zin); q('[data-a=reset]').setAttribute('aria-label', T.reset);
