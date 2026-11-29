@@ -97,6 +97,32 @@
   var dustA = [], dustI = [];
   if (BIG) { var dmax = window.innerWidth < 700 ? 500 : 1400, dl = N.filter(function (n) { return !keep[n.id]; }), dstep = Math.max(1, dl.length / dmax);
     for (var di = 0; di < dl.length; di += dstep) { var dn = dl[Math.floor(di)]; (dn.act ? dustA : dustI).push(dn); } }
+  /* 2D map (default): a flat radial tree that does not rotate — drag moves it, wheel / buttons zoom; 3D is one click away */
+  var flat = true; try { flat = localStorage.getItem('phxFlat') !== '0'; } catch (e) {}
+  (function () {
+    var hj = function (s, k) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) % 100003; var v = Math.sin(x * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+    var dep = { __root: 0 }, dOf = function (n) { if (dep[n.id] != null) return dep[n.id]; var c = [], p = n; while (p && dep[p.id] == null) { c.push(p); p = p.par ? byName[p.par] : null; } var b = p ? dep[p.id] : 0; for (var i = c.length - 1; i >= 0; i--) dep[c[i].id] = ++b; return dep[n.id]; };
+    var ch = {}; N.forEach(function (n) { if (n !== root && keep[n.id]) (ch[n.par] = ch[n.par] || []).push(n); });
+    var lc = {}, cnt = function (n) { var c = ch[n.id], t = 0; if (c) c.forEach(function (m) { t += cnt(m); }); return (lc[n.id] = Math.max(1, t)); };
+    cnt(root);
+    var rad = function (d) { return d ? 110 + (d - 1) * 72 : 0; };
+    var walk = function (n, a0, a1) {
+      n.a0 = a0; n.a1 = a1; var a = (a0 + a1) / 2, r = rad(dOf(n));
+      n.p2 = n === root ? root.p.slice() : [root.p[0] + r * Math.cos(a), r * Math.sin(a), 0];
+      var c = ch[n.id]; if (!c) return;
+      c.sort(function (x, y) { return (y.hasAct - x.hasAct) || (y.dep - x.dep); });
+      var t = a0; c.forEach(function (m) { var w = (a1 - a0) * lc[m.id] / lc[n.id]; walk(m, t, t + w); t += w; });
+    };
+    walk(root, -Math.PI * .78, Math.PI * .78);
+    N.forEach(function (n) {
+      n.p3 = n.p; if (n.p2) return;
+      var a = n; while (a && !a.p2) a = a.par ? byName[a.par] : null; a = a || root;
+      var ang = a === root ? (hj(n.id, 4) - .5) * Math.PI * 1.5 : a.a0 + hj(n.id, 4) * (a.a1 - a.a0), r = rad(dOf(n)) + (hj(n.id, 5) - .5) * 30;
+      n.p2 = [root.p[0] + r * Math.cos(ang), r * Math.sin(ang), 0];
+    });
+  })();
+  var setDim = function () { N.forEach(function (n) { n.p = flat ? n.p2 : n.p3; }); };
+  setDim();
   var CHIP = [root.p[0] - 165, 0, 0], SRV = [CHIP[0] - 150, 0, 0], devRows = null;
   /* visitor's country for the "server" node: from the device time zone, else from the browser language (nothing is sent anywhere) */
   var CC = (function () {
@@ -170,7 +196,7 @@
   sec.innerHTML = '<div class="csH"><div class="csT"><b></b><span></span></div><div class="csTools">' +
     '<input type="text" aria-label="" placeholder="">' +
     '<label class="csChk"><input type="checkbox" checked><span></span></label>' +
-    '<button type="button" class="csB" data-a="zout">−</button><button type="button" class="csB" data-a="zin">+</button><button type="button" class="csB" data-a="reset">⟲</button></div></div>' +
+    '<button type="button" class="csB csDim" data-a="dim">3D</button><button type="button" class="csB" data-a="zout">−</button><button type="button" class="csB" data-a="zin">+</button><button type="button" class="csB" data-a="reset">⟲</button></div></div>' +
     '<div class="csV"><canvas></canvas><div class="csChip" aria-hidden="true"><div class="pn"><div class="fl"></div><s class="h" style="top:2px"></s><s class="h" style="bottom:2px"></s><s class="v" style="left:2px"></s><s class="v" style="right:2px"></s>' +
     '<div class="core"><b>AI</b><em>PHOINEXES<br>PULSE</em></div></div><span>PHOINEXES</span></div>' +
     '<div class="csSrv"><div class="rk"><i></i><i></i><i></i></div><b>SERVER</b><span class="cc"></span><span class="pg">…</span><div class="sd"></div></div>' +
@@ -592,6 +618,11 @@
   q('[data-a=zin]').addEventListener('click', function () { tz = Math.min(3, tz * 1.25); kick(); });
   q('[data-a=zout]').addEventListener('click', function () { tz = Math.max(.5, tz / 1.25); kick(); });
   q('[data-a=reset]').addEventListener('click', function () { rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; card.classList.remove('on'); kick(); });
+  q('[data-a=dim]').textContent = flat ? '3D' : '2D';
+  q('[data-a=dim]').addEventListener('click', function (e) {
+    flat = !flat; try { localStorage.setItem('phxFlat', flat ? '1' : '0'); } catch (x) {}
+    e.currentTarget.textContent = flat ? '3D' : '2D'; setDim(); rx = 0; ry = 0; tz = 1; sel = null; card.classList.remove('on'); fitted = false; fit(); cam = home.slice(); tc = home.slice(); kick();
+  });
   q('input[type=text]').addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return; e.preventDefault();
     var s = e.target.value.trim().toLowerCase(); if (!s) return;
@@ -610,7 +641,9 @@
     var ids = Object.keys(ptrs);
     if (ids.length === 2 && pinch) { var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y); tz = zoom = Math.max(.5, Math.min(3, zoom * d / pinch)); pinch = d; moved += 10; kick(); return; }
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; moved += Math.abs(dx) + Math.abs(dy);
-    ry += dx * .008; rx = Math.max(-1.25, Math.min(1.25, rx + dy * .006)); kick();
+    if (flat) { var kk = zoom * base || 1; cam = [cam[0] - dx / kk, cam[1] - dy / kk, cam[2]]; tc = cam.slice(); }
+    else { ry += dx * .008; rx = Math.max(-1.25, Math.min(1.25, rx + dy * .006)); }
+    kick();
   });
   var up = function (e) { delete ptrs[e.pointerId]; if (!Object.keys(ptrs).length) { drag = null; pinch = 0; view.classList.remove('drag'); } };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up); view.addEventListener('pointerleave', up);
