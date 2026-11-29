@@ -158,7 +158,7 @@
     '<button type="button" class="csB" data-a="zout">−</button><button type="button" class="csB" data-a="zin">+</button><button type="button" class="csB" data-a="reset">⟲</button></div></div>' +
     '<div class="csV"><canvas></canvas><div class="csChip" aria-hidden="true"><div class="pn"><div class="fl"></div><s class="h" style="top:2px"></s><s class="h" style="bottom:2px"></s><s class="v" style="left:2px"></s><s class="v" style="right:2px"></s>' +
     '<div class="core"><b>AI</b><em>PHOINEXES<br>PULSE</em></div></div><span>PHOINEXES</span></div>' +
-    '<div class="csSrv" aria-hidden="true"><div class="rk"><i></i><i></i><i></i></div><b>SERVER</b><span class="cc"></span></div>' +
+    '<div class="csSrv"><div class="rk"><i></i><i></i><i></i></div><b>SERVER</b><span class="cc"></span><span class="pg">…</span><div class="sd"></div></div>' +
     '<div class="csCard" role="dialog"><button type="button" class="x">×</button><span class="k"></span><span class="nm"></span><span class="stt"></span><div class="g"></div><span class="upl" style="color:#9a9aa4"></span><button type="button" class="tb"></button></div>' +
     '<div class="csLg"><span><b style="color:#ff8a4c">●</b> ' + T.a1 + '</span><span><b style="color:#9a9aa4">●</b> ' + T.a0 + '</span><span><b style="color:#fd4b03">●</b> ' + T.youL + '</span><span>' + T.hint + '</span></div></div>';
   var q = function (s) { return sec.querySelector(s); };
@@ -180,6 +180,43 @@
     '.phx-cs .csSrv .cc{padding:2px 7px;border-radius:6px;background:rgba(46,230,107,.14);border:1px solid rgba(46,230,107,.45);color:#c9ffdb;letter-spacing:.1em;font-size:10px}' +
     '@keyframes phxLed{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.phx-cs .csSrv .rk i::after{animation:none}}';
     document.head.appendChild(st3); })();
+  /* connection details for the server node: region (time zone), live ping to phoinexes.com, network type, online state — measured in this browser only */
+  (function () {
+    var L2 = RU ? { reg: 'Регион', tz: 'Часовой пояс', ping: 'Пинг до сервера', net: 'Сеть', sp: 'Скорость', st: 'Статус', on: 'онлайн', off: 'нет связи', q: ['отличная', 'хорошая', 'средняя', 'слабая'], ms: 'мс', mb: 'Мбит/с', hint: 'нажмите — подробнее' }
+                  : { reg: 'Region', tz: 'Time zone', ping: 'Ping to server', net: 'Network', sp: 'Speed', st: 'Status', on: 'online', off: 'offline', q: ['excellent', 'good', 'fair', 'weak'], ms: 'ms', mb: 'Mbps', hint: 'tap for details' };
+    var st4 = document.createElement('style'); st4.textContent =
+      '.phx-cs .csSrv{pointer-events:auto!important;cursor:pointer}' +
+      '.phx-cs .csSrv .pg{padding:2px 7px;border-radius:6px;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.04em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e8e8ec}' +
+      '.phx-cs .csSrv .pg i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:0;box-shadow:0 0 6px currentColor;background:currentColor}' +
+      '.phx-cs .csSrv .sd{display:none;position:absolute;left:-8px;top:100%;margin-top:8px;transform:none;min-width:190px;padding:10px 12px;border-radius:12px;background:rgba(8,14,11,.94);border:1px solid rgba(46,230,107,.45);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 18px rgba(46,230,107,.2);font:11px/1.5 Arial,sans-serif;letter-spacing:0;color:#cfd8d3;text-align:left;cursor:default}' +
+      '.phx-cs .csSrv.open .sd{display:block}' +
+      '.phx-cs .csSrv .sd div{display:flex;justify-content:space-between;gap:12px}.phx-cs .csSrv .sd b{color:#fff;letter-spacing:0;font-size:11px}';
+    document.head.appendChild(st4);
+    var pgEl = srvEl.querySelector('.pg'), sd = srvEl.querySelector('.sd'), last = null, tzn = '';
+    try { tzn = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    srvEl.title = L2.hint;
+    var qual = function (ms) { return ms == null ? -1 : ms < 80 ? 0 : ms < 200 ? 1 : ms < 400 ? 2 : 3; };
+    var col = ['#34d399', '#a3e635', '#fbbf24', '#ff5a4c'];
+    var paint = function () {
+      var on = navigator.onLine !== false, k = on ? qual(last) : 3, c = col[k < 0 ? 0 : k];
+      pgEl.innerHTML = '<i style="color:' + c + '"></i>' + (!on ? L2.off : last == null ? '…' : last + ' ' + L2.ms);
+      var cn = navigator.connection || {}, rows = [[L2.reg, CC], [L2.tz, tzn || '—'], [L2.ping, last == null ? '…' : last + ' ' + L2.ms + (k >= 0 ? ' · ' + L2.q[k] : '')]];
+      if (cn.effectiveType) rows.push([L2.net, String(cn.effectiveType).toUpperCase() + (cn.rtt ? ' · ' + cn.rtt + ' ' + L2.ms : '')]);
+      if (cn.downlink) rows.push([L2.sp, '≈ ' + cn.downlink + ' ' + L2.mb]);
+      rows.push([L2.st, '<span style="color:' + (on ? '#34d399' : '#ff5a4c') + '">● ' + (on ? L2.on : L2.off) + '</span>']);
+      sd.innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('');
+    };
+    var ping = function () {
+      if (document.hidden || navigator.onLine === false) { paint(); return; }
+      var t = performance.now();
+      fetch('/favicon.ico?phxping=' + Date.now(), { method: 'HEAD', cache: 'no-store', credentials: 'omit' })
+        .then(function () { var ms = Math.round(performance.now() - t); last = last == null ? ms : Math.round(last * .5 + ms * .5); paint(); })
+        .catch(function () { paint(); });
+    };
+    srvEl.addEventListener('click', function (e) { e.stopPropagation(); srvEl.classList.toggle('open'); paint(); });
+    window.addEventListener('online', paint); window.addEventListener('offline', paint);
+    paint(); ping(); setTimeout(ping, 1500); setInterval(ping, 20000);
+  })();
   N.forEach(function (n) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'csN' + (n === root ? ' rt' : '');
     var size = n === root ? 64 : n.lvl === 1 ? (n.act ? 20 : 12) : (n.act ? 13 : 8); n.sz = size;
