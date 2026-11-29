@@ -213,7 +213,7 @@
   /* ---------- «Моя команда»: bonuses / referral payouts as a filling glass ---------- */
   (function () {
     var steps = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
-    [['icon-percent', ''], ['icon-cube', 'o']].forEach(function (d) {
+    [['icon-percent', 'o'], ['icon-cube', 'o']].forEach(function (d) {
       var ic = document.querySelector('.cabContent > .itemPanel .' + d[0]), pan = ic && ic.closest('.itemPanel'); if (!pan || pan.querySelector('.gl')) return;
       var v = parseFloat(String((pan.querySelector('.cabValue') || {}).textContent || '').replace(/[^\d.]/g, '')) || 0;
       var goal = steps.filter(function (x) { return x > v; })[0] || Math.ceil(v * 1.5), pc = Math.min(100, v / goal * 100);
