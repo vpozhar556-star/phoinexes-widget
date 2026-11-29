@@ -136,6 +136,7 @@
     var closed = false;
     var close = function(){
       if (closed) return; closed = true;
+      if (window.__phxChSnd) { try { window.__phxChSnd(); } catch (e) {} }
       d.classList.add('out');
       document.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', onRs);
@@ -208,6 +209,36 @@
         }, ms);
       };
       [['.t1 .l', 3000], ['.t2 .l', 3400], ['.pill .big', 3800], ['.pill .sm', 3950], ['.dt .l', 4700], ['.reg .l', 5200], ['.cls .l', 5600]].forEach(function(x){ var el = d.querySelector(x[0]); if (el) scr(el, x[1]); });
+
+      /* soft hi-tech typing sound while the poster builds, fading out to silence by the end of the text generation.
+         Browsers may block sound until the visitor's first click/tap, so it also starts on the first interaction. */
+      try {
+        var SND = 'https://vpozhar556-star.github.io/phoinexes-widget/modular-ui-text-type-hi-tech-003.mp3', VOL = .35, ST = performance.now(), FS = 5000, FE = 7800;
+        var au = new Audio(), actx = null, gn = null, sOn = false, sDone = false, sRaf = 0, evs = ['pointerdown', 'keydown', 'touchstart'];
+        au.crossOrigin = 'anonymous'; au.preload = 'auto'; au.src = SND;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        try { if (AC) { actx = new AC(); gn = actx.createGain(); gn.gain.value = VOL; actx.createMediaElementSource(au).connect(gn); gn.connect(actx.destination); } } catch (e) { actx = null; gn = null; }
+        if (!gn) au.volume = VOL;
+        var lvl = function(){ var tt = performance.now() - ST; return tt < FS ? VOL : tt >= FE ? 0 : VOL * (1 - (tt - FS) / (FE - FS)); };
+        var setV = function(v){ if (gn) gn.gain.value = v; else au.volume = Math.max(0, Math.min(1, v)); };
+        var sOff = function(){ evs.forEach(function(e){ document.removeEventListener(e, sGo, true); }); };
+        var sStop = function(){ if (sDone) return; sDone = true; cancelAnimationFrame(sRaf); sOff(); try { au.pause(); } catch (e) {} if (actx) { try { actx.close(); } catch (e) {} } };
+        var sLoop = function(){ if (sDone) return; setV(lvl()); if (performance.now() - ST >= FE) return sStop(); sRaf = requestAnimationFrame(sLoop); };
+        var sGo = function(){
+          if (sOn || sDone) return;
+          if (performance.now() - ST > FE - 400) return sStop();
+          setV(lvl());
+          var p1 = actx && actx.state === 'suspended' ? actx.resume() : null, p2 = au.play();
+          Promise.all([p1, p2]).then(function(){
+            if (actx && actx.state !== 'running') throw 0;
+            if (sDone) { try { au.pause(); } catch (e) {} return; }
+            sOn = true; sOff(); sLoop();
+          }).catch(function(){ try { au.pause(); } catch (e) {} });
+        };
+        evs.forEach(function(e){ document.addEventListener(e, sGo, true); });
+        window.__phxChSnd = sStop;
+        sGo();
+      } catch (e) {}
     }
   };
   window.phxChallengeOpen = open;
