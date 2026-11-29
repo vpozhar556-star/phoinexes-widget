@@ -450,9 +450,9 @@ html.phx-cab2 .cabContent.dashboard.phx-d2on .linkInfo .qrItem{align-self:center
 .phx-cp{margin-left:6px;font-weight:700;font-size:14px;color:#fff}
 @media (min-width:1025px){.phx-d2 .c:not(.hero){backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
 .phx-d2 .orbit .rg{animation:phxSpin 90s linear infinite}
-.phx-d2 .hero .w1{animation:phxWave 9s ease-in-out infinite alternate}
-.phx-d2 .hero .w3{animation:phxWave 7s ease-in-out infinite alternate-reverse}}
-@keyframes phxWave{to{transform:translateX(-40px)}}
+.phx-d2 .hero .w1{animation:phxHW 9s ease-in-out infinite alternate}
+.phx-d2 .hero .w3{animation:phxHW 7s ease-in-out infinite alternate-reverse}}
+@keyframes phxHW{to{transform:translateX(-40px)}}
 @media (max-width:1300px){.phx-d2 .r2{grid-template-columns:repeat(2,minmax(0,1fr))}.phx-d2 .r2 .acc{grid-column:1/-1;grid-row:1}.phx-d2 .hero .v{font-size:60px}}
 @media (max-width:1150px){.phx-d2 .r3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){.phx-d2 .c{padding:16px;border-radius:16px}
