@@ -226,7 +226,7 @@
       if (Date.now() > Date.UTC(2026, 11, 4, 19, 59, 59)) return;
       if (sessionStorage.getItem('phxChSeen')) return;
       var s = document.createElement('script');
-      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-challenge.js?v=5';
+      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-challenge.js?v=6';
       s.async = true; document.head.appendChild(s);
     } catch (e) {}
   })();
