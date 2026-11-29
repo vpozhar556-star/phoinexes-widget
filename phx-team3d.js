@@ -85,7 +85,7 @@
     });
   }
   N.forEach(function (n) { if (!n.p) n.p = [0, 0, 0]; });
-  var CHIP = [root.p[0] - 165, 0, 0], SRV = [CHIP[0] - 150, 0, 0];
+  var CHIP = [root.p[0] - 165, 0, 0], SRV = [CHIP[0] - 150, 0, 0], devRows = null;
   /* visitor's country for the "server" node: from the device time zone, else from the browser language (nothing is sent anywhere) */
   var CC = (function () {
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
@@ -185,8 +185,8 @@
     document.head.appendChild(st3); })();
   /* connection details for the server node: region (time zone), live ping to phoinexes.com, network type, online state — measured in this browser only */
   (function () {
-    var L2 = RU ? { reg: 'Регион', tz: 'Часовой пояс', ping: 'Пинг до сервера', net: 'Сеть', sp: 'Скорость', st: 'Статус', on: 'онлайн', off: 'нет связи', q: ['отличная', 'хорошая', 'средняя', 'слабая'], ms: 'мс', mb: 'Мбит/с', hint: 'нажмите — подробнее', ld: 'Нагрузка (по отклику)', lv: ['низкая', 'средняя', 'высокая'], tt: 'Отклик сервера', pl: 'Загрузка страницы', s: 'с', jt: 'Джиттер', stb: 'Стабильность', pr: 'Протокол', sec: 'Шифрование', yes: 'TLS ✓' }
-                  : { reg: 'Region', tz: 'Time zone', ping: 'Ping to server', net: 'Network', sp: 'Speed', st: 'Status', on: 'online', off: 'offline', q: ['excellent', 'good', 'fair', 'weak'], ms: 'ms', mb: 'Mbps', hint: 'tap for details', ld: 'Load (by response)', lv: ['low', 'medium', 'high'], tt: 'Server response', pl: 'Page load', s: 's', jt: 'Jitter', stb: 'Stability', pr: 'Protocol', sec: 'Encryption', yes: 'TLS ✓' };
+    var L2 = RU ? { reg: 'Регион', tz: 'Часовой пояс', ping: 'Пинг до сервера', net: 'Сеть', sp: 'Скорость', st: 'Статус', on: 'онлайн', off: 'нет связи', q: ['отличная', 'хорошая', 'средняя', 'слабая'], ms: 'мс', mb: 'Мбит/с', hint: 'нажмите — подробнее', sig: 'Последняя точка сигнала', ld: 'Нагрузка (по отклику)', lv: ['низкая', 'средняя', 'высокая'], tt: 'Отклик сервера', pl: 'Загрузка страницы', s: 'с', jt: 'Джиттер', stb: 'Стабильность', pr: 'Протокол', sec: 'Шифрование', yes: 'TLS ✓' }
+                  : { reg: 'Region', tz: 'Time zone', ping: 'Ping to server', net: 'Network', sp: 'Speed', st: 'Status', on: 'online', off: 'offline', q: ['excellent', 'good', 'fair', 'weak'], ms: 'ms', mb: 'Mbps', hint: 'tap for details', sig: 'Last signal point', ld: 'Load (by response)', lv: ['low', 'medium', 'high'], tt: 'Server response', pl: 'Page load', s: 's', jt: 'Jitter', stb: 'Stability', pr: 'Protocol', sec: 'Encryption', yes: 'TLS ✓' };
     var st4 = document.createElement('style'); st4.textContent =
       '.phx-cs .csSrv{pointer-events:auto!important;cursor:pointer}' +
       '.phx-cs .csSrv .pg{padding:2px 7px;border-radius:6px;font:700 10px/1.2 Arial,sans-serif;letter-spacing:.04em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e8e8ec}' +
@@ -204,12 +204,26 @@
     var plt = function () { return nav && nav.loadEventEnd > 0 ? (nav.loadEventEnd / 1000).toFixed(1) : null; };
     try { tzn = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     srvEl.title = L2.hint;
+    /* the same "signal" profile, shown in your own card when you tap your node (TAP) */
+    devRows = function () {
+      var ua = navigator.userAgent || '', cn = navigator.connection || {}, on = navigator.onLine !== false;
+      var os = /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : '—';
+      var br = /YaBrowser/.test(ua) ? 'Yandex' : /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '—';
+      var o = -new Date().getTimezoneOffset(), city = (tzn.split('/').pop() || '').replace(/_/g, ' ');
+      var utc = 'UTC' + (o >= 0 ? '+' : '-') + Math.floor(Math.abs(o) / 60) + (Math.abs(o) % 60 ? ':' + ('0' + Math.abs(o) % 60).slice(-2) : '');
+      var r = [[L2.sig, (city ? city + ' · ' : '') + utc], [L2.reg, CC], [L2.ping, last == null ? '…' : last + ' ' + L2.ms]];
+      if (cn.effectiveType) r.push([L2.net, String(cn.effectiveType).toUpperCase() + (cn.downlink ? ' · ≈ ' + cn.downlink + ' ' + L2.mb : '')]);
+      r.push([RU ? 'Устройство' : 'Device', os + ' · ' + br]);
+      r.push([RU ? 'Экран' : 'Screen', screen.width + '×' + screen.height]);
+      r.push([L2.st, (on ? '● ' + L2.on : '● ' + L2.off)]);
+      return r;
+    };
     var qual = function (ms) { return ms == null ? -1 : ms < 80 ? 0 : ms < 200 ? 1 : ms < 400 ? 2 : 3; };
     var col = ['#34d399', '#a3e635', '#fbbf24', '#ff5a4c'];
     var paint = function () {
       var on = navigator.onLine !== false, k = on ? qual(last) : 3, c = col[k < 0 ? 0 : k];
       pgEl.innerHTML = '<i style="color:' + c + '"></i>' + (!on ? L2.off : last == null ? '…' : last + ' ' + L2.ms);
-      var cn = navigator.connection || {}, rows = [[L2.reg, CC], [L2.tz, (function () { var o = -new Date().getTimezoneOffset(), h = Math.floor(Math.abs(o) / 60), m = Math.abs(o) % 60; return 'UTC' + (o >= 0 ? '+' : '-') + h + (m ? ':' + ('0' + m).slice(-2) : ''); })()], [L2.ping, last == null ? '…' : last + ' ' + L2.ms + (k >= 0 ? ' · ' + L2.q[k] : '')]];
+      var cn = navigator.connection || {}, rows = [[L2.reg, CC], [L2.sig, (function () { var o = -new Date().getTimezoneOffset(), h = Math.floor(Math.abs(o) / 60), m = Math.abs(o) % 60, city = (tzn.split('/').pop() || '').replace(/_/g, ' '); return (city ? city + ' · ' : '') + 'UTC' + (o >= 0 ? '+' : '-') + h + (m ? ':' + ('0' + m).slice(-2) : ''); })()], [L2.ping, last == null ? '…' : last + ' ' + L2.ms + (k >= 0 ? ' · ' + L2.q[k] : '')]];
       if (cn.effectiveType) rows.push([L2.net, String(cn.effectiveType).toUpperCase() + (cn.rtt ? ' · ' + cn.rtt + ' ' + L2.ms : '')]);
       if (cn.downlink) rows.push([L2.sp, '≈ ' + cn.downlink + ' ' + L2.mb]);
       rows.push([L2.st, '<span style="color:' + (on ? '#34d399' : '#ff5a4c') + '">● ' + (on ? L2.on : L2.off) + '</span>']);
@@ -529,6 +543,11 @@
     (isR ? [[T.tov, money(root.tov)], [T.kids, String(N.length - 1)]] : [[T.dep, money(n.dep)], [T.tov, money(n.tov)], [T.bonus, money(n.pr)], [T.kids, String(n.kids)]]).forEach(function (r) {
       var d = document.createElement('div'); d.textContent = r[0]; var b = document.createElement('b'); b.textContent = r[1]; d.appendChild(b); gd.appendChild(d); });
     var up = q('.csCard .upl'); up.textContent = isR ? '' : T.reg + ' ' + n.reg + (n.par && n.par !== '__root' ? ' · ' + T.up + ' ' + n.par : ''); up.style.display = isR ? 'none' : '';
+    if (isR && devRows) {
+      up.style.display = 'block';
+      devRows().forEach(function (r) { var d = document.createElement('span'); d.style.cssText = 'display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06)';
+        var a = document.createElement('span'); a.textContent = r[0]; var b = document.createElement('b'); b.style.color = /●/.test(r[1]) ? (/online|онлайн/.test(r[1]) ? '#34d399' : '#ff5a4c') : '#fff'; b.textContent = r[1]; d.appendChild(a); d.appendChild(b); up.appendChild(d); });
+    }
     var tb = q('.csCard .tb'); tb.disabled = !dn; tb.classList.toggle('off', team === n.id);
     tb.textContent = !dn ? T.noteam : team === n.id ? T.hide : T.team + ' (' + dn + ')';
     card.classList.add('on');
