@@ -287,6 +287,7 @@
       }
     });
     if (rootF >= 0) flash(rp, 1 - rootF, false, 2.2);
+    if (flowDraw) flowDraw(now);
   };
   var spark = function (x, y, kind) {
     g.fillStyle = kind === 'o' ? '#ffe2cc' : '#eafff1'; g.shadowColor = kind === 'o' ? 'rgba(253,110,30,.95)' : 'rgba(46,230,107,.95)'; g.shadowBlur = 12;
@@ -297,6 +298,92 @@
     var c = orange ? '253,110,30' : '46,230,107'; gr.addColorStop(0, 'rgba(' + c + ',' + (.55 * a).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)');
     g.fillStyle = gr; g.beginPath(); g.arc(p.X, p.Y, r, 0, 6.283); g.fill();
   };
+
+  /* ---------- referral income: impulse from the paying partner up the chain to you, ▲ / ▼ marks ---------- */
+  var flowDraw = null;
+  (function () {
+    var T2 = RU ? { toYou: 'вам', from: 'от', up: 'доход от партнёра', down: 'депозит партнёра уменьшился', got: 'принёс' }
+                : { toYou: 'to you', from: 'from', up: 'income from a partner', down: 'partner deposit went down', got: 'earned you' };
+    var st2 = document.createElement('style');
+    st2.textContent = '.phx-cs .csN .lb .ar{display:block;font-weight:700;font-size:10px;line-height:1.3}.phx-cs .csN .lb .ar.u{color:#34d399}.phx-cs .csN .lb .ar.d{color:#ff5a4c}' +
+      '.phx-cs .csBub{position:absolute;left:0;top:0;z-index:2500;pointer-events:none;padding:5px 10px;border-radius:10px;background:rgba(8,20,14,.9);border:1px solid rgba(52,211,153,.6);box-shadow:0 0 18px rgba(52,211,153,.35);font:700 12px/1.2 Arial,sans-serif;color:#d9ffe9;white-space:nowrap;transform:translate(-50%,-100%);animation:phxBub 2.8s ease-out forwards}' +
+      '.phx-cs .csBub b{color:#34d399}' +
+      '@keyframes phxBub{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}75%{opacity:1;margin-top:-16px}100%{opacity:0;margin-top:-26px}}' +
+      '@media (prefers-reduced-motion:reduce){.phx-cs .csBub{animation:none}}';
+    document.head.appendChild(st2);
+    var lg = q('.csLg'); if (lg) { var sp = document.createElement('span'); sp.innerHTML = '<b style="color:#34d399">▲</b> ' + T2.up + ' &nbsp;<b style="color:#ff5a4c">▼</b> ' + T2.down; lg.insertBefore(sp, lg.lastChild); }
+    var mny = function (v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US'); };
+    var addMark = function (n, cls, txt) { var lb = n.el && n.el.lastChild; if (!lb) return; var a = document.createElement('span'); a.className = 'ar ' + cls; a.textContent = txt; lb.appendChild(a); n.lw = 0; };
+
+    /* ▼: the partner's own deposit is lower than at the previous visit on this device */
+    try {
+      var KEY = 'phxDep:' + me, prev = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, cur = {};
+      N.forEach(function (n) { if (n === root) return; cur[n.id] = n.dep; if (prev[n.id] != null && n.dep < prev[n.id] - 0.009) { n.down = prev[n.id] - n.dep; addMark(n, 'd', '▼ -' + mny(n.down)); } });
+      localStorage.setItem(KEY, JSON.stringify(cur));
+    } catch (e) {}
+
+    /* ▲: referral payments you received from this partner (your own history, read-only) */
+    var payers = [], flow = null, next = 0;
+    var useRows = function (rows) {
+      rows.forEach(function (r) {
+        var n = byName[r.user], a = parseFloat(r.amt) || 0, cur = String(r.amt).split(' ').pop();
+        if (!n || n === root || !a) return;
+        if (/^(USDT|USD|\$)$/i.test(cur)) { n.inc = (n.inc || 0) + a; } else { n.incO = (n.incO ? n.incO + ', ' : '') + '+' + r.amt; }
+        n.incN = (n.incN || 0) + 1;
+      });
+      N.forEach(function (n) { if (n.incN) { payers.push(n); addMark(n, 'u', '▲ ' + (n.inc ? '+' + mny(n.inc) : n.incO)); } });
+      dirty = true; if (typeof kick === 'function') kick();
+    };
+    var CK = 'phxRefTx', cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(CK) || 'null'); } catch (e) {}
+    if (cached && cached.t > Date.now() - 10 * 60e3) useRows(cached.rows || []);
+    else {
+      var rows = [], qs = function (o) { return Object.keys(o).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&'); };
+      var page = function (p, pages) {
+        return fetch('/transactions/?' + qs({ 'Filter[from]': '', 'Filter[to]': '', 'Filter[type]': 'REFERRAL', 'Filter[status]': 'COMPLETED', page: p }), { credentials: 'same-origin' })
+          .then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+            var d = new DOMParser().parseFromString(h, 'text/html');
+            if (p === 1) [].forEach.call(d.querySelectorAll('.pagination a'), function (a) { var k = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (k > pages) pages = k; });
+            [].forEach.call(d.querySelectorAll('.historyTable .accordItem'), function (it) {
+              var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
+              var u = [].filter.call(it.querySelectorAll('.accordContent .item'), function (x) { return /user|пользов/i.test((x.querySelector('.cabLabel') || {}).textContent || ''); })[0];
+              rows.push({ date: v[2] || '', amt: v[3] || '', user: u ? ((u.querySelector('.cabValue span') || {}).textContent || '').trim() : '' });
+            });
+            if (p < pages && p < 15) return page(p + 1, pages);
+          });
+      };
+      page(1, 1).then(function () { try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), rows: rows })); } catch (e) {} useRows(rows); }).catch(function () {});
+    }
+
+    var chainOf = function (n) { var c = [n]; while (n.par) { n = byName[n.par]; c.push(n); } return c; };
+    var bubble = function (x, y, html) {
+      var b = document.createElement('div'); b.className = 'csBub'; b.innerHTML = html; b.style.left = x + 'px'; b.style.top = (y - 26) + 'px';
+      view.appendChild(b); setTimeout(function () { b.remove(); }, 3000);
+    };
+    flowDraw = function (now) {
+      if (RM || !payers.length) return;
+      if (!flow) {
+        if (!next) next = now + 2500;
+        if (now < next) return;
+        var cand = payers.filter(function (n) { return chainOf(n).every(vis); });
+        next = now + 7000 + Math.random() * 7000;
+        if (!cand.length) return;
+        var n = cand[Math.floor(Math.random() * cand.length)];
+        flow = { n: n, ch: chainOf(n), t0: now, seg: 650 };
+      }
+      var f = flow, k = (now - f.t0) / f.seg, i = Math.floor(k), t = k - i;
+      if (i >= f.ch.length - 1) {
+        var rpp = P[root.id]; flash(rpp, 1, false, 2.4);
+        bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), '<b>▲ ' + (f.n.inc ? '+' + mny(f.n.inc) : f.n.incO) + '</b> ' + T2.from + ' ' + f.n.name.replace(/[<>&]/g, ''));
+        flow = null; return;
+      }
+      var b = P[f.ch[i].id], a = P[f.ch[i + 1].id], curve = f.ch[i].par === '__root', mx = (a.X + b.X) / 2, my = (a.Y + b.Y) / 2 - 30 * a.f * zoom;
+      var e = t * t * (3 - 2 * t), u = 1 - e;
+      var x = curve ? e * e * a.X + 2 * u * e * mx + u * u * b.X : b.X + (a.X - b.X) * e, y = curve ? e * e * a.Y + 2 * u * e * my + u * u * b.Y : b.Y + (a.Y - b.Y) * e;
+      if (i === 0 && t < .3) flash(b, 1 - t / .3, false, 1.4);
+      g.fillStyle = '#f3fff7'; g.shadowColor = 'rgba(52,211,153,1)'; g.shadowBlur = 16; g.beginPath(); g.arc(x, y, 4.4, 0, 6.283); g.fill(); g.shadowBlur = 0;
+    };
+  })();
 
   var loop = function (now) {
     raf = 0;
@@ -316,6 +403,7 @@
     q('.csCard .k').textContent = isR ? T.you : T.lvl + ' ' + n.lvl;
     q('.csCard .nm').textContent = n.name;
     var s = q('.csCard .stt'); s.textContent = '● ' + (n.act ? T.act : T.inact); s.style.color = n.act ? '#34d399' : '#8d8d97'; s.style.display = isR ? 'none' : '';
+    if (!isR && (n.inc || n.incO)) s.textContent += '   ▲ ' + (n.inc ? money(n.inc) : n.incO);
     var gd = q('.csCard .g'); gd.textContent = '';
     (isR ? [[T.tov, money(root.tov)], [T.kids, String(N.length - 1)]] : [[T.dep, money(n.dep)], [T.tov, money(n.tov)], [T.bonus, money(n.pr)], [T.kids, String(n.kids)]]).forEach(function (r) {
       var d = document.createElement('div'); d.textContent = r[0]; var b = document.createElement('b'); b.textContent = r[1]; d.appendChild(b); gd.appendChild(d); });
