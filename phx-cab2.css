@@ -304,3 +304,5 @@ html.phx-cab2 .cabContent.dashboard .totalItem .inner{padding-right:0!important}
 html.phx-cab2 .cabContent.dashboard .totalItem .cabValue.timer{font-size:11px!important;line-height:1.4!important;white-space:nowrap!important;color:#8f8f9a!important}
 @media (min-width:1025px) and (max-width:1700px){html.phx-cab2 .cabContent.dashboard .totalItem .timer .val{font-size:17px!important}
 html.phx-cab2 .cabContent.dashboard .totalItem .cabValue{font-size:23px!important}}
+html.phx-cab2 .cabContent.dashboard .totalItem .inner>*{align-self:flex-start!important;justify-self:start!important}
+@media (max-width:700px){html.phx-cab2 .cabContent.dashboard .rankInfo .partnersInfo{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}html.phx-cab2 .cabContent.dashboard .totalItem .inner>.cabLabel{padding-right:0}html.phx-cab2 .cabContent.dashboard .rankInfo>.cabIconItem{align-items:flex-start!important;text-align:left!important;justify-content:center}html.phx-cab2 .cabContent.dashboard .rankInfo>.cabIconItem .cabIcon{position:absolute!important;margin:0!important}}
