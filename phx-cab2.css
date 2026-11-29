@@ -467,3 +467,8 @@ html.phx-cab2 .cabContent.dashboard.phx-d2on .linkInfo .qrItem{align-self:center
 .phx-d2 .phx-seg>.c{padding:0;border:0;background:none;border-radius:0;overflow:visible;min-width:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .phx-d2 .turn .side>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .phx-d2 .turn .side img{display:inline-block;margin:0}
+html.phx-cab2 .cabContent.dashboard.phx-d2on{align-items:stretch!important;flex-wrap:nowrap!important}html.phx-cab2 .cabContent.dashboard.phx-d2on>*{max-width:100%!important;min-width:0!important}
+.phx-d2 .k .v{font-size:44px;margin-top:16px}
+.phx-d2 .hero .wave{overflow:hidden}
+@media (max-width:1300px) and (min-width:701px){.phx-d2 .k .v{font-size:38px}}
+@media (max-width:700px){.phx-d2 .k .v{font-size:36px}}
