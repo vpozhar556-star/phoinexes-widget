@@ -98,7 +98,7 @@
   '.phx-cs .csChk input{accent-color:#fd4b03;width:16px;height:16px}' +
   '.phx-cs .csB{width:40px;height:40px;border-radius:10px;border:1px solid #2a2a30;background:#141418;color:#fff;font:600 18px/1 Arial,sans-serif;cursor:pointer}' +
   '.phx-cs .csB:hover,.phx-cs .csChk:hover{border-color:rgba(253,75,3,.6)}' +
-  '.phx-cs .csV{position:relative;height:540px;border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;' +
+  '.phx-cs .csV{position:relative;isolation:isolate;z-index:0;height:540px;border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;' +
     'background:radial-gradient(60% 70% at 25% 50%,rgba(253,75,3,.16),transparent 60%),radial-gradient(50% 60% at 82% 40%,rgba(120,60,255,.10),transparent 60%),#050507}' +
   '.phx-cs .csV.drag{cursor:grabbing}' +
   '.phx-cs canvas{position:absolute;inset:0;width:100%;height:100%}' +
