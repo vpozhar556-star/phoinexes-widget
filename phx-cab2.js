@@ -73,6 +73,18 @@
   '.phx-clockR .datetimeContainer::before{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fd4b03,transparent);box-shadow:0 0 14px rgba(253,75,3,.8)}' +
   '.phx-clockR .date{font-size:11px!important;line-height:1.2!important;letter-spacing:.12em;text-transform:uppercase;color:#8f8f9a!important;text-align:center!important}' +
   '.phx-clockR .time{font-size:34px!important;line-height:1!important;color:#fff!important;letter-spacing:.06em;text-align:center!important;text-shadow:0 0 18px rgba(253,75,3,.45)}' +
+  /* AI AGENT chip in the profile card */
+  '.cabLeftContent .welcomePanel.phx-has-agent::before{display:none!important}' +
+  '@media (min-width:1025px){.cabLeftContent .welcomePanel.phx-has-agent{grid-template-columns:54px 1fr 40px!important}}' +
+  '.phx-agent{display:block;grid-row:1;grid-column:1;position:relative;width:54px;height:54px;flex:none}' +
+  '.phx-agent::before,.phx-agent::after{content:"";position:absolute;filter:drop-shadow(0 0 2px #2ee66b)}' +
+  '.phx-agent::before{left:12px;right:12px;top:0;bottom:0;background:repeating-linear-gradient(90deg,#2ee66b 0 2px,transparent 2px 5px);-webkit-mask:linear-gradient(#000 0 5px,transparent 5px calc(100% - 5px),#000 calc(100% - 5px));mask:linear-gradient(#000 0 5px,transparent 5px calc(100% - 5px),#000 calc(100% - 5px))}' +
+  '.phx-agent::after{top:12px;bottom:12px;left:0;right:0;background:repeating-linear-gradient(180deg,#2ee66b 0 2px,transparent 2px 5px);-webkit-mask:linear-gradient(90deg,#000 0 5px,transparent 5px calc(100% - 5px),#000 calc(100% - 5px));mask:linear-gradient(90deg,#000 0 5px,transparent 5px calc(100% - 5px),#000 calc(100% - 5px))}' +
+  '.phx-agent .core{position:absolute;inset:6px;box-sizing:border-box;border:2px solid #2ee66b;border-radius:9px;background:linear-gradient(160deg,#0a2214,#04100a);box-shadow:0 0 12px rgba(46,230,107,.55),inset 0 0 10px rgba(46,230,107,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:phxAgG 2.4s ease-in-out infinite}' +
+  '.phx-agent b{font:800 15px/1 Arial,sans-serif;color:#b9ffd0;text-shadow:0 0 8px #2ee66b}' +
+  '.phx-agent em{font:700 6.5px/1 Arial,sans-serif;letter-spacing:.1em;color:#c9ffdb;font-style:normal}' +
+  '@keyframes phxAgG{0%,100%{box-shadow:0 0 12px rgba(46,230,107,.55),inset 0 0 10px rgba(46,230,107,.18)}50%{box-shadow:0 0 22px rgba(46,230,107,.85),inset 0 0 14px rgba(46,230,107,.3)}}' +
+  '@media (prefers-reduced-motion:reduce){.phx-agent .core{animation:none}}' +
   '@media (max-width:700px){.phx-ch .ckK{grid-template-columns:repeat(2,minmax(0,1fr))}.phx-ch .ckC{height:150px;gap:2px}}' +
   '@media (prefers-reduced-motion:reduce){.phx-ch .ckB i{transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -82,6 +94,27 @@
     var d = document.querySelector('.cabHeadContent .datetimeContainer'), r = document.querySelector('.cabHeader .cabHeadRight');
     if (!d || !r || window.innerWidth < 1025 || getComputedStyle(r).display === 'none') return;
     r.classList.add('phx-clockR'); r.appendChild(d);
+  })();
+
+  /* ---------- profile card: lift it into the logo slot (desktop); logo shown only if this fails ---------- */
+  (function () {
+    var Lc = document.querySelector('.cabLeftContent'), H = document.querySelector('.cabHeader .cabHeadContent'), R = document.documentElement;
+    if (!Lc || !H || !Lc.querySelector('.welcomePanel')) return;
+    var fit = function () {
+      Lc.style.removeProperty('margin-top'); R.classList.remove('phx-lift');
+      if (window.innerWidth < 1025) return;
+      var d = Math.round(H.getBoundingClientRect().top - Lc.getBoundingClientRect().top);
+      if (d < 0 && d > -200) { Lc.style.setProperty('margin-top', d + 'px', 'important'); R.classList.add('phx-lift'); }
+    };
+    fit(); var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
+  })();
+
+  /* ---------- profile card: green AI AGENT chip (same look as the PHOINEXES PULSE chip) instead of the orb ---------- */
+  (function () {
+    var wp = document.querySelector('.cabLeftContent .welcomePanel'); if (!wp || wp.querySelector('.phx-agent')) return;
+    var ch = document.createElement('span'); ch.className = 'phx-agent'; ch.setAttribute('aria-hidden', 'true');
+    ch.innerHTML = '<span class="core"><b>AI</b><em>AGENT</em></span>';
+    wp.insertBefore(ch, wp.firstChild); wp.classList.add('phx-has-agent');
   })();
 
   /* ---------- wallets: funded first (largest deposit on top), empty ones folded ---------- */
