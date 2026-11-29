@@ -200,7 +200,7 @@
     var paint = function () {
       var on = navigator.onLine !== false, k = on ? qual(last) : 3, c = col[k < 0 ? 0 : k];
       pgEl.innerHTML = '<i style="color:' + c + '"></i>' + (!on ? L2.off : last == null ? '…' : last + ' ' + L2.ms);
-      var cn = navigator.connection || {}, rows = [[L2.reg, CC], [L2.tz, tzn || '—'], [L2.ping, last == null ? '…' : last + ' ' + L2.ms + (k >= 0 ? ' · ' + L2.q[k] : '')]];
+      var cn = navigator.connection || {}, rows = [[L2.reg, CC], [L2.tz, (function () { var o = -new Date().getTimezoneOffset(), h = Math.floor(Math.abs(o) / 60), m = Math.abs(o) % 60; return 'UTC' + (o >= 0 ? '+' : '-') + h + (m ? ':' + ('0' + m).slice(-2) : ''); })()], [L2.ping, last == null ? '…' : last + ' ' + L2.ms + (k >= 0 ? ' · ' + L2.q[k] : '')]];
       if (cn.effectiveType) rows.push([L2.net, String(cn.effectiveType).toUpperCase() + (cn.rtt ? ' · ' + cn.rtt + ' ' + L2.ms : '')]);
       if (cn.downlink) rows.push([L2.sp, '≈ ' + cn.downlink + ' ' + L2.mb]);
       rows.push([L2.st, '<span style="color:' + (on ? '#34d399' : '#ff5a4c') + '">● ' + (on ? L2.on : L2.off) + '</span>']);
