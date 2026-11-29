@@ -85,7 +85,18 @@
     });
   }
   N.forEach(function (n) { if (!n.p) n.p = [0, 0, 0]; });
-  var CHIP = [root.p[0] - 165, 0, 0];
+  var CHIP = [root.p[0] - 165, 0, 0], SRV = [CHIP[0] - 150, 0, 0];
+  /* visitor's country for the "server" node: from the device time zone, else from the browser language (nothing is sent anywhere) */
+  var CC = (function () {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var M = { 'Europe/Kiev': 'UA', 'Europe/Kyiv': 'UA', 'Europe/Uzhgorod': 'UA', 'Europe/Zaporozhye': 'UA', 'Europe/Moscow': 'RU', 'Europe/Samara': 'RU', 'Asia/Yekaterinburg': 'RU', 'Asia/Novosibirsk': 'RU', 'Asia/Krasnoyarsk': 'RU', 'Asia/Irkutsk': 'RU', 'Asia/Vladivostok': 'RU', 'Europe/Kaliningrad': 'RU',
+      'Europe/Minsk': 'BY', 'Europe/Warsaw': 'PL', 'Europe/Berlin': 'DE', 'Europe/Vienna': 'AT', 'Europe/Zurich': 'CH', 'Europe/Paris': 'FR', 'Europe/Madrid': 'ES', 'Europe/Rome': 'IT', 'Europe/Lisbon': 'PT', 'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Europe/Amsterdam': 'NL', 'Europe/Brussels': 'BE', 'Europe/Prague': 'CZ', 'Europe/Bratislava': 'SK', 'Europe/Budapest': 'HU', 'Europe/Bucharest': 'RO', 'Europe/Sofia': 'BG', 'Europe/Belgrade': 'RS', 'Europe/Zagreb': 'HR', 'Europe/Athens': 'GR', 'Europe/Istanbul': 'TR', 'Europe/Chisinau': 'MD', 'Europe/Riga': 'LV', 'Europe/Vilnius': 'LT', 'Europe/Tallinn': 'EE', 'Europe/Helsinki': 'FI', 'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Europe/Copenhagen': 'DK',
+      'Asia/Tbilisi': 'GE', 'Asia/Yerevan': 'AM', 'Asia/Baku': 'AZ', 'Asia/Almaty': 'KZ', 'Asia/Tashkent': 'UZ', 'Asia/Bishkek': 'KG', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA', 'Asia/Qatar': 'QA', 'Asia/Tehran': 'IR', 'Asia/Jerusalem': 'IL', 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Asia/Karachi': 'PK', 'Asia/Dhaka': 'BD', 'Asia/Bangkok': 'TH', 'Asia/Ho_Chi_Minh': 'VN', 'Asia/Saigon': 'VN', 'Asia/Jakarta': 'ID', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Singapore': 'SG', 'Asia/Manila': 'PH', 'Asia/Shanghai': 'CN', 'Asia/Hong_Kong': 'HK', 'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR',
+      'Africa/Lagos': 'NG', 'Africa/Accra': 'GH', 'Africa/Nairobi': 'KE', 'Africa/Johannesburg': 'ZA', 'Africa/Cairo': 'EG', 'Africa/Casablanca': 'MA', 'Africa/Addis_Ababa': 'ET', 'Africa/Kampala': 'UG', 'Africa/Dar_es_Salaam': 'TZ', 'Africa/Abidjan': 'CI', 'Africa/Douala': 'CM', 'Africa/Lome': 'TG',
+      'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US', 'America/Phoenix': 'US', 'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Mexico_City': 'MX', 'America/Bogota': 'CO', 'America/Lima': 'PE', 'America/Santiago': 'CL', 'America/Argentina/Buenos_Aires': 'AR', 'America/Sao_Paulo': 'BR', 'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Perth': 'AU', 'Australia/Brisbane': 'AU', 'Pacific/Auckland': 'NZ' };
+    if (M[tz]) return M[tz];
+    var m = /-([A-Z]{2})$/.exec(navigator.language || ''); return m ? m[1] : (tz.split('/').pop() || '').replace(/_/g, ' ').slice(0, 10).toUpperCase() || 'NET';
+  })();
 
   /* ---------- styles ---------- */
   var css = '' +
@@ -147,6 +158,7 @@
     '<button type="button" class="csB" data-a="zout">−</button><button type="button" class="csB" data-a="zin">+</button><button type="button" class="csB" data-a="reset">⟲</button></div></div>' +
     '<div class="csV"><canvas></canvas><div class="csChip" aria-hidden="true"><div class="pn"><div class="fl"></div><s class="h" style="top:2px"></s><s class="h" style="bottom:2px"></s><s class="v" style="left:2px"></s><s class="v" style="right:2px"></s>' +
     '<div class="core"><b>AI</b><em>PHOINEXES<br>PULSE</em></div></div><span>PHOINEXES</span></div>' +
+    '<div class="csSrv" aria-hidden="true"><div class="rk"><i></i><i></i><i></i></div><b>SERVER</b><span class="cc"></span></div>' +
     '<div class="csCard" role="dialog"><button type="button" class="x">×</button><span class="k"></span><span class="nm"></span><span class="stt"></span><div class="g"></div><span class="upl" style="color:#9a9aa4"></span><button type="button" class="tb"></button></div>' +
     '<div class="csLg"><span><b style="color:#ff8a4c">●</b> ' + T.a1 + '</span><span><b style="color:#9a9aa4">●</b> ' + T.a0 + '</span><span><b style="color:#fd4b03">●</b> ' + T.youL + '</span><span>' + T.hint + '</span></div></div>';
   var q = function (s) { return sec.querySelector(s); };
@@ -157,7 +169,17 @@
   q('.csCard .x').setAttribute('aria-label', T.close);
   content.insertBefore(sec, content.firstChild);
 
-  var view = q('.csV'), cv = q('canvas'), g = cv.getContext('2d'), chipEl = q('.csChip'), chipFl = q('.csChip .fl'), card = q('.csCard');
+  var view = q('.csV'), cv = q('canvas'), g = cv.getContext('2d'), chipEl = q('.csChip'), chipFl = q('.csChip .fl'), card = q('.csCard'), srvEl = q('.csSrv');
+  srvEl.querySelector('.cc').textContent = CC;
+  (function () { var st3 = document.createElement('style'); st3.textContent =
+    '.phx-cs .csSrv{position:absolute;left:0;top:0;width:86px;margin:-34px 0 0 -43px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;will-change:transform;font:700 9px/1 Arial,sans-serif;letter-spacing:.24em;color:rgba(46,230,107,.8)}' +
+    '.phx-cs .csSrv .rk{width:46px;display:flex;flex-direction:column;gap:3px;padding:4px;border:1.5px solid #2ee66b;border-radius:7px;background:linear-gradient(160deg,#0a2214,#04100a);box-shadow:0 0 14px rgba(46,230,107,.45)}' +
+    '.phx-cs .csSrv .rk i{display:block;height:7px;border-radius:2px;background:rgba(46,230,107,.18);position:relative}' +
+    '.phx-cs .csSrv .rk i::after{content:"";position:absolute;right:3px;top:2px;width:3px;height:3px;border-radius:50%;background:#2ee66b;box-shadow:0 0 5px #2ee66b;animation:phxLed 1.4s steps(2) infinite}' +
+    '.phx-cs .csSrv .rk i:nth-child(2)::after{animation-delay:.45s}.phx-cs .csSrv .rk i:nth-child(3)::after{animation-delay:.9s}' +
+    '.phx-cs .csSrv .cc{padding:2px 7px;border-radius:6px;background:rgba(46,230,107,.14);border:1px solid rgba(46,230,107,.45);color:#c9ffdb;letter-spacing:.1em;font-size:10px}' +
+    '@keyframes phxLed{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.phx-cs .csSrv .rk i::after{animation:none}}';
+    document.head.appendChild(st3); })();
   N.forEach(function (n) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'csN' + (n === root ? ' rt' : '');
     var size = n === root ? 64 : n.lvl === 1 ? (n.act ? 20 : 12) : (n.act ? 13 : 8); n.sz = size;
@@ -188,7 +210,7 @@
   };
   var fit = function () {
     /* frame the visible stars + chip: centre on their bounding box so small screens use the full width */
-    var x0 = 1e9, x1 = -1e9, my = 1; N.filter(vis).concat([{ p: CHIP }]).forEach(function (n) { x0 = Math.min(x0, n.p[0]); x1 = Math.max(x1, n.p[0]); my = Math.max(my, Math.abs(n.p[1]), Math.abs(n.p[2])); });
+    var x0 = 1e9, x1 = -1e9, my = 1; N.filter(vis).concat([{ p: CHIP }, { p: SRV }]).forEach(function (n) { x0 = Math.min(x0, n.p[0]); x1 = Math.max(x1, n.p[0]); my = Math.max(my, Math.abs(n.p[1]), Math.abs(n.p[2])); });
     home = [(x0 + x1) / 2, 0, 0];
     base = Math.min((W / 2 - 75) / ((x1 - x0) / 2 + 40), (H / 2 - 40) / (my + 40), 1.6); dirty = true;
     if (!sel) { tc = home.slice(); if (!fitted) cam = home.slice(); } fitted = true;
@@ -211,6 +233,7 @@
         var rw = (root.rlw = root.rlw || root.el.lastChild.offsetWidth || 90) / 2 + 2; rootLb = [p.X - rw, p.Y + 35 + 8, p.X + rw, p.Y + 35 + 26]; }
       else { r = (n.sz || 10) * Math.max(.45, Math.min(2.2, p.f * zoom * Math.sqrt(base * 1.4))) / 2 + 3; obs.push([p.X - r, p.Y - r, p.X + r, p.Y + r, n]); } });
     obs.push([c.X - 75 * ck, c.Y - 72 * ck, c.X + 75 * ck, c.Y + 80 * ck, null]);
+    if (P.__srv) obs.push([P.__srv.X - 45 * ck, P.__srv.Y - 36 * ck, P.__srv.X + 45 * ck, P.__srv.Y + 40 * ck, null]);
     var rlOk = rootLb && !obs.some(function (o) { return o[4] !== root && hit(rootLb, o); });
     root.el.classList.toggle('nl', !rlOk); if (rlOk) done.push(rootLb);
     var cand = vs.filter(function (n) { return n !== root && n.el.classList.contains('sh'); });
@@ -248,6 +271,8 @@
     var c = proj(CHIP), ck = Math.max(.35, Math.min(1.3, c.f * zoom * Math.min(1, base * 1.25)));
     chipEl.style.transform = 'translate3d(' + c.X.toFixed(1) + 'px,' + c.Y.toFixed(1) + 'px,0) scale(' + ck.toFixed(3) + ')';
     chipEl.style.zIndex = String(Math.round(1000 - c.z)); P.__chip = c; P.__chip.ck = ck;
+    var sv = proj(SRV); sv.ck = ck; P.__srv = sv;
+    srvEl.style.transform = 'translate3d(' + sv.X.toFixed(1) + 'px,' + sv.Y.toFixed(1) + 'px,0) scale(' + ck.toFixed(3) + ')'; srvEl.style.zIndex = String(Math.round(1000 - sv.z));
     declutter(c, ck);
   };
 
@@ -257,6 +282,14 @@
     var shown = N.filter(vis), rp = P.__root, rr = 32 * Math.max(.4, Math.min(1.6, rp.f * zoom * Math.min(1, base * 1.3)));
     /* chip -> core traces: soft curved "veiled" lines that fade toward the core */
     var c = P.__chip, ck = c.ck, chipF = 0, rootF = -1;
+    /* server (visitor's country) -> chip: dashed data line with flowing packets */
+    var sv = P.__srv;
+    if (sv) {
+      var sx = sv.X + 28 * ck, sy = sv.Y - 6 * ck, ex = c.X - 62 * ck, ey = c.Y, qx = (sx + ex) / 2, qy = sy - 26 * ck;
+      g.save(); g.setLineDash([4, 6]); g.lineDashOffset = RM ? 0 : -ph / 45; g.strokeStyle = 'rgba(46,230,107,.55)'; g.lineWidth = 1.4;
+      g.shadowColor = 'rgba(46,230,107,.5)'; g.shadowBlur = 6; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(qx, qy, ex, ey); g.stroke(); g.restore();
+      if (!RM) { var tp = (ph % 2600) / 2600, up = 1 - tp; spark(up * up * sx + 2 * up * tp * qx + tp * tp * ex, up * up * sy + 2 * up * tp * qy + tp * tp * ey, 'g'); }
+    }
     var bz = function (t, a, b, cc, d) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * cc + t * t * t * d; };
     [-14, 0, 14].forEach(function (o, i) {
       var x1 = c.X + 60 * ck, y1 = c.Y + o * ck, x2 = rp.X - rr * .85, y2 = rp.Y + o * .35, dx = x2 - x1;
