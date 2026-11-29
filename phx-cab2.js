@@ -194,7 +194,7 @@
     var rank = document.querySelector('.cabContent .rankInfo'); if (!rank) return;
     var host = document.createElement('div'); host.className = 'phx-earn';
     var pi = rank.querySelector('.partnersInfo'); if (pi && pi.nextSibling) rank.insertBefore(host, pi.nextSibling); else rank.appendChild(host);
-    var by = {}, other = {}, first = null, totalU = 0, cnt = 0;
+    var by = {}, other = {}, first = null, totalU = 0, cnt = 0, nBy = {}, oTot = {};
     var c = chart(host, {
       cls: 'money', title: L.earn,
       legend: '<span><i style="background:#34d399"></i>' + L.earn + ', USDT</span><span><i style="background:#ffb020"></i>' + L.earnB + '</span>',
@@ -207,7 +207,7 @@
         return t; },
       kpi: function (K, days, vals, bi, n) {
         var sum = vals.reduce(function (a, b) { return a + b; }, 0), nn = 0;
-        days.forEach(function (x) { var e = by[key(x)]; if (e) nn += e.n; });
+        days.forEach(function (x) { nn += nBy[key(x)] || 0; });
         K[0].firstChild.textContent = L.earnT; K[0].lastChild.textContent = money(totalU);
         K[1].firstChild.textContent = L.earnP + ' · ' + (n ? n + ' ' + L.d : L.all.toLowerCase()); K[1].lastChild.textContent = '+' + money(sum);
         K[2].firstChild.textContent = L.earnB; K[2].lastChild.textContent = bi >= 0 ? lbl(days[bi]) + ' · ' + money(vals[bi]) : '—';
@@ -221,10 +221,12 @@
       rows.forEach(function (r) {
         var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(r.date || ''); if (!m) return;
         var d = new Date(+m[3], +m[2] - 1, +m[1]), k = key(d), a = parseFloat(r.amt) || 0, cur = String(r.amt).split(' ').pop();
-        if (!first || d < first) first = d; cnt++;
+        if (!first || d < first) first = d; cnt++; nBy[k] = (nBy[k] || 0) + 1;
         if (/^(USDT|USD|\$)$/i.test(cur)) { var e = by[k] = by[k] || { sum: 0, n: 0, who: [] }; e.sum += a; e.n++; if (r.user && e.who.indexOf(r.user) < 0) e.who.push(r.user); totalU += a; }
-        else (other[k] = other[k] || []).push('+' + r.amt + (r.user ? ' ' + L.from + ' ' + r.user : ''));
+        else { (other[k] = other[k] || []).push('+' + r.amt + (r.user ? ' ' + L.from + ' ' + r.user : '')); oTot[cur] = (oTot[cur] || 0) + a; }
       });
+      var ex = Object.keys(oTot).map(function (k) { return '+' + (Math.round(oTot[k] * 1e4) / 1e4) + ' ' + k; }).join(', ');
+      if (ex) { var sp = document.createElement('span'); sp.style.opacity = '.8'; sp.textContent = ex; host.querySelector('.ckF').appendChild(sp); }
       c.msg(cnt ? '' : L.noe); c.draw(c.n);
     };
     if (cached && cached.t > Date.now() - 10 * 60e3) { use(cached.rows); return; }
