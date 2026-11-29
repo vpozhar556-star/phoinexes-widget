@@ -205,41 +205,51 @@
     var dash = document.querySelector('.cabContent.dashboard'); if (!dash || dash.__phxOff) return; dash.__phxOff = true;
     var num = function (el) { return parseFloat(String((el && el.textContent) || '').replace(/[^\d.\-]/g, '')) || 0; };
     var grow = function (i, w) { requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = Math.max(0, Math.min(100, w)) + '%'; }); }); };
-    var IC = {
-      w: '<path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zM3 7l12-4v4M16 13.5h2"/>',
-      t: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
-      l: '<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
-      c: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
-    };
     var items = dash.querySelectorAll('.totalInfo .totalItem');
     var val = function (i) { return items[i] && items[i].querySelector('.cabValue'); };
-    [].forEach.call(items, function (it, i) {
-      var k = ['w', 't', 'l', 'c'][i]; if (!k) return;
-      var s = document.createElement('span'); s.className = 'phx-oi'; s.innerHTML = '<svg viewBox="0 0 24 24">' + IC[k] + '</svg>'; it.appendChild(s);
-    });
-    /* earned vs deposits */
+    var add = function (it, cls, html) { var e = document.createElement('div'); e.className = cls; e.innerHTML = html; it.appendChild(e); return e; };
+    var cap = function (it, t) { var v = it.querySelector('.inner'); if (!v) return; var e = document.createElement('em'); e.className = 'phx-cap'; e.textContent = t; v.appendChild(e); };
+    /* 1 · total deposits — vault dial */
+    if (items[0]) {
+      items[0].classList.add('phx-t', 't-dep');
+      var tk = ''; for (var k = 0; k < 60; k++) { var an = k * 6 * Math.PI / 180, r1 = k % 5 ? 52 : 46; tk += '<line x1="' + (60 + r1 * Math.sin(an)).toFixed(1) + '" y1="' + (60 - r1 * Math.cos(an)).toFixed(1) + '" x2="' + (60 + 56 * Math.sin(an)).toFixed(1) + '" y2="' + (60 - 56 * Math.cos(an)).toFixed(1) + '"/>'; }
+      add(items[0], 'phx-dial', '<svg viewBox="0 0 120 120"><g class="tk">' + tk + '</g><circle cx="60" cy="60" r="40" class="r1"/><circle cx="60" cy="60" r="27" class="r2"/><path class="hd" d="M60 60V30"/><circle cx="60" cy="60" r="6" class="kn"/></svg>');
+      cap(items[0], RU ? 'в сейфе проекта' : 'in the project vault');
+    }
+    /* 2 · total earned — growth curve with payback point */
     if (items[1]) {
+      items[1].classList.add('phx-t', 't-ern');
       var dep = num(val(0)), ern = num(val(1)), pc = dep ? ern / dep * 100 : 0;
-      var b = document.createElement('div'); b.className = 'phx-ob';
-      b.innerHTML = '<div class="t"><span>' + (RU ? 'от суммы депозитов' : 'of total deposits') + '</span><b>' + Math.round(pc) + '%</b></div><div class="bar"><i></i></div>';
-      items[1].appendChild(b); grow(b.querySelector('i'), pc);
+      var y = 56 - 48 * Math.max(.12, Math.min(1, pc / 100)), m = 58 - (58 - y) * .4;
+      var cv = 'M0 58 C50 57 80 ' + (m + 4).toFixed(1) + ' 120 ' + m.toFixed(1) + ' S170 ' + y.toFixed(1) + ' 196 ' + y.toFixed(1);
+      add(items[1], 'phx-grow', '<svg viewBox="0 0 200 60" preserveAspectRatio="none"><defs><linearGradient id="phxG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fd4b03" stop-opacity=".42"/><stop offset="1" stop-color="#fd4b03" stop-opacity="0"/></linearGradient></defs><path class="ar" d="' + cv + ' L196 60 L0 60Z"/><path class="ln" d="' + cv + '"/></svg>' +
+        '<i class="dt" style="top:' + (y / 60 * 100).toFixed(1) + '%"><b>' + Math.round(pc) + '%</b></i><em>' + (RU ? 'окупаемость депозитов' : 'deposit payback') + '</em>');
     }
-    /* active deposits as dots */
+    /* 3 · active deposits — energy core with orbiting deposits */
     if (items[2]) {
-      var n = Math.round(num(val(2))), d = document.createElement('div'); d.className = 'phx-od';
-      var h = ''; for (var j = 0; j < Math.max(n, 1) && j < 12; j++) h += '<i' + (n ? '' : ' class="o"') + '></i>'; d.innerHTML = h; items[2].appendChild(d);
+      items[2].classList.add('phx-t', 't-act');
+      var n = Math.round(num(val(2))), mm = Math.min(Math.max(n, 0), 6), ds = '';
+      for (var j = 0; j < mm; j++) ds += '<i style="transform:rotate(' + Math.round(360 / mm * j) + 'deg) translateX(30px)"></i>';
+      add(items[2], 'phx-orb' + (n ? '' : ' off'), '<b></b><span>' + ds + '</span>');
+      cap(items[2], n ? (RU ? 'работают сейчас' : 'working now') : (RU ? 'нет активных' : 'none active'));
     }
-    /* accrual cycle progress */
+    /* 4 · nearest accrual — LED countdown with the accrual time in Berlin */
     var tm = dash.querySelector('.totalItem .timer');
     if (tm && items[3]) {
+      items[3].classList.add('phx-t', 't-acc');
       var p = function (a) { return Date.parse(tm.getAttribute(a) || ''); };
       var st = p('data-start'), en = p('data-end'), off = p('data-now') - Date.now();
       if (st && en && en > st && !isNaN(off)) {
-        var c = document.createElement('div'); c.className = 'phx-ob tm';
-        c.innerHTML = '<div class="t"><span>' + (RU ? 'цикл начисления' : 'accrual cycle') + '</span><b></b></div><div class="bar"><i></i></div>';
-        items[3].appendChild(c);
-        var bi = c.querySelector('i'), bb = c.querySelector('b');
-        var tick = function () { var q = Math.max(0, Math.min(1, (Date.now() + off - st) / (en - st))); bi.style.width = (q * 100).toFixed(2) + '%'; bb.textContent = Math.floor(q * 100) + '%'; };
+        var sg = ''; for (var z = 0; z < 24; z++) sg += '<i></i>';
+        var at = '';
+        try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·') + (RU ? ' Берлин' : ' Berlin'); } catch (e) {}
+        var c = add(items[3], 'phx-seg', '<div class="s">' + sg + '</div><div class="c"><span><b></b> ' + (RU ? 'цикла' : 'of cycle') + '</span><span>' + at + '</span></div>');
+        var segs = c.querySelectorAll('.s i'), bb = c.querySelector('.c b'), lk = -1;
+        var tick = function () {
+          var q = Math.max(0, Math.min(1, (Date.now() + off - st) / (en - st))), kk = Math.min(23, Math.floor(q * 24));
+          bb.textContent = Math.floor(q * 100) + '%';
+          if (kk !== lk) { lk = kk; [].forEach.call(segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
+        };
         tick(); setInterval(tick, 1000);
       }
     }
