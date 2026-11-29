@@ -165,3 +165,40 @@ html.phx-cab2 .structureLatest .levelItem{flex:none;margin:0 0 0 auto!important;
 html.phx-cab2 .structureLatest .partnerCard .cabLabel{display:block;font-size:11px!important;white-space:nowrap}
 html.phx-cab2 .structureLatest .partnerCard .cabValue{display:block;font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.phx-cab2 .balanceContainer{top:84px!important}
+/* logo: emblem only */
+html.phx-cab2 .cabHeader .logoContainer{display:flex!important;align-items:center;justify-content:center}
+html.phx-cab2 .cabHeader .logoLink{display:block!important;width:52px!important;height:52px!important;overflow:hidden!important;filter:drop-shadow(0 0 14px rgba(253,75,3,.45))}
+html.phx-cab2 .cabHeader .logoLink img{height:52px!important;width:auto!important;max-width:none!important;display:block}
+/* QR button bigger */
+html.phx-cab2 .linkInfo .qrBtn{width:58px!important;height:58px!important;border-radius:16px!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(253,75,3,.45)!important}
+html.phx-cab2 .linkInfo .qrBtn .icon{font-size:34px!important;color:#fff!important}
+html.phx-cab2 .linkInfo .inputContainer{height:58px!important}
+html.phx-cab2 .linkInfo .copyBtn{height:48px!important;min-width:48px}
+/* «Моя команда»: tidy grid */
+html.phx-cab2 .cabContent .rankInfo{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-content:flex-start;gap:12px;box-sizing:border-box}
+html.phx-cab2 .rankInfo>.partnersInfo,html.phx-cab2 .rankInfo>.phx-earn{flex:0 0 100%;max-width:100%;box-sizing:border-box;margin:0!important}
+html.phx-cab2 .rankInfo>.cabIconItem{flex:1 1 calc(50% - 6px);min-width:200px;box-sizing:border-box;margin:0!important;padding:12px 14px!important;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+html.phx-cab2 .cabContent .structureLatest{display:flex!important;flex-direction:column;box-sizing:border-box}
+html.phx-cab2 .structureLatest .structureLatestScroll{flex:1 1 0!important;height:0!important;min-height:320px!important;max-height:none!important;overflow-y:auto!important}
+html.phx-cab2 .structureLatest .phx-allbtn{flex:none;margin-top:14px!important;width:100%!important;justify-content:center}
+html.phx-cab2 .cabContent>.itemPanel:not(.phx-clk){flex:1 1 0!important;min-width:220px;width:auto!important;max-width:none!important;box-sizing:border-box}
+html.phx-cab2 .cabContent>.btnContainer.phx-moved{display:none!important}
+/* partner tiles: one row — icon, label, big number; share-of-active bar below */
+html.phx-cab2 .rankInfo .partnersInfo{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important}
+html.phx-cab2 .rankInfo .infoItem{display:grid!important;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:2px;padding:16px!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;text-align:left!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;box-sizing:border-box}
+html.phx-cab2 .rankInfo .infoItem::before{grid-row:1/3;grid-column:1;margin:0!important;justify-self:center}
+html.phx-cab2 .rankInfo .infoItem .inner{display:contents!important}
+html.phx-cab2 .rankInfo .infoItem .cabLabel{grid-column:2;grid-row:1;align-self:end;margin:0!important;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.phx-cab2 .rankInfo .infoItem .cabValue{grid-column:2;grid-row:2;align-self:start;margin:0!important;font-size:26px!important;line-height:1.15}
+html.phx-cab2 .rankInfo .infoItem.active{background:linear-gradient(135deg,rgba(52,211,153,.12),rgba(255,255,255,.02) 70%)!important;border-color:rgba(52,211,153,.35)!important}
+html.phx-cab2 .rankInfo .infoItem.active .cabValue{color:#34d399!important}
+html.phx-cab2 .rankInfo .infoItem.inactive{background:linear-gradient(135deg,rgba(253,75,3,.12),rgba(255,255,255,.02) 70%)!important;border-color:rgba(253,75,3,.35)!important}
+html.phx-cab2 .rankInfo .infoItem.inactive .cabValue{color:#ff8a4c!important}
+html.phx-cab2 .rankInfo .phx-share{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding:4px 2px 0}
+html.phx-cab2 .rankInfo .phx-share .t{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;color:#8f8f9a}
+html.phx-cab2 .rankInfo .phx-share .t b{color:#34d399}
+html.phx-cab2 .rankInfo .phx-share .bar{height:8px;border-radius:6px;background:rgba(253,75,3,.25);overflow:hidden}
+html.phx-cab2 .rankInfo .phx-share .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#2ee66b,#34d399);box-shadow:0 0 12px rgba(52,211,153,.6);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:700px){html.phx-cab2 .rankInfo .partnersInfo{grid-template-columns:1fr}html.phx-cab2 .structureLatest .structureLatestScroll{height:auto!important;flex:none!important;max-height:420px!important;min-height:0!important}}
+/* page title: plain text, not a separate panel */
+html.phx-cab2 .cabMiddle .cabHeadTitle.cabPanel,html.phx-cab2 .cabHeadTitle.cabPanel{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
