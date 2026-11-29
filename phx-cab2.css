@@ -306,3 +306,58 @@ html.phx-cab2 .cabContent.dashboard .totalItem .cabValue.timer{font-size:11px!im
 html.phx-cab2 .cabContent.dashboard .totalItem .cabValue{font-size:23px!important}}
 html.phx-cab2 .cabContent.dashboard .totalItem .inner>*{align-self:flex-start!important;justify-self:start!important}
 @media (max-width:700px){html.phx-cab2 .cabContent.dashboard .rankInfo .partnersInfo{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}html.phx-cab2 .cabContent.dashboard .totalItem .inner>.cabLabel{padding-right:0}html.phx-cab2 .cabContent.dashboard .rankInfo>.cabIconItem{align-items:flex-start!important;text-align:left!important;justify-content:center}html.phx-cab2 .cabContent.dashboard .rankInfo>.cabIconItem .cabIcon{position:absolute!important;margin:0!important}}
+/* ===== «Мой офис»: unique tiles ===== */
+html.phx-cab2 .cabContent.dashboard .totalItem.phx-t{min-height:122px!important;justify-content:flex-start!important}
+html.phx-cab2 .cabContent.dashboard .totalItem.phx-t .inner{position:relative;z-index:2}
+html.phx-cab2 .cabContent.dashboard .totalItem.phx-t .inner>.cabLabel{padding-right:0!important}
+.phx-cap{font:11px/1.3 Arial,sans-serif;font-style:normal;color:#8f8f9a;letter-spacing:.02em}
+html.phx-cab2 .cabContent.dashboard .totalItem.t-dep{background:radial-gradient(140px 140px at 100% 100%,rgba(253,75,3,.16),transparent 70%),rgba(255,255,255,.035)!important}
+html.phx-cab2 .cabContent.dashboard .t-dep .cabValue{text-shadow:0 0 20px rgba(253,75,3,.5)}
+.phx-dial{position:absolute;right:-30px;bottom:-30px;width:126px;height:126px;opacity:.6;pointer-events:none;z-index:0}
+.phx-dial svg{width:100%;height:100%;display:block;overflow:visible}
+.phx-dial .tk line{stroke:rgba(253,75,3,.6);stroke-width:1.2}
+.phx-dial .tk{transform-origin:60px 60px}
+.phx-dial .r1{fill:none;stroke:rgba(253,75,3,.4);stroke-width:1;stroke-dasharray:2 4}
+.phx-dial .r2{fill:rgba(253,75,3,.08);stroke:rgba(253,75,3,.55);stroke-width:1.5}
+.phx-dial .hd{stroke:#ff8a4c;stroke-width:3;stroke-linecap:round;transform-origin:60px 60px;transform:rotate(35deg)}
+.phx-dial .kn{fill:#fd4b03}
+.phx-grow{position:absolute;left:0;right:0;bottom:0;height:54px;pointer-events:none;z-index:0}
+.phx-grow svg{width:100%;height:100%;display:block}
+.phx-grow .ar{fill:url(#phxG1)}
+.phx-grow .ln{fill:none;stroke:#ff9a5c;stroke-width:2;vector-effect:non-scaling-stroke}
+.phx-grow .dt{position:absolute;right:2%;width:9px;height:9px;margin:-4.5px -4.5px 0 0;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(253,75,3,.45),0 0 12px #fd4b03}
+.phx-grow .dt b{position:absolute;right:-4px;bottom:13px;padding:2px 7px;border-radius:8px;background:rgba(253,75,3,.16);border:1px solid rgba(253,75,3,.45);font:700 11px/1.2 Arial,sans-serif;color:#ffb07a;white-space:nowrap}
+.phx-grow em{position:absolute;left:14px;bottom:7px;font:10px/1 Arial,sans-serif;font-style:normal;color:#9a9aa4;letter-spacing:.04em}
+html.phx-cab2 .cabContent.dashboard .totalItem.t-ern{padding-bottom:58px!important}
+.phx-orb{position:absolute;right:14px;bottom:12px;width:72px;height:72px;pointer-events:none;z-index:0}
+.phx-orb::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed rgba(253,75,3,.45)}
+.phx-orb::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(253,75,3,.18),transparent 65%)}
+.phx-orb b{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:radial-gradient(circle,#fff,#ff8a4c 40%,#fd4b03 72%);box-shadow:0 0 14px #fd4b03,0 0 28px rgba(253,75,3,.5);z-index:1}
+.phx-orb span{position:absolute;inset:0;z-index:1}
+.phx-orb span i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#ffb07a;box-shadow:0 0 10px #fd4b03}
+.phx-orb.off b{background:rgba(255,255,255,.15);box-shadow:none}
+.phx-seg{position:relative;z-index:1;margin-top:auto}
+.phx-seg .s{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}
+.phx-seg .s i{height:12px;border-radius:2px;background:rgba(255,255,255,.07)}
+.phx-seg .s i.on{background:linear-gradient(180deg,#ff8a4c,#fd4b03);box-shadow:0 0 6px rgba(253,75,3,.45)}
+.phx-seg .s i.cur{background:#ffb07a;box-shadow:0 0 8px #fd4b03}
+.phx-seg .c{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font:10px/1.2 Arial,sans-serif;color:#8f8f9a;white-space:nowrap}
+.phx-seg .c b{color:#ff8a4c}
+html.phx-cab2 .cabContent.dashboard .t-acc .cabValue.timer{font-size:9px!important;letter-spacing:.04em;text-transform:uppercase}
+html.phx-cab2 .cabContent.dashboard .t-acc .timer .val{display:inline-block;min-width:1.5em;padding:3px 5px;margin:0 1px;border-radius:7px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(0,0,0,.35));border:1px solid rgba(253,75,3,.35);box-shadow:inset 0 -1px 0 rgba(0,0,0,.4),0 0 10px rgba(253,75,3,.12);text-transform:none}
+@media (min-width:1025px){.phx-dial .tk{animation:phxSpin 60s linear infinite}
+.phx-dial .hd{animation:phxDialH 9s ease-in-out infinite}
+.phx-orb span{animation:phxSpin 8s linear infinite}
+.phx-orb b{animation:phxCore 2.4s ease-in-out infinite}
+.phx-seg .s i.cur{animation:phxBlink 1.2s ease-in-out infinite}}
+@keyframes phxDialH{0%,100%{transform:rotate(-40deg)}35%{transform:rotate(70deg)}70%{transform:rotate(15deg)}}
+@keyframes phxCore{50%{transform:scale(1.2)}}
+@keyframes phxBlink{50%{opacity:.3}}
+@media (min-width:1440px) and (max-width:1700px){html.phx-cab2 .cabContent.dashboard .totalPanel{grid-template-columns:150px minmax(0,1fr);gap:16px}
+html.phx-cab2 .cabContent.dashboard .panelImage{width:150px!important;height:150px!important}}
+@media (max-width:700px){html.phx-cab2 .cabContent.dashboard .totalItem.phx-t{min-height:112px!important}
+.phx-dial{width:96px;height:96px;right:-26px;bottom:-26px}
+.phx-orb{right:8px;bottom:8px;transform:scale(.78);transform-origin:100% 100%}
+.phx-seg .s{gap:2px}
+.phx-seg .c{flex-direction:column;gap:2px}
+html.phx-cab2 .cabContent.dashboard .t-acc .timer .val{padding:2px 3px;min-width:1.2em}}
