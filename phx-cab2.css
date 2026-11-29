@@ -90,7 +90,7 @@ html.phx-cab2 .cabHeadMenu .menuList a:hover::after{transform:scaleX(1)}
 html.phx-cab2 .cabHeadContent .langHead{border-radius:999px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;padding:6px 12px!important;clip-path:none!important}
 html.phx-cab2 .cabHeadContent .langHead::before,html.phx-cab2 .cabHeadContent .langHead::after{display:none!important}
 /* welcome = profile card */
-html.phx-cab2 .cabLeftContent .welcomePanel{display:grid!important;grid-template-columns:46px 1fr 40px;align-items:center;column-gap:12px;row-gap:0;text-align:left!important;padding:16px!important;border-radius:18px!important}
+@media (min-width:1025px){html.phx-cab2 .cabLeftContent .welcomePanel{display:grid!important;grid-template-columns:46px 1fr 40px;align-items:center;column-gap:12px;row-gap:0;text-align:left!important;padding:16px!important;border-radius:18px!important}}
 html.phx-cab2 .cabLeftContent .welcomePanel::before{content:''!important;display:block!important;grid-row:1;grid-column:1;width:46px!important;height:46px!important;margin:0!important;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#fff 0,#ffb07a 22%,#fd4b03 55%,#5a1400)!important;box-shadow:0 0 22px rgba(253,90,10,.65)!important;position:static!important;transform:none!important;opacity:1!important}
 html.phx-cab2 .cabLeftContent .welcomePanel .welcomeItem{display:flex!important;flex-direction:column;align-items:flex-start!important;text-align:left!important;margin:0!important;min-width:0}
 html.phx-cab2 .cabLeftContent .welcomePanel .welcomeItem:first-of-type{grid-row:1;grid-column:2}
@@ -108,8 +108,8 @@ html.phx-cab2 .cabLeftContent .welcomePanel .settingsLink .cabIcon{display:none!
 html.phx-cab2 .balanceHead{border-radius:18px!important;position:relative;overflow:hidden}
 html.phx-cab2 .balanceHead::after{content:'';position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fd4b03,transparent);box-shadow:0 0 14px rgba(253,75,3,.8)}
 html.phx-cab2 .balanceHead .cabLabel{font-size:11px!important;letter-spacing:.12em;text-transform:uppercase}
-html.phx-cab2 .balanceHead .sum{color:#fff!important;text-shadow:none!important;font-size:42px!important;line-height:1.15!important;letter-spacing:.01em}
-html.phx-cab2 .balanceHead{padding-top:20px!important;padding-bottom:20px!important}
+@media (min-width:1025px){html.phx-cab2 .balanceHead .sum{color:#fff!important;text-shadow:none!important;font-size:42px!important;line-height:1.15!important;letter-spacing:.01em}}
+@media (min-width:1025px){html.phx-cab2 .balanceHead{padding-top:20px!important;padding-bottom:20px!important}}
 html.phx-cab2 .balanceHead .sum .num{color:#fff!important;text-shadow:0 0 18px rgba(253,75,3,.35)}
 html.phx-cab2 .balanceInnerHead{display:grid!important;grid-template-columns:1fr 1fr;gap:0;padding:12px 6px!important;border-radius:16px!important}
 html.phx-cab2 .balanceInnerHead .balanceItem{margin:0!important;padding:0 6px;text-align:center;width:auto!important}
