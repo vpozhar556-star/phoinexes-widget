@@ -85,6 +85,18 @@
   '.phx-agent em{font:700 6.5px/1 Arial,sans-serif;letter-spacing:.1em;color:#ffe6d6;font-style:normal}' +
   '@keyframes phxAgG{0%,100%{box-shadow:0 0 12px rgba(253,90,10,.55),inset 0 0 10px rgba(253,90,10,.18)}50%{box-shadow:0 0 22px rgba(253,90,10,.85),inset 0 0 14px rgba(253,90,10,.3)}}' +
   '@media (prefers-reduced-motion:reduce){.phx-agent .core{animation:none}}' +
+  /* compact stat tiles; bonuses / referral payouts fill up like a glass of water toward the next goal */
+  '.cabContent>.itemPanel:not(.phx-clk){padding:14px 18px!important;min-height:0!important;height:auto!important}' +
+  '.cabContent>.itemPanel.phx-glass{position:relative;overflow:hidden}' +
+  '.phx-glass .cabIconItem{position:relative;z-index:1}' +
+  '.phx-glass .gl{position:absolute;left:0;right:0;bottom:0;height:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(52,211,153,.30),rgba(52,211,153,.10));transition:height 1.8s cubic-bezier(.2,.8,.2,1)}' +
+  '.phx-glass .gl::before{content:"";position:absolute;left:0;top:-9px;width:200%;height:10px;background:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 12%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z%27 fill=%27rgba(52,211,153,.30)%27/%3E%3C/svg%3E\") repeat-x 0 0/50% 100%;animation:phxWave 5s linear infinite}' +
+  '.phx-glass.o .gl{background:linear-gradient(180deg,rgba(253,90,10,.30),rgba(253,90,10,.10))}' +
+  '.phx-glass.o .gl::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 12%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z%27 fill=%27rgba(253,90,10,.30)%27/%3E%3C/svg%3E\")}' +
+  '.phx-glass .gg{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:1;text-align:right;font:11px/1.35 Arial,sans-serif;color:#9a9aa4}' +
+  '.phx-glass .gg b{display:block;font-size:15px;color:#fff}' +
+  '@keyframes phxWave{from{transform:translateX(0)}to{transform:translateX(-50%)}}' +
+  '@media (prefers-reduced-motion:reduce){.phx-glass .gl::before{animation:none}.phx-glass .gl{transition:none}}' +
   '@media (max-width:700px){.phx-ch .ckK{grid-template-columns:repeat(2,minmax(0,1fr))}.phx-ch .ckC{height:150px;gap:2px}}' +
   '@media (prefers-reduced-motion:reduce){.phx-ch .ckB i{transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -196,6 +208,20 @@
     d.innerHTML = '<div class="t"><span>' + (RU ? 'Активность структуры' : 'Structure activity') + '</span><span><b>' + pc.toFixed(1) + '%</b> · ' + a + ' / ' + t + '</span></div><div class="bar"><i style="width:0"></i></div>';
     pi.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.querySelector('i').style.width = pc + '%'; }); });
+  })();
+
+  /* ---------- «Моя команда»: bonuses / referral payouts as a filling glass ---------- */
+  (function () {
+    var steps = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+    [['icon-percent', ''], ['icon-cube', 'o']].forEach(function (d) {
+      var ic = document.querySelector('.cabContent > .itemPanel .' + d[0]), pan = ic && ic.closest('.itemPanel'); if (!pan || pan.querySelector('.gl')) return;
+      var v = parseFloat(String((pan.querySelector('.cabValue') || {}).textContent || '').replace(/[^\d.]/g, '')) || 0;
+      var goal = steps.filter(function (x) { return x > v; })[0] || Math.ceil(v * 1.5), pc = Math.min(100, v / goal * 100);
+      pan.classList.add('phx-glass'); if (d[1]) pan.classList.add(d[1]);
+      var gl = document.createElement('div'); gl.className = 'gl'; pan.insertBefore(gl, pan.firstChild);
+      var gg = document.createElement('div'); gg.className = 'gg'; gg.innerHTML = '<b>' + Math.round(pc) + '%</b>' + (RU ? 'цель' : 'goal') + ' $' + goal.toLocaleString('en-US'); pan.appendChild(gg);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { gl.style.height = (v ? Math.max(6, pc) : 0) + '%'; }); });
+    });
   })();
 
   /* ---------- «Моя команда»: link activity (new partners per day + daily clicks counted on this device) ---------- */
