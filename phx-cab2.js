@@ -64,6 +64,7 @@
   '.linkInfo .qrTooltip{z-index:50!important;border-radius:16px!important;background:rgba(14,14,20,.97)!important;border:1px solid rgba(253,75,3,.45)!important;box-shadow:0 20px 60px rgba(0,0,0,.6)!important;clip-path:none!important}' +
   '.linkInfo .qrTooltip::before,.linkInfo .qrTooltip::after{display:none!important}' +
   '.linkInfo .qrTooltip .qrImage{border-radius:10px;overflow:hidden}' +
+  '.cabContent.dashboard .linkInfo.phx-hasqr>.cabIcon{display:none!important}' +
   /* earnings inside the rank panel */
   '.rankInfo .phx-earn{margin:16px 0 6px;padding:16px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}' +
   /* big clock in the top-right corner instead of the social icon */
@@ -197,6 +198,113 @@
     });
     api.n = 30; return api;
   };
+
+  /* ---------- «Мой офис»: stat tiles with icons, payback bar, accrual cycle, structure activity, income bars, price line ---------- */
+  (function () {
+    if (location.pathname.indexOf('/account/') !== 0) return;
+    var dash = document.querySelector('.cabContent.dashboard'); if (!dash || dash.__phxOff) return; dash.__phxOff = true;
+    var num = function (el) { return parseFloat(String((el && el.textContent) || '').replace(/[^\d.\-]/g, '')) || 0; };
+    var grow = function (i, w) { requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = Math.max(0, Math.min(100, w)) + '%'; }); }); };
+    var IC = {
+      w: '<path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zM3 7l12-4v4M16 13.5h2"/>',
+      t: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+      l: '<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
+      c: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+    };
+    var items = dash.querySelectorAll('.totalInfo .totalItem');
+    var val = function (i) { return items[i] && items[i].querySelector('.cabValue'); };
+    [].forEach.call(items, function (it, i) {
+      var k = ['w', 't', 'l', 'c'][i]; if (!k) return;
+      var s = document.createElement('span'); s.className = 'phx-oi'; s.innerHTML = '<svg viewBox="0 0 24 24">' + IC[k] + '</svg>'; it.appendChild(s);
+    });
+    /* earned vs deposits */
+    if (items[1]) {
+      var dep = num(val(0)), ern = num(val(1)), pc = dep ? ern / dep * 100 : 0;
+      var b = document.createElement('div'); b.className = 'phx-ob';
+      b.innerHTML = '<div class="t"><span>' + (RU ? 'от суммы депозитов' : 'of total deposits') + '</span><b>' + Math.round(pc) + '%</b></div><div class="bar"><i></i></div>';
+      items[1].appendChild(b); grow(b.querySelector('i'), pc);
+    }
+    /* active deposits as dots */
+    if (items[2]) {
+      var n = Math.round(num(val(2))), d = document.createElement('div'); d.className = 'phx-od';
+      var h = ''; for (var j = 0; j < Math.max(n, 1) && j < 12; j++) h += '<i' + (n ? '' : ' class="o"') + '></i>'; d.innerHTML = h; items[2].appendChild(d);
+    }
+    /* accrual cycle progress */
+    var tm = dash.querySelector('.totalItem .timer');
+    if (tm && items[3]) {
+      var p = function (a) { return Date.parse(tm.getAttribute(a) || ''); };
+      var st = p('data-start'), en = p('data-end'), off = p('data-now') - Date.now();
+      if (st && en && en > st && !isNaN(off)) {
+        var c = document.createElement('div'); c.className = 'phx-ob tm';
+        c.innerHTML = '<div class="t"><span>' + (RU ? 'цикл начисления' : 'accrual cycle') + '</span><b></b></div><div class="bar"><i></i></div>';
+        items[3].appendChild(c);
+        var bi = c.querySelector('i'), bb = c.querySelector('b');
+        var tick = function () { var q = Math.max(0, Math.min(1, (Date.now() + off - st) / (en - st))); bi.style.width = (q * 100).toFixed(2) + '%'; bb.textContent = Math.floor(q * 100) + '%'; };
+        tick(); setInterval(tick, 1000);
+      }
+    }
+    /* structure activity bar under the partner tiles */
+    var pi = dash.querySelector('.rankInfo .partnersInfo');
+    if (pi && !pi.querySelector('.phx-share')) {
+      var cnt = function (s) { return Math.round(num(pi.querySelector(s + ' .cabValue'))); };
+      var a = cnt('.infoItem.active'), ina = cnt('.infoItem.inactive'), tt = a + ina, sp = tt ? a / tt * 100 : 0;
+      var sh = document.createElement('div'); sh.className = 'phx-share';
+      sh.innerHTML = '<div class="t"><span>' + (RU ? 'Активность структуры' : 'Structure activity') + '</span><span><b>' + sp.toFixed(1) + '%</b> · ' + a + ' / ' + tt + '</span></div><div class="bar"><i style="width:0"></i></div>';
+      pi.appendChild(sh); grow(sh.querySelector('i'), sp);
+    }
+    /* income: share of the 30-day figure */
+    var inc = dash.querySelectorAll('.incomeInfo .cabIconItem'), mx = 0;
+    [].forEach.call(inc, function (it) { mx = Math.max(mx, num(it.querySelector('.cabValue'))); });
+    [].forEach.call(inc, function (it) {
+      var v = num(it.querySelector('.cabValue')), e = document.createElement('div'); e.className = 'phx-ib'; e.innerHTML = '<i></i>'; it.appendChild(e);
+      grow(e.firstChild, mx ? Math.max(3, v / mx * 100) : 0);
+    });
+    /* referral link: QR code button (same one as on «Моя команда») instead of the plain link icon */
+    (function () {
+      var li = dash.querySelector('.linkInfo'); if (!li || li.querySelector('.qrItem')) return;
+      var mount = function (html) {
+        var box = document.createElement('div'); box.innerHTML = html; var q = box.firstElementChild; if (!q || !q.querySelector('.qrBtn')) return;
+        li.appendChild(q); li.classList.add('phx-hasqr');
+        var btn = q.querySelector('.qrBtn'), tip = q.querySelector('.qrTooltip'), cl = tip && tip.querySelector('.closeBtn');
+        if (!tip) return;
+        btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); tip.classList.toggle('active'); });
+        if (cl) cl.addEventListener('click', function (e) { e.preventDefault(); tip.classList.remove('active'); });
+        document.addEventListener('click', function (e) { if (tip.classList.contains('active') && !q.contains(e.target)) tip.classList.remove('active'); });
+      };
+      var K = 'phxQr', c = null; try { c = sessionStorage.getItem(K); } catch (e) {}
+      if (c) { mount(c); return; }
+      fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var q = new DOMParser().parseFromString(h, 'text/html').querySelector('.linkInfo .qrItem'); if (!q) return;
+        var html = q.outerHTML; try { sessionStorage.setItem(K, html); } catch (e) {} mount(html);
+      }).catch(function () {});
+    })();
+    /* price chart: glowing line over the bar tops */
+    var tc = document.getElementById('tradingChart');
+    if (tc) {
+      var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
+      svg.setAttribute('class', 'phx-tl'); dot.setAttribute('r', '4'); svg.appendChild(path); svg.appendChild(dot);
+      var last = '';
+      var line = function () {
+        if (!svg.parentNode) tc.appendChild(svg);
+        var R = tc.getBoundingClientRect(); if (!R.width || !R.height) return;
+        var pts = [].map.call(tc.querySelectorAll('.column'), function (col) {
+          var cb = col.getBoundingClientRect(), ib = (col.firstElementChild || col).getBoundingClientRect();
+          return [Math.round((cb.left - R.left + cb.width / 2) * 10) / 10, Math.round((ib.top - R.top) * 10) / 10];
+        });
+        if (pts.length < 2) return;
+        var dd = 'M' + pts[0].join(' ');
+        for (var i = 1; i < pts.length - 1; i++) dd += ' Q' + pts[i].join(' ') + ' ' + ((pts[i][0] + pts[i + 1][0]) / 2).toFixed(1) + ' ' + ((pts[i][1] + pts[i + 1][1]) / 2).toFixed(1);
+        dd += ' L' + pts[pts.length - 1].join(' ');
+        var key = R.width + 'x' + R.height + dd; if (key === last) return; last = key;
+        svg.setAttribute('viewBox', '0 0 ' + R.width + ' ' + R.height); path.setAttribute('d', dd);
+        dot.setAttribute('cx', pts[pts.length - 1][0]); dot.setAttribute('cy', pts[pts.length - 1][1]);
+      };
+      var tmr = 0, later = function () { clearTimeout(tmr); tmr = setTimeout(line, 120); };
+      line(); setTimeout(line, 700); setTimeout(line, 1600);
+      window.addEventListener('resize', later);
+      if (window.MutationObserver) new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { if (!svg.contains(m[i].target) && m[i].target !== svg) { later(); return; } } }).observe(tc, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+    }
+  })();
 
   if (location.pathname.indexOf('/partner/') !== 0) return;
   var modal = document.getElementById('modal-structure');
