@@ -209,7 +209,7 @@
     };
     [300, 1200, 2500].forEach(function(t){ setTimeout(run, t); });
   })();
-  /* Challenge promo poster (phx-challenge.js): preview only for now — ?phxch=1 on, ?phxch=0 off; auto-off after Dec 4 2026 23:59 UAE; once per visit */
+  /* Challenge promo poster (phx-challenge.js): live for all visitors — ?phxch=1 show again, ?phxch=0 hide in this browser; auto-off after Dec 4 2026 23:59 UAE; once per visit */
   (function(){
     /* remember a language picked from the site's own list (EN/RU/VI/MY/TH) so the poster follows the site language */
     document.addEventListener('click', function(e){
@@ -220,9 +220,9 @@
     }, true);
     try {
       var q = location.search;
-      if (/[?&]phxch=1/.test(q)) { localStorage.setItem('phxChPv', '1'); sessionStorage.removeItem('phxChSeen'); }
-      if (/[?&]phxch=0/.test(q)) localStorage.removeItem('phxChPv');
-      if (localStorage.getItem('phxChPv') !== '1') return;
+      if (/[?&]phxch=1/.test(q)) { localStorage.removeItem('phxChOff'); sessionStorage.removeItem('phxChSeen'); }
+      if (/[?&]phxch=0/.test(q)) localStorage.setItem('phxChOff', '1');
+      if (localStorage.getItem('phxChOff') === '1') return;
       if (Date.now() > Date.UTC(2026, 11, 4, 19, 59, 59)) return;
       if (sessionStorage.getItem('phxChSeen')) return;
       var s = document.createElement('script');
