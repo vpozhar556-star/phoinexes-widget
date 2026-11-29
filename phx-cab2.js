@@ -199,97 +199,153 @@
     api.n = 30; return api;
   };
 
-  /* ---------- «Мой офис»: stat tiles with icons, payback bar, accrual cycle, structure activity, income bars, price line ---------- */
+  /* ---------- «Мой офис» v3: dashboard cards built from the page's own numbers (originals stay hidden in place) ---------- */
   (function () {
     if (location.pathname.indexOf('/account/') !== 0) return;
     var dash = document.querySelector('.cabContent.dashboard'); if (!dash || dash.__phxOff) return; dash.__phxOff = true;
     var num = function (el) { return parseFloat(String((el && el.textContent) || '').replace(/[^\d.\-]/g, '')) || 0; };
+    var tx = function (el) { return String((el && el.textContent) || '').replace(/\s+/g, ' ').trim(); };
+    var q = function (s, r) { return (r || dash).querySelector(s); };
     var grow = function (i, w) { requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = Math.max(0, Math.min(100, w)) + '%'; }); }); };
-    var items = dash.querySelectorAll('.totalInfo .totalItem');
-    var val = function (i) { return items[i] && items[i].querySelector('.cabValue'); };
-    var add = function (it, cls, html) { var e = document.createElement('div'); e.className = cls; e.innerHTML = html; it.appendChild(e); return e; };
-    var cap = function (it, t) { var v = it.querySelector('.inner'); if (!v) return; var e = document.createElement('em'); e.className = 'phx-cap'; e.textContent = t; v.appendChild(e); };
-    /* 1 · total deposits — vault dial */
-    if (items[0]) {
-      items[0].classList.add('phx-t', 't-dep');
-      var tk = ''; for (var k = 0; k < 60; k++) { var an = k * 6 * Math.PI / 180, r1 = k % 5 ? 52 : 46; tk += '<line x1="' + (60 + r1 * Math.sin(an)).toFixed(1) + '" y1="' + (60 - r1 * Math.cos(an)).toFixed(1) + '" x2="' + (60 + 56 * Math.sin(an)).toFixed(1) + '" y2="' + (60 - 56 * Math.cos(an)).toFixed(1) + '"/>'; }
-      add(items[0], 'phx-dial', '<svg viewBox="0 0 120 120"><g class="tk">' + tk + '</g><circle cx="60" cy="60" r="40" class="r1"/><circle cx="60" cy="60" r="27" class="r2"/><path class="hd" d="M60 60V30"/><circle cx="60" cy="60" r="6" class="kn"/></svg>');
-      cap(items[0], RU ? 'в сейфе проекта' : 'in the project vault');
-    }
-    /* 2 · total earned — growth curve with payback point */
-    if (items[1]) {
-      items[1].classList.add('phx-t', 't-ern');
-      var dep = num(val(0)), ern = num(val(1)), pc = dep ? ern / dep * 100 : 0;
+    var T = RU ? {
+      bal: 'Баланс', top: '+ Пополнить баланс', ern: 'Всего заработано', dep: 'Сумма депозитов', act: 'Активные депозиты', vault: 'в сейфе проекта', pay: 'окупаемость депозитов',
+      work: 'работают сейчас', none: 'нет активных', acc: 'Ближайшее начисление', cyc: 'цикла', at: 'начисление', turn: 'Оборот структуры', rank: 'Ранг', last: 'Последний партнёр',
+      team: 'Моя команда', open: 'Открыть →', prt: 'партнёров', on: 'активных', off: 'неактивных', inc: 'Доход', fromA: 'от начислений', d1: '1 день', d7: '7 дней', d30: '30 дней',
+      link: 'Моя реферальная ссылка', copy: 'Копировать', berlin: 'Берлин',
+      pulse: 'Баланс · Пульс', dpd: 'Пополнено', wd: 'Выведено', topS: 'Пополнить', wdB: 'Вывести', inv: 'Инвестировать', orbit: 'Орбита команды', actN: 'Активных депозитов'
+    } : {
+      bal: 'Balance', top: '+ Top up balance', ern: 'Total earned', dep: 'Total deposits', act: 'Active deposits', vault: 'in the project vault', pay: 'deposit payback',
+      work: 'working now', none: 'none active', acc: 'Nearest accrual', cyc: 'of cycle', at: 'accrual', turn: 'Turnover of the structure', rank: 'Rank', last: 'Last partner',
+      team: 'My team', open: 'Open →', prt: 'partners', on: 'active', off: 'inactive', inc: 'Income', fromA: 'from accruals', d1: '1 day', d7: '7 days', d30: '30 days',
+      link: 'My referral link', copy: 'Copy', berlin: 'Berlin',
+      pulse: 'Balance · Pulse', dpd: 'Deposited', wd: 'Withdrawn', topS: 'Top up', wdB: 'Withdraw', inv: 'Invest', orbit: 'Team orbit', actN: 'Active deposits'
+    };
+    var SV = function (p) { return '<span class="phx-ic"><svg viewBox="0 0 24 24">' + p + '</svg></span>'; };
+    var I = {
+      ern: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+      dep: '<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>', act: '<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
+      clk: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', trn: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+      lnk: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+      tm: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'
+    };
+    /* numbers from the original blocks */
+    var items = dash.querySelectorAll('.totalInfo .totalItem'), iv = function (i) { return items[i] && items[i].querySelector('.cabValue'); };
+    var depV = tx(iv(0)) || '$0', ernV = tx(iv(1)) || '$0', actN = Math.round(num(iv(2)));
+    var dep = num(iv(0)), ern = num(iv(1)), pc = dep ? ern / dep * 100 : 0;
+    var balV = tx(document.querySelector('.balanceHead .sum')) || '$0';
+    var bh = document.querySelectorAll('.balanceInnerHead .balanceItem .cabValue'), bDep = tx(bh[0]) || '$0', bWd = tx(bh[1]) || '$0';
+    var emb = q('.panelImage img'), embS = emb ? emb.getAttribute('src') : '';
+    var pi = q('.rankInfo .partnersInfo'), cnt = function (s) { return Math.round(num(pi && pi.querySelector(s + ' .cabValue'))); };
+    var pa = cnt('.infoItem.active'), pn = cnt('.infoItem.inactive'), pt = cnt('.infoItem:not(.active):not(.inactive)') || pa + pn;
+    var ri = dash.querySelectorAll('.rankInfo > .cabIconItem .cabValue'), turnV = tx(ri[0]) || '$0', lastV = tx(ri[1]) || '—';
+    var rankV = tx(q('.rankInner .cabValue')) || '—', rimg = q('.rankIcon img'), rimgS = rimg ? rimg.getAttribute('src') : '';
+    var inc = [].map.call(dash.querySelectorAll('.incomeInfo .cabIconItem .cabValue'), tx);
+    var esc2 = function (s) { return esc(s); };
+    /* build */
+    var w = document.createElement('div'); w.className = 'phx-d2';
+    var pct = function (a) { return pt ? (a / pt * 100).toFixed(2).replace(/\.?0+$/, '') + '%' : '0%'; };
+    w.innerHTML =
+      '<div class="c hero">' + (embS ? '<img class="wm" src="' + esc2(embS) + '" alt="">' : '') +
+        '<div class="top"><div class="lft"><span class="kk">' + T.pulse + '</span><b class="v">' + esc2(balV) + '</b><div class="sm">' + T.ern + ' <b>' + esc2(ernV) + '</b> · ' + T.dpd + ' <b>' + esc2(bDep) + '</b> · ' + T.wd + ' <b>' + esc2(bWd) + '</b></div></div>' +
+        '<div class="bt"><a class="b1" href="/wallets/">+ ' + T.topS + '</a><a href="/withdraw/">' + T.wdB + '</a><a href="/invest/">' + T.inv + '</a></div></div>' +
+        '<svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="w1" d="M0 70 C150 20 300 20 450 60 S750 110 900 70 S1100 20 1200 50 V120 H0Z"/><path class="w2" d="M0 92 C200 62 350 112 600 86 S950 34 1200 72 V120 H0Z"/><path class="w3" d="M520 96 C650 110 760 72 880 56 S1080 50 1200 76"/></svg></div>' +
+      '<div class="r2">' +
+        '<div class="c k t-ern"><div class="hd">' + SV(I.ern) + '<span class="lb">' + T.ern + '</span></div><b class="v g">' + esc2(ernV) + '</b></div>' +
+        '<div class="c k acc"><div class="hd">' + SV(I.clk) + '<span class="lb">' + T.acc + '</span></div><div class="flip"></div><div class="ft">' + T.actN + ' <b>' + actN + '</b> · ' + T.dep + ' <b>' + esc2(depV) + '</b></div></div>' +
+        '<div class="c k turn"><div class="hd">' + SV(I.trn) + '<span class="lb">' + T.turn + '</span></div><b class="v">' + esc2(turnV) + '</b><div class="side"><div>' + T.rank + ' ' + (rimgS ? '<img src="' + esc2(rimgS) + '" alt="">' : '') + '<b>' + esc2(rankV) + '</b></div><div>' + T.last + ' <b class="o">' + esc2(lastV) + '</b></div></div></div>' +
+      '</div>' +
+      '<div class="r3">' +
+        '<div class="c team"><div class="orbit"><svg viewBox="0 0 160 160"></svg><div class="ctr"><b>' + pt + '</b><span>' + T.prt + '</span></div></div>' +
+          '<div class="lg"><b class="tt">' + T.orbit + '</b><div class="row"><i></i><b class="o">' + pa + '</b> ' + T.on + '<em>' + pct(pa) + '</em></div><div class="row n"><i></i>' + pn + ' ' + T.off + '<em>' + pct(pn) + '</em></div><div class="row t">' + T.turn + ' <b>' + esc2(turnV) + '</b></div><a href="/partner/">' + T.open + '</a></div></div>' +
+        '<div class="c inc"><div class="ttl"><span>' + T.inc + '</span><small>' + T.fromA + '</small></div><div class="tl">' +
+          [T.d1, T.d7, T.d30].map(function (l, i) { return '<div><span>' + l + '</span><b>' + esc2(inc[i] || '$0') + '</b><div class="phx-ib"><i></i></div></div>'; }).join('') +
+        '</div><div class="coin"><img alt=""><div class="nm"><b></b><span></span></div><b class="pr"></b><span class="chg"></span><svg viewBox="0 0 160 40" preserveAspectRatio="none"><path/></svg></div></div>' +
+      '</div>';
+    dash.insertBefore(w, dash.firstChild); dash.classList.add('phx-d2on');
+    var cE = function (s) { return w.querySelector(s); };
+    /* earned: growth curve with payback point */
+    (function () {
       var y = 56 - 48 * Math.max(.12, Math.min(1, pc / 100)), m = 58 - (58 - y) * .4;
       var cv = 'M0 58 C50 57 80 ' + (m + 4).toFixed(1) + ' 120 ' + m.toFixed(1) + ' S170 ' + y.toFixed(1) + ' 196 ' + y.toFixed(1);
-      add(items[1], 'phx-grow', '<svg viewBox="0 0 200 60" preserveAspectRatio="none"><defs><linearGradient id="phxG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fd4b03" stop-opacity=".42"/><stop offset="1" stop-color="#fd4b03" stop-opacity="0"/></linearGradient></defs><path class="ar" d="' + cv + ' L196 60 L0 60Z"/><path class="ln" d="' + cv + '"/></svg>' +
-        '<i class="dt" style="top:' + (y / 60 * 100).toFixed(1) + '%"><b>' + Math.round(pc) + '%</b></i><em>' + (RU ? 'окупаемость депозитов' : 'deposit payback') + '</em>');
-    }
-    /* 3 · active deposits — energy core with orbiting deposits */
-    if (items[2]) {
-      items[2].classList.add('phx-t', 't-act');
-      var n = Math.round(num(val(2))), mm = Math.min(Math.max(n, 0), 6), ds = '';
-      for (var j = 0; j < mm; j++) ds += '<i style="transform:rotate(' + Math.round(360 / mm * j) + 'deg) translateX(30px)"></i>';
-      add(items[2], 'phx-orb' + (n ? '' : ' off'), '<b></b><span>' + ds + '</span>');
-      cap(items[2], n ? (RU ? 'работают сейчас' : 'working now') : (RU ? 'нет активных' : 'none active'));
-    }
-    /* 4 · nearest accrual — LED countdown with the accrual time in Berlin */
-    var tm = dash.querySelector('.totalItem .timer');
-    if (tm && items[3]) {
-      items[3].classList.add('phx-t', 't-acc');
+      var g = document.createElement('div'); g.className = 'phx-grow gr';
+      g.innerHTML = '<svg viewBox="0 0 200 60" preserveAspectRatio="none"><defs><linearGradient id="phxG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".38"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><path class="ar" d="' + cv + ' L196 60 L0 60Z"/><path class="ln" d="' + cv + '"/></svg>' +
+        '<i class="dt" style="top:' + (y / 60 * 100).toFixed(1) + '%"><b>' + Math.round(pc) + '%</b></i><em>' + T.pay + '</em>';
+      cE('.t-ern').appendChild(g);
+    })();
+    /* nearest accrual: flip-digit countdown + LED cycle bar + accrual time in Berlin */
+    (function () {
+      var tm = q('.totalItem .timer'), box = cE('.acc'), fl = cE('.acc .flip');
+      var dg = ''; for (var z0 = 0; z0 < 6; z0++) dg += (z0 && z0 % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; fl.innerHTML = dg;
+      if (!tm) return;
       var p = function (a) { return Date.parse(tm.getAttribute(a) || ''); };
       var st = p('data-start'), en = p('data-end'), off = p('data-now') - Date.now();
-      if (st && en && en > st && !isNaN(off)) {
-        var sg = ''; for (var z = 0; z < 24; z++) sg += '<i></i>';
-        var at = '';
-        try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·') + (RU ? ' Берлин' : ' Berlin'); } catch (e) {}
-        var c = add(items[3], 'phx-seg', '<div class="s">' + sg + '</div><div class="c"><span><b></b> ' + (RU ? 'цикла' : 'of cycle') + '</span><span>' + at + '</span></div>');
-        var segs = c.querySelectorAll('.s i'), bb = c.querySelector('.c b'), lk = -1;
-        var tick = function () {
-          var q = Math.max(0, Math.min(1, (Date.now() + off - st) / (en - st))), kk = Math.min(23, Math.floor(q * 24));
-          bb.textContent = Math.floor(q * 100) + '%';
-          if (kk !== lk) { lk = kk; [].forEach.call(segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
-        };
-        tick(); setInterval(tick, 1000);
-      }
-    }
-    /* structure activity bar under the partner tiles */
-    var pi = dash.querySelector('.rankInfo .partnersInfo');
-    if (pi && !pi.querySelector('.phx-share')) {
-      var cnt = function (s) { return Math.round(num(pi.querySelector(s + ' .cabValue'))); };
-      var a = cnt('.infoItem.active'), ina = cnt('.infoItem.inactive'), tt = a + ina, sp = tt ? a / tt * 100 : 0;
-      var sh = document.createElement('div'); sh.className = 'phx-share';
-      sh.innerHTML = '<div class="t"><span>' + (RU ? 'Активность структуры' : 'Structure activity') + '</span><span><b>' + sp.toFixed(1) + '%</b> · ' + a + ' / ' + tt + '</span></div><div class="bar"><i style="width:0"></i></div>';
-      pi.appendChild(sh); grow(sh.querySelector('i'), sp);
-    }
-    /* income: share of the 30-day figure */
-    var inc = dash.querySelectorAll('.incomeInfo .cabIconItem'), mx = 0;
-    [].forEach.call(inc, function (it) { mx = Math.max(mx, num(it.querySelector('.cabValue'))); });
-    [].forEach.call(inc, function (it) {
-      var v = num(it.querySelector('.cabValue')), e = document.createElement('div'); e.className = 'phx-ib'; e.innerHTML = '<i></i>'; it.appendChild(e);
-      grow(e.firstChild, mx ? Math.max(3, v / mx * 100) : 0);
-    });
-    /* referral link: QR code button (same one as on «Моя команда») instead of the plain link icon */
+      if (!(st && en && en > st) || isNaN(off)) return;
+      var at = ''; try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+      var sg = ''; for (var z = 0; z < 24; z++) sg += '<i></i>';
+      var seg = document.createElement('div'); seg.className = 'phx-seg';
+      seg.innerHTML = '<div class="s">' + sg + '</div><div class="c"><span><b></b> ' + T.cyc + '</span><span>' + T.at + ' ' + at + ' ' + T.berlin + '</span></div>';
+      box.insertBefore(seg, cE('.acc .ft'));
+      var segs = seg.querySelectorAll('.s i'), pcE = seg.querySelector('.c b'), ds = fl.querySelectorAll('span'), lk = -1;
+      var two = function (v) { v = Math.min(99, v); return (v < 10 ? '0' : '') + v; };
+      var tick = function () {
+        var now = Date.now() + off, left = Math.max(0, Math.floor((en - now) / 1000)), q2 = Math.max(0, Math.min(1, (now - st) / (en - st))), kk = Math.min(23, Math.floor(q2 * 24));
+        var str = two(Math.floor(left / 3600)) + two(Math.floor(left % 3600 / 60)) + two(left % 60);
+        for (var i = 0; i < 6; i++) if (ds[i].textContent !== str[i]) { ds[i].textContent = str[i]; ds[i].classList.remove('fx'); void ds[i].offsetWidth; ds[i].classList.add('fx'); }
+        pcE.textContent = Math.floor(q2 * 100) + '%';
+        if (kk !== lk) { lk = kk; [].forEach.call(segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
+      };
+      tick(); setInterval(tick, 1000);
+    })();
+    /* team orbit: one dot per partner on two rings, active partners glow orange */
     (function () {
-      var li = dash.querySelector('.linkInfo'); if (!li || li.querySelector('.qrItem')) return;
+      var sv = cE('.orbit svg'), tot = Math.min(pt, 60), outer = Math.min(tot, 34), inner = tot - outer, act = Math.min(pa, tot), h = '<g class="rg">', k = 0;
+      var ring = function (n, r, a0) { for (var i = 0; i < n; i++, k++) { var an = (a0 + i * 360 / n) * Math.PI / 180, on = k < act; h += '<circle class="' + (on ? 'on' : '') + '" cx="' + (80 + r * Math.cos(an)).toFixed(1) + '" cy="' + (80 + r * Math.sin(an)).toFixed(1) + '" r="' + (on ? 4.4 : 3) + '"/>'; } };
+      ring(outer, 70, 120); ring(inner, 56, 128);
+      sv.innerHTML = h + '</g>';
+    })();
+    var iv2 = inc.map(function (s) { return parseFloat(String(s).replace(/[^\d.]/g, '')) || 0; }), mx = Math.max.apply(null, iv2.concat([0]));
+    [].forEach.call(w.querySelectorAll('.inc .tl .phx-ib i'), function (e, i) { grow(e, mx ? Math.max(3, iv2[i] / mx * 100) : 0); });
+    /* referral link card: title, Copy text, QR button (same one as on «Моя команда») */
+    (function () {
+      var li = q('.linkInfo'); if (!li) return;
+      if (!li.querySelector('.phx-lt')) { var t = document.createElement('div'); t.className = 'phx-lt'; t.innerHTML = SV(I.lnk) + '<b>' + T.link + '</b>'; li.insertBefore(t, li.querySelector('.formItem') || li.firstChild); }
+      var cb = li.querySelector('.copyBtn'); if (cb && !cb.querySelector('.phx-cp')) cb.insertAdjacentHTML('beforeend', '<span class="phx-cp">' + T.copy + '</span>');
+      if (li.querySelector('.qrItem')) return;
       var mount = function (html) {
-        var box = document.createElement('div'); box.innerHTML = html; var q = box.firstElementChild; if (!q || !q.querySelector('.qrBtn')) return;
-        li.appendChild(q); li.classList.add('phx-hasqr');
-        var btn = q.querySelector('.qrBtn'), tip = q.querySelector('.qrTooltip'), cl = tip && tip.querySelector('.closeBtn');
+        var bx = document.createElement('div'); bx.innerHTML = html; var qi = bx.firstElementChild; if (!qi || !qi.querySelector('.qrBtn')) return;
+        li.appendChild(qi); li.classList.add('phx-hasqr');
+        var btn = qi.querySelector('.qrBtn'), tip = qi.querySelector('.qrTooltip'), cl = tip && tip.querySelector('.closeBtn');
         if (!tip) return;
         btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); tip.classList.toggle('active'); });
         if (cl) cl.addEventListener('click', function (e) { e.preventDefault(); tip.classList.remove('active'); });
-        document.addEventListener('click', function (e) { if (tip.classList.contains('active') && !q.contains(e.target)) tip.classList.remove('active'); });
+        document.addEventListener('click', function (e) { if (tip.classList.contains('active') && !qi.contains(e.target)) tip.classList.remove('active'); });
       };
       var K = 'phxQr', c = null; try { c = sessionStorage.getItem(K); } catch (e) {}
       if (c) { mount(c); return; }
       fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
-        var q = new DOMParser().parseFromString(h, 'text/html').querySelector('.linkInfo .qrItem'); if (!q) return;
-        var html = q.outerHTML; try { sessionStorage.setItem(K, html); } catch (e) {} mount(html);
+        var qi = new DOMParser().parseFromString(h, 'text/html').querySelector('.linkInfo .qrItem'); if (!qi) return;
+        var html = qi.outerHTML; try { sessionStorage.setItem(K, html); } catch (e) {} mount(html);
       }).catch(function () {});
     })();
-    /* price chart: glowing line over the bar tops */
+    /* coin row in the income card + glowing line on the big price chart */
     var tc = document.getElementById('tradingChart');
+    var NM = { BTC: 'Bitcoin', ETH: 'Ethereum', LTC: 'Litecoin', TRX: 'Tron', DASH: 'Dash', BNB: 'BNB' };
+    var coin = function () {
+      var it = q('.chartInfo .choices__list--single .choices__item'), ic = it && it.querySelector('img'), code = tx(it) || 'BTC';
+      var pr = tx(q('.chartInfo .tradingInfo .sum')), ch = q('.chartInfo .tradingInfo .progress'), dn = ch && ch.classList.contains('down');
+      var im = cE('.coin img'); if (ic && im.getAttribute('src') !== ic.getAttribute('src')) im.setAttribute('src', ic.getAttribute('src'));
+      cE('.coin .nm b').textContent = code; cE('.coin .nm span').textContent = NM[code] || '';
+      cE('.coin .pr').textContent = pr ? '$' + pr.replace(/\$/g, '') : '';
+      var ce = cE('.coin .chg'); ce.textContent = (dn ? '↘ ' : '↗ ') + tx(ch); ce.className = 'chg ' + (dn ? 'd' : 'u');
+      var hs = tc ? [].map.call(tc.querySelectorAll('.column .inner'), function (e) { return parseFloat(e.style.height) || 0; }) : [];
+      var path = cE('.coin svg path');
+      if (hs.length > 1) {
+        var lo = Math.min.apply(null, hs), hi = Math.max.apply(null, hs), sp = hi - lo || 1;
+        path.setAttribute('d', hs.map(function (v, i) { return (i ? 'L' : 'M') + (i / (hs.length - 1) * 160).toFixed(1) + ' ' + (36 - (v - lo) / sp * 32).toFixed(1); }).join(' '));
+      }
+      path.setAttribute('class', dn ? 'd' : 'u');
+    };
+    coin();
     if (tc) {
       var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
       svg.setAttribute('class', 'phx-tl'); dot.setAttribute('r', '4'); svg.appendChild(path); svg.appendChild(dot);
@@ -309,10 +365,15 @@
         svg.setAttribute('viewBox', '0 0 ' + R.width + ' ' + R.height); path.setAttribute('d', dd);
         dot.setAttribute('cx', pts[pts.length - 1][0]); dot.setAttribute('cy', pts[pts.length - 1][1]);
       };
-      var tmr = 0, later = function () { clearTimeout(tmr); tmr = setTimeout(line, 120); };
-      line(); setTimeout(line, 700); setTimeout(line, 1600);
+      var tmr = 0, later = function () { clearTimeout(tmr); tmr = setTimeout(function () { line(); coin(); }, 120); };
+      line(); setTimeout(later, 700); setTimeout(later, 1600);
       window.addEventListener('resize', later);
-      if (window.MutationObserver) new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { if (!svg.contains(m[i].target) && m[i].target !== svg) { later(); return; } } }).observe(tc, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+      var tiE = q('.chartInfo .tradingHead');
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { if (!svg.contains(m[i].target) && m[i].target !== svg) { later(); return; } } });
+        mo.observe(tc, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+        if (tiE) mo.observe(tiE, { childList: true, subtree: true, characterData: true });
+      }
     }
   })();
 
