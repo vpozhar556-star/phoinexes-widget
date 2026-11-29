@@ -211,6 +211,13 @@
   })();
   /* Challenge promo poster (phx-challenge.js): preview only for now — ?phxch=1 on, ?phxch=0 off; auto-off after Dec 4 2026 23:59 UAE; once per visit */
   (function(){
+    /* remember a language picked from the site's own list (EN/RU/VI/MY/TH) so the poster follows the site language */
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href*="changelang"]');
+      if (!a || a.classList.contains('phx-xl')) return;
+      var m = (a.getAttribute('href') || '').match(/lang=([a-z]{2})/i);
+      if (m) { try { localStorage.setItem('phxSiteLang', m[1].toLowerCase()); } catch (er) {} }
+    }, true);
     try {
       var q = location.search;
       if (/[?&]phxch=1/.test(q)) { localStorage.setItem('phxChPv', '1'); sessionStorage.removeItem('phxChSeen'); }
@@ -219,7 +226,7 @@
       if (Date.now() > Date.UTC(2026, 11, 4, 19, 59, 59)) return;
       if (sessionStorage.getItem('phxChSeen')) return;
       var s = document.createElement('script');
-      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-challenge.js?v=1';
+      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-challenge.js?v=3';
       s.async = true; document.head.appendChild(s);
     } catch (e) {}
   })();
