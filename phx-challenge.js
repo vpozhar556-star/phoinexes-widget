@@ -222,8 +222,8 @@
         var lvl = function(){ var tt = performance.now() - ST; return tt < FS ? VOL : tt >= FE ? 0 : VOL * (1 - (tt - FS) / (FE - FS)); };
         var setV = function(v){ if (gn) gn.gain.value = v; else au.volume = Math.max(0, Math.min(1, v)); };
         var sOff = function(){ evs.forEach(function(e){ document.removeEventListener(e, sGo, true); }); };
-        var sStop = function(){ if (sDone) return; sDone = true; cancelAnimationFrame(sRaf); sOff(); try { au.pause(); } catch (e) {} if (actx) { try { actx.close(); } catch (e) {} } };
-        var sLoop = function(){ if (sDone) return; setV(lvl()); if (performance.now() - ST >= FE) return sStop(); sRaf = requestAnimationFrame(sLoop); };
+        var sStop = function(){ if (sDone) return; sDone = true; clearTimeout(sRaf); sOff(); try { au.pause(); } catch (e) {} if (actx) { try { actx.close(); } catch (e) {} } };
+        var sLoop = function(){ if (sDone) return; setV(lvl()); if (performance.now() - ST >= FE) return sStop(); sRaf = setTimeout(sLoop, 40); };
         var sGo = function(){
           if (sOn || sDone) return;
           if (performance.now() - ST > FE - 400) return sStop();
@@ -237,6 +237,7 @@
         };
         evs.forEach(function(e){ document.addEventListener(e, sGo, true); });
         window.__phxChSnd = sStop;
+        setTimeout(sStop, FE + 150);
         sGo();
       } catch (e) {}
     }
