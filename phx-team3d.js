@@ -50,8 +50,10 @@
   var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   var norm = function (v) { var l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
   root.p = [-170, 0, 0];
-  var l1 = N.filter(function (n) { return n.lvl === 1 || n.par === '__root'; });
-  l1.sort(function (a, b) { return (b.hasAct ? 1 : 0) - (a.hasAct ? 1 : 0); });
+  var l1raw = N.filter(function (n) { return n.lvl === 1 || n.par === '__root'; }), l1 = new Array(l1raw.length);
+  var hot = l1raw.filter(function (n) { return n.hasAct; }), cold = l1raw.filter(function (n) { return !n.hasAct; });
+  hot.forEach(function (n, k) { var i = Math.min(l1.length - 1, Math.floor((k + .5) * l1.length / hot.length)); while (l1[i]) i = (i + 1) % l1.length; l1[i] = n; });
+  cold.forEach(function (n) { var i = 0; while (l1[i]) i++; l1[i] = n; });
   l1.forEach(function (n, i) {
     var y = 1 - 2 * (i + .5) / l1.length, r = Math.sqrt(1 - y * y), th = i * 2.39996 + .5;
     var d = norm([.35 + .75 * Math.abs(Math.cos(th)) * r, y * .9, Math.sin(th) * r]);
@@ -72,7 +74,7 @@
 
   /* ---------- styles ---------- */
   var css = '' +
-  '.phx-cs{position:relative;padding:16px!important;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box}' +
+  '.cabContent .phx-cs{position:relative;padding:16px!important;display:flex;flex-direction:column;gap:12px;flex:0 0 100%!important;width:100%!important;max-width:100%!important;box-sizing:border-box}' +
   '.phx-cs .csH{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}' +
   '.phx-cs .csT{display:flex;flex-direction:column;gap:3px}.phx-cs .csT b{font-size:16px;color:#fff}.phx-cs .csT span{font:500 12px Arial,sans-serif;color:#8d8d97}' +
   '.phx-cs .csTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}' +
@@ -165,8 +167,11 @@
   var size = function () {
     var r = view.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    var mx = 1, my = 1; N.concat([{ p: CHIP }]).forEach(function (n) { mx = Math.max(mx, Math.abs(n.p[0] + 10)); my = Math.max(my, Math.abs(n.p[1]), Math.abs(n.p[2])); });
-    base = Math.min((W / 2 - 40) / (mx + 60), (H / 2 - 30) / (my + 30)); dirty = true;
+    fit();
+  };
+  var fit = function () {
+    var mx = 1, my = 1; N.filter(vis).concat([{ p: CHIP }]).forEach(function (n) { mx = Math.max(mx, Math.abs(n.p[0] + 10)); my = Math.max(my, Math.abs(n.p[1]), Math.abs(n.p[2])); });
+    base = Math.min((W / 2 - 40) / (mx + 60), (H / 2 - 40) / (my + 40), 1.6); dirty = true;
   };
   var P = {};
   var proj = function (p) {
@@ -278,7 +283,7 @@
   q('.csCard .x').addEventListener('click', function () { card.classList.remove('on'); sel = null; team = null; tc = [0, 0, 0]; tz = 1; kick(); });
 
   /* ---------- controls ---------- */
-  q('.csChk input').addEventListener('change', function (e) { only = e.target.checked; kick(); });
+  q('.csChk input').addEventListener('change', function (e) { only = e.target.checked; fit(); kick(); });
   q('[data-a=zin]').addEventListener('click', function () { tz = Math.min(3, tz * 1.25); kick(); });
   q('[data-a=zout]').addEventListener('click', function () { tz = Math.max(.5, tz / 1.25); kick(); });
   q('[data-a=reset]').addEventListener('click', function () { rx = 0; ry = 0; tz = 1; tc = [0, 0, 0]; sel = null; team = null; card.classList.remove('on'); kick(); });
@@ -286,7 +291,7 @@
     if (e.key !== 'Enter') return; e.preventDefault();
     var s = e.target.value.trim().toLowerCase(); if (!s) return;
     var n = N.filter(function (m) { return m !== root && m.name.toLowerCase().indexOf(s) >= 0; })[0];
-    if (n) { if (!vis(n)) { only = false; q('.csChk input').checked = false; } pick(n); }
+    if (n) { if (!vis(n)) { only = false; q('.csChk input').checked = false; fit(); } pick(n); }
   });
   view.addEventListener('pointerdown', function (e) {
     if (e.target.closest && e.target.closest('.csCard')) return;
