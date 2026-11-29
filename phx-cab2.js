@@ -248,7 +248,7 @@
       '<div class="c hero">' + (embS ? '<img class="wm" src="' + esc2(embS) + '" alt="">' : '') +
         '<div class="top"><div class="lft"><span class="kk">' + T.pulse + '</span><b class="v">' + esc2(balV) + '</b><div class="sm">' + T.ern + ' <b>' + esc2(ernV) + '</b> · ' + T.dpd + ' <b>' + esc2(bDep) + '</b> · ' + T.wd + ' <b>' + esc2(bWd) + '</b></div></div>' +
         '<div class="bt"><a class="b1" href="/wallets/">+ ' + T.topS + '</a><a href="/withdraw/">' + T.wdB + '</a><a href="/invest/">' + T.inv + '</a></div></div>' +
-        '<svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="w1" d="M0 70 C150 20 300 20 450 60 S750 110 900 70 S1100 20 1200 50 V120 H0Z"/><path class="w2" d="M0 92 C200 62 350 112 600 86 S950 34 1200 72 V120 H0Z"/><path class="w3" d="M520 96 C650 110 760 72 880 56 S1080 50 1200 76"/></svg></div>' +
+        '<svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="w1" d="M-200 60 C-50 20 100 20 250 60 S550 100 700 60 S1000 20 1150 60 S1450 100 1450 60 V120 H-200Z"/><path class="w2" d="M-200 92 C0 62 150 112 400 86 S750 34 1000 72 S1300 100 1450 80 V120 H-200Z"/><path class="w3" d="M-200 98 C0 110 150 104 300 96 S560 70 700 62 S960 48 1080 64 S1320 96 1450 82"/></svg></div>' +
       '<div class="r2">' +
         '<div class="c k t-ern"><div class="hd">' + SV(I.ern) + '<span class="lb">' + T.ern + '</span></div><b class="v g">' + esc2(ernV) + '</b></div>' +
         '<div class="c k acc"><div class="hd">' + SV(I.clk) + '<span class="lb">' + T.acc + '</span></div><div class="flip"></div><div class="ft">' + T.actN + ' <b>' + actN + '</b> · ' + T.dep + ' <b>' + esc2(depV) + '</b></div></div>' +
