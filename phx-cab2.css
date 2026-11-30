@@ -605,3 +605,9 @@ html.phx-wal .cabContent.transactionForm .tabContent.phx-nowal .btnContainer .th
 html.phx-wal .cabContent.transactionForm .phx-s3.phx-lock{opacity:.5;filter:grayscale(.7);background:rgba(255,255,255,.02)!important;border-color:rgba(255,255,255,.1)!important}
 html.phx-wal .cabContent.transactionForm .phx-s3.phx-lock .pl{display:none}
 html.phx-wal .cabContent.transactionForm .phx-s3 b em{font-style:normal;color:#34d399}
+/* page titles above the content: removed on all cabinet pages (test mode) */
+html.phx-cab2 .cabContainer>.cabHeadTitle{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;opacity:0!important}
+html.phx-cab2 .cabHeadContent>.cabHeadMenu,html.phx-cab2 .cabHeadContent>.langContainer{flex:0 0 auto}
+html.phx-cab2 .cabHeadContent>.phx-htl{flex:1 1 0;min-width:0;align-self:center;text-align:right;padding:0 16px 0 10px;font:400 clamp(16px,1.35vw,28px)/1.1 "Nasalization Rg",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 0 22px rgba(253,75,3,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.phx-cab2 .cabHeadContent>.phx-htl::first-letter{color:#fd4b03}
+html.phx-ttl1 .cabContent>.phx-ttl{display:none!important}
