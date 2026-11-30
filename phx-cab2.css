@@ -857,3 +857,7 @@ html.phx-inv .phx-gi b{font-size:44px}
 html.phx-inv .phx-gi em{font-size:15px}
 html.phx-inv .phx-gi small{white-space:nowrap;font-size:14px}
 @media (max-width:700px){html.phx-inv .planTabs>.tabsList a.phx-gl{height:110px!important;padding:12px!important}html.phx-inv .planTabs>.tabsList a.phx-gl .linkInner{font-size:14px!important}html.phx-inv .phx-gi b{font-size:28px}html.phx-inv .phx-gi em{font-size:11px}html.phx-inv .phx-gi small{font-size:11px}}
+/* «Моя команда»: top tiles wrap into rows when there are more of them (leader tiles), text never overlaps */
+@media (min-width:1025px){html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk){flex:1 1 360px!important;min-width:0!important;max-width:none!important}}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk) :is(.cabLabel,.caption,.textTitle,.title,h2,h3,h4,p,span){white-space:normal!important;overflow-wrap:anywhere;min-width:0}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk) :is(.textTitle,.title,h2,h3,h4){font-size:15px!important;line-height:1.25!important;letter-spacing:.02em!important}
