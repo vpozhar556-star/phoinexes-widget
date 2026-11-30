@@ -921,8 +921,13 @@
         c.classList.toggle('phx-bz', !(a > 0)); c.classList.toggle('phx-bg', a > 0);
         c.style.setProperty('--gt', (0.07 + 0.43 * t).toFixed(3));
         c.title = a > 0 ? (RU ? 'На балансе: ' : 'On balance: ') + a + ' ' + base + (usd ? ' ≈ ' + money(usd) : '') : '';
+        c._phxS = a > 0 ? 1e12 + usd : 0;
       });
+      /* cards with funds go to the top, biggest first; empty ones keep the site's order */
+      var par = cards[0].parentNode; if (cards.some(function (c) { return c.parentNode !== par; })) return;
+      cards.slice().sort(function (x, y) { return (y._phxS - x._phxS) || (x._phxI - y._phxI); }).forEach(function (c) { par.appendChild(c); });
     };
+    cards.forEach(function (c, i) { c._phxI = i; });
     var go = function (bal) {
       var px = {}; try { var pc = JSON.parse(sessionStorage.getItem('phxPx') || 'null'); if (pc && pc.t > Date.now() - 6e5) px = pc.px; } catch (e) {}
       paint(bal, px);
@@ -1325,4 +1330,38 @@
     t.style.order = getComputedStyle(ex[0]).order;
     c.insertBefore(t, ex[0]); ex.forEach(function (x) { x.classList.add('phx-hid-lead'); });
   }, 500);
+  /* ---------- «Последние дополнения»: only the newest partner shown; the full list opens in its own window ---------- */
+  (function () {
+    var sl = document.querySelector('.cabContent .structureLatest'), ul = sl && sl.querySelector('.structureLatestList'); if (!ul || sl.classList.contains('phx-sl1')) return;
+    var n = ul.children.length; if (n < 2) return;
+    sl.classList.add('phx-sl1');
+    var ttl = ((sl.querySelector('.textTitle') || {}).textContent || '').trim();
+    var T2 = RU ? { all: 'Все дополнения', close: 'Закрыть' } : { all: 'All additions', close: 'Close' };
+    var focus = function (c) {
+      var nm = ((c && c.querySelector('.nameItem .cabValue')) || {}).textContent; nm = (nm || '').trim();
+      var cs = document.querySelector('.phx-cs'), inp = cs && cs.querySelector('.csTools input[type=text]'); if (!inp || !nm) return;
+      inp.value = nm; inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      cs.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'phx-slall'; b.innerHTML = '<span></span><em></em>';
+    b.querySelector('span').textContent = T2.all; b.querySelector('em').textContent = n;
+    var bx = document.createElement('div'); bx.className = 'phx-slbtns'; bx.appendChild(b);
+    var ab = sl.querySelector('.phx-allbtn'); if (ab) bx.appendChild(ab); sl.appendChild(bx);
+    var md = null;
+    var close = function () { if (md) md.classList.remove('on'); document.documentElement.classList.remove('phx-noscroll'); };
+    var open = function () {
+      if (!md) {
+        md = document.createElement('div'); md.className = 'phx-slm';
+        md.innerHTML = '<div class="bk"></div><div class="pn" role="dialog" aria-modal="true"><div class="hd"><b></b><em></em><button type="button" class="x">×</button></div><div class="ls"></div></div>';
+        md.querySelector('.hd b').textContent = ttl; md.querySelector('.hd em').textContent = n; md.querySelector('.x').setAttribute('aria-label', T2.close);
+        md.querySelector('.ls').appendChild(ul.cloneNode(true)); document.body.appendChild(md);
+        md.querySelector('.bk').addEventListener('click', close); md.querySelector('.x').addEventListener('click', close);
+        md.querySelector('.ls').addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.partnerCard'); if (!c) return; close(); focus(c); });
+      }
+      md.classList.add('on'); document.documentElement.classList.add('phx-noscroll');
+    };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    b.addEventListener('click', open);
+    ul.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.partnerCard'); if (c) focus(c); });
+  })();
 })();
