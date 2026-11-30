@@ -1294,3 +1294,4 @@ html.phx-tx .phx-dday .ds em.m{color:#ff8a7a;background:rgba(255,106,90,.08);bor
 html.phx-tx .phx-dday .ds em small{font-size:9px;opacity:.75}
 html.phx-tx .phx-dday .ds i{font-style:normal;font:700 11px Arial,sans-serif;color:#c9c9d1;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;justify-content:center}
 @media (max-width:700px){html.phx-tx .phx-tsum{grid-template-columns:1fr 1fr}html.phx-tx .phx-tsum>div{padding:12px 14px;border-top:1px solid rgba(255,255,255,.07)}html.phx-tx .phx-tsum b{font-size:20px}}
+html.phx-inv :is(.planListCard,.tarifCard) .planHead .count,html.phx-inv :is(.planListCard,.tarifCard) .imageContainer .imageCount,html.phx-cab2 .planHead .count,html.phx-cab2 .imageCount,html.phx-dep .phx-ac .cnt{display:none!important}
