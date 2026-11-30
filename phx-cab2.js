@@ -313,7 +313,8 @@
       var dq = document.createElement('details'); dq.className = 'phx-fcq';
       dq.innerHTML = RU ? '<summary>Зачем нужен финансовый код?</summary><p>Это 6-значный код, который защищает вывод средств. Даже если кто-то узнает пароль от вашего кабинета, без этого кода вывести деньги он не сможет.</p><p>Никому не сообщайте код — ни в чатах, ни «менеджерам», ни поддержке. Если вы его забыли, напишите в поддержку.</p>'
         : '<summary>Why do I need a finance code?</summary><p>It is a 6-digit code that protects your withdrawals. Even if someone learns your account password, they cannot withdraw money without this code.</p><p>Never share the code — not in chats, not with “managers”, not with support. If you forgot it, contact support.</p>';
-      ci.appendChild(dq);
+      /* the explanation sits above the code boxes */
+      var cin = ci.querySelector('.codeInput'); if (cin) { dq.style.margin = '6px 0 12px'; ci.insertBefore(dq, cin); } else ci.appendChild(dq);
     }
     /* big numbers with thousands separators: 99999 → 99 999 */
     var NB = String.fromCharCode(160), grp = function (d) { var o = ''; while (d.length > 3) { o = NB + d.slice(-3) + o; d = d.slice(0, -3); } return d + o; };
@@ -950,6 +951,19 @@
     }
   })();
 
+  /* ---------- currency pickers (withdraw, top-up, invest): currencies that have funds come first ---------- */
+  (function () {
+    var num = function (el) { var v = parseFloat(String(el ? el.textContent : '').replace(/[^0-9.\-]/g, '')); return isFinite(v) ? v : 0; };
+    var run = function () {
+      [].forEach.call(document.querySelectorAll('.currenciesList'), function (l) {
+        [].forEach.call(l.children, function (c) { if (c.classList.contains('currencyBtn')) c.style.order = num(c.querySelector('.sum')) > 0 ? '-1' : ''; });
+      });
+      [].forEach.call(document.querySelectorAll('.phx-cur'), function (g) {
+        [].forEach.call(g.children, function (b) { if (b.hasAttribute('data-v')) b.style.order = num(b.querySelector('i')) > 0 ? '-1' : ''; else b.style.order = '99'; });
+      });
+    };
+    run(); setTimeout(run, 900); setTimeout(run, 2600);
+  })();
   /* ---------- rank icons: the PHOINEXES crystal set (phx-ranks.json) instead of the stock rank-N.svg, on every page ---------- */
   (function () {
     var sel = 'img[src*="/img/rank-"]'; if (!document.querySelector(sel)) return;
