@@ -871,7 +871,7 @@
       ['crs', /курс|course/i, '▣', '#38bdf8', -1], ['dep', /депозит|deposit/i, '◆', '#fd6a1f', -1]
     ];
     var ST = [[/заверш|complet/i, 'ok'], [/ожида|pend/i, 'wait'], [/процесс|process/i, 'proc'], [/отмен|cancel/i, 'no']];
-    var lastD = '';
+    var lastD = '', DH = null, TOT = { n: 0, inn: 0, out: 0, k: {} };
     [].forEach.call(tb.querySelectorAll('.accordItem'), function (it) {
       if (it.classList.contains('phx-ti')) return;
       var line = it.querySelector('.operationLine'); if (!line) return;
@@ -889,9 +889,35 @@
         lastD = d; var h = document.createElement('div'); h.className = 'phx-dday';
         var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(d);
         h.textContent = m ? new Date(+m[3], +m[2] - 1, +m[1]).toLocaleDateString(RU ? 'ru-RU' : undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : d;
-        it.parentNode.insertBefore(h, it);
+        it.parentNode.insertBefore(h, it); DH = { el: h, inn: 0, out: 0, n: 0 }; h._phx = DH;
+      }
+      /* running totals for the day header and the summary strip (stablecoin amounts, cancelled rows skipped) */
+      var amt = sm ? parseFloat(sm.textContent.replace(/[^0-9.]/g, '')) || 0 : 0, cu = ((sm && sm.querySelector('.postfix')) || {}).textContent || '';
+      TOT.n++; if (DH) DH.n++;
+      if (amt && /USD/i.test(cu) && !(sk && sk[1] === 'no') && k[4]) {
+        if (k[4] > 0) { TOT.inn += amt; TOT.k[k[0]] = (TOT.k[k[0]] || 0) + amt; if (DH) DH.inn += amt; } else { TOT.out += amt; if (DH) DH.out += amt; }
       }
     });
+    var f2 = function (v) { return v.toLocaleString(RU ? 'ru-RU' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    [].forEach.call(tb.querySelectorAll('.phx-dday'), function (h) {
+      var a = h._phx; if (!a || h.querySelector('.ds')) return;
+      var t = h.textContent; h.textContent = ''; var sp = document.createElement('span'); sp.textContent = t; h.appendChild(sp);
+      var ds = document.createElement('span'); ds.className = 'ds';
+      ds.innerHTML = (a.inn ? '<em class="p">+' + f2(a.inn) + ' <small>USDT</small></em>' : '') + (a.out ? '<em class="m">−' + f2(a.out) + ' <small>USDT</small></em>' : '') + '<i>' + a.n + '</i>';
+      h.appendChild(ds);
+    });
+    /* summary strip for the transactions on this page */
+    if (TOT.n && !document.querySelector('.phx-tsum')) {
+      var TL = RU ? { n: 'Операций на странице', inn: 'Всего получено', out: 'Списано', acc: 'Начисления', ref: 'Реферальные', bon: 'Бонусы', add: 'Пополнения', close: 'Возвраты депозитов' } : { n: 'Transactions on page', inn: 'Total received', out: 'Spent', acc: 'Accruals', ref: 'Referral', bon: 'Bonuses', add: 'Top-ups', close: 'Deposits returned' };
+      var top = Object.keys(TOT.k).sort(function (a, b) { return TOT.k[b] - TOT.k[a]; }).slice(0, 2);
+      var cell = function (cl, lb, v, c) { return '<div class="' + cl + '"' + (c ? ' style="--kc:' + c + '"' : '') + '><span>' + esc(lb) + '</span><b>' + v + '</b></div>'; };
+      var html = cell('c0', TL.n, String(TOT.n)) + cell('c1', TL.inn, '+' + f2(TOT.inn) + ' <small>USDT</small>');
+      top.forEach(function (kk) { var q = K.filter(function (x) { return x[0] === kk; })[0]; html += cell('ck', TL[kk] || kk, f2(TOT.k[kk]) + ' <small>USDT</small>', q ? q[3] : ''); });
+      if (TOT.out && top.length < 2) html += cell('co', TL.out, '−' + f2(TOT.out) + ' <small>USDT</small>');
+      var sb = document.createElement('div'); sb.className = 'phx-tsum'; sb.innerHTML = html;
+      var anc = document.querySelector('.phx-tch') || document.querySelector('.cabContent .filterPanel');
+      var hp = tb.closest('.historyPanel') || tb; hp.parentNode.insertBefore(sb, hp);
+    }
     /* quick type chips: the same page with only the operation type changed */
     var fp = document.querySelector('.cabContent .filterPanel'), sel = document.querySelector('select[name="Filter[type]"]');
     if (sel && fp && !document.querySelector('.phx-tch')) {
