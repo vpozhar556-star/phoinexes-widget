@@ -223,6 +223,9 @@
       }
       var inp = tc.querySelector('.inputContainer'); if (inp && cb && !inp.querySelector('.phx-wl')) inp.insertAdjacentHTML('afterbegin', '<svg class="phx-wl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zM3 7l12-4v4M16 13.5h2"/></svg>');
     });
+    /* coin tiles: each tile tinted with its own coin colour */
+    var TC = { ETH: '#7b93ff', XRP: '#23a6e0', SOL: '#a45cff', USDC: '#2f8cff', TON: '#0098ea', BNB: '#f3ba2f', BTC: '#f7931a', LTC: '#4a7fd4', TRX: '#ff2c4b', DASH: '#1c8de6', DOGE: '#c9a83b', USDT: '#26a17b' };
+    [].forEach.call(f.querySelectorAll('.currencyLabel'), function (l) { var n = l.querySelector('.name'), c = n && TC[n.textContent.trim().toUpperCase()]; if (c) l.style.setProperty('--coin', c); });
     /* coin tiles: coloured icons */
     [].forEach.call(f.querySelectorAll('.currencyLabel .payIcon img'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); });
     /* USDT BEP20 is the standard network: first in the list and selected when the page opens */
