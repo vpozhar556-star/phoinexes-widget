@@ -207,6 +207,8 @@
     [].forEach.call(f.querySelectorAll('.tabContent'), function (tc) {
       var ph = tc.querySelector('.purseHead'), sp = ph ? ph.querySelectorAll('span') : [], nm = sp[0] ? sp[0].textContent.trim() : '', net = sp[1] ? sp[1].textContent.trim() : '';
       var card = tc.querySelector('.paymentCard');
+      var CC = { ETH: '#627eea', XRP: '#23a6e0', SOL: '#9945ff', USDC: '#2775ca', TON: '#0098ea', BNB: '#f1b90c', BTC: '#f7951f', LTC: '#345d9d', TRX: '#eb0029', DASH: '#018ce7', DOGE: '#bba23b', USDT: '#26a17b' };
+      if (card && !(card.style.getPropertyValue('--card-color') || '').trim() && CC[nm.toUpperCase()]) card.style.setProperty('--card-color', CC[nm.toUpperCase()]);
       if (card && nm && !card.querySelector('.phx-net')) {
         var w = document.createElement('div'); w.className = 'phx-net';
         w.innerHTML = '<i>!</i><span>' + (RU ? 'Отправляйте только <b>' + esc(nm) + '</b> в сети <b>' + esc(net || nm) + '</b> — другие монеты и сети не зачислятся' : 'Send only <b>' + esc(nm) + '</b> on the <b>' + esc(net || nm) + '</b> network — other coins or networks will not be credited') + '</span>';
@@ -233,6 +235,40 @@
       s3.innerHTML = '<span class="stepCount">' + (RU ? '03 шаг' : '03 step') + '</span><div><b>' + (RU ? 'Автоматическое зачисление' : 'Automatic crediting') + '</b><span>' + (RU ? 'Баланс пополнится сам, как только сеть подтвердит перевод' : 'Your balance is credited as soon as the network confirms the transfer') + '</span></div><i class="pl"></i>';
       f.appendChild(s3);
     }
+    /* guided order: 1 currency → 2 wallet (generated once) → 3 top up */
+    var G = RU ? { c1: 'Выберите валюту', w0: 'Получите кошелёк', w1: 'Ваш кошелёк для пополнения', p: 'Пополните баланс', lk: 'Сначала получите кошелёк в шаге 2 — потом можно пополнять',
+      pl: function (c) { return 'Отправьте <b>' + c + '</b> на адрес из шага 2 — баланс зачислится сам после подтверждения сети'; },
+      nw: function (c) { return 'Кошелёк для <b>' + c + '</b> ещё не создан. Нажмите кнопку ниже — адрес сгенерируется один раз и останется вашим постоянным'; } }
+      : { c1: 'Choose a currency', w0: 'Get your wallet', w1: 'Your top-up wallet', p: 'Top up your balance', lk: 'Get your wallet in step 2 first — then you can top up',
+      pl: function (c) { return 'Send <b>' + c + '</b> to the address from step 2 — your balance is credited once the network confirms'; },
+      nw: function (c) { return 'No wallet for <b>' + c + '</b> yet. Press the button below — the address is generated once and stays yours'; } };
+    var heads = f.querySelectorAll('.stepHead'), h1 = heads[0], h2 = f.querySelector('.paymentPanel .stepHead');
+    if (h1 && h1.querySelector('.stepCaption')) { h1.querySelector('.stepCaption').textContent = G.c1; h1.classList.add('phx-done'); }
+    [].forEach.call(f.querySelectorAll('.purseHead'), function (ph) { var sp = ph.querySelectorAll('span'); if (sp[1] && sp[0] && sp[1].textContent.trim().toUpperCase() === sp[0].textContent.trim().toUpperCase()) sp[1].classList.add('phx-dup'); });
+    var upd = function () {
+      var tc = f.querySelector('.tabContent.active') || [].filter.call(f.querySelectorAll('.tabContent'), function (e) { return getComputedStyle(e).display !== 'none'; })[0]; if (!tc) return;
+      var it = tc.querySelector('.inputContainer .inputText'), adr = it ? it.textContent.trim() : '', has = !!tc.querySelector('.copyBtn') || adr.length > 6;
+      var sp = tc.querySelectorAll('.purseHead span'), coin = esc((sp[0] ? sp[0].textContent.trim() : '') + (sp[1] && !sp[1].classList.contains('phx-dup') ? ' ' + sp[1].textContent.trim() : ''));
+      tc.classList.toggle('phx-nowal', !has);
+      var card = tc.querySelector('.paymentCard'), m = tc.querySelector('.phx-nwm');
+      if (!has && card && !m) { m = document.createElement('div'); m.className = 'phx-nwm'; m.innerHTML = '<i>2</i><span>' + G.nw(coin) + '</span>'; var fi = card.querySelector('.formItem'); if (fi) fi.parentNode.insertBefore(m, fi.nextSibling); else card.appendChild(m); }
+      if (h2) { h2.classList.toggle('phx-done', has); h2.classList.toggle('phx-cur', !has); var c2 = h2.querySelector('.stepCaption'); if (c2) c2.textContent = has ? G.w1 : G.w0; }
+      var s = f.querySelector('.phx-s3');
+      if (s) { s.classList.toggle('phx-lock', !has); s.querySelector('b').textContent = G.p; s.querySelector('div > span').innerHTML = has ? G.pl(coin) : G.lk; }
+    };
+    f.addEventListener('change', function () { setTimeout(upd, 60); }); f.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.currencyLabel')) setTimeout(upd, 60); });
+    upd(); setTimeout(upd, 400);
+  })();
+
+  /* ---------- page title moved into the top bar (between menu and language), font fitted to the free space ---------- */
+  (function () {
+    var hc = document.querySelector('.cabHeader .cabHeadContent'), s = document.querySelector('.cabContainer > .cabHeadTitle .sectionTitle');
+    if (!hc || !s || hc.querySelector('.phx-htl')) return;
+    var t = document.createElement('div'); t.className = 'phx-htl'; t.textContent = s.textContent.trim();
+    hc.insertBefore(t, hc.querySelector('.langContainer'));
+    var fit = function () { t.style.fontSize = ''; var fs = parseFloat(getComputedStyle(t).fontSize) || 20; while (t.scrollWidth > t.clientWidth + 1 && fs > 12) { fs -= 1; t.style.fontSize = fs + 'px'; } };
+    fit(); setTimeout(fit, 500); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 120); });
   })();
 
   /* ---------- «Мой офис» v3: dashboard cards built from the page's own numbers (originals stay hidden in place) ---------- */
