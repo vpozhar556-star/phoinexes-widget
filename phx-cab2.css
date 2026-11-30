@@ -1257,3 +1257,22 @@ html.phx-cab2 .teamDashboard>.phx-lp .cabIconItem,html.phx-cab2 .teamDashboard>.
 html.phx-cab2 .teamDashboard>.phx-lp .cabLabel,html.phx-cab2 .teamDashboard>.phx-glass .cabLabel,html.phx-cab2 .teamDashboard>.phx-lead .cabLabel{font-size:15px!important;line-height:1.2!important}
 html.phx-cab2 .teamDashboard>.phx-lp .cabIconItem .cabValue,html.phx-cab2 .teamDashboard>.phx-glass .cabIconItem .cabValue,html.phx-cab2 .teamDashboard>.phx-lead .cabIconItem .cabValue{font-size:24px!important;line-height:1.15!important;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 @media (max-width:700px){html.phx-cab2 .teamDashboard>.phx-lp .cabIconItem .cabValue,html.phx-cab2 .teamDashboard>.phx-glass .cabIconItem .cabValue,html.phx-cab2 .teamDashboard>.phx-lead .cabIconItem .cabValue{font-size:20px!important}}
+/* partner-info v2: crystal rank icons, staircase ladder, chart left + rank column right */
+html.phx-pi .programTabs .tabsList{align-items:end!important}
+html.phx-pi .programTabs .tabsList::before,html.phx-pi .programTabs .tabsList::after{display:none!important}
+html.phx-pi .programTabs .tabsList li:nth-child(2){margin-bottom:14px!important}html.phx-pi .programTabs .tabsList li:nth-child(3){margin-bottom:28px!important}html.phx-pi .programTabs .tabsList li:nth-child(4){margin-bottom:42px!important}html.phx-pi .programTabs .tabsList li:nth-child(5){margin-bottom:56px!important}html.phx-pi .programTabs .tabsList li:nth-child(6){margin-bottom:70px!important}
+html.phx-pi .programTabs .tabsList li+li::before{content:""!important;display:block!important;position:absolute;left:-10px;bottom:30px;width:10px;height:2px;transform:rotate(-50deg);background:rgba(255,255,255,.18)}
+html.phx-pi .programTabs .tabsList li.done+li::before,html.phx-pi .programTabs .tabsList li.me+li::before{background:#fd6a1f}
+html.phx-pi .programTabs .tabsList a{padding:14px 8px!important}
+html.phx-pi .programTabs .tabsList a .ri{width:62px!important;height:62px!important;filter:grayscale(1) brightness(.55)!important}
+html.phx-pi .programTabs .tabsList li.done a .ri,html.phx-pi .programTabs .tabsList li.me a .ri,html.phx-pi .programTabs .tabsList a.active .ri{filter:drop-shadow(0 0 10px rgba(253,90,10,.55))!important}
+html.phx-pi .programTabs .affiliatePanel{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:18px;align-items:start}
+html.phx-pi .programTabs .affiliatePanel>.statusPanel{grid-column:2;grid-row:1;margin:0!important;min-width:0}
+html.phx-pi .programTabs .affiliatePanel>.phx-lv{grid-column:1;grid-row:1;margin:0!important;min-width:0;align-self:stretch;display:flex;flex-direction:column}
+html.phx-pi .programTabs .affiliatePanel>.phx-lv .lc{flex:1 1 auto;height:auto;min-height:300px}
+html.phx-pi .statusPanel{grid-template-columns:auto minmax(0,1fr)!important;gap:14px 16px!important;padding:18px!important}
+html.phx-pi .statusPanel .rankPlate{grid-column:1/-1}
+html.phx-pi .statusPanel .rankIcon img{width:104px!important;height:104px!important;filter:drop-shadow(0 0 22px rgba(253,90,10,.6))!important}
+html.phx-pi .statusPanel .rankPlate .turnoverInfo .value{font-size:24px!important;color:#ff9a5c!important}
+@media (max-width:1100px){html.phx-pi .programTabs .tabsList li{margin-bottom:0!important}html.phx-pi .programTabs .tabsList li+li::before{display:none!important}html.phx-pi .programTabs .affiliatePanel{grid-template-columns:1fr}html.phx-pi .programTabs .affiliatePanel>.statusPanel{grid-column:1;grid-row:1}html.phx-pi .programTabs .affiliatePanel>.phx-lv{grid-column:1;grid-row:2}html.phx-pi .programTabs .affiliatePanel>.phx-lv .lc{min-height:200px}}
+@media (max-width:700px){html.phx-pi .programTabs .tabsList a .ri{width:46px!important;height:46px!important}html.phx-pi .statusPanel .rankIcon img{width:76px!important;height:76px!important}}
