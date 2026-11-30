@@ -215,6 +215,9 @@
       var qr = tc.querySelector('.qrItem'); if (qr && !qr.querySelector('.phx-qrc')) qr.insertAdjacentHTML('beforeend', '<span class="phx-qrc">' + (RU ? 'Сканируйте' : 'Scan me') + '</span>');
       var cb = tc.querySelector('.copyBtn'); if (cb && !cb.querySelector('.phx-cp')) cb.insertAdjacentHTML('beforeend', '<span class="phx-cp">' + (RU ? 'Копировать' : 'Copy') + '</span>');
     });
+    /* USDT BEP20 is the standard network: first in the list and selected when the page opens */
+    var bep = [].filter.call(f.querySelectorAll('.currencyLabel'), function (l) { var im = l.querySelector('img'); return im && /USDT_BEP20/i.test(im.getAttribute('src') || ''); })[0];
+    if (bep) { var cbx = bep.closest('.currencyBtn'); if (cbx && cbx.parentNode && cbx.parentNode.firstElementChild !== cbx) cbx.parentNode.insertBefore(cbx, cbx.parentNode.firstElementChild); var sy = window.scrollY; bep.click(); [0, 250, 600].forEach(function (d) { setTimeout(function () { if (Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy); }, d); }); }
     var note = f.querySelector('.formNote');
     if (note && !f.querySelector('.phx-s3')) {
       note.insertAdjacentHTML('afterbegin', '<span class="phx-ni">i</span>');
