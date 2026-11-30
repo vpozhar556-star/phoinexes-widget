@@ -514,3 +514,29 @@ html.phx-wal .cabContent.transactionForm .phx-s3 .stepCount{background:rgba(52,2
 html.phx-wal .cabContent.transactionForm .paymentCard{height:auto!important;min-height:0!important;padding-bottom:22px!important}
 html.phx-wal .cabContent.transactionForm .tabContent .btnContainer{position:static!important;margin-top:14px!important;inset:auto!important}
 @media (max-width:700px){html.phx-wal .cabContent.transactionForm .paymentCard .inputText{white-space:normal!important;word-break:break-all;overflow:visible!important;text-overflow:clip!important;line-height:1.45!important;padding-top:8px!important;padding-bottom:8px!important}html.phx-wal .cabContent.transactionForm .paymentCard .inputContainer{height:auto!important;min-height:48px}}
+/* «Мой офис»: Team orbit card v2 */
+.phx-d2 .team{gap:32px;align-items:center}
+.phx-d2 .orbit{background:radial-gradient(circle,rgba(253,75,3,.16),transparent 62%);border-radius:50%}
+.phx-d2 .orbit .tr{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
+.phx-d2 .orbit circle.on{animation:phxBlinkOn 2.4s ease-in-out infinite}
+@keyframes phxBlinkOn{50%{opacity:.55}}
+.phx-d2 .lg{gap:14px}
+.phx-d2 .lg .lh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.phx-d2 .lg .tt{margin:0}
+.phx-d2 .lg .rk{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;background:rgba(253,75,3,.12);border:1px solid rgba(253,75,3,.35);font-size:12px;color:#ffb48a}
+.phx-d2 .lg .rk img{width:20px;height:20px}
+.phx-d2 .lg .st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phx-d2 .lg .st>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:6px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);min-width:0}
+.phx-d2 .lg .st span{grid-column:1/-1;font-size:12px;color:#a9a9b3}
+.phx-d2 .lg .st b{font-size:30px;line-height:1;color:#fff}
+.phx-d2 .lg .st .a b{color:#ff7a33;text-shadow:0 0 14px rgba(253,75,3,.5)}
+.phx-d2 .lg .st em{font-style:normal;font-size:12px;color:#8f8f9a}
+.phx-d2 .lg .st i{grid-column:1/-1;display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+.phx-d2 .lg .st s{display:block;height:100%;border-radius:3px;text-decoration:none;animation:phxGrowW 1.4s cubic-bezier(.2,.8,.2,1)}
+.phx-d2 .lg .st .a s{background:linear-gradient(90deg,#fd4b03,#ffb07a);box-shadow:0 0 8px rgba(253,75,3,.6)}
+.phx-d2 .lg .st .n s{background:#5a5a64}
+@keyframes phxGrowW{from{width:0}}
+.phx-d2 .lg .ft2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#a9a9b3}
+.phx-d2 .lg .ft2 b{color:#fff}.phx-d2 .lg .ft2 b.o{color:#ff6a1f}
+.phx-d2 .lg a.go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:40px;margin:0;padding:0 18px;border-radius:12px;border:1px solid rgba(253,75,3,.5);background:rgba(253,75,3,.1);color:#ff8a4c;font-size:13px;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+.phx-d2 .lg a.go:hover{background:#fd4b03;color:#fff}
