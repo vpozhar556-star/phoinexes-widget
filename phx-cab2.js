@@ -227,7 +227,10 @@
     [].forEach.call(f.querySelectorAll('.currencyLabel .payIcon img'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); });
     /* USDT BEP20 is the standard network: first in the list and selected when the page opens */
     var bep = [].filter.call(f.querySelectorAll('.currencyLabel'), function (l) { var im = l.querySelector('img'); return im && /USDT_BEP20/i.test(im.getAttribute('src') || ''); })[0];
-    if (bep) { var cbx = bep.closest('.currencyBtn'); if (cbx && cbx.parentNode && cbx.parentNode.firstElementChild !== cbx) cbx.parentNode.insertBefore(cbx, cbx.parentNode.firstElementChild); var sy = window.scrollY; bep.click(); [0, 250, 600].forEach(function (d) { setTimeout(function () { if (Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy); }, d); }); }
+    /* after «Get wallet» the user comes back to the currency he generated it for, not to BEP20 */
+    var back = null; try { var sv = JSON.parse(sessionStorage.getItem('phxWalSel') || 'null'); sessionStorage.removeItem('phxWalSel'); if (sv && Date.now() - sv.t < 15 * 60 * 1000) back = f.querySelector('label.currencyLabel[for="' + sv.id + '"]'); } catch (e) {}
+    f.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="get-wallet"]'); if (!a) return; var ck = f.querySelector('input[name=currency]:checked'); if (ck) try { sessionStorage.setItem('phxWalSel', JSON.stringify({ id: ck.id, t: Date.now() })); } catch (x) {} }, true);
+    if (bep) { var cbx = bep.closest('.currencyBtn'); if (cbx && cbx.parentNode && cbx.parentNode.firstElementChild !== cbx) cbx.parentNode.insertBefore(cbx, cbx.parentNode.firstElementChild); var sy = window.scrollY; (back || bep).click(); [0, 250, 600].forEach(function (d) { setTimeout(function () { if (Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy); }, d); }); }
     var note = f.querySelector('.formNote');
     if (note && !f.querySelector('.phx-s3')) {
       note.insertAdjacentHTML('afterbegin', '<span class="phx-ni">i</span>');
