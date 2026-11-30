@@ -789,3 +789,13 @@ html.phx-inv :is(.planListCard,.tarifCard) .planHead .name{font-size:42px!import
 html.phx-inv :is(.planListCard,.tarifCard) .resultList{grid-template-columns:1fr 1fr}
 html.phx-inv :is(.planListCard,.tarifCard) .calcResultLine:nth-child(3){grid-column:1/-1}
 html.phx-inv :is(.planListCard,.tarifCard) .calcResultLine:nth-child(4) .value{font-size:30px!important}}
+html.phx-inv :is(.planListCard,.tarifCard)::before,html.phx-inv :is(.planListCard,.tarifCard)::after,html.phx-inv :is(.planListCard,.tarifCard) .imageContainer::before{display:none!important}
+html.phx-inv :is(.planListCard,.tarifCard) .resultList{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html.phx-inv :is(.planListCard,.tarifCard) .planHead>*{position:static!important;transform:none!important;margin:0!important}
+html.phx-inv :is(.planListCard,.tarifCard) .planHead{justify-self:stretch!important;width:auto!important;max-width:none!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:10px!important;text-align:left!important}
+html.phx-inv :is(.planListCard,.tarifCard) .planCharItem{width:auto!important;max-width:none!important}
+html.phx-inv :is(.planListCard,.tarifCard) .paymentSelect img.payIcon{width:22px!important;height:22px!important;margin:0 6px 0 0!important;vertical-align:middle}
+html.phx-inv :is(.planListCard,.tarifCard) .paymentSelect .choices__item{display:flex!important;align-items:center;font-size:14px!important;color:#fff!important}
+html.phx-inv .tabsPlanSlider .swiper-controls{background:none!important;clip-path:none!important}
+html.phx-inv .tabsPlanSlider .swiper-controls::before,html.phx-inv .tabsPlanSlider .swiper-controls::after{display:none!important}
+@media (max-width:900px){html.phx-inv :is(.planListCard,.tarifCard) .resultList{grid-template-columns:1fr 1fr!important}}
