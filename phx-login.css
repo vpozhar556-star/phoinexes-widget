@@ -64,3 +64,6 @@ html.phx-lg .phx-emb i{position:absolute;bottom:-12px;width:3px;height:3px;borde
 @keyframes phxLgDot{50%{opacity:.35}}
 @media (max-width:600px){html.phx-lg .signWrapper{padding:90px 12px 40px!important}html.phx-lg .phx-lgc{padding:28px 20px 22px;border-radius:22px}html.phx-lg .phx-lgc h1.heroTitle{font-size:34px!important}html.phx-lg body{background-attachment:scroll!important;background-position:30% center!important}}
 @media (prefers-reduced-motion:reduce){html.phx-lg .phx-lgc .rim,html.phx-lg .phx-emb i,html.phx-lg .phx-lgc button.themeBtn .sh{animation:none}}
+html.phx-lg .phx-lgc form.signForm::before,html.phx-lg .phx-lgc form.signForm::after{display:none!important}
+html.phx-lg .phx-lgc input.uk-input:-webkit-autofill,html.phx-lg .phx-lgc input.uk-input:-webkit-autofill:hover,html.phx-lg .phx-lgc input.uk-input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #160d0a inset!important;box-shadow:0 0 0 1000px #160d0a inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 99999s ease 0s}
+html.phx-lg .phx-lgc input.uk-input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #1c0f09 inset,0 0 0 4px rgba(253,75,3,.16)!important}
