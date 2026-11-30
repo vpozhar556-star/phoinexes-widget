@@ -1332,3 +1332,22 @@ html.phx-cab2 .teamDashboard>.phx-lp .cabIcon::before,html.phx-cab2 .teamDashboa
 html.phx-cab2 .teamDashboard>.phx-glass .gl{background:linear-gradient(0deg,rgba(255,255,255,.22),rgba(255,255,255,.06))!important;border-color:rgba(255,255,255,.3)!important;box-shadow:none!important}
 html.phx-cab2 .teamDashboard>.phx-glass .phx-bars i{background:rgba(255,255,255,.4)!important;box-shadow:none!important}
 html.phx-cab2 .teamDashboard>.phx-glass .phx-bars i.best,html.phx-cab2 .teamDashboard>.phx-glass .phx-bars i.hi{background:#fff!important}
+
+/* «Последние дополнения» list: our style */
+.phx-slm .partnerCard{border-left:3px solid var(--lc,#fd6a1f)!important;padding:10px 14px 10px 12px!important}
+.phx-slm .ava{display:grid!important;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),var(--lc,#fd6a1f) 55%,rgba(0,0,0,.35))!important;background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),var(--lc,#fd6a1f) 55%,rgba(0,0,0,.35))!important;color:#fff;font:700 15px Arial,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 0 14px -3px var(--lc,#fd6a1f)!important}
+.phx-slm .nameItem .cabLabel,.phx-slm .levelItem .cabLabel{display:none!important}
+.phx-slm .nameItem .cabValue{font-size:14px!important;font-weight:700;color:#fff!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phx-slm .levelItem .cabValue{display:inline-block!important;padding:4px 10px;border-radius:999px;font:700 12px Arial,sans-serif!important;color:var(--lc,#fd6a1f)!important;background:color-mix(in srgb,var(--lc,#fd6a1f) 16%,transparent);border:1px solid color-mix(in srgb,var(--lc,#fd6a1f) 45%,transparent)}
+/* partner payout card: the other currencies go on their own small line */
+html.phx-cab2 .phx-rp .rpK div,html.phx-cab2 .phx-rh .rhK div{min-width:0;overflow:hidden}
+html.phx-cab2 .phx-rp .rpK b{overflow:hidden;text-overflow:ellipsis}
+html.phx-cab2 .phx-rp .rpK small.ot{display:block;margin-top:3px;font:10.5px/1.35 Arial,sans-serif;color:#9a9aa4;white-space:normal;word-break:break-word}
+/* phones / small screens: registration date and upline in the header profile card */
+html.phx-cab2 .cabHeadContent .welcomePanel.phx-hasx{flex-wrap:wrap!important;height:auto!important;min-height:0!important;row-gap:0!important}
+html.phx-cab2 .cabHeadContent .welcomePanel .phx-wx{flex:1 0 100%;order:9;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
+html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxi{display:flex!important;flex-direction:column;gap:2px;min-width:0;margin:0!important;padding:0!important;border:0!important}
+html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxi .cabLabel{font-size:10.5px!important;color:#8f8f9a!important;white-space:nowrap}
+html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxi .cabValue{font-size:12.5px!important;color:#fff!important;font-weight:600;white-space:nowrap}
+/* «Все дополнения» button removed */
+html.phx-cab2 .phx-slbtns .phx-slall{display:none!important}
