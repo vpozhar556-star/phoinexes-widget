@@ -363,10 +363,10 @@
         ids.forEach(function (id) { st[id] = 0; });
         [].forEach.call(d.querySelectorAll('#assets-active .assetsCard'), function (c) { var nm = c.querySelector('.planHead .name'), id = cat[((nm && nm.textContent) || '').trim().toLowerCase()]; if (id) st[id]++; });
         var tot = 0; ids.forEach(function (id) { tot += st[id]; });
-        var mem = {}; try { mem = JSON.parse(localStorage.getItem('phxGlass') || '{}'); } catch (e) {}
+        var GK = 'phxGlass:' + (((document.querySelector('.welcomePanel .name') || {}).textContent) || '').trim(), mem = {}; try { mem = JSON.parse(localStorage.getItem(GK) || '{}'); } catch (e) {}
         var last = mem.c || null, dif = mem.d || {};
         if (last) { var ch = false; ids.forEach(function (id) { if ((last[id] || 0) !== st[id]) ch = true; }); if (ch) { dif = {}; ids.forEach(function (id) { dif[id] = st[id] - (last[id] || 0); }); } }
-        try { localStorage.setItem('phxGlass', JSON.stringify({ c: st, d: dif })); } catch (e) {}
+        try { localStorage.setItem(GK, JSON.stringify({ c: st, d: dif })); } catch (e) {}
         [].forEach.call(tabs, function (a) {
           var id = a.getAttribute('data-gl'), n = st[id] || 0, lv = n && tot ? 22 + 70 * n / tot : 0, df = dif[id] || 0;
           a.querySelector('.phx-gi b').textContent = n; a.querySelector('.phx-gi em').textContent = word(n);
