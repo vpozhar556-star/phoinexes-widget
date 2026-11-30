@@ -227,6 +227,47 @@
     api.n = 30; return api;
   };
 
+  /* ---------- currency names: «USDC USDC BEP20» → «USDC BEP20» (the site repeats the coin name in the network line) ---------- */
+  (function () {
+    var dd = function (nmEl, netEl) { if (!nmEl || !netEl) return; var nm = nmEl.textContent.trim(), t = netEl.textContent.trim(); if (nm && t.toUpperCase().indexOf(nm.toUpperCase() + ' ') === 0) netEl.textContent = t.slice(nm.length + 1).trim(); };
+    [].forEach.call(document.querySelectorAll('.currencyLabel'), function (l) { var sp = l.querySelectorAll(':scope > span'); dd(l.querySelector(':scope > .name') || sp[0], [].filter.call(sp, function (x) { return !x.classList.contains('name') && !x.classList.contains('sum'); })[0]); });
+    [].forEach.call(document.querySelectorAll('.purseHead'), function (h) { var sp = h.querySelectorAll(':scope > span'); dd(sp[0], sp[1]); });
+  })();
+
+  /* ---------- balance in the side panel with thousands commas: $55514.47 → $55,514.47 (like the rest of the site) ---------- */
+  (function () {
+    var cm = function (el) { var t = el.textContent, n = t.replace(/\d{4,}(?:\.\d+)?/g, function (m) { var i = m.indexOf('.'), a = i < 0 ? m : m.slice(0, i); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (i < 0 ? '' : m.slice(i)); }); if (n !== t) el.textContent = n; };
+    [].forEach.call(document.querySelectorAll('.balanceHead .sum .num, .balanceInnerHead .cabValue'), function (el) { cm(el); new MutationObserver(function () { cm(el); }).observe(el, { childList: true, characterData: true, subtree: true }); });
+  })();
+
+  /* ---------- «Инвестировать»: the amount cannot go above the plan maximum; profits with commas (no «3.5e+33») and shrinking to fit their tiles ---------- */
+  (function () {
+    if (location.pathname.indexOf('/invest/') !== 0) return;
+    var fmtN = function (v, cur) { var two = /^(USDT|USDC|USD)$/i.test(cur || ''); return v.toLocaleString('en-US', { minimumFractionDigits: two ? 2 : 0, maximumFractionDigits: two ? 2 : 6 }); };
+    var fitP = function (p) { if (!p || !p.clientWidth) return; p.style.removeProperty('font-size'); var fs = parseFloat(getComputedStyle(p).fontSize) || 24, mn = Math.max(10, fs * .45); while (p.scrollWidth > p.clientWidth + 1 && fs > mn) { fs -= 1; p.style.setProperty('font-size', fs + 'px', 'important'); } };
+    var tidy = function (cr) {
+      [].forEach.call(cr.querySelectorAll('[data-profit1],[data-profit5],[data-profitall],[data-profitall2]'), function (sp) {
+        var t = sp.textContent.trim(); if (!t) return; var v = Number(t.replace(/,/g, '')); if (!isFinite(v)) return;
+        var n = fmtN(v, ((sp.parentNode.querySelector('[data-currency]') || {}).textContent || '').trim()); if (n !== t) sp.textContent = n;
+      });
+      [].forEach.call(cr.querySelectorAll('.calcResultLine .value'), fitP);
+    };
+    var crs = [].slice.call(document.querySelectorAll('.cardResult'));
+    crs.forEach(function (cr) { new MutationObserver(function () { tidy(cr); }).observe(cr, { childList: true, subtree: true, characterData: true }); tidy(cr); });
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { crs.forEach(tidy); }, 200); });
+    [].forEach.call(document.querySelectorAll('input[name="DepositForm[amount]"]'), function (inp) {
+      var maxOf = function () { var fm = inp.closest('.cardForm, form'), mm = fm && fm.querySelector('[data-minmax]'), nums = mm ? (mm.textContent.match(/[\d][\d\s,.]*/g) || []) : [];
+        var v = nums.length > 1 ? parseFloat(nums[nums.length - 1].replace(/[\s,]/g, '')) : NaN; return isFinite(v) && v > 0 ? v : parseFloat(inp.getAttribute('max')); };
+      inp.addEventListener('input', function () {
+        if (inp.__phxC) return;
+        var mx = maxOf(), v = parseFloat(inp.value), nv = inp.value;
+        if (isFinite(mx) && mx > 0 && isFinite(v) && v > mx) nv = String(mx);
+        nv = nv.replace(/(\.\d{8})\d+$/, '$1');
+        if (nv !== inp.value) { inp.__phxC = 1; inp.value = nv; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); inp.__phxC = 0; }
+      });
+    });
+  })();
+
   /* ---------- «Пополнить баланс» (/wallets/): network warning, Copy text, QR caption, step 3 ---------- */
   (function () {
     if (location.pathname.indexOf('/wallets/') !== 0) return;
@@ -368,8 +409,8 @@
         el.addEventListener('focus', function () { try { el.select(); } catch (e) {} });
       });
     })();
-    /* big numbers with thousands separators: 99999 → 99 999 */
-    var NB = String.fromCharCode(160), grp = function (d) { var o = ''; while (d.length > 3) { o = NB + d.slice(-3) + o; d = d.slice(0, -3); } return d + o; };
+    /* big numbers with thousands separators: 99999 → 99,999 (commas, like the rest of the site) */
+    var NB = ',', grp = function (d) { var o = ''; while (d.length > 3) { o = NB + d.slice(-3) + o; d = d.slice(0, -3); } return d + o; };
     var fmtEl = function (el) { var t = el.textContent, n = t.replace(/[0-9]+([.][0-9]+)?/g, function (m) { var i = m.indexOf('.'); return i < 0 ? grp(m) : grp(m.slice(0, i)) + m.slice(i); }); if (n !== t) el.textContent = n; };
     ['withdraw_min', 'withdraw_max', 'withdraw_balance', 'withdrawal_get'].forEach(function (id) { var el = document.getElementById(id); if (!el) return; fmtEl(el); new MutationObserver(function () { fmtEl(el); }).observe(el, { childList: true, characterData: true, subtree: true }); });
     var sb = f.querySelector('button[type=submit]'); if (sb) sb.textContent = (RU ? 'Вывести' : 'Withdraw') + ' →';
@@ -995,6 +1036,8 @@
       [].forEach.call(sel.options, function (o) {
         /* the server needs every filter field (from / to / type / status), so the link carries the whole form */
         var a = document.createElement('a'), fm = sel.closest('form'), fd = fm ? new URLSearchParams(new FormData(fm)) : new URLSearchParams(); fd.set('Filter[type]', o.value); ['Filter[from]', 'Filter[to]', 'Filter[status]'].forEach(function (k) { if (!fd.has(k)) fd.set(k, k === 'Filter[status]' ? '0' : ''); }); fd.delete('page');
+        /* the form pre-fills today's date: a chip searches all dates unless the user picked dates himself */
+        var uq = new URLSearchParams(location.search); ['Filter[from]', 'Filter[to]'].forEach(function (k) { fd.set(k, uq.get(k) || ''); });
         a.href = ((fm && fm.getAttribute('action')) || location.pathname) + '?' + fd.toString(); a.textContent = o.textContent.trim();
         var kk = K.filter(function (q) { return q[1].test(o.textContent); })[0]; if (kk) a.style.setProperty('--kc', kk[3]);
         if (String(o.value) === String(curT)) a.className = 'on'; bar.appendChild(a);
