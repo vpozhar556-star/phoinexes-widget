@@ -550,7 +550,10 @@
         for (var i = 0; i < 6; i++) if (ds[i].textContent !== str[i]) { ds[i].textContent = str[i]; ds[i].classList.remove('fx'); void ds[i].offsetWidth; ds[i].classList.add('fx'); }
         pcE.textContent = Math.floor(q2 * 100) + '%';
         if (kk !== lk) { lk = kk; [].forEach.call(segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
+        /* last 5 minutes before the accrual: the panel flickers green */
+        var soon = left > 0 && left <= 300; if (soon !== box.classList.contains('phx-soon')) box.classList.toggle('phx-soon', soon);
       };
+      var sb = document.createElement('div'); sb.className = 'phx-soonb'; sb.textContent = RU ? 'Скоро начисление' : 'Accrual soon'; box.appendChild(sb);
       tick(); setInterval(tick, 1000);
     })();
     /* team orbit: one dot per partner on two rings, active partners glow orange */
