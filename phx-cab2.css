@@ -1318,3 +1318,7 @@ html.phx-cab2 .cabContent>.phx-rh.cabPanel{padding:18px 12px 14px!important}
 html.phx-cab2 .cabContent>.phx-rp.cabPanel{padding:20px 16px!important}
 html.phx-cab2 .phx-rh .phx-it .md span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:700px){html.phx-cab2 .cabContent>.phx-rh.cabPanel,html.phx-cab2 .cabContent>.phx-rp.cabPanel{padding:14px 10px!important}}
+
+/* withdraw: «Всё» button green */
+html.phx-wdr #withdraw-form .button_all{background:rgba(52,211,153,.16)!important;border-color:rgba(52,211,153,.55)!important;color:#6ee7b7!important}
+html.phx-wdr #withdraw-form .button_all:hover{background:rgba(52,211,153,.3)!important;color:#fff!important}
