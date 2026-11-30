@@ -1164,3 +1164,5 @@ html.phx-cab2 .phx-lead .r b{font-size:15px;color:#fff;white-space:nowrap}html.p
 .phx-cs .csV.zm .csBack{display:inline-flex}
 html.phx-cab2 .phx-rp .rpMore.stk{position:sticky;bottom:16px;z-index:6;background:linear-gradient(135deg,#ff7a1f,#fd4b03)!important;border-color:#fd4b03!important;color:#fff!important;box-shadow:0 10px 26px -8px rgba(253,75,3,.9)}
 html.phx-cab2 .phx-rp .rpMore.top{margin-bottom:4px}
+html.phx-cab2 .cabContent>.itemPanel .cabIconItem .cabIcon.fill,html.phx-cab2 .cabContent>.phx-lead .r i{background:transparent!important;box-shadow:none!important}
+html.phx-cab2 .cabIconItem .cabIcon.fill,html.phx-cab2 .cabIcon.fill{background:transparent!important;box-shadow:none!important}
