@@ -244,17 +244,18 @@
       nw: function (c) { return 'No wallet for <b>' + c + '</b> yet. Press the button below — the address is generated once and stays yours'; } };
     var heads = f.querySelectorAll('.stepHead'), h1 = heads[0], h2 = f.querySelector('.paymentPanel .stepHead');
     if (h1 && h1.querySelector('.stepCaption')) { h1.querySelector('.stepCaption').textContent = G.c1; h1.classList.add('phx-done'); }
-    [].forEach.call(f.querySelectorAll('.purseHead'), function (ph) { var sp = ph.querySelectorAll('span'); if (sp[1] && sp[0] && sp[1].textContent.trim().toUpperCase() === sp[0].textContent.trim().toUpperCase()) sp[1].classList.add('phx-dup'); });
+    [].forEach.call(f.querySelectorAll('.purseHead'), function (ph) { var sp = ph.querySelectorAll(':scope > span'); if (sp[1] && sp[0] && sp[1].textContent.trim().toUpperCase() === sp[0].textContent.trim().toUpperCase()) sp[1].classList.add('phx-dup'); });
     var upd = function () {
-      var tc = f.querySelector('.tabContent.active') || [].filter.call(f.querySelectorAll('.tabContent'), function (e) { return getComputedStyle(e).display !== 'none'; })[0]; if (!tc) return;
+      var ck = f.querySelector('input[name=currency]:checked'), tc = ck && f.querySelector('.tabContent[data-id="' + ck.id + '"]');
+      if (!tc) tc = [].filter.call(f.querySelectorAll('.tabContent'), function (e) { return e.offsetParent !== null; })[0]; if (!tc) return;
       var it = tc.querySelector('.inputContainer .inputText'), adr = it ? it.textContent.trim() : '', has = !!tc.querySelector('.copyBtn') || adr.length > 6;
-      var sp = tc.querySelectorAll('.purseHead span'), coin = esc((sp[0] ? sp[0].textContent.trim() : '') + (sp[1] && !sp[1].classList.contains('phx-dup') ? ' ' + sp[1].textContent.trim() : ''));
+      var sp = tc.querySelectorAll('.purseHead > span'), coin = esc((sp[0] ? sp[0].textContent.trim() : '') + (sp[1] && !sp[1].classList.contains('phx-dup') ? ' ' + sp[1].textContent.trim() : ''));
       tc.classList.toggle('phx-nowal', !has);
       var card = tc.querySelector('.paymentCard'), m = tc.querySelector('.phx-nwm');
       if (!has && card && !m) { m = document.createElement('div'); m.className = 'phx-nwm'; m.innerHTML = '<i>2</i><span>' + G.nw(coin) + '</span>'; var fi = card.querySelector('.formItem'); if (fi) fi.parentNode.insertBefore(m, fi.nextSibling); else card.appendChild(m); }
       if (h2) { h2.classList.toggle('phx-done', has); h2.classList.toggle('phx-cur', !has); var c2 = h2.querySelector('.stepCaption'); if (c2) c2.textContent = has ? G.w1 : G.w0; }
       var s = f.querySelector('.phx-s3');
-      if (s) { s.classList.toggle('phx-lock', !has); s.querySelector('b').textContent = G.p; s.querySelector('div > span').innerHTML = has ? G.pl(coin) : G.lk; }
+      if (s) { s.classList.toggle('phx-lock', !has); s.querySelector(':scope > div > b').textContent = G.p; s.querySelector(':scope > div > span').innerHTML = has ? G.pl(coin) : G.lk; }
     };
     f.addEventListener('change', function () { setTimeout(upd, 60); }); f.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.currencyLabel')) setTimeout(upd, 60); });
     upd(); setTimeout(upd, 400);
