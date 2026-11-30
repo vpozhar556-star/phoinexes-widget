@@ -331,6 +331,21 @@
     upd();
   })();
 
+  /* ---------- «Инвестировать» (/invest/): plan cards in the dashboard style (calculation stays the site's own) ---------- */
+  (function () {
+    if (location.pathname.indexOf('/invest/') !== 0) return;
+    var root = document.querySelector('.planTabs'); if (!root || root.__phxInv) return; root.__phxInv = true;
+    document.documentElement.classList.add('phx-inv');
+    var A = RU ? 'Сумма инвестиции' : 'Investment amount', E = RU ? 'Пример расчёта' : 'Calculation example';
+    [].forEach.call(document.querySelectorAll('.planListCard, .tarifCard'), function (fm) {
+      var cf = fm.querySelector('.cardForm');
+      if (!cf) { var ac = fm.querySelector(':scope > .amountContainer'); if (ac) { cf = document.createElement('div'); cf.className = 'cardForm phx-cf'; ac.parentNode.insertBefore(cf, ac); cf.appendChild(ac); } }
+      if (cf) { var lb = cf.querySelector('.itemLabel'); if (!lb) { lb = document.createElement('div'); lb.className = 'itemLabel'; cf.insertBefore(lb, cf.firstChild); } lb.textContent = A; lb.classList.add('phx-amt'); }
+      var cr = fm.querySelector('.cardResult'); if (cr && !cr.querySelector('.phx-ct')) cr.insertAdjacentHTML('afterbegin', '<div class="phx-ct">' + E + '</div>');
+      [].forEach.call(fm.querySelectorAll('img.payIcon'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); });
+    });
+  })();
+
   /* ---------- «Мой офис» v3: dashboard cards built from the page's own numbers (originals stay hidden in place) ---------- */
   (function () {
     if (location.pathname.indexOf('/account/') !== 0) return;
