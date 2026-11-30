@@ -1206,3 +1206,7 @@ html.phx-dep .phx-ac .warn a{flex:none;padding:6px 12px;border-radius:8px;backgr
 @keyframes phxWarnT{0%,100%{opacity:1}50%{opacity:.35}}
 html.phx-dep .phx-ac .dts small.lf.soon{background:rgba(239,68,68,.3)!important;border-color:#ef4444!important;animation:phxWarnT 1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){html.phx-dep .phx-ac.soon .acR,html.phx-dep .phx-ac.soon .acL,html.phx-dep .phx-ac .warn span{animation:none}}
+html.phx-cab2 .balanceList .balanceCard .inner{transition:background .5s,border-color .5s,filter .5s,opacity .5s}
+html.phx-cab2 .balanceList .balanceCard.phx-bg .inner{background:linear-gradient(135deg,rgba(52,211,153,var(--gt)),rgba(52,211,153,calc(var(--gt) * .3)))!important;border-color:rgba(52,211,153,calc(var(--gt) + .15))!important}
+html.phx-cab2 .balanceList .balanceCard.phx-bz .inner{filter:grayscale(1);opacity:.55}
+html.phx-cab2 .balanceList .balanceCard.phx-bz .inner:hover{opacity:.85}
