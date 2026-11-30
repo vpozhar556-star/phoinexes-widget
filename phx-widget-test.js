@@ -884,13 +884,12 @@ window.__phxTestFile = true;
       if (!/^\/login\/?$/.test(location.pathname)) return;
       var si = document.querySelector('.signWrapper .signInner'), form = si && si.querySelector('form.signForm');
       if (!si || !form || document.querySelector('.phx-lgc')) return;
-      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=3';
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=4';
       lk.onload = function(){ document.documentElement.classList.add('phx-lg'); };
       document.head.appendChild(lk);
       var card = document.createElement('div'); card.className = 'phx-lgc';
-      card.innerHTML = '<div class="rim"></div><i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i><div class="lgT"><img class="lgL" alt="PHOINEXES"><span class="k">PHOINEXES &middot; SECURE ACCESS</span></div>';
+      card.innerHTML = '<div class="rim"></div><i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i><div class="lgT"><span class="k">PHOINEXES &middot; SECURE ACCESS</span></div>';
       var lg = document.querySelector('.siteHeader .logo img, .siteHeader a[href="/"] img, .siteHeader img');
-      if (lg) card.querySelector('.lgL').src = lg.currentSrc || lg.src; else card.querySelector('.lgL').remove();
       var h1 = si.querySelector('.signTitle .heroTitle'); if (h1) card.appendChild(h1);
       card.appendChild(form);
       var sc = si.querySelector('.signContent') || si; sc.insertBefore(card, sc.firstChild);
@@ -902,11 +901,71 @@ window.__phxTestFile = true;
       var lc = document.querySelector('.siteHeader .langContainer'); if (lc) bar.appendChild(lc);
       if (bar.children.length) card.parentNode.insertBefore(bar, card.nextSibling);
       var btn = form.querySelector('button.themeBtn'); if (btn && !btn.querySelector('.sh')) { var sh = document.createElement('span'); sh.className = 'sh'; btn.appendChild(sh); }
-      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var em = document.createElement('div'); em.className = 'phx-emb';
-        for (var i = 0; i < 22; i++) { var e = document.createElement('i'); e.style.left = (Math.random() * 100).toFixed(1) + '%'; e.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's'; e.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's'; e.style.setProperty('--dx', ((Math.random() - .5) * 120).toFixed(0) + 'px'); var s = (2 + Math.random() * 2.5).toFixed(1) + 'px'; e.style.width = e.style.height = s; em.appendChild(e); }
-        document.body.appendChild(em);
-      }
+      /* background = phoenix eye (1672x941). Card sits in the dark space on the left; the only motion is on the eye:
+         fire sparks + a green Pulse "web" reflection in the iris, beating like a pulse */
+      var IW = 1672, IH = 941, EYE = { x: 1357, y: 386, r: 132, px: 1325, py: 395, pr: 46, lid: 318 }, HOLE = { x: 585, y: 470 };
+      var cv = document.createElement('canvas'); cv.className = 'phx-eye'; document.body.appendChild(cv);
+      var g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, S = 1, OX = 0, OY = 0;
+      var map = function (x, y) { return [OX + x * S, OY + y * S]; };
+      var lay = function () {
+        W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+        var wide = W >= 1000, ppx = wide ? .5 : .8, ppy = wide ? .5 : .35;
+        S = Math.max(W / IW, H / IH); OX = (W - IW * S) * ppx; OY = (H - IH * S) * ppy;
+        var hx = map(HOLE.x, HOLE.y)[0]; document.documentElement.style.setProperty('--lgx', Math.round(Math.max(240, Math.min(W - 240, hx))) + 'px');
+      };
+      lay(); addEventListener('resize', lay);
+      var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var sp = [], t0 = performance.now(), last = t0, spokes = [], i;
+      for (i = 0; i < 18; i++) spokes.push({ a: i / 18 * Math.PI * 2 + (Math.random() - .5) * .18, k: .55 + Math.random() * .45 });
+      var spawn = function () {
+        var a = Math.random() * Math.PI * 2, rr = EYE.r * (.55 + Math.random() * .5);
+        var y = EYE.y + Math.sin(a) * rr; if (y < EYE.lid + 6) y = EYE.lid + 6 + Math.random() * 20;
+        sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (6 + Math.random() * 14), vy: -(10 + Math.random() * 26), life: 0, max: 1.1 + Math.random() * 1.6, s: 1 + Math.random() * 2.2, h: 20 + Math.random() * 25 });
+      };
+      var frame = function (now) {
+        var dt = Math.min(.05, (now - last) / 1000); last = now; var t = (now - t0) / 1000;
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+        var c = map(EYE.x, EYE.y), R = EYE.r * S, P = map(EYE.px, EYE.py), PR = EYE.pr * S, LID = map(0, EYE.lid)[1];
+        /* heartbeat: two quick beats then rest (~1.1 s) */
+        var ph = t % 1.15, beat = Math.exp(-Math.pow((ph - .08) / .05, 2)) + .7 * Math.exp(-Math.pow((ph - .32) / .06, 2));
+        /* Pulse web reflection inside the iris */
+        g.save(); g.beginPath(); g.arc(c[0], c[1], R * .97, 0, Math.PI * 2); g.clip(); g.beginPath(); g.rect(0, LID, W, H); g.clip();
+        g.globalCompositeOperation = 'screen'; g.lineCap = 'round';
+        var al = .28 + .5 * beat, rot = t * .05;
+        g.strokeStyle = 'rgba(52,211,153,' + al.toFixed(3) + ')'; g.shadowColor = 'rgba(52,211,153,.9)'; g.shadowBlur = 6 * S + 4 * beat;
+        g.lineWidth = Math.max(1, 1.5 * S);
+        spokes.forEach(function (s) { var a = s.a + rot; g.beginPath(); g.moveTo(P[0] + Math.cos(a) * PR * 1.05, P[1] + Math.sin(a) * PR * 1.05); g.lineTo(c[0] + Math.cos(a) * R * s.k, c[1] + Math.sin(a) * R * s.k); g.stroke(); });
+        [0.48, 0.66, 0.84].forEach(function (f, j) {
+          var pts = spokes.map(function (s, k) { var a = s.a + rot, rr = R * f * (1 + .06 * Math.sin(k * 2.3 + j + t * .7)); return [c[0] + Math.cos(a) * rr, c[1] + Math.sin(a) * rr]; }), n = pts.length;
+          var mid = function (u, v) { return [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2]; }, m0 = mid(pts[0], pts[1]);
+          g.beginPath(); g.moveTo(m0[0], m0[1]);
+          for (var k = 1; k <= n; k++) { var cp = pts[k % n], m = mid(cp, pts[(k + 1) % n]); g.quadraticCurveTo(cp[0], cp[1], m[0], m[1]); }
+          g.stroke();
+        });
+        /* nodes where the web crosses: a pulse runs outward along the strands */
+        g.fillStyle = 'rgba(167,243,208,' + (.35 + .5 * beat).toFixed(3) + ')';
+        spokes.forEach(function (s, k) { var a = s.a + rot, f = ((t * .45 + k * .137) % 1) * s.k; var x = P[0] + Math.cos(a) * (PR + (R - PR) * f), y = P[1] + Math.sin(a) * (PR + (R - PR) * f); g.beginPath(); g.arc(x, y, Math.max(.8, 1.5 * S), 0, Math.PI * 2); g.fill(); });
+        /* faint green sheen breathing with the beat */
+        var gr = g.createRadialGradient(c[0], c[1], PR, c[0], c[1], R); gr.addColorStop(0, 'rgba(52,211,153,0)'); gr.addColorStop(.6, 'rgba(52,211,153,' + (.08 + .14 * beat).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(52,211,153,0)');
+        g.shadowBlur = 0; g.fillStyle = gr; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2);
+        g.restore();
+        /* the iris ring flares with every beat */
+        g.save(); g.globalCompositeOperation = 'screen';
+        var fl = g.createRadialGradient(c[0], c[1], R * .85, c[0], c[1], R * 1.25); fl.addColorStop(0, 'rgba(255,120,30,0)'); fl.addColorStop(.25, 'rgba(255,110,20,' + (.08 + .22 * beat).toFixed(3) + ')'); fl.addColorStop(1, 'rgba(255,90,10,0)');
+        g.fillStyle = fl; g.beginPath(); g.arc(c[0], c[1], R * 1.25, 0, Math.PI * 2); g.fill();
+        /* fire sparks leaving the eye */
+        if (!RM) { var want = 60; for (i = sp.length; i < want; i++) if (Math.random() < .35) spawn(); }
+        for (i = sp.length - 1; i >= 0; i--) {
+          var p = sp[i]; p.life += dt; if (p.life > p.max) { sp.splice(i, 1); continue; }
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= 8 * dt; p.vx += (Math.random() - .5) * 20 * dt;
+          var q = map(p.x, p.y), k2 = 1 - p.life / p.max, sz = p.s * Math.max(.6, S) * (0.6 + k2 * .6);
+          g.fillStyle = 'hsla(' + p.h + ',100%,' + (55 + 25 * k2) + '%,' + (k2 * .95).toFixed(3) + ')'; g.shadowColor = 'rgba(255,110,20,.9)'; g.shadowBlur = 8;
+          g.beginPath(); g.arc(q[0], q[1], sz, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+        if (!RM) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
     })();
 
     /* PDF presentations: the header PDF icon opens a language chooser, plus a download block on the page (19 languages, files on GitHub Pages) */
