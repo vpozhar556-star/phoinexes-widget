@@ -799,3 +799,4 @@ html.phx-inv :is(.planListCard,.tarifCard) .paymentSelect .choices__item{display
 html.phx-inv .tabsPlanSlider .swiper-controls{background:none!important;clip-path:none!important}
 html.phx-inv .tabsPlanSlider .swiper-controls::before,html.phx-inv .tabsPlanSlider .swiper-controls::after{display:none!important}
 @media (max-width:900px){html.phx-inv :is(.planListCard,.tarifCard) .resultList{grid-template-columns:1fr 1fr!important}}
+html.phx-inv :is(.planListCard,.tarifCard) .planHead{position:relative!important;z-index:3!important}
