@@ -419,6 +419,14 @@
   })();
 
   if (location.pathname.indexOf('/partner/') !== 0) return;
+  /* «Моя команда»: on wide screens the page title sits in one row with the three tiles */
+  (function () {
+    var c = document.querySelector('.cabContent'), s = document.querySelector('.cabHeadTitle .sectionTitle');
+    if (!c || !s || c.querySelector('.phx-ttl')) return;
+    var t = document.createElement('div'); t.className = 'phx-ttl'; t.textContent = s.textContent.trim(); c.insertBefore(t, c.firstChild);
+    document.documentElement.classList.add('phx-ttl1');
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
+  })();
   var modal = document.getElementById('modal-structure');
 
   /* ---------- «Моя команда»: "My structure" button under the latest-partners list; share of active partners ---------- */
