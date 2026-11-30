@@ -733,8 +733,7 @@
     /* page head: title + summary on the left, tabs as a segmented switch on the right */
     var ul = tabs.querySelector('.tabsList');
     var hd = document.createElement('div'); hd.className = 'phx-dh';
-    hd.innerHTML = '<div class="l"><h2></h2><div class="sm"></div></div>';
-    hd.querySelector('h2').textContent = (document.title || '').split('|')[0].trim();
+    hd.innerHTML = '<div class="l"><div class="sm"></div></div>';
     var r = function (v) { return (Math.round(v * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     if (tot.n) hd.querySelector('.sm').innerHTML = '<span>' + esc(T.act) + ' <b>' + tot.n + '</b></span><span>' + esc(T.sum) + ' <b>' + r(tot.dep) + ' ' + esc(tot.cur) + '</b></span><span class="o">' + esc(T.exp) + ' <b>+' + r(tot.exp) + ' ' + esc(tot.cur) + '</b></span>';
     var nb = document.createElement('a'); nb.className = 'phx-new'; nb.href = '/invest/'; nb.textContent = T.newD; hd.querySelector('.l').appendChild(nb);
@@ -750,7 +749,7 @@
       try { localStorage.setItem('phxDepSort', k); } catch (e) {}
     };
     T.so.forEach(function (o) { var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('data-k', o[0]); bt.textContent = o[1]; bt.addEventListener('click', function () { sortBy(o[0]); }); srt.querySelector('.grp').appendChild(bt); });
-    var tw2 = tabs.querySelector('.phx-tw'); if (tw2) tw2.parentNode.insertBefore(srt, tw2.nextSibling); else hd.querySelector('.l').appendChild(srt);
+    var tw2 = tabs.querySelector('.phx-tw'); if (tw2) { tw2.parentNode.insertBefore(srt, tw2); srt.insertBefore(tw2, srt.firstChild); } else hd.querySelector('.l').appendChild(srt);
     /* deposit earnings by day across the free width of the header; range 7 / 30 / 90 days, dates under the bars */
     var ern = document.createElement('div'); ern.className = 'ern';
     ern.innerHTML = '<div class="eh"><span class="t"></span><div class="rg"></div><b></b></div><div class="eb"></div><div class="ex"></div><div class="ea"></div>';
