@@ -902,7 +902,7 @@ window.__phxTestFile = true;
       if (bar.children.length) card.parentNode.insertBefore(bar, card.nextSibling);
       var btn = form.querySelector('button.themeBtn'); if (btn && !btn.querySelector('.sh')) { var sh = document.createElement('span'); sh.className = 'sh'; btn.appendChild(sh); }
       /* performance: no live blur over the background, background not fixed, eye canvas only around the eye */
-      var pf = document.createElement('style'); pf.textContent = 'html.phx-lg body{background-attachment:scroll!important}html.phx-lg .phx-lgc,html.phx-lg .phx-lgb .su,html.phx-lg .phx-lgb .langHead{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.phx-lg .phx-lgc{background:linear-gradient(160deg,rgba(30,20,17,.96),rgba(10,9,11,.97))!important}html.phx-lg .phx-eye{position:fixed!important;inset:auto!important;pointer-events:none;z-index:0}'; document.head.appendChild(pf);
+      var pf = document.createElement('style'); pf.textContent = 'html.phx-lg body{background-attachment:scroll!important}html.phx-lg .phx-lgc,html.phx-lg .phx-lgb .su,html.phx-lg .phx-lgb .langHead{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.phx-lg .phx-lgc{background:linear-gradient(160deg,rgba(30,20,17,.96),rgba(10,9,11,.97))!important}html.phx-lg .phx-eye{position:fixed!important;right:auto!important;bottom:auto!important;pointer-events:none;z-index:0}html.phx-lg .phx-lgc .rim{animation:none!important;opacity:.55}html.phx-lg .phx-lgc button.themeBtn .sh{display:none!important}html.phx-lg .phx-lgc{animation:none!important}'; document.head.appendChild(pf);
       /* background = phoenix eye (1672x941). The only motion: small fire sparks drifting up from the iris.
          Light by design: a small canvas just around the eye, pre-drawn glow sprites, ~30 fps, paused when the tab is hidden */
       var IW = 1672, IH = 941, EYE = { x: 1357, y: 386, r: 132, lid: 318 }, HOLE = { x: 585, y: 470 };
@@ -930,7 +930,7 @@ window.__phxTestFile = true;
         if (document.hidden || now - last < 33) return;
         var dt = Math.min(.08, (now - (last || now)) / 1000); last = now;
         g.clearRect(0, 0, BW, BH); g.globalCompositeOperation = 'lighter';
-        if (sp.length < 34 && Math.random() < .5) spawn();
+        if (sp.length < 16 && Math.random() < .22) spawn();
         for (i = sp.length - 1; i >= 0; i--) {
           var p = sp[i]; p.life += dt; if (p.life > p.max) { sp.splice(i, 1); continue; }
           p.x += (p.vx + Math.sin(p.w + p.life * p.f * 2) * 4) * dt; p.y += p.vy * dt; p.vy -= 3 * dt;
