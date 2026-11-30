@@ -807,3 +807,24 @@ html.phx-inv :is(.planListCard,.tarifCard) .cardForm .field-depositform-amount{d
 html.phx-inv :is(.planListCard,.tarifCard) .cardForm .field-depositform-amount:focus-within{border-color:#fd4b03!important;box-shadow:0 0 0 3px rgba(253,75,3,.2)}
 html.phx-inv :is(.planListCard,.tarifCard) .paymentSelect .choices__inner{padding:8px 14px!important;min-width:150px}
 html.phx-inv :is(.planListCard,.tarifCard) .paymentSelect .choices__list--dropdown .payIcon{width:22px!important;height:22px!important}
+/* «Инвестировать»: plan-line tabs as glasses across the whole width */
+html.phx-inv .planTabs>.tabsList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;width:100%!important;margin:0 0 18px!important;padding:0!important;background:none!important;border:0!important}
+html.phx-inv .planTabs>.tabsList li{width:auto!important;min-width:0}
+html.phx-inv .planTabs>.tabsList a.phx-gl{--gc:#fd4b03;position:relative;overflow:hidden;height:124px!important;min-width:0!important;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:space-between!important;padding:16px 20px!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015))!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02),inset 0 -14px 30px rgba(0,0,0,.25)!important}
+html.phx-inv .planTabs>.tabsList li:nth-child(2) a.phx-gl{--gc:#ff9f1c}
+html.phx-inv .planTabs>.tabsList li:nth-child(3) a.phx-gl{--gc:#ffd166}
+html.phx-inv .planTabs>.tabsList a.phx-gl.active{border-color:color-mix(in srgb,var(--gc) 75%,transparent)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gc) 35%,transparent),0 10px 28px color-mix(in srgb,var(--gc) 25%,transparent)!important;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))!important}
+html.phx-inv .planTabs>.tabsList a.phx-gl .linkInner{position:relative;z-index:2;font-size:20px!important;font-weight:700;color:#fff!important}
+html.phx-inv .phx-liq{position:absolute;left:0;right:0;bottom:0;height:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 50%,transparent),color-mix(in srgb,var(--gc) 22%,transparent));transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+html.phx-inv .phx-liq i{position:absolute;left:0;top:-9px;width:200%;height:10px;background:color-mix(in srgb,var(--gc) 50%,transparent);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0 6 Q12.5 0 25 6 T50 6 T75 6 T100 6 V10 H0Z'/></svg>") repeat-x 0 0/25% 100%;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0 6 Q12.5 0 25 6 T50 6 T75 6 T100 6 V10 H0Z'/></svg>") repeat-x 0 0/25% 100%;animation:phxGlWave 3.5s linear infinite}
+html.phx-inv .phx-liq::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:color-mix(in srgb,var(--gc) 85%,#fff);opacity:.5}
+@keyframes phxGlWave{to{transform:translateX(-50%)}}
+html.phx-inv .phx-gi{position:relative;z-index:2;display:flex;align-items:baseline;gap:8px;width:100%}
+html.phx-inv .phx-gi b{font-size:34px;line-height:1;color:#fff;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+html.phx-inv .phx-gi em{font-style:normal;font-size:13px;color:rgba(255,255,255,.8)}
+html.phx-inv .phx-gi small{margin-left:auto;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px}
+html.phx-inv .phx-gi small.up{color:#34d399;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.45)}
+html.phx-inv .phx-gi small.dn{color:#ff6b6b;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.45)}
+html.phx-inv .phx-gl.phx-empty .phx-gi b,html.phx-inv .phx-gl.phx-empty .phx-gi em{opacity:.55}
+@media (prefers-reduced-motion:reduce){html.phx-inv .phx-liq i{animation:none}}
+@media (max-width:700px){html.phx-inv .planTabs>.tabsList{gap:8px!important}html.phx-inv .planTabs>.tabsList a.phx-gl{height:104px!important;padding:12px!important}html.phx-inv .planTabs>.tabsList a.phx-gl .linkInner{font-size:14px!important}html.phx-inv .phx-gi{flex-wrap:wrap;gap:2px 6px}html.phx-inv .phx-gi b{font-size:26px}html.phx-inv .phx-gi em{font-size:11px}html.phx-inv .phx-gi small{margin-left:0;font-size:11px;padding:2px 6px}}
