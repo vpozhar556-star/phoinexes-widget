@@ -268,7 +268,7 @@ window.__phxTestFile = true;
     /* highlight the current menu item even when the URL has a query string */
     if (!document.querySelector('.cabMenuList a.active')) [].forEach.call(document.querySelectorAll('.cabMenuList a'), function(a){ if (a.getAttribute('href') === location.pathname) a.classList.add('active'); });
     /* «Моя команда»: 3D constellation of the real structure (phx-team3d.js), test build only */
-    (function(){ if (location.pathname.indexOf('/partner/') !== 0 || !document.getElementById('modal-structure')) return; var s=document.createElement('script'); s.src='https://vpozhar556-star.github.io/phoinexes-widget/phx-team3d.js?v='+Date.now(); s.async=true; document.head.appendChild(s); })();
+    (function(){ if (!(/^\/account\/?$/.test(location.pathname) || (location.pathname.indexOf('/partner/') === 0 && document.getElementById('modal-structure')))) return; var s=document.createElement('script'); s.src='https://vpozhar556-star.github.io/phoinexes-widget/phx-team3d.js?v='+Date.now(); s.async=true; document.head.appendChild(s); })();
     /* cabinet behaviour for the new design: wallets order, big clock, charts (phx-cab2.js), test build only */
     (function(){ if (!document.querySelector('.cabWrapper')) return; var s=document.createElement('script'); s.src='https://vpozhar556-star.github.io/phoinexes-widget/phx-cab2.js?v='+Date.now(); s.async=true; document.head.appendChild(s); })();
   })();
