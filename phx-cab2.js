@@ -920,7 +920,9 @@
         c.classList.toggle('phx-bz', !(a > 0)); c.classList.toggle('phx-bg', a > 0);
         c.style.setProperty('--gt', (0.07 + 0.43 * t).toFixed(3));
         c.title = a > 0 ? (RU ? 'На балансе: ' : 'On balance: ') + a + ' ' + base + (usd ? ' ≈ ' + money(usd) : '') : '';
-        c._phxS = a > 0 ? 1e12 + usd : 0;
+        var zs = a > 0 && ![].some.call(c.querySelectorAll('.cabLabel + .cabValue'), function (x) { return parseFloat((x.textContent || '').replace(/,/g, '')) > 0; });
+        c.classList.toggle('phx-bd', zs); if (zs) c.classList.remove('phx-bg');
+        c._phxS = a > 0 ? (zs ? 1e6 : 1e12) + usd : 0;
       });
       /* cards with funds go to the top, biggest first; empty ones keep the site's order */
       var par = cards[0].parentNode; if (cards.some(function (c) { return c.parentNode !== par; })) return;
