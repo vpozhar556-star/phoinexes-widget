@@ -1776,6 +1776,12 @@
       });
     })();
 
+    /* text fix on the public pages: «финансовому мастерству» → «финансовой грамотности» */
+    (function(){
+      var fx = function(){ var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n; while ((n = w.nextNode())) if (n.nodeValue.indexOf('финансовому мастерству') >= 0) n.nodeValue = n.nodeValue.replace(/финансовому мастерству/g, 'финансовой грамотности'); };
+      fx(); setTimeout(fx, 1500);
+    })();
+
     /* Phones: the language switcher becomes a pill hanging from the right edge of the header panel
        (a tail stretches to the left and fades out); tap opens the language list. The header language
        button is hidden on phones so it can no longer cover the PDF button. */
