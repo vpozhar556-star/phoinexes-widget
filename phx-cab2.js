@@ -656,8 +656,8 @@
   (function () {
     var tabs = document.querySelector('.cabContent .assetsTabs'); if (!tabs || !tabs.querySelector('.assetsCard')) return;
     document.documentElement.classList.add('phx-dep');
-    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок', cyc: 'цикла', at: 'начисление', ber: 'Берлин', inD: 'через', dd: 'дн.', ern: 'Заработок с депозитов · 30 дн.', so: [['def', 'По порядку'], ['end', 'Скоро закончатся'], ['next', 'Ближайшее начисление'], ['amt', 'Крупные сначала']] }
-      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson', cyc: 'of cycle', at: 'accrual', ber: 'Berlin', inD: 'in', dd: 'd', ern: 'Deposit earnings · 30 d', so: [['def', 'Default'], ['end', 'Ending soon'], ['next', 'Next accrual'], ['amt', 'Largest first']] };
+    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок', cyc: 'цикла', at: 'начисление', ber: 'Берлин', inD: 'через', dd: 'дн.', ern: 'Заработок с депозитов', avg: 'в среднем', day: 'день', sl: 'Сортировка', so: [['def', 'По порядку'], ['end', 'Скоро закончатся'], ['next', 'Ближайшее начисление'], ['amt', 'Крупные сначала']] }
+      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson', cyc: 'of cycle', at: 'accrual', ber: 'Berlin', inD: 'in', dd: 'd', ern: 'Deposit earnings', avg: 'avg', day: 'day', sl: 'Sort', so: [['def', 'Default'], ['end', 'Ending soon'], ['next', 'Next accrual'], ['amt', 'Largest first']] };
     var IDX = 0, pd = function (v) { var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(v || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime() : 0; };
     /* next-accrual timers as flip digits + 24-segment cycle bar, same as on «Мой офис» */
     var TK = [], two = function (v) { return (v < 10 ? '0' : '') + v; };
@@ -739,7 +739,7 @@
     if (tot.n) hd.querySelector('.sm').innerHTML = '<span>' + esc(T.act) + ' <b>' + tot.n + '</b></span><span>' + esc(T.sum) + ' <b>' + r(tot.dep) + ' ' + esc(tot.cur) + '</b></span><span class="o">' + esc(T.exp) + ' <b>+' + r(tot.exp) + ' ' + esc(tot.cur) + '</b></span>';
     tabs.insertBefore(hd, tabs.firstChild); if (ul) { var tw = document.createElement('div'); tw.className = 'phx-tw'; tabs.insertBefore(tw, hd.nextSibling); tw.appendChild(ul); [].forEach.call(ul.querySelectorAll('a'), function (a2, i) { var pn = null; try { pn = tabs.querySelector(a2.getAttribute('href')); } catch (e) {} var cn = document.createElement('em'); cn.textContent = pn ? pn.querySelectorAll('.assetsCard').length : 0; a2.appendChild(cn); a2.classList.add(i === 0 ? 'k-on' : 'k-off'); }); }
     /* sorting: default / ending soon / next accrual / largest first (remembered) */
-    var srt = document.createElement('div'); srt.className = 'srt';
+    var srt = document.createElement('div'); srt.className = 'phx-srt'; srt.innerHTML = '<span class="lb"></span><div class="grp"></div>'; srt.querySelector('.lb').textContent = T.sl;
     var sortBy = function (k) {
       [].forEach.call(tabs.querySelectorAll('.assetsList'), function (l) {
         var f = function (x, n) { return parseFloat(x.getAttribute('data-phx-' + n)) || 0; };
@@ -748,24 +748,35 @@
       [].forEach.call(srt.querySelectorAll('button'), function (x) { x.classList.toggle('on', x.getAttribute('data-k') === k); });
       try { localStorage.setItem('phxDepSort', k); } catch (e) {}
     };
-    T.so.forEach(function (o) { var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('data-k', o[0]); bt.textContent = o[1]; bt.addEventListener('click', function () { sortBy(o[0]); }); srt.appendChild(bt); });
-    hd.querySelector('.l').appendChild(srt);
-    /* deposit earnings by day (last 30 days) as bars, between the title and the tabs */
-    var ern = document.createElement('div'); ern.className = 'ern'; ern.innerHTML = '<div class="eh"><span></span><b></b></div><div class="eb"></div>';
+    T.so.forEach(function (o) { var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('data-k', o[0]); bt.textContent = o[1]; bt.addEventListener('click', function () { sortBy(o[0]); }); srt.querySelector('.grp').appendChild(bt); });
+    var tw2 = tabs.querySelector('.phx-tw'); if (tw2) tw2.parentNode.insertBefore(srt, tw2.nextSibling); else hd.querySelector('.l').appendChild(srt);
+    /* deposit earnings by day across the free width of the header; range 7 / 30 / 90 days, dates under the bars */
+    var ern = document.createElement('div'); ern.className = 'ern';
+    ern.innerHTML = '<div class="eh"><span class="t"></span><div class="rg"></div><b></b></div><div class="eb"></div><div class="ex"></div><div class="ea"></div>';
     hd.insertBefore(ern, hd.querySelector('.l').nextSibling);
     (function () {
-      var D = 30, nw = new Date(), d0 = new Date(nw.getFullYear(), nw.getMonth(), nw.getDate() - D + 1), by = {}, CK = 'phxDepEarn';
+      var MAXD = 90, nw = new Date(), d0 = new Date(nw.getFullYear(), nw.getMonth(), nw.getDate() - MAXD + 1), by = {}, CK = 'phxDepEarn90', rng = 30;
+      try { rng = +localStorage.getItem('phxDepRng') || 30; } catch (e) {}
+      ern.querySelector('.t').textContent = T.ern;
+      [7, 30, 90].forEach(function (n) { var b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = n + ' ' + T.dd; b2.setAttribute('data-n', n); b2.addEventListener('click', function () { rng = n; try { localStorage.setItem('phxDepRng', n); } catch (e) {} draw(); }); ern.querySelector('.rg').appendChild(b2); });
       var draw = function () {
-        var eb = ern.querySelector('.eb'), mx = 0, sum = 0, vals = [];
-        for (var i = 0; i < D; i++) { var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i), v = by[key(d)] || 0; vals.push([d, v]); sum += v; if (v > mx) mx = v; }
-        ern.querySelector('.eh span').textContent = T.ern; ern.querySelector('.eh b').textContent = '+' + money(sum);
+        var eb = ern.querySelector('.eb'), ex = ern.querySelector('.ex'), mx = 0, sum = 0, vals = [], s0 = new Date(nw.getFullYear(), nw.getMonth(), nw.getDate() - rng + 1);
+        for (var i = 0; i < rng; i++) { var d = new Date(s0.getFullYear(), s0.getMonth(), s0.getDate() + i), v = by[key(d)] || 0; vals.push([d, v]); sum += v; if (v > mx) mx = v; }
+        [].forEach.call(ern.querySelectorAll('.rg button'), function (b2) { b2.classList.toggle('on', +b2.getAttribute('data-n') === rng); });
+        ern.querySelector('.eh b').textContent = '+' + money(sum);
+        var nd = vals.filter(function (x) { return x[1] > 0; }).length;
+        ern.querySelector('.ea').textContent = nd ? T.avg + ' ' + money(sum / nd) + ' / ' + T.day : '';
+        eb.classList.toggle('dense', rng > 45);
         eb.innerHTML = vals.map(function (x) { return '<i title="' + lbl(x[0]) + ' · ' + money(x[1]) + '"' + (x[1] && x[1] === mx ? ' class="hi"' : '') + '><s style="height:' + (x[1] ? Math.max(8, x[1] / mx * 100) : 4).toFixed(1) + '%"></s></i>'; }).join('');
+        var step = Math.max(1, Math.ceil(rng / 8));
+        ex.className = 'ex' + (rng > 45 ? ' dense' : '');
+        ex.innerHTML = vals.map(function (x, i) { return '<span>' + ((i % step === 0 && rng - 1 - i >= step / 2) || i === rng - 1 ? '<em>' + lbl(x[0]) + '</em>' : '') + '</span>'; }).join('');
       };
       try { var cc = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (cc && cc.t > Date.now() - 6e5) { by = cc.by; draw(); return; } } catch (e) {}
       draw();
-      var get = function (p) {
+      var one = function (p) {
         return fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=DEPOSIT_ACCRUAL&Filter%5Bstatus%5D=COMPLETED&page=' + p, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
-          var dd = new DOMParser().parseFromString(h, 'text/html'), old = false, n = 0, last = 1;
+          var dd = new DOMParser().parseFromString(h, 'text/html'), old = false, n = 0, last = p;
           [].forEach.call(dd.querySelectorAll('.pagination a'), function (a) { var x = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (x > last) last = x; });
           [].forEach.call(dd.querySelectorAll('.historyTable .accordItem'), function (it) {
             var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
@@ -774,10 +785,17 @@
             if (!/^(USDT|USD)$/i.test(a[a.length - 1] || '')) return;
             by[key(dt)] = (by[key(dt)] || 0) + (parseFloat(a[0].replace(/,/g, '')) || 0);
           });
-          if (n && !old && p < last && p < 60) return get(p + 1);
+          return { last: last, old: old, n: n };
         });
       };
-      get(1).catch(function () {}).then(function () { try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), by: by })); } catch (e) {} draw(); });
+      /* pages load 6 at a time until they reach 90 days back */
+      var nextP = 2, lastP = 1, stop = false;
+      var run = function () {
+        if (stop || nextP > Math.min(lastP, 150)) return Promise.resolve();
+        var b3 = []; while (b3.length < 6 && nextP <= Math.min(lastP, 150)) b3.push(nextP++);
+        return Promise.all(b3.map(function (p) { return one(p).then(function (x) { if (x.last > lastP) lastP = x.last; if (x.old || !x.n) stop = true; }).catch(function () { stop = true; }); })).then(function () { draw(); return run(); });
+      };
+      one(1).then(function (x) { lastP = x.last; if (x.old || !x.n) stop = true; draw(); return run(); }).catch(function () {}).then(function () { try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), by: by })); } catch (e) {} draw(); });
     })();
     var k0 = 'def'; try { k0 = localStorage.getItem('phxDepSort') || 'def'; } catch (e) {} sortBy(k0);
     /* intro text: title stays, the rest folds away */
