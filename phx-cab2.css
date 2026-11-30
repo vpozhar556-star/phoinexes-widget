@@ -717,3 +717,4 @@ html.phx-wdr #withdraw-form .stepHead .phx-wh b{font-size:32px;line-height:1}
 html.phx-wdr #withdraw-form .stepHead .phx-wh i{font-size:14px}
 html.phx-wdr #withdraw-form .resultList{width:100%!important;max-width:none!important}
 html.phx-wdr #withdraw-form .resultList .calcResultLine{width:100%!important;max-width:none!important}
+html.phx-wdr #withdraw-form .stepHead .phx-wh .ic{width:136px;height:136px;box-shadow:0 0 40px color-mix(in srgb,var(--coin,#fd4b03) 45%,transparent)}html.phx-wdr #withdraw-form .stepHead .phx-wh img{width:114px;height:114px}html.phx-wdr #withdraw-form .stepHead .phx-wh b{font-size:40px}html.phx-wdr #withdraw-form .stepHead .phx-wh i{font-size:16px}
