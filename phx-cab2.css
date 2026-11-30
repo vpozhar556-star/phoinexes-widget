@@ -1322,3 +1322,13 @@ html.phx-cab2 .phx-rh .phx-it .md span{white-space:nowrap;overflow:hidden;text-o
 /* withdraw: «Всё» button green */
 html.phx-wdr #withdraw-form .button_all{background:rgba(52,211,153,.16)!important;border-color:rgba(52,211,153,.55)!important;color:#6ee7b7!important}
 html.phx-wdr #withdraw-form .button_all:hover{background:rgba(52,211,153,.3)!important;color:#fff!important}
+
+/* «Моя команда»: the three top tiles (last partner, bonuses, referral payouts) on an orange background, like «Всего партнёров» */
+html.phx-cab2 .teamDashboard>.phx-lp.cabPanel,html.phx-cab2 .teamDashboard>.phx-glass.cabPanel{background:linear-gradient(135deg,#ff8a2a,#fd4b03)!important;border-color:#fd4b03!important;box-shadow:0 14px 30px -14px rgba(253,75,3,.9)!important;color:#fff!important}
+html.phx-cab2 .teamDashboard>.phx-lp .cabLabel,html.phx-cab2 .teamDashboard>.phx-glass .cabLabel{color:rgba(255,255,255,.88)!important}
+html.phx-cab2 .teamDashboard>.phx-lp .cabValue,html.phx-cab2 .teamDashboard>.phx-glass .cabValue,html.phx-cab2 .teamDashboard>.phx-lp .gg,html.phx-cab2 .teamDashboard>.phx-lp .gg *,html.phx-cab2 .teamDashboard>.phx-glass .gg,html.phx-cab2 .teamDashboard>.phx-glass .gg *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}
+html.phx-cab2 .teamDashboard>.phx-lp .cabIcon,html.phx-cab2 .teamDashboard>.phx-glass .cabIcon{color:#fff!important;background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important;box-shadow:none!important}
+html.phx-cab2 .teamDashboard>.phx-lp .cabIcon::before,html.phx-cab2 .teamDashboard>.phx-glass .cabIcon::before{color:#fff!important}
+html.phx-cab2 .teamDashboard>.phx-glass .gl{background:linear-gradient(0deg,rgba(255,255,255,.22),rgba(255,255,255,.06))!important;border-color:rgba(255,255,255,.3)!important;box-shadow:none!important}
+html.phx-cab2 .teamDashboard>.phx-glass .phx-bars i{background:rgba(255,255,255,.4)!important;box-shadow:none!important}
+html.phx-cab2 .teamDashboard>.phx-glass .phx-bars i.best,html.phx-cab2 .teamDashboard>.phx-glass .phx-bars i.hi{background:#fff!important}
