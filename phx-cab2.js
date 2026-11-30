@@ -453,7 +453,7 @@
         '<svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="w1" d="M-200 60 C-50 20 100 20 250 60 S550 100 700 60 S1000 20 1150 60 S1450 100 1450 60 V120 H-200Z"/><path class="w2" d="M-200 92 C0 62 150 112 400 86 S750 34 1000 72 S1300 100 1450 80 V120 H-200Z"/><path class="w3" d="M-200 98 C0 110 150 104 300 96 S560 70 700 62 S960 48 1080 64 S1320 96 1450 82"/></svg></div>' +
       '<div class="r2">' +
         '<div class="c k t-ern"><div class="hd">' + SV(I.ern) + '<span class="lb">' + T.ern + '</span></div><b class="v g">' + esc2(ernV) + '</b></div>' +
-        '<div class="c k acc"><div class="hd">' + SV(I.clk) + '<span class="lb">' + T.acc + '</span></div><div class="flip"></div><div class="ft">' + T.actN + ' <b>' + actN + '</b> · ' + T.dep + ' <b>' + esc2(depV) + '</b></div></div>' +
+        '<div class="c k acc"><div class="hd">' + SV(I.clk) + '<span class="lb">' + T.acc + '</span></div><div class="flip"></div><div class="ft"><span>' + T.actN + ' <b>' + actN + '</b> · ' + T.dep + ' <b>' + esc2(depV) + '</b></span><a class="phx-gd" href="/deposits/">' + (RU ? 'К активным депозитам' : 'Active deposits') + ' <i>→</i></a></div></div>' +
         '<div class="c k turn"><div class="hd">' + SV(I.trn) + '<span class="lb">' + T.turn + '</span></div><b class="v">' + esc2(turnV) + '</b><div class="side"><div>' + T.rank + ' ' + (rimgS ? '<img src="' + esc2(rimgS) + '" alt="">' : '') + '<b>' + esc2(rankV) + '</b></div><div>' + T.last + ' <b class="o">' + esc2(lastV) + '</b></div></div></div>' +
       '</div>' +
       '<div class="r3">' +
@@ -473,10 +473,12 @@
     (function () {
       var y = 56 - 48 * Math.max(.12, Math.min(1, pc / 100)), m = 58 - (58 - y) * .4;
       var cv = 'M0 58 C50 57 80 ' + (m + 4).toFixed(1) + ' 120 ' + m.toFixed(1) + ' S170 ' + y.toFixed(1) + ' 196 ' + y.toFixed(1);
-      var g = document.createElement('div'); g.className = 'phx-grow gr';
-      g.innerHTML = '<svg viewBox="0 0 200 60" preserveAspectRatio="none"><defs><linearGradient id="phxG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".38"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><path class="ar" d="' + cv + ' L196 60 L0 60Z"/><path class="ln" d="' + cv + '"/></svg>' +
-        '<i class="dt" style="top:' + (y / 60 * 100).toFixed(1) + '%"><b>' + Math.round(pc) + '%</b></i><em>' + T.pay + '</em>';
+      var g = document.createElement('div'); g.className = 'phx-grow gr phx-wq';
+      /* deposit payback as a glass filling with water, like the partner tiles */
+      var wh = Math.max(6, Math.min(100, pc));
+      g.innerHTML = '<div class="wq"></div><i class="dt"><b>' + Math.round(pc) + '%</b></i><em>' + T.pay + '</em>';
       cE('.t-ern').appendChild(g);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { g.querySelector('.wq').style.height = wh + '%'; g.querySelector('.dt').style.top = Math.max(22, 100 - wh) + '%'; }); });
     })();
     /* which deposit the nearest accrual belongs to */
     (function () {
@@ -897,5 +899,19 @@
       };
       draw(); detail(sel);
     }).catch(function () { rh.querySelector('.rhL').innerHTML = '<div class="rhM">' + esc(T.err) + '</div>'; rp.querySelector('.rpB').innerHTML = '<div class="rhM">' + esc(T.err) + '</div>'; });
+  })();
+  /* ---------- «Инвестировать»: every next plan a step more orange, the last one red-orange ---------- */
+  (function () {
+    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
+    var hsl = function (h, s, l) { return 'hsl(' + h.toFixed(1) + ' ' + s + '% ' + l.toFixed(1) + '%)'; };
+    var paint = function () {
+      panes.forEach(function (p) {
+        var L = [].slice.call(p.querySelectorAll('.tarifCard'));
+        if (!L.length) L = [].filter.call(p.querySelectorAll('.swiper-slide'), function (s) { return s.querySelector('form'); });
+        var n = L.length;
+        L.forEach(function (el, i) { var t = n > 1 ? i / (n - 1) : 0; el.classList.add('phx-pc'); el.style.setProperty('--pa', hsl(33 - 21 * t, 100, 66 - 6 * t)); el.style.setProperty('--pb', hsl(30 - 20 * t, 100, 55 - 7 * t)); });
+      });
+    };
+    paint(); setTimeout(paint, 900);
   })();
 })();
