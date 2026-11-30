@@ -583,3 +583,25 @@ html.phx-ttl1 .cabContent>.phx-ttl{order:-2;flex:0 0 auto;display:flex;align-ite
 html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon::before{content:"";position:absolute;inset:-24px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,color-mix(in srgb,var(--card-color) 85%,#fff) 32%,transparent 48%,transparent 66%,rgba(253,120,50,.9) 82%,transparent 96%);filter:blur(16px);opacity:.9;animation:phxSpin 6s linear infinite;pointer-events:none}
 html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon::after{content:"";position:absolute;inset:-4px;border-radius:50%;animation:phxRipple 2.8s ease-out infinite;pointer-events:none}
 @keyframes phxRipple{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--card-color) 60%,transparent),0 0 30px color-mix(in srgb,var(--card-color) 50%,transparent)}100%{box-shadow:0 0 0 30px transparent,0 0 30px color-mix(in srgb,var(--card-color) 20%,transparent)}}
+/* «Мой офис»: background image for the «Баланс · Пульс» banner */
+html.phx-cab2 .phx-d2 .hero{background:linear-gradient(90deg,rgba(20,7,2,.86) 0%,rgba(20,7,2,.6) 30%,rgba(20,7,2,.12) 52%,rgba(20,7,2,0) 64%),url("https://vpozhar556-star.github.io/phoinexes-widget/phx-hero.jpg?v=1") center 46%/cover no-repeat,#2a0e04!important}
+html.phx-cab2 .phx-d2 .hero .wm,html.phx-cab2 .phx-d2 .hero .wave{display:none!important}
+html.phx-cab2 .phx-d2 .hero::after{background:linear-gradient(90deg,rgba(16,5,1,0) 62%,rgba(16,5,1,.35) 80%,rgba(16,5,1,.6) 100%)!important}
+html.phx-cab2 .phx-d2 .hero .v{text-shadow:0 4px 24px rgba(0,0,0,.55)!important}
+@media (max-width:700px){html.phx-cab2 .phx-d2 .hero{background-position:0 0,58% 40%,0 0!important;background-size:auto,cover,auto!important}html.phx-cab2 .phx-d2 .hero{padding-bottom:20px!important}}
+/* wallets: round coin icons, no duplicate network pill, guided steps 1→2→3 */
+html.phx-wal .cabContent.transactionForm .coloredPayIcon img,html.phx-wal .cabContent.transactionForm .payIcon img{object-fit:contain!important}
+html.phx-wal .cabContent.transactionForm .purseHead>span.phx-dup{display:none!important}
+html.phx-wal .cabContent.transactionForm .stepHead.phx-done .stepCount{background:rgba(52,211,153,.14)!important;border-color:rgba(52,211,153,.5)!important;color:#34d399!important}
+html.phx-wal .cabContent.transactionForm .stepHead.phx-done .stepCount::after{content:"✓";margin-left:6px;font-weight:700}
+html.phx-wal .cabContent.transactionForm .stepHead.phx-cur .stepCount{animation:phxStepP 1.8s ease-out infinite}
+@keyframes phxStepP{0%{box-shadow:0 0 0 0 rgba(253,75,3,.55)}100%{box-shadow:0 0 0 10px rgba(253,75,3,0)}}
+html.phx-wal .cabContent.transactionForm .tabContent.phx-nowal .formItem{display:none!important}
+.phx-nwm{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;border:1px dashed rgba(253,75,3,.55);background:rgba(253,75,3,.07);color:#ffd2bd;font-size:13.5px;line-height:1.45}
+.phx-nwm i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(253,75,3,.18);color:#ff8a4c;font-style:normal;font-weight:700;font-size:15px}
+.phx-nwm b{color:#fff}
+html.phx-wal .cabContent.transactionForm .tabContent.phx-nowal .btnContainer .themeBtn{animation:phxBtnP 1.8s ease-out infinite}
+@keyframes phxBtnP{0%{box-shadow:0 0 0 0 rgba(253,75,3,.55)}100%{box-shadow:0 0 0 14px rgba(253,75,3,0)}}
+html.phx-wal .cabContent.transactionForm .phx-s3.phx-lock{opacity:.5;filter:grayscale(.7);background:rgba(255,255,255,.02)!important;border-color:rgba(255,255,255,.1)!important}
+html.phx-wal .cabContent.transactionForm .phx-s3.phx-lock .pl{display:none}
+html.phx-wal .cabContent.transactionForm .phx-s3 b em{font-style:normal;color:#34d399}
