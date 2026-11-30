@@ -284,7 +284,11 @@
       '</div>' +
       '<div class="r3">' +
         '<div class="c team"><div class="orbit"><svg viewBox="0 0 160 160"></svg><div class="ctr"><b>' + pt + '</b><span>' + T.prt + '</span></div></div>' +
-          '<div class="lg"><b class="tt">' + T.orbit + '</b><div class="row"><i></i><b class="o">' + pa + '</b> ' + T.on + '<em>' + pct(pa) + '</em></div><div class="row n"><i></i>' + pn + ' ' + T.off + '<em>' + pct(pn) + '</em></div><div class="row t">' + (RU ? 'Оборот' : 'Turnover') + ' <b>' + esc2(turnV) + '</b></div><a href="/partner/">' + T.open + '</a></div></div>' +
+          '<div class="lg"><div class="lh"><b class="tt">' + T.orbit + '</b><span class="rk">' + (rimgS ? '<img src="' + esc2(rimgS) + '" alt="">' : '') + esc2(rankV) + '</span></div>' +
+            '<div class="st"><div class="a"><span>' + (RU ? 'Активные' : 'Active') + '</span><b>' + pa + '</b><em>' + pct(pa) + '</em><i><s style="width:' + (pt ? pa / pt * 100 : 0).toFixed(1) + '%"></s></i></div>' +
+            '<div class="n"><span>' + (RU ? 'Неактивные' : 'Inactive') + '</span><b>' + pn + '</b><em>' + pct(pn) + '</em><i><s style="width:' + (pt ? pn / pt * 100 : 0).toFixed(1) + '%"></s></i></div></div>' +
+            '<div class="ft2"><span>' + (RU ? 'Оборот' : 'Turnover') + ' <b>' + esc2(turnV) + '</b></span><span>' + T.last + ' <b class="o">' + esc2(lastV) + '</b></span></div>' +
+            '<a class="go" href="/partner/">' + (RU ? 'Открыть команду' : 'Open my team') + ' <span>→</span></a></div></div>' +
         '<div class="c inc"><div class="ttl"><span>' + T.inc + '</span><small>' + T.fromA + '</small></div><div class="tl">' +
           [T.d1, T.d7, T.d30].map(function (l, i) { return '<div><span>' + l + '</span><b>' + esc2(inc[i] || '$0') + '</b><div class="phx-ib"><i></i></div></div>'; }).join('') +
         '</div><div class="coin"><img alt=""><div class="nm"><b></b><span></span></div><b class="pr"></b><span class="chg"></span><svg viewBox="0 0 160 40" preserveAspectRatio="none"><path/></svg></div></div>' +
@@ -326,8 +330,9 @@
     })();
     /* team orbit: one dot per partner on two rings, active partners glow orange */
     (function () {
-      var sv = cE('.orbit svg'), tot = Math.min(pt, 60), outer = Math.min(tot, 34), inner = tot - outer, act = Math.min(pa, tot), h = '<g class="rg">', k = 0;
-      var ring = function (n, r, a0) { for (var i = 0; i < n; i++, k++) { var an = (a0 + i * 360 / n) * Math.PI / 180, on = k < act; h += '<circle class="' + (on ? 'on' : '') + '" cx="' + (80 + r * Math.cos(an)).toFixed(1) + '" cy="' + (80 + r * Math.sin(an)).toFixed(1) + '" r="' + (on ? 4.4 : 3) + '"/>'; } };
+      var sv = cE('.orbit svg'), tot = Math.min(pt, 60), outer = Math.min(tot, 34), inner = tot - outer, act = Math.min(pa, tot), h = '<circle class="tr" cx="80" cy="80" r="70"/><circle class="tr" cx="80" cy="80" r="56"/><g class="rg">', k = 0, ons = {};
+      for (var j0 = 0; j0 < act; j0++) ons[Math.floor(j0 * tot / act)] = 1; /* active partners spread evenly around the orbit */
+      var ring = function (n, r, a0) { for (var i = 0; i < n; i++, k++) { var an = (a0 + i * 360 / n) * Math.PI / 180, on = !!ons[k]; h += '<circle class="' + (on ? 'on' : '') + '" cx="' + (80 + r * Math.cos(an)).toFixed(1) + '" cy="' + (80 + r * Math.sin(an)).toFixed(1) + '" r="' + (on ? 4.6 : 2.6) + '"/>'; } };
       ring(outer, 70, 120); ring(inner, 56, 128);
       sv.innerHTML = h + '</g>';
     })();
