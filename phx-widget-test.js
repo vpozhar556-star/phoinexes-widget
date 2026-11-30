@@ -2019,6 +2019,9 @@ window.__phxTestFile = true;
     ka: ['შეიძლება თუ არა რამდენიმე ანგარიშის ქონა და რა შედეგები მოჰყვება მულტიანგარიშს?', 'არა. PHOINEXES-ის თითოეულ მონაწილეს შეიძლება ჰქონდეს მხოლოდ ერთი პირადი ანგარიში. მულტიანგარიში მკაცრად აკრძალულია, მიუხედავად გამოყენებული მოწყობილობების რაოდენობისა.', 'დარღვევის გამოვლენის შემთხვევაში შესაძლებელია ანგარიშების დაბლოკვა, ფინანსური ოპერაციების შეჩერება და მთელი პარტნიორული სტრუქტურის შემოწმება. ერთი ანგარიშის შემოწმებას 72 სამუშაო საათიდან სჭირდება.', 'ანგარიშის მფლობელის ვინაობის დასადასტურებლად KYC ვერიფიკაცია სავალდებულოა. თითოეული მონაწილე პასუხისმგებელია კომპანიის წესების დარღვევაზე.'],
     am: ['ብዙ መለያዎችን መያዝ ይቻላል? ብዙ መለያ መጠቀም ምን ውጤት ያስከትላል?', 'አይቻልም። እያንዳንዱ የPHOINEXES ተሳታፊ አንድ የግል መለያ ብቻ ሊኖረው ይችላል። ምንም ያህል መሣሪያዎች ቢጠቀሙ ብዙ መለያ መጠቀም በጥብቅ የተከለከለ ነው።', 'ጥሰት ከተገኘ መለያዎች ሊታገዱ፣ የፋይናንስ ግብይቶች ሊቆሙ እና መላው የአጋር መዋቅር ሊመረመር ይችላል። የአንድ መለያ ምርመራ ቢያንስ 72 የሥራ ሰዓታት ይወስዳል።', 'የመለያውን ባለቤት ማንነት ለማረጋገጥ የKYC ማረጋገጫ ግዴታ ነው። እያንዳንዱ ተሳታፊ የኩባንያውን ደንቦች በመጣሱ ኃላፊነት አለበት።']
   };
+  /* the site may bind its own accordion to this item too: toggle only if nothing else did */
+  if (!window.__phxFaqMaH) { window.__phxFaqMaH = 1; document.addEventListener('click', function (e) { var at = e.target.closest && e.target.closest('.phx-faq-ma .accordTitle'); if (!at) return; var it = at.parentNode, was = it.classList.contains('active');
+    setTimeout(function () { if (it.classList.contains('active') !== was) return; var on = !was, ac = it.querySelector('.accordContent'); it.classList.toggle('active', on); at.classList.toggle('active', on); ac.classList.toggle('active', on); ac.style.maxHeight = on ? ac.scrollHeight + 'px' : ''; }, 30); }, true); }
   var run = function () {
     var list = document.querySelector('#faq-profile .faqList'); if (!list || list.querySelector('.phx-faq-ma')) return;
     var srv = (document.documentElement.lang || '').slice(0, 2).toLowerCase(), L = srv;
@@ -2028,9 +2031,6 @@ window.__phxTestFile = true;
     it.innerHTML = '<div class="accordTitle faqTitle"><span class="cardCaption"></span></div><div class="accordContent faqContent"><div class="textContainer"></div></div>';
     it.querySelector('.cardCaption').textContent = d[0];
     var tc = it.querySelector('.textContainer'); d.slice(1).forEach(function (p) { var e = document.createElement('p'); e.textContent = p; tc.appendChild(e); });
-    /* the site may bind its own accordion to this item too: toggle only if nothing else did */
-    if (!window.__phxFaqMaH) { window.__phxFaqMaH = 1; document.addEventListener('click', function (e) { var at = e.target.closest && e.target.closest('.phx-faq-ma .accordTitle'); if (!at) return; var it = at.parentNode, was = it.classList.contains('active');
-      setTimeout(function () { if (it.classList.contains('active') !== was) return; var on = !was, ac = it.querySelector('.accordContent'); it.classList.toggle('active', on); at.classList.toggle('active', on); ac.classList.toggle('active', on); ac.style.maxHeight = on ? ac.scrollHeight + 'px' : ''; }, 30); }, true); }
     list.appendChild(it);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
