@@ -998,3 +998,19 @@ html.phx-cab2 .phx-glass .gl .phx-bars{--bc:rgba(52,211,153,.6)}
 html.phx-cab2 .phx-glass.o .gl .phx-bars{--bc:rgba(253,110,30,.62)}
 @media (prefers-reduced-motion:reduce){html.phx-cab2 .phx-bars i{animation:none}}
 html.phx-cab2 .phx-rp .rpD .dh span.av{display:flex!important;align-items:center;justify-content:center;margin:0!important;font:700 16px Arial,sans-serif!important;color:#fff!important}
+html.phx-dep .assetsTabs .assetsList{margin-top:0!important;gap:16px!important}
+html.phx-dep .phx-dh{margin:0 0 18px!important}html.phx-dep .phx-dh h2{font-size:36px}html.phx-dep .phx-dh .sm{margin-top:10px}
+html.phx-dep .phx-dh .tabsList li{height:auto!important;line-height:normal!important}
+html.phx-dep .phx-ac{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px}
+html.phx-dep .phx-ac .acL{min-height:300px;padding:16px 18px;border-radius:18px}
+html.phx-dep .phx-ac .nm b{font-size:32px}html.phx-dep .phx-ac .nm span{margin-top:5px}
+html.phx-dep .phx-ac .bt b{font-size:42px}html.phx-dep .phx-ac .bt span{margin-bottom:4px}
+html.phx-dep .phx-ac .acR{gap:10px;padding:16px 18px;border-radius:18px}
+html.phx-dep .phx-ac .rh b{font-size:15px}
+html.phx-dep .phx-ac .tr{padding-bottom:10px}html.phx-dep .phx-ac .dts{padding-bottom:10px;gap:10px}html.phx-dep .phx-ac .dts b{font-size:15px}
+html.phx-dep .phx-ac .dts span,html.phx-dep .phx-ac .two span,html.phx-dep .phx-ac .tmb span{margin-bottom:4px}
+html.phx-dep .phx-ac .bx{padding:9px 12px}html.phx-dep .phx-ac .bx b{font-size:22px}
+html.phx-dep .phx-ac .tmb{padding:9px 12px}html.phx-dep .phx-ac .tmb .timer{font-size:26px!important}
+html.phx-dep .phx-ac .bar{margin-top:6px}html.phx-dep .phx-ac .ft{padding-top:2px}html.phx-dep .phx-ac .phx-dl{height:34px;padding:0 14px}
+@media (max-width:1100px){html.phx-dep .phx-ac{grid-template-columns:minmax(0,1fr)}html.phx-dep .phx-ac .acL{min-height:260px}}
+@media (max-width:700px){html.phx-dep .phx-dh h2{font-size:28px}html.phx-dep .phx-ac .acL{min-height:240px}html.phx-dep .phx-ac .nm b{font-size:28px}html.phx-dep .phx-ac .bt b{font-size:34px}html.phx-dep .phx-ac .bx b{font-size:19px}html.phx-dep .phx-ac .tmb .timer{font-size:22px!important}}
