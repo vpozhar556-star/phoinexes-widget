@@ -641,3 +641,13 @@ html.phx-wal .cabContent.transactionForm .currenciesList{max-height:none!importa
 html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk){order:-3!important}
 html.phx-cab2 .cabContent.teamDashboard::before{content:"";order:-2;flex:0 0 100%;height:0;margin:0;padding:0}
 html.phx-cab2 .cabContent.teamDashboard>.rankInfo,html.phx-cab2 .cabContent.teamDashboard>.structureLatest{order:-1!important}
+/* «Моя команда»: team panel more compact in height (desktop) */
+@media (min-width:1025px){html.phx-cab2 .cabContent.teamDashboard>.rankInfo,html.phx-cab2 .cabContent.teamDashboard>.structureLatest{padding:22px 26px!important}
+html.phx-cab2 .cabContent.teamDashboard>.rankInfo{row-gap:10px!important}
+html.phx-cab2 .rankInfo .partnersInfo .infoItem{padding:10px 14px!important;min-height:0!important}
+html.phx-cab2 .rankInfo .phx-earn{padding:12px 14px!important;row-gap:10px!important}
+html.phx-cab2 .rankInfo .phx-earn .ckC{height:112px!important}
+html.phx-cab2 .rankInfo .phx-earn .ckK>div{padding:7px 10px!important}
+html.phx-cab2 .rankInfo .cabIconItem{padding-top:7px!important;padding-bottom:7px!important;min-height:0!important}
+html.phx-cab2 .structureLatest .textTitle{margin-bottom:10px!important}
+html.phx-cab2 .structureLatest .partnerCard{min-height:0!important;height:auto!important;padding:7px 12px!important}}
