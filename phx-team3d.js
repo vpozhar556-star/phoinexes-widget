@@ -438,11 +438,12 @@
       g.strokeStyle = 'rgba(46,230,107,.09)'; g.lineWidth = 7; path(); g.stroke();
       var gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, 'rgba(46,230,107,.75)'); gr.addColorStop(.55, 'rgba(46,230,107,.32)'); gr.addColorStop(1, 'rgba(255,150,70,.18)');
       g.strokeStyle = gr; g.lineWidth = i === 1 ? 1.5 : 1; g.shadowColor = 'rgba(46,230,107,.55)'; g.shadowBlur = 8; path(); g.stroke(); g.shadowBlur = 0;
-      if (!RM) { var Pp = 4500 + hh('trace' + i, 1) * 5500, t = (ph + hh('trace' + i, 2) * Pp) % Pp;
-        if (t < 600) { var f = t / 600; spark(bz(f, x1, ax, bx, x2), bz(f, y1, ay, by, y2), 'g'); }
-        if (t < 350) chipF = Math.max(chipF, 1 - t / 350); if (t >= 600 && t < 1050) rootF = Math.max(rootF, (t - 600) / 450); }
+      if (accFx) { var t = now - accFx.t0 - i * 140;
+        if (t >= 0 && t < 700) { var f = t / 700; spark(bz(f, x1, ax, bx, x2), bz(f, y1, ay, by, y2), 'g'); spark(bz(Math.max(0, f - .06), x1, ax, bx, x2), bz(Math.max(0, f - .06), y1, ay, by, y2), 'g'); }
+        if (t >= 0 && t < 350) chipF = Math.max(chipF, 1 - t / 350); if (t >= 700 && t < 1150) rootF = Math.max(rootF, (t - 700) / 450); }
     });
     chipFl.style.opacity = chipF.toFixed(2);
+    if (accFx && now - accFx.t0 > 1600) accFx = null;
     /* dust: the partners that are not drawn as stars */
     if (dustA.length || dustI.length) {
       var dd = function (arr, col) { g.fillStyle = col; for (var i = 0; i < arr.length; i++) { var pp = proj(arr[i].p); if (pp.f < .35) continue; var s2 = Math.max(1, 1.7 * pp.f * zoom); g.fillRect(pp.X - s2 / 2, pp.Y - s2 / 2, s2, s2); } };
@@ -478,7 +479,7 @@
   };
 
   /* ---------- referral income: impulse from the paying partner up the chain to you, ▲ / ▼ marks ---------- */
-  var flowDraw = null;
+  var flowDraw = null, accFx = null;
   (function () {
     var T2 = RU ? { toYou: 'вам', from: 'от', up: 'доход от партнёра', down: 'депозит партнёра уменьшился', got: 'принёс', ref: 'реферальный бонус' }
                 : { toYou: 'to you', from: 'from', up: 'income from a partner', down: 'partner deposit went down', got: 'earned you', ref: 'referral bonus' };
@@ -529,11 +530,36 @@
       });
       return out;
     };
+    /* daily deposit accruals: impulse from the AI chip to you — only for a NEW accrual (last 24 h, not shown before on this device) */
+    var accQ = [], accNext = 0, AK = 'phxSeenAcc:' + me, seenA = {};
+    try { seenA = JSON.parse(localStorage.getItem(AK) || '{}') || {}; } catch (e) {}
+    var accUrl = '/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=DEPOSIT_ACCRUAL&Filter%5Bstatus%5D=COMPLETED&page=1';
+    var accAdd = function (rows) {
+      rows.forEach(function (r) {
+        var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(r.date || ''); if (!m) return;
+        var t = Date.UTC(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)), k = r.date + '|' + r.amt;
+        if (Date.now() - t > 864e5 || seenA[k] || accQ.some(function (q) { return q.k === k; })) return;
+        var a = parseFloat(r.amt) || 0, cur = String(r.amt).split(' ').pop(); if (!a) return;
+        accQ.push({ k: k, t: t, lbl: /^(USDT|USD|\$)$/i.test(cur) ? '+' + mny(a) : '+' + fmtO(r.amt) });
+      });
+      accQ.sort(function (a, b) { return a.t - b.t; }); accQ = accQ.slice(-5);
+      if (accQ.length && typeof kick === 'function') kick();
+    };
+    var accGet = function () { fetch(accUrl, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) { accAdd(parseTx(h)); }).catch(function () {}); };
+    accGet();
+    var accRun = function (now) {
+      if (RM || accFx || !accQ.length || now < accNext) return;
+      var it = accQ.shift(); seenA[it.k] = 1; try { localStorage.setItem(AK, JSON.stringify(seenA)); } catch (e) {}
+      accFx = { t0: now }; accNext = now + 5000;
+      setTimeout(function () { var rpp = P[root.id]; if (!rpp) return;
+        bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), '<span class="ic">▲</span><span class="tx"><b>' + String(it.lbl).replace(/[<>&]/g, '') + '</b><small>' + (RU ? 'начисление по депозиту' : 'deposit accrual') + '</small></span>'); }, 1150);
+    };
     /* while the page is open: check the newest referral payouts once a minute */
     setInterval(function () {
       if (document.hidden) return;
       fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=REFERRAL&Filter%5Bstatus%5D=COMPLETED&page=1', { credentials: 'same-origin' })
         .then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) { enqueue(parseTx(h)); }).catch(function () {});
+      accGet();
     }, 60000);
     var useRows = function (rows) {
       rows.forEach(function (r) {
@@ -575,6 +601,7 @@
       view.appendChild(b); setTimeout(function () { b.remove(); }, 3000);
     };
     flowDraw = function (now) {
+      accRun(now);
       if (RM || (!flow && !queue.length)) return;
       if (!flow) {
         if (!next) next = now + 2500;
