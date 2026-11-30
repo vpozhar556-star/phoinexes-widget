@@ -199,6 +199,31 @@
     api.n = 30; return api;
   };
 
+  /* ---------- «Пополнить баланс» (/wallets/): network warning, Copy text, QR caption, step 3 ---------- */
+  (function () {
+    if (location.pathname.indexOf('/wallets/') !== 0) return;
+    var f = document.querySelector('.cabContent.transactionForm'); if (!f || f.__phxW) return; f.__phxW = true;
+    document.documentElement.classList.add('phx-wal');
+    [].forEach.call(f.querySelectorAll('.tabContent'), function (tc) {
+      var ph = tc.querySelector('.purseHead'), sp = ph ? ph.querySelectorAll('span') : [], nm = sp[0] ? sp[0].textContent.trim() : '', net = sp[1] ? sp[1].textContent.trim() : '';
+      var card = tc.querySelector('.paymentCard');
+      if (card && nm && !card.querySelector('.phx-net')) {
+        var w = document.createElement('div'); w.className = 'phx-net';
+        w.innerHTML = '<i>!</i><span>' + (RU ? 'Отправляйте только <b>' + esc(nm) + '</b> в сети <b>' + esc(net || nm) + '</b> — другие монеты и сети не зачислятся' : 'Send only <b>' + esc(nm) + '</b> on the <b>' + esc(net || nm) + '</b> network — other coins or networks will not be credited') + '</span>';
+        card.appendChild(w);
+      }
+      var qr = tc.querySelector('.qrItem'); if (qr && !qr.querySelector('.phx-qrc')) qr.insertAdjacentHTML('beforeend', '<span class="phx-qrc">' + (RU ? 'Сканируйте' : 'Scan me') + '</span>');
+      var cb = tc.querySelector('.copyBtn'); if (cb && !cb.querySelector('.phx-cp')) cb.insertAdjacentHTML('beforeend', '<span class="phx-cp">' + (RU ? 'Копировать' : 'Copy') + '</span>');
+    });
+    var note = f.querySelector('.formNote');
+    if (note && !f.querySelector('.phx-s3')) {
+      note.insertAdjacentHTML('afterbegin', '<span class="phx-ni">i</span>');
+      var s3 = document.createElement('div'); s3.className = 'phx-s3';
+      s3.innerHTML = '<span class="stepCount">' + (RU ? '03 шаг' : '03 step') + '</span><div><b>' + (RU ? 'Автоматическое зачисление' : 'Automatic crediting') + '</b><span>' + (RU ? 'Баланс пополнится сам, как только сеть подтвердит перевод' : 'Your balance is credited as soon as the network confirms the transfer') + '</span></div><i class="pl"></i>';
+      note.parentNode.insertBefore(s3, note);
+    }
+  })();
+
   /* ---------- «Мой офис» v3: dashboard cards built from the page's own numbers (originals stay hidden in place) ---------- */
   (function () {
     if (location.pathname.indexOf('/account/') !== 0) return;
