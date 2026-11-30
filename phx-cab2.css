@@ -702,3 +702,18 @@ html.phx-wdr #withdraw-form .codeInput .inputContainer:has(input:valid){backgrou
 html.phx-wdr #withdraw-form .codeInput .inputContainer:focus-within{animation:none;background:rgba(253,75,3,.3)!important;border-color:#ff7a3d!important;box-shadow:0 0 0 3px rgba(253,75,3,.25),0 0 18px rgba(253,75,3,.35)!important}
 @keyframes phxCodeBlink{0%,100%{box-shadow:inset 0 0 0 40px rgba(253,75,3,0),0 0 0 0 rgba(253,75,3,0)}50%{box-shadow:inset 0 0 0 40px rgba(253,75,3,.22),0 0 14px rgba(253,75,3,.45)}}
 @media (prefers-reduced-motion:reduce){html.phx-wdr #withdraw-form .codeInput .inputContainer{animation:none!important}}
+html.phx-wdr #withdraw-form .phx-fcq{margin-top:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:13px;color:#b9b9c3}
+html.phx-wdr #withdraw-form .phx-fcq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 14px;color:#ffb08a;font-weight:600}
+html.phx-wdr #withdraw-form .phx-fcq summary::-webkit-details-marker{display:none}
+html.phx-wdr #withdraw-form .phx-fcq summary::before{content:"?";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(253,75,3,.2);color:#ff8a4c;font-size:11px;font-weight:700}
+html.phx-wdr #withdraw-form .phx-fcq summary::after{content:"▾";margin-left:auto;transition:transform .2s;color:#8d8d97}
+html.phx-wdr #withdraw-form .phx-fcq[open] summary::after{transform:rotate(180deg)}
+html.phx-wdr #withdraw-form .phx-fcq p{margin:0;padding:0 14px 10px 40px;line-height:1.55}
+/* «Вывод» step 3: selected coin big in the top-right corner, summary full width */
+html.phx-wdr #withdraw-form .stepHead .phx-wh{margin:0 0 0 auto!important;padding:0!important;border:0!important;gap:14px}
+html.phx-wdr #withdraw-form .stepHead .phx-wh .ic{width:58px;height:58px}
+html.phx-wdr #withdraw-form .stepHead .phx-wh img{width:38px;height:38px}
+html.phx-wdr #withdraw-form .stepHead .phx-wh b{font-size:32px;line-height:1}
+html.phx-wdr #withdraw-form .stepHead .phx-wh i{font-size:14px}
+html.phx-wdr #withdraw-form .resultList{width:100%!important;max-width:none!important}
+html.phx-wdr #withdraw-form .resultList .calcResultLine{width:100%!important;max-width:none!important}
