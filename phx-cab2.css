@@ -861,3 +861,8 @@ html.phx-inv .phx-gi small{white-space:nowrap;font-size:14px}
 @media (min-width:1025px){html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk){flex:1 1 360px!important;min-width:0!important;max-width:none!important}}
 html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk) :is(.cabLabel,.caption,.textTitle,.title,h2,h3,h4,p,span){white-space:normal!important;overflow-wrap:anywhere;min-width:0}
 html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk) :is(.textTitle,.title,h2,h3,h4){font-size:15px!important;line-height:1.25!important;letter-spacing:.02em!important}
+/* top-up: balance in this currency big, right of the coin emblem */
+html.phx-wal .cabContent.transactionForm .paymentCard .purseItem{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}
+html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal{margin:0!important;text-align:left;font-size:24px;line-height:1.2}
+html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal b{display:block;margin:4px 0 0!important;font-size:56px;line-height:1.05;letter-spacing:.01em;text-shadow:0 0 30px color-mix(in srgb,var(--card-color,#fd4b03) 35%,transparent)}
+@media (max-width:700px){html.phx-wal .cabContent.transactionForm .paymentCard .purseItem{gap:14px}html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal{text-align:center;font-size:16px}html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal b{font-size:34px}}
