@@ -927,6 +927,12 @@ window.__phxTestFile = true;
         '.phx-pdfc .more{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;cursor:pointer;font:12px/1 "Nasalization Rg",Arial,sans-serif;letter-spacing:1.5px;color:#fff;background:linear-gradient(135deg,#ff7a1f,#fd4b03);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:filter .2s}.phx-pdfc .more:hover{filter:brightness(1.12)}' +
         '.phx-pdfc .bx.op .more{background:rgba(255,255,255,.05);color:#FD4B03;box-shadow:inset 0 0 0 1px #2c2c2c}' +
         '.phx-pdfc .bx:not(.op){padding-top:26px;padding-bottom:26px}' +
+        '.phx-pdfc.vt{padding:14px 12px 24px}.phx-pdfc.vt .container{width:auto!important;max-width:none!important;padding:0!important;margin:0!important}' +
+        '.phx-pdfc.vt .bx,.phx-pdfc.vt .bx:not(.op){grid-template-columns:1fr;gap:12px;padding:18px 14px}' +
+        '.phx-pdfc.vt .k{font-size:9px;letter-spacing:2.5px}.phx-pdfc.vt h2{font-size:22px;margin:8px 0}.phx-pdfc.vt p{display:none}.phx-pdfc.vt .n{display:none}' +
+        '.phx-pdfc.vt .g{grid-template-columns:1fr;gap:5px}.phx-pdfc.vt .bx.op .g{max-height:46vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#FD4B03 transparent;padding-right:2px}' +
+        '.phx-pdfc.vt .bx.op .more{position:sticky;top:0;z-index:1;order:-1;background:#1b1b1b}' +
+        '.phx-pdfc.vt .phx-pdl{padding:10px 9px}.phx-pdfc.vt .phx-pdl em{display:inline}.phx-pdfc.vt .more{min-height:40px}' +
         '@media (max-width:1000px){.phx-pdfc .bx{grid-template-columns:1fr;padding:24px 18px;gap:20px}}' +
         '@media (max-width:480px){.phx-pdfc .g{grid-template-columns:1fr 1fr}.phx-pdfc .phx-pdl em,.phx-pdfm .phx-pdl em,.phx-pdfc .phx-pdl i{display:none}}';
       document.head.appendChild(css);
@@ -973,7 +979,9 @@ window.__phxTestFile = true;
         var g0 = sec.querySelector('.g'), bx0 = sec.querySelector('.bx'), tg = document.createElement('button');
         tg.type = 'button'; tg.className = 'more'; tg.textContent = T[3] + ' \u25BE'; g0.appendChild(tg);
         tg.addEventListener('click', function(){ var o = bx0.classList.toggle('op'); tg.textContent = o ? '\u25B4' : T[3] + ' \u25BE'; });
-        ft.parentNode.insertBefore(sec, ft);
+        /* cabinet: the block lives in the left sidebar under the menu, as a vertical card */
+        var side = document.querySelector('.cabMenuContainer');
+        if (side) { sec.classList.add('vt'); side.appendChild(sec); } else ft.parentNode.insertBefore(sec, ft);
       }
     })();
 
