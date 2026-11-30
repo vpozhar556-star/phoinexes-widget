@@ -575,3 +575,11 @@ html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon{width:110p
 .phx-orb2{width:250px;height:150px}
 html.phx-wal .cabContent.transactionForm .paymentCard .purseHead .name{font-size:26px!important}
 html.phx-wal .cabContent.transactionForm .paymentCard .qrItem img{width:150px!important;height:150px!important}}
+html.phx-ttl1 .cabContent>.phx-ttl{display:none}
+@media (min-width:1400px){html.phx-ttl1 .cabHeadTitle{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;opacity:0!important}
+html.phx-ttl1 .cabContent>.phx-ttl{order:-2;flex:0 0 auto;display:flex;align-items:center;padding:0 28px 0 50px;font:400 30px/1.1 "Nasalization Rg",sans-serif;letter-spacing:.75px;color:#fff;text-shadow:0 0 24px rgba(253,75,3,.35)}}
+/* coin on the transfer card: glow instead of orbits */
+.phx-orb2{display:none!important}
+html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon::before{content:"";position:absolute;inset:-24px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,color-mix(in srgb,var(--card-color) 85%,#fff) 32%,transparent 48%,transparent 66%,rgba(253,120,50,.9) 82%,transparent 96%);filter:blur(16px);opacity:.9;animation:phxSpin 6s linear infinite;pointer-events:none}
+html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon::after{content:"";position:absolute;inset:-4px;border-radius:50%;animation:phxRipple 2.8s ease-out infinite;pointer-events:none}
+@keyframes phxRipple{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--card-color) 60%,transparent),0 0 30px color-mix(in srgb,var(--card-color) 50%,transparent)}100%{box-shadow:0 0 0 30px transparent,0 0 30px color-mix(in srgb,var(--card-color) 20%,transparent)}}
