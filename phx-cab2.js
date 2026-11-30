@@ -808,25 +808,36 @@
     return function () {
       if (P) return P;
       P = new Promise(function (res, rej) {
-        var CK = 'phxRefTx2', cached = null;
+        var CK = 'phxRefTx3', cached = null;
         try { cached = JSON.parse(sessionStorage.getItem(CK) || 'null'); } catch (e) {}
         if (cached && cached.t > Date.now() - 10 * 60e3) return res(cached.rows);
         var rows = [], base = { 'Filter[from]': '', 'Filter[to]': '', 'Filter[type]': 'REFERRAL', 'Filter[status]': 'COMPLETED' };
         var qs = function (o) { return Object.keys(o).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&'); };
         var val = function (it, re) { var x = [].filter.call(it.querySelectorAll('.accordContent .item'), function (x) { return re.test((x.querySelector('.cabLabel') || {}).textContent || ''); })[0]; return x ? ((x.querySelector('.cabValue span') || {}).textContent || '').trim() : ''; };
-        var page = function (p, pages) {
+        /* all pages: page 1 tells how many there are, the rest load 6 at a time (the pager may show only a window, so keep extending) */
+        var one = function (p) {
           var o = {}; for (var k in base) o[k] = base[k]; o.page = p;
           return fetch('/transactions/?' + qs(o), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
-            var d = new DOMParser().parseFromString(h, 'text/html');
-            if (p === 1) [].forEach.call(d.querySelectorAll('.pagination a'), function (a) { var n = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (n > pages) pages = n; });
+            var d = new DOMParser().parseFromString(h, 'text/html'), out = [], last = p;
+            [].forEach.call(d.querySelectorAll('.pagination a'), function (a) { var n = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (n > last) last = n; });
             [].forEach.call(d.querySelectorAll('.historyTable .accordItem'), function (it) {
               var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
-              rows.push({ id: v[0] || '', date: v[2] || '', amt: v[3] || '', user: val(it, /user|пользов/i), lvl: parseInt(val(it, /level|уров/i), 10) || 0 });
+              out.push({ id: v[0] || '', date: v[2] || '', amt: v[3] || '', user: val(it, /user|пользов/i), lvl: parseInt(val(it, /level|уров/i), 10) || 0 });
             });
-            if (p < pages && p < 15) return page(p + 1, pages);
+            return { last: last, rows: out };
           });
         };
-        page(1, 1).then(function () { try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), rows: rows })); } catch (e) {} res(rows); }).catch(rej);
+        var got = {}, maxP = 1, asked = 1;
+        var more = function () {
+          var b = []; while (asked < Math.min(maxP, 400) && b.length < 6) b.push(++asked);
+          if (!b.length) return Promise.resolve();
+          return Promise.all(b.map(function (p) { return one(p).then(function (x) { got[p] = x.rows; if (x.rows.length && x.last > maxP) maxP = x.last; }).catch(function () {}); })).then(more);
+        };
+        one(1).then(function (x) { got[1] = x.rows; maxP = x.last; return more(); }).then(function () {
+          Object.keys(got).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) { rows.push.apply(rows, got[k]); });
+          try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), rows: rows })); } catch (e) {}
+          res(rows);
+        }).catch(rej);
       });
       return P;
     };
