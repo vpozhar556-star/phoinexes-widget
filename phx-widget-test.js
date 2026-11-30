@@ -928,27 +928,6 @@ window.__phxTestFile = true;
         var c = map(EYE.x, EYE.y), R = EYE.r * S, P = map(EYE.px, EYE.py), PR = EYE.pr * S, LID = map(0, EYE.lid)[1];
         /* heartbeat: two quick beats then rest (~1.1 s) */
         var ph = t % 1.15, beat = Math.exp(-Math.pow((ph - .08) / .05, 2)) + .7 * Math.exp(-Math.pow((ph - .32) / .06, 2));
-        /* Pulse web reflection inside the iris */
-        g.save(); g.beginPath(); g.arc(c[0], c[1], R * .97, 0, Math.PI * 2); g.clip(); g.beginPath(); g.rect(0, LID, W, H); g.clip();
-        g.globalCompositeOperation = 'screen'; g.lineCap = 'round';
-        var al = .28 + .5 * beat, rot = t * .05;
-        g.strokeStyle = 'rgba(52,211,153,' + al.toFixed(3) + ')'; g.shadowColor = 'rgba(52,211,153,.9)'; g.shadowBlur = 6 * S + 4 * beat;
-        g.lineWidth = Math.max(1, 1.5 * S);
-        spokes.forEach(function (s) { var a = s.a + rot; g.beginPath(); g.moveTo(P[0] + Math.cos(a) * PR * 1.05, P[1] + Math.sin(a) * PR * 1.05); g.lineTo(c[0] + Math.cos(a) * R * s.k, c[1] + Math.sin(a) * R * s.k); g.stroke(); });
-        [0.48, 0.66, 0.84].forEach(function (f, j) {
-          var pts = spokes.map(function (s, k) { var a = s.a + rot, rr = R * f * (1 + .06 * Math.sin(k * 2.3 + j + t * .7)); return [c[0] + Math.cos(a) * rr, c[1] + Math.sin(a) * rr]; }), n = pts.length;
-          var mid = function (u, v) { return [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2]; }, m0 = mid(pts[0], pts[1]);
-          g.beginPath(); g.moveTo(m0[0], m0[1]);
-          for (var k = 1; k <= n; k++) { var cp = pts[k % n], m = mid(cp, pts[(k + 1) % n]); g.quadraticCurveTo(cp[0], cp[1], m[0], m[1]); }
-          g.stroke();
-        });
-        /* nodes where the web crosses: a pulse runs outward along the strands */
-        g.fillStyle = 'rgba(167,243,208,' + (.35 + .5 * beat).toFixed(3) + ')';
-        spokes.forEach(function (s, k) { var a = s.a + rot, f = ((t * .45 + k * .137) % 1) * s.k; var x = P[0] + Math.cos(a) * (PR + (R - PR) * f), y = P[1] + Math.sin(a) * (PR + (R - PR) * f); g.beginPath(); g.arc(x, y, Math.max(.8, 1.5 * S), 0, Math.PI * 2); g.fill(); });
-        /* faint green sheen breathing with the beat */
-        var gr = g.createRadialGradient(c[0], c[1], PR, c[0], c[1], R); gr.addColorStop(0, 'rgba(52,211,153,0)'); gr.addColorStop(.6, 'rgba(52,211,153,' + (.08 + .14 * beat).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(52,211,153,0)');
-        g.shadowBlur = 0; g.fillStyle = gr; g.fillRect(c[0] - R, c[1] - R, R * 2, R * 2);
-        g.restore();
         /* the iris ring flares with every beat */
         g.save(); g.globalCompositeOperation = 'screen';
         var fl = g.createRadialGradient(c[0], c[1], R * .85, c[0], c[1], R * 1.25); fl.addColorStop(0, 'rgba(255,120,30,0)'); fl.addColorStop(.25, 'rgba(255,110,20,' + (.08 + .22 * beat).toFixed(3) + ')'); fl.addColorStop(1, 'rgba(255,90,10,0)');
