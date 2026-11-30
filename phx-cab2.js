@@ -744,6 +744,19 @@
       }
     });
     c.msg(L.load);
+    var use = function (rows) {
+      rows.forEach(function (r) {
+        var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(r.date || ''); if (!m) return;
+        var d = new Date(+m[3], +m[2] - 1, +m[1]), k = key(d), a = parseFloat(r.amt) || 0, cur = String(r.amt).split(' ').pop();
+        if (!first || d < first) first = d; cnt++; nBy[k] = (nBy[k] || 0) + 1;
+        if (/^(USDT|USD|\$)$/i.test(cur)) { var e = by[k] = by[k] || { sum: 0, n: 0, who: [] }; e.sum += a; e.n++; if (r.user && e.who.indexOf(r.user) < 0) e.who.push(r.user); totalU += a; }
+        else { (other[k] = other[k] || []).push('+' + r.amt + (r.user ? ' ' + L.from + ' ' + r.user : '')); oTot[cur] = (oTot[cur] || 0) + a; }
+      });
+      var ex = Object.keys(oTot).map(function (k) { return '+' + (Math.round(oTot[k] * 1e4) / 1e4) + ' ' + k; }).join(', ');
+      if (ex) { var sp = document.createElement('span'); sp.style.opacity = '.8'; sp.textContent = ex; host.querySelector('.ckF').appendChild(sp); }
+      c.msg(cnt ? '' : L.noe); c.draw(c.n);
+      lastPartner(rows);
+    };
     refLoad().then(use).catch(function () { c.msg(L.err); });
   })();
   /* ---------- «Моя команда»: payouts from partners' deposits (left of the constellation) + partners ranked by referral income ---------- */
@@ -793,7 +806,7 @@
     var place = function () {
       var cs = content.querySelector('.phx-cs'); if (!cs) return false;
       rh.style.order = rp.style.order = getComputedStyle(cs).order;
-      content.insertBefore(rh, cs); content.insertBefore(rp, cs.nextSibling);
+      var par = cs.parentNode; par.insertBefore(rh, cs); par.insertBefore(rp, cs.nextSibling);
       document.documentElement.classList.add('phx-rhx');
       setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 80);
       return true;
