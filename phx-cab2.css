@@ -1019,3 +1019,39 @@ html.phx-inv #plans-medium .phx-vl>.swiper-wrapper{display:flex!important;flex-d
 html.phx-inv #plans-medium .phx-vl>.swiper-wrapper>.swiper-slide{width:100%!important;margin:0!important;height:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}
 html.phx-inv #plans-medium .phx-vl>.swiper-controls,html.phx-inv #plans-medium .phx-vl>.swiper-notification{display:none!important}
 html.phx-inv .phx-pc .itemContainer{background:linear-gradient(135deg,var(--pbg),rgba(255,255,255,.015))!important;border-color:var(--pbd)!important}
+html.phx-pi .programTabs .tabsList{position:relative;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px!important;margin:0 0 20px!important;padding:0!important;list-style:none}
+html.phx-pi .programTabs .tabsList::before,html.phx-pi .programTabs .tabsList::after{content:"";position:absolute;left:8%;top:38px;height:3px;border-radius:2px;z-index:0}
+html.phx-pi .programTabs .tabsList::before{right:8%;background:rgba(255,255,255,.08)}
+html.phx-pi .programTabs .tabsList::after{width:calc(var(--prog,0%) * .84);background:linear-gradient(90deg,#ffb07a,#fd4b03);box-shadow:0 0 10px rgba(253,90,10,.7)}
+html.phx-pi .programTabs .tabsList li{position:relative;z-index:1;margin:0!important;padding:0!important;width:auto!important;height:auto!important;border:0!important;background:none!important}
+html.phx-pi .programTabs .tabsList li::before,html.phx-pi .programTabs .tabsList li::after,html.phx-pi .programTabs .tabsList .decor,html.phx-pi .programTabs .tabsList a::before{display:none!important}
+html.phx-pi .programTabs .tabsList a{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:6px;height:auto!important;min-height:0!important;padding:12px 8px 12px!important;border-radius:16px!important;border:1px solid rgba(255,255,255,.08)!important;background:rgba(20,18,20,.92)!important;box-shadow:none!important;clip-path:none!important;font-size:13px!important;color:#a9a9b3!important;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+html.phx-pi .programTabs .tabsList a:hover{transform:translateY(-2px);color:#fff!important}
+html.phx-pi .programTabs .tabsList a .ri{width:46px;height:46px;object-fit:contain;filter:grayscale(.85) brightness(.7);transition:filter .3s}
+html.phx-pi .programTabs .tabsList li.done a .ri,html.phx-pi .programTabs .tabsList li.me a .ri,html.phx-pi .programTabs .tabsList a.active .ri{filter:none}
+html.phx-pi .programTabs .tabsList li.done a::after{content:"✓";position:absolute;top:8px;right:10px;width:18px;height:18px;border-radius:50%;background:rgba(52,211,153,.18);border:1px solid rgba(52,211,153,.6);color:#6ee7b7;font:700 11px/16px Arial,sans-serif;display:block!important}
+html.phx-pi .programTabs .tabsList a.active{color:#fff!important;border-color:rgba(253,110,40,.65)!important;background:linear-gradient(160deg,rgba(253,90,10,.28),rgba(20,18,20,.95))!important;box-shadow:0 10px 26px -12px rgba(253,75,3,.9)!important}
+html.phx-pi .programTabs .tabsList a em{font-style:normal;padding:2px 9px;border-radius:999px;background:#fd4b03;color:#fff;font:700 10px Arial,sans-serif;letter-spacing:.03em}
+html.phx-pi .statusPanel{display:grid!important;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px 24px;padding:20px 24px!important;border-radius:20px!important;background:linear-gradient(135deg,rgba(253,90,10,.16),rgba(255,255,255,.025))!important;border:1px solid rgba(253,110,40,.35)!important;box-shadow:0 20px 50px -30px rgba(253,75,3,.8)!important}
+html.phx-pi .statusPanel .rankIcon img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(253,90,10,.55))}
+html.phx-pi .statusPanel .rankInfo .value{font-size:34px!important;color:#fff}
+html.phx-pi .statusPanel .rankPlate{display:flex!important;flex-direction:column;gap:6px;margin:0!important;padding:14px 16px!important;border-radius:14px;background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.08)!important;width:auto!important;min-width:0}
+html.phx-pi .statusPanel .rankPlate .progressLine{height:8px!important;border-radius:6px!important;background:rgba(255,255,255,.08)!important;overflow:hidden;margin-top:4px}
+html.phx-pi .statusPanel .rankPlate .progressLine .inner{height:100%!important;border-radius:6px!important;background:linear-gradient(90deg,#ffb07a,#fd4b03)!important;box-shadow:0 0 12px rgba(253,90,10,.7)}
+html.phx-pi .phx-pf{display:flex;justify-content:space-between;gap:10px;font:12px Arial,sans-serif;color:#a9a9b3}html.phx-pi .phx-pf b{color:#fff;font-size:13px}html.phx-pi .phx-pf.ok b,html.phx-pi .phx-pf.ok span{color:#34d399}
+html.phx-pi .levelList.phx-hid{display:none!important}
+html.phx-pi .phx-lv{margin-top:18px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+html.phx-pi .phx-lv .lh b{display:block;color:#fff;font-size:16px}html.phx-pi .phx-lv .lh span{font:12px Arial,sans-serif;color:#8f8f9a}
+html.phx-pi .phx-lv .lc{display:flex;align-items:stretch;gap:10px;height:210px;margin-top:14px}
+html.phx-pi .phx-lv .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+html.phx-pi .phx-lv .col b{font-size:15px;color:#fff;white-space:nowrap}
+html.phx-pi .phx-lv .col i{flex:1 1 auto;width:100%;display:flex;align-items:flex-end}
+html.phx-pi .phx-lv .col s{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ff8a4c,rgba(253,75,3,.22));transform-origin:50% 100%;animation:phxGrow 1.1s cubic-bezier(.2,.8,.2,1) both}
+html.phx-pi .phx-lv .col.hi s{background:linear-gradient(180deg,#ffb020,rgba(255,176,32,.3));box-shadow:0 0 18px -4px #ffb020}
+html.phx-pi .phx-lv .col span{font:11px Arial,sans-serif;color:#9a9aa4;white-space:nowrap}
+html.phx-pi .phx-lv .lk{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:12px;border:1px dashed rgba(255,255,255,.14);font:12px Arial,sans-serif;color:#9a9aa4}
+html.phx-pi .phx-lv .lk .ic{font-size:16px;color:#6f6f78}
+@keyframes phxGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (max-width:1100px){html.phx-pi .statusPanel{grid-template-columns:auto minmax(0,1fr)}html.phx-pi .statusPanel .rankPlate{grid-column:1/-1}html.phx-pi .programTabs .tabsList{grid-template-columns:repeat(3,minmax(0,1fr))}html.phx-pi .programTabs .tabsList::before,html.phx-pi .programTabs .tabsList::after{display:none}}
+@media (max-width:700px){html.phx-pi .phx-lv{padding:14px}html.phx-pi .phx-lv .lc{height:150px;gap:4px}html.phx-pi .phx-lv .col b{font-size:10px}html.phx-pi .phx-lv .col span{font-size:8.5px}html.phx-pi .statusPanel{padding:16px!important}html.phx-pi .statusPanel .rankIcon img{width:64px;height:64px}html.phx-pi .statusPanel .rankInfo .value{font-size:26px!important}html.phx-pi .programTabs .tabsList a .ri{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){html.phx-pi .phx-lv .col s{animation:none}}
