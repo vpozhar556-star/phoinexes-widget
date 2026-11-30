@@ -637,3 +637,7 @@ html.phx-wal .cabContent.transactionForm .paymentPanel .phx-s3{margin:14px 0 0!i
 html.phx-wal .cabContent.transactionForm .paymentPanel .formNote{margin-top:10px!important}
 html.phx-wal .cabContent.transactionForm .currenciesList{max-height:none!important;overflow:visible!important}
 @media (min-width:1025px){html.phx-wal .cabContent.transactionForm .currencyLabel{min-height:0!important;height:66px!important;padding-top:4px!important;padding-bottom:4px!important}}
+/* «Моя команда»: tiles → team panel (stats + latest partners) → constellation */
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk){order:-3!important}
+html.phx-cab2 .cabContent.teamDashboard::before{content:"";order:-2;flex:0 0 100%;height:0;margin:0;padding:0}
+html.phx-cab2 .cabContent.teamDashboard>.rankInfo,html.phx-cab2 .cabContent.teamDashboard>.structureLatest{order:-1!important}
