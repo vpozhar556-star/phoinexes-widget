@@ -863,7 +863,9 @@
       if (!open.length) return;
       var mx = Math.max.apply(null, open.map(function (o) { return num(o.p); }).concat([0.0001]));
       var w = document.createElement('div'); w.className = 'phx-lv';
-      w.innerHTML = '<div class="lh"><b></b><span></span></div><div class="lc">' + open.map(function (o, i) { var h = Math.max(6, num(o.p) / mx * 100); return '<div class="col' + (i === 0 ? ' hi' : '') + '"><b>' + esc(o.p) + '</b><i><s style="height:' + h.toFixed(1) + '%;animation-delay:' + (i * 0.05).toFixed(2) + 's"></s></i><span>' + esc(o.l) + '</span></div>'; }).join('') + '</div>' +
+      /* many levels (higher ranks): show the percent only where it changes and every 5th level number, so labels never overlap */
+      var many = open.length > 14, nO = open.length;
+      w.innerHTML = '<div class="lh"><b></b><span></span></div><div class="lc' + (many ? ' many' : '') + '">' + open.map(function (o, i) { var h = Math.max(6, num(o.p) / mx * 100), sp = !many || i === 0 || o.p !== open[i - 1].p, sl = !many || i === 0 || (i + 1) % 5 === 0 || i === nO - 1; return '<div class="col' + (i === 0 ? ' hi' : '') + '" title="' + esc(o.l + ' · ' + o.p) + '"><b' + (sp ? '' : ' class="hd"') + '>' + esc(o.p) + '</b><i><s style="height:' + h.toFixed(1) + '%;animation-delay:' + (Math.min(i, 20) * 0.04).toFixed(2) + 's"></s></i><span' + (sl ? '' : ' class="hd"') + '>' + esc(many ? o.l.replace(/[^0-9]/g, '') : o.l) + '</span></div>'; }).join('') + '</div>' +
         (locked ? '<div class="lk"><span class="ic icon-lock"></span><span class="tx"></span></div>' : '');
       w.querySelector('.lh b').textContent = T.lv; w.querySelector('.lh span').textContent = T.lvS;
       if (locked) w.querySelector('.lk .tx').textContent = T.lockT(locked);
