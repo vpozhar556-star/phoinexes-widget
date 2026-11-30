@@ -1776,6 +1776,43 @@
       });
     })();
 
+    /* Phones: the language switcher becomes a pill hanging from the right edge of the header panel
+       (a tail stretches to the left and fades out); tap opens the language list. The header language
+       button is hidden on phones so it can no longer cover the PDF button. */
+    (function(){
+      var hdr = document.querySelector('.siteHeader'), seenL = {}, links = [].slice.call(document.querySelectorAll('.siteHeader .langMenu a')).filter(function (a) { var k = a.getAttribute('href'); if (!k || seenL[k]) return false; seenL[k] = 1; return true; });
+      if (!hdr || links.length < 2 || document.querySelector('.phx-lpill')) return;
+      var st = document.createElement('style');
+      st.textContent = '.phx-lpill,.phx-lpl{display:none}' +
+        '@media (max-width:991px){' +
+        '.siteHeader .headerInner .langContainer{display:none !important}' +
+        '.siteHeader .fileLink{position:relative;z-index:7}' +
+        '.phx-lpill{display:flex;position:absolute;top:100%;right:8px;margin-top:8px;z-index:40;align-items:center;gap:7px;height:34px;padding:0 12px 0 10px;border:1px solid rgba(253,75,3,.45);border-radius:999px;background:#121014;color:#fff;font:700 13px/1 Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:phxLpIn .6s cubic-bezier(.2,.8,.2,1) both}' +
+        '.phx-lpill::before{content:"";position:absolute;right:calc(100% - 18px);top:50%;width:150px;height:2px;margin-top:-1px;background:linear-gradient(90deg,rgba(253,75,3,0),rgba(253,75,3,.75));transform-origin:right center;animation:phxLpTail 1s .15s cubic-bezier(.2,.8,.2,1) both;pointer-events:none;z-index:-1}' +
+        '.phx-lpill .fl{width:20px;height:14px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.2);display:block}.phx-lpill .fl svg{width:100%;height:100%;display:block}' +
+        '.phx-lpill i{font-style:normal;color:#FD4B03;font-size:11px;transition:transform .25s}.phx-lpill.on i{transform:rotate(180deg)}' +
+        '.phx-lpl.on{display:grid;position:absolute;top:calc(100% + 48px);right:8px;z-index:41;grid-template-columns:1fr 1fr;gap:4px;width:min(300px,calc(100vw - 16px));max-height:60vh;overflow:auto;padding:8px;box-sizing:border-box;border-radius:14px;background:rgba(14,14,17,.98);border:1px solid rgba(253,75,3,.4);box-shadow:0 18px 40px rgba(0,0,0,.6);animation:phxLpIn .25s ease-out both}' +
+        '.phx-lpl a{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border-radius:10px;color:#fff !important;text-decoration:none !important;font:600 13px Arial,sans-serif;background:rgba(255,255,255,.03)}' +
+        '.phx-lpl a.active{background:linear-gradient(90deg,rgba(253,75,3,.28),rgba(253,75,3,.05));box-shadow:inset 0 0 0 1px #FD4B03}' +
+        '}' +
+        '@keyframes phxLpIn{from{opacity:0;transform:translateX(16px)}}@keyframes phxLpTail{from{transform:scaleX(0);opacity:0}}';
+      document.head.appendChild(st);
+      if (getComputedStyle(hdr).position === 'static') hdr.style.position = 'relative';
+      var cur = links.filter(function (a) { return a.classList.contains('active'); })[0] || links[0];
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'phx-lpill'; b.setAttribute('aria-label', 'Language');
+      var paint = function () {
+        var hf = document.querySelector('.siteHeader .langHead .phx-flag'), af = cur.querySelector('.phx-flag');
+        var code = (cur.getAttribute('href') || '').replace(/.*lang=([a-z]{2}).*/i, '$1') || (cur.textContent || '').trim().slice(0, 2);
+        b.innerHTML = ((af || hf) ? '<span class="fl">' + (af || hf).innerHTML + '</span>' : '') + '<span>' + code.toUpperCase() + '</span><i>&#9662;</i>';
+      };
+      paint(); setTimeout(paint, 1500);
+      var pl = document.createElement('div'); pl.className = 'phx-lpl';
+      links.forEach(function (a) { var c = a.cloneNode(true); c.removeAttribute('id'); pl.appendChild(c); });
+      hdr.appendChild(b); hdr.appendChild(pl);
+      b.addEventListener('click', function (e) { e.stopPropagation(); var on = !pl.classList.contains('on'); pl.classList.toggle('on', on); b.classList.toggle('on', on); });
+      document.addEventListener('click', function (e) { if (!pl.contains(e.target) && e.target !== b) { pl.classList.remove('on'); b.classList.remove('on'); } });
+    })();
+
     /* Telegram channel button next to the language switcher (header on desktop, burger menu on phones) */
     (function(){
       var CH = 'https://t.me/phoinexesofficial';
