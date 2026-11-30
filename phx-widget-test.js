@@ -876,6 +876,29 @@ window.__phxTestFile = true;
       document.addEventListener('phx-pulse-end', function(){ if (el) { clearTimeout(hideT); hideT = setTimeout(close, 3000); } });
     })();
 
+    /* Login page (test mode): fiery background, glass card with animated rim, logo, field icons, embers */
+    (function(){
+      if (!/^\/login\/?$/.test(location.pathname)) return;
+      var si = document.querySelector('.signWrapper .signInner'), form = si && si.querySelector('form.signForm');
+      if (!si || !form || document.querySelector('.phx-lgc')) return;
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=1';
+      lk.onload = function(){ document.documentElement.classList.add('phx-lg'); };
+      document.head.appendChild(lk);
+      var card = document.createElement('div'); card.className = 'phx-lgc';
+      card.innerHTML = '<div class="rim"></div><i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i><div class="lgT"><img class="lgL" alt="PHOINEXES"><span class="k">PHOINEXES &middot; SECURE ACCESS</span></div>';
+      var lg = document.querySelector('.siteHeader .logo img, .siteHeader a[href="/"] img, .siteHeader img');
+      if (lg) card.querySelector('.lgL').src = lg.currentSrc || lg.src; else card.querySelector('.lgL').remove();
+      var h1 = si.querySelector('.signTitle .heroTitle'); if (h1) card.appendChild(h1);
+      card.appendChild(form);
+      var sc = si.querySelector('.signContent') || si; sc.insertBefore(card, sc.firstChild);
+      var btn = form.querySelector('button.themeBtn'); if (btn && !btn.querySelector('.sh')) { var sh = document.createElement('span'); sh.className = 'sh'; btn.appendChild(sh); }
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var em = document.createElement('div'); em.className = 'phx-emb';
+        for (var i = 0; i < 22; i++) { var e = document.createElement('i'); e.style.left = (Math.random() * 100).toFixed(1) + '%'; e.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's'; e.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's'; e.style.setProperty('--dx', ((Math.random() - .5) * 120).toFixed(0) + 'px'); var s = (2 + Math.random() * 2.5).toFixed(1) + 'px'; e.style.width = e.style.height = s; em.appendChild(e); }
+        document.body.appendChild(em);
+      }
+    })();
+
     /* PDF presentations: the header PDF icon opens a language chooser, plus a download block on the page (19 languages, files on GitHub Pages) */
     (function(){
       var GH0 = 'https://vpozhar556-star.github.io/phoinexes-widget/', GH = GH0 + 'Phoinexes_Presentation_';
