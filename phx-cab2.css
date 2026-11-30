@@ -1295,3 +1295,10 @@ html.phx-tx .phx-dday .ds em small{font-size:9px;opacity:.75}
 html.phx-tx .phx-dday .ds i{font-style:normal;font:700 11px Arial,sans-serif;color:#c9c9d1;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;justify-content:center}
 @media (max-width:700px){html.phx-tx .phx-tsum{grid-template-columns:1fr 1fr}html.phx-tx .phx-tsum>div{padding:12px 14px;border-top:1px solid rgba(255,255,255,.07)}html.phx-tx .phx-tsum b{font-size:20px}}
 html.phx-inv :is(.planListCard,.tarifCard) .planHead .count,html.phx-inv :is(.planListCard,.tarifCard) .imageContainer .imageCount,html.phx-cab2 .planHead .count,html.phx-cab2 .imageCount,html.phx-dep .phx-ac .cnt{display:none!important}
+/* plans: green progression (light green -> deep green), phoenix art tinted to match */
+html.phx-inv .phx-pc .imageContainer img{filter:hue-rotate(112deg) saturate(1.05)!important}
+html.phx-inv .phx-pc .itemContainer,html.phx-inv .phx-pc .imageContainer{box-shadow:0 0 34px -14px var(--pb)!important}
+html.phx-inv .phx-pc .themeBtn{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html.phx-inv .planTabs>.tabsList li:nth-child(1) a.phx-gl{--gc:#86efac!important}html.phx-inv .planTabs>.tabsList li:nth-child(2) a.phx-gl{--gc:#34d399!important}html.phx-inv .planTabs>.tabsList li:nth-child(3) a.phx-gl{--gc:#10b981!important}html.phx-inv .planTabs>.tabsList li:nth-child(4) a.phx-gl{--gc:#059669!important}
+html.phx-inv .planTabs>.tabsList a.phx-gl.active{border-color:color-mix(in srgb,var(--gc) 60%,transparent)!important;box-shadow:0 14px 34px -18px var(--gc)!important}
+html.phx-inv .phx-pc .planHead .profit.profit,html.phx-inv body .phx-pc .value.accent.accent,html.phx-inv body .phx-pc .calcResultLine .value.value{color:var(--pa)!important}
