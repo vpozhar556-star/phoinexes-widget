@@ -613,3 +613,8 @@ html.phx-cab2 .cabHeadContent>.phx-htl::first-letter{color:#fd4b03}
 html.phx-ttl1 .cabContent>.phx-ttl{display:none!important}
 html.phx-wal .cabContent.transactionForm .purseHead>span:not(.name){display:none!important}
 @media (min-width:1200px){html.phx-cab2 .cabContent.teamDashboard>.rankInfo{flex:1 1 0!important;min-width:0!important;max-width:none!important;width:auto!important}}
+html.phx-cab2 .phx-d2 .hero .w3{display:none!important}
+/* wallets: glow + ripple start from the coin circle itself, behind the emblem */
+html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon img{position:relative;z-index:2}
+html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon::before{right:auto!important;bottom:auto!important;left:calc(var(--phx-cx,0px) - 24px)!important;top:calc(var(--phx-cy,0px) - 24px)!important;width:calc(var(--phx-cd,130px) + 48px)!important;height:calc(var(--phx-cd,130px) + 48px)!important;z-index:0}
+html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon::after{right:auto!important;bottom:auto!important;left:var(--phx-cx,0px)!important;top:var(--phx-cy,0px)!important;width:var(--phx-cd,130px)!important;height:var(--phx-cd,130px)!important;z-index:1}
