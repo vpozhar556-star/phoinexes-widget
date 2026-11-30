@@ -1235,3 +1235,17 @@ html.phx-cab2 .phx-slall em{font-style:normal;padding:2px 9px;border-radius:999p
 .phx-slm .cabLabel{display:block;font:11px Arial,sans-serif;color:#8f8f9a}.phx-slm .cabValue{display:block;font-size:13px;color:#fff}
 @keyframes phxPop{from{transform:translateY(10px) scale(.98);opacity:0}}
 html.phx-noscroll{overflow:hidden!important}
+/* deposits head v3: no title, chips + button in one row, chart full width; active/inactive tabs live in the filter bar */
+html.phx-dep .phx-dh{flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+html.phx-dep .phx-dh .l{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+html.phx-dep .phx-dh .l .sm{margin:0!important}html.phx-dep .phx-dh .l .phx-new{margin:0!important}
+html.phx-dep .phx-dh .ern{flex:none!important;width:100%;min-width:0!important;max-width:none!important;padding:14px 18px!important}
+html.phx-dep .phx-dh .ern .eb{min-height:120px!important}
+html.phx-dep .phx-srt{justify-content:flex-start!important;gap:10px 12px!important;margin:0 0 20px!important;padding:8px!important;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px -28px rgba(253,75,3,.75),inset 0 1px 0 rgba(255,255,255,.05)}
+html.phx-dep .phx-srt .phx-tw{margin:0 auto 0 0!important;justify-content:flex-start}
+html.phx-dep .phx-srt .phx-tw .tabsList{padding:4px!important;gap:4px!important;border-radius:13px;background:rgba(0,0,0,.28);box-shadow:none}
+html.phx-dep .phx-srt .phx-tw .tabsList a{padding:9px 18px!important;border-radius:10px!important;font-size:14px!important;gap:8px}
+html.phx-dep .phx-srt .phx-tw .tabsList a em{min-width:22px;height:20px;font-size:11px}
+html.phx-dep .phx-srt .lb{padding-left:4px}
+html.phx-dep .phx-srt .grp{background:rgba(0,0,0,.28)!important;border-color:rgba(255,255,255,.08)!important}
+@media (max-width:700px){html.phx-dep .phx-srt{padding:6px!important}html.phx-dep .phx-srt .phx-tw{width:100%;margin:0!important}html.phx-dep .phx-srt .phx-tw .tabsList{width:100%}html.phx-dep .phx-srt .phx-tw .tabsList a{padding:9px 6px!important;font-size:12px!important}html.phx-dep .phx-srt .grp{width:100%}html.phx-dep .phx-dh .ern .eb{min-height:90px!important}html.phx-dep .phx-dh .l .phx-new{width:100%;justify-content:center}}
