@@ -773,6 +773,52 @@
     });
   })();
 
+  /* ---------- «История»: colored operation icons, signed amounts, status pills, day headers, quick type chips ---------- */
+  (function () {
+    var tb = document.querySelector('.cabContent .historyTable'); if (!tb || location.pathname.indexOf('/transactions') !== 0) return;
+    document.documentElement.classList.add('phx-tx');
+    var K = [
+      ['close', /закрыт|clos/i, '↺', '#a9a9b3', 1], ['add', /пополн|top.?up|add.?fund|refill/i, '↓', '#34d399', 1], ['wd', /вывод|withdraw/i, '↑', '#ff6a5a', -1],
+      ['acc', /начисл|accru/i, '+', '#34d399', 1], ['ref', /реферал|referr/i, '★', '#a78bfa', 1], ['bon', /бонус|bonus/i, '✦', '#ffb020', 1],
+      ['crs', /курс|course/i, '▣', '#38bdf8', -1], ['dep', /депозит|deposit/i, '◆', '#fd6a1f', -1]
+    ];
+    var ST = [[/заверш|complet/i, 'ok'], [/ожида|pend/i, 'wait'], [/процесс|process/i, 'proc'], [/отмен|cancel/i, 'no']];
+    var lastD = '';
+    [].forEach.call(tb.querySelectorAll('.accordItem'), function (it) {
+      if (it.classList.contains('phx-ti')) return;
+      var line = it.querySelector('.operationLine'); if (!line) return;
+      var cls = ['id', 'op', 'dt', 'sum', 'fee', 'st'];
+      [].forEach.call(line.children, function (x, i) { if (cls[i]) x.classList.add('it-' + cls[i]); });
+      var op = (line.querySelector('.it-op .cabValue') || {}).textContent || '', k = K.filter(function (q) { return q[1].test(op); })[0] || ['oth', null, '•', '#a9a9b3', 0];
+      it.classList.add('phx-ti', 'k-' + k[0]); it.style.setProperty('--kc', k[3]);
+      var ic = document.createElement('span'); ic.className = 'phx-ic'; ic.textContent = k[2]; line.insertBefore(ic, line.firstChild);
+      var sm = line.querySelector('.it-sum .sum'); if (sm) sm.setAttribute('data-s', k[4] > 0 ? '+' : (k[4] < 0 ? '−' : ''));
+      var st = line.querySelector('.it-st .status'), stt = st ? st.textContent : '', sk = ST.filter(function (q) { return q[0].test(stt); })[0];
+      if (st && sk) st.classList.add('s-' + sk[1]);
+      var fee = line.querySelector('.it-fee .sum'); if (fee && !(parseFloat(fee.textContent) > 0)) line.querySelector('.it-fee').classList.add('zero');
+      var d = ((line.querySelector('.it-dt .cabValue') || {}).textContent || '').trim().split(' ')[0];
+      if (d && d !== lastD) {
+        lastD = d; var h = document.createElement('div'); h.className = 'phx-dday';
+        var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(d);
+        h.textContent = m ? new Date(+m[3], +m[2] - 1, +m[1]).toLocaleDateString(RU ? 'ru-RU' : undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : d;
+        it.parentNode.insertBefore(h, it);
+      }
+    });
+    /* quick type chips: the same page with only the operation type changed */
+    var fp = document.querySelector('.cabContent .filterPanel'), sel = document.querySelector('select[name="Filter[type]"]');
+    if (sel && fp && !document.querySelector('.phx-tch')) {
+      var curT = new URL(location.href).searchParams.get('Filter[type]') || sel.value || '0';
+      var bar = document.createElement('div'); bar.className = 'phx-tch';
+      [].forEach.call(sel.options, function (o) {
+        var a = document.createElement('a'), uu = new URL(location.href); uu.searchParams.set('Filter[type]', o.value); uu.searchParams.delete('page');
+        a.href = uu.pathname + uu.search; a.textContent = o.textContent.trim();
+        var kk = K.filter(function (q) { return q[1].test(o.textContent); })[0]; if (kk) a.style.setProperty('--kc', kk[3]);
+        if (String(o.value) === String(curT)) a.className = 'on'; bar.appendChild(a);
+      });
+      fp.parentNode.insertBefore(bar, fp.nextSibling);
+    }
+  })();
+
   if (location.pathname.indexOf('/partner/') !== 0) return;
   /* «Моя команда»: on wide screens the page title sits in one row with the three tiles */
   (function () {
