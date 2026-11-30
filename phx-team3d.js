@@ -189,7 +189,9 @@
   '.phx-cs .csCard .tb.off{background:transparent;border:1px solid #fd4b03}.phx-cs .csCard .tb[disabled]{opacity:.5;cursor:default}' +
   '.phx-cs .csLg{position:absolute;left:10px;bottom:10px;z-index:3000;display:flex;flex-wrap:wrap;gap:14px;padding:5px 10px;border-radius:9px;background:rgba(8,8,12,.78);font:11px Arial,sans-serif;color:#9a9aa4;pointer-events:none}' +
   '@media (max-width:700px){.phx-cs .csV{height:440px}.phx-cs .csCard{left:8px;right:8px;top:auto;bottom:8px;width:auto}.phx-cs .csLg{display:none}.phx-cs .csTools{width:100%}.phx-cs .csTools input[type=text]{flex:1 1 100%;width:auto;min-width:0}}' +
-  '@media (prefers-reduced-motion:reduce){.phx-cs .csChip .core{animation:none}}';
+  '@media (prefers-reduced-motion:reduce){.phx-cs .csChip .core{animation:none}}' +
+  '.phx-cs.off .csChip .pn,.phx-cs.off .csChip>span,.phx-cs.off .csSrv{filter:grayscale(1) brightness(.6);transition:filter .4s}.phx-cs.off .csChip .core{animation:none!important;box-shadow:none!important}.phx-cs.off .csChip .fl{display:none}' +
+  '.phx-cs.off .csN.rt i{background:radial-gradient(circle,#e4e4e8 0,#8a8a94 35%,#45454d 65%,#1c1c20)!important;box-shadow:0 0 12px rgba(255,255,255,.12)!important;color:#111}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- markup ---------- */
@@ -214,6 +216,19 @@
 
   var view = q('.csV'), cv = q('canvas'), g = cv.getContext('2d'), chipEl = q('.csChip'), chipFl = q('.csChip .fl'), card = q('.csCard'), srvEl = q('.csSrv');
   srvEl.querySelector('.cc').textContent = CC;
+  /* the account itself: no active deposit -> chip, server line and the "you" core go grey and stop glowing */
+  var meOff = false;
+  (function () {
+    var setOff = function (v) { meOff = !!v; sec.classList.toggle('off', meOff); };
+    try { var c0 = JSON.parse(sessionStorage.getItem('phxMeAct') || 'null'); if (c0 && c0.t > Date.now() - 3e5) { setOff(!c0.a); return; } } catch (e) {}
+    fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      if (!h) return; var d = new DOMParser().parseFromString(h, 'text/html'); if (!d.querySelector('.cabContent')) return;
+      var a0 = d.querySelector('.tabsList a'), pn = null; try { pn = a0 ? d.querySelector(a0.getAttribute('href')) : null; } catch (e) {}
+      var a = (pn || d).querySelectorAll('.assetsCard').length;
+      try { sessionStorage.setItem('phxMeAct', JSON.stringify({ t: Date.now(), a: a })); } catch (e) {}
+      setOff(!a);
+    }).catch(function () {});
+  })();
   (function () { var st3 = document.createElement('style'); st3.textContent =
     '.phx-cs .csSrv{position:absolute;left:0;top:0;width:86px;margin:-34px 0 0 -43px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;will-change:transform;font:700 9px/1 Arial,sans-serif;letter-spacing:.24em;color:rgba(46,230,107,.8)}' +
     '.phx-cs .csSrv .rk{width:46px;display:flex;flex-direction:column;gap:3px;padding:4px;border:1.5px solid #2ee66b;border-radius:7px;background:linear-gradient(160deg,#0a2214,#04100a);box-shadow:0 0 14px rgba(46,230,107,.45)}' +
@@ -425,22 +440,22 @@
     /* chip -> core traces: soft curved "veiled" lines that fade toward the core */
     var c = P.__chip, ck = c.ck, chipF = 0, rootF = -1;
     /* server (visitor's country) -> chip: dashed data line with flowing packets */
-    var sv = P.__srv;
+    var sv = P.__srv, GC = meOff ? '120,120,130' : '46,230,107';
     if (sv) {
       var sx = sv.X + 28 * ck, sy = sv.Y - 6 * ck, ex = c.X - 62 * ck, ey = c.Y, qx = (sx + ex) / 2, qy = sy - 26 * ck;
-      g.save(); g.setLineDash([4, 6]); g.lineDashOffset = RM ? 0 : -ph / 45; g.strokeStyle = 'rgba(46,230,107,.55)'; g.lineWidth = 1.4;
-      g.shadowColor = 'rgba(46,230,107,.5)'; g.shadowBlur = 6; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(qx, qy, ex, ey); g.stroke(); g.restore();
-      if (!RM) { var tp = (ph % 2600) / 2600, up = 1 - tp; spark(up * up * sx + 2 * up * tp * qx + tp * tp * ex, up * up * sy + 2 * up * tp * qy + tp * tp * ey, 'g'); }
+      g.save(); g.setLineDash([4, 6]); g.lineDashOffset = RM ? 0 : -ph / 45; g.strokeStyle = 'rgba(' + GC + ',.55)'; g.lineWidth = 1.4;
+      g.shadowColor = meOff ? 'transparent' : 'rgba(46,230,107,.5)'; g.shadowBlur = 6; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(qx, qy, ex, ey); g.stroke(); g.restore();
+      if (!RM && !meOff) { var tp = (ph % 2600) / 2600, up = 1 - tp; spark(up * up * sx + 2 * up * tp * qx + tp * tp * ex, up * up * sy + 2 * up * tp * qy + tp * tp * ey, 'g'); }
     }
     var bz = function (t, a, b, cc, d) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * cc + t * t * t * d; };
     [-14, 0, 14].forEach(function (o, i) {
       var x1 = c.X + 60 * ck, y1 = c.Y + o * ck, x2 = rp.X - rr * .85, y2 = rp.Y + o * .35, dx = x2 - x1;
       var ax = x1 + dx * .35, ay = y1 + o * ck * 2.4 + (i - 1) * 5, bx = x1 + dx * .68, by = y2 - o * 1.8 - (i - 1) * 3;
       var path = function () { g.beginPath(); g.moveTo(x1, y1); g.bezierCurveTo(ax, ay, bx, by, x2, y2); };
-      g.strokeStyle = 'rgba(46,230,107,.09)'; g.lineWidth = 7; path(); g.stroke();
-      var gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, 'rgba(46,230,107,.75)'); gr.addColorStop(.55, 'rgba(46,230,107,.32)'); gr.addColorStop(1, 'rgba(255,150,70,.18)');
-      g.strokeStyle = gr; g.lineWidth = i === 1 ? 1.5 : 1; g.shadowColor = 'rgba(46,230,107,.55)'; g.shadowBlur = 8; path(); g.stroke(); g.shadowBlur = 0;
-      if (accFx) { var t = now - accFx.t0 - i * 140;
+      g.strokeStyle = 'rgba(' + GC + ',.09)'; g.lineWidth = 7; path(); g.stroke();
+      var gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, 'rgba(' + GC + ',.6)'); gr.addColorStop(.55, 'rgba(' + GC + ',.28)'); gr.addColorStop(1, meOff ? 'rgba(120,120,130,.15)' : 'rgba(255,150,70,.18)');
+      g.strokeStyle = gr; g.lineWidth = i === 1 ? 1.5 : 1; g.shadowColor = 'rgba(' + GC + ',.55)'; g.shadowBlur = meOff ? 0 : 8; path(); g.stroke(); g.shadowBlur = 0;
+      if (accFx && !meOff) { var t = now - accFx.t0 - i * 140;
         if (t >= 0 && t < 700) { var f = t / 700; spark(bz(f, x1, ax, bx, x2), bz(f, y1, ay, by, y2), 'g'); spark(bz(Math.max(0, f - .06), x1, ax, bx, x2), bz(Math.max(0, f - .06), y1, ay, by, y2), 'g'); }
         if (t >= 0 && t < 350) chipF = Math.max(chipF, 1 - t / 350); if (t >= 700 && t < 1150) rootF = Math.max(rootF, (t - 700) / 450); }
     });
