@@ -374,6 +374,26 @@
         });
       }).catch(function () {});
     })();
+    /* currencies: all visible as coloured chips instead of a dropdown (drives the site's own select) */
+    var CTC = { ETH: '#7b93ff', XRP: '#23a6e0', SOL: '#a45cff', USDC: '#2f8cff', TON: '#0098ea', BNB: '#f3ba2f', BTC: '#f7931a', LTC: '#4a7fd4', TRX: '#ff2c4b', DASH: '#1c8de6', DOGE: '#c9a83b', USDT: '#26a17b' };
+    var CTN = { 'USDT|ERC20': '#627eea', 'USDT|TRC20': '#ff2c4b', 'USDC|ERC20': '#00c2d1' };
+    [].forEach.call(document.querySelectorAll('.planTabs .paymentSelect'), function (ps) {
+      var sel = ps.querySelector('select'), cf = ps.closest('.cardForm'), ac = ps.closest('.amountContainer'); if (!sel || !cf || !ac || cf.querySelector('.phx-cur')) return;
+      var g = document.createElement('div'); g.className = 'phx-cur';
+      [].forEach.call(sel.options, function (o) {
+        var ic = ''; try { ic = JSON.parse(o.getAttribute('data-custom-properties') || '{}').icon || ''; } catch (e) {}
+        ic = ic.replace('/_ps/', '/_psc/');
+        var nm = (o.getAttribute('data-currency') || o.textContent).trim(), nt = (ic.match(/_(ERC20|TRC20|BEP20)/) || [])[1] || '';
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-v', o.value); b.style.setProperty('--coin', CTN[nm + '|' + nt] || CTC[nm] || '#fd4b03');
+        b.innerHTML = '<img alt=""><span><b></b><em></em></span><i></i>';
+        if (ic) b.querySelector('img').src = ic; b.querySelector('b').textContent = nm; b.querySelector('em').textContent = nm === 'BNB' ? '' : nt; b.querySelector('i').textContent = o.getAttribute('data-sum') || '';
+        g.appendChild(b);
+      });
+      var mark = function () { [].forEach.call(g.children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === sel.value); }); };
+      g.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; sel.value = b.getAttribute('data-v'); sel.dispatchEvent(new Event('change', { bubbles: true })); mark(); });
+      sel.addEventListener('change', mark);
+      cf.insertBefore(g, ac); cf.classList.add('phx-hascur'); mark();
+    });
     /* currency list keeps coloured icons even when the dropdown re-renders */
     var colr = function (r) { [].forEach.call(r.querySelectorAll('img.payIcon'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); }); };
     [].forEach.call(document.querySelectorAll('.planTabs .paymentSelect'), function (ps) { colr(ps); new MutationObserver(function () { colr(ps); }).observe(ps, { childList: true, subtree: true }); });
@@ -455,6 +475,23 @@
       g.innerHTML = '<svg viewBox="0 0 200 60" preserveAspectRatio="none"><defs><linearGradient id="phxG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".38"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><path class="ar" d="' + cv + ' L196 60 L0 60Z"/><path class="ln" d="' + cv + '"/></svg>' +
         '<i class="dt" style="top:' + (y / 60 * 100).toFixed(1) + '%"><b>' + Math.round(pc) + '%</b></i><em>' + T.pay + '</em>';
       cE('.t-ern').appendChild(g);
+    })();
+    /* which deposit the nearest accrual belongs to */
+    (function () {
+      var tm = q('.totalItem .timer'), te = tm ? Date.parse(tm.getAttribute('data-end') || '') : NaN;
+      fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+        var d = new DOMParser().parseFromString(t, 'text/html'), best = null, bd = Infinity;
+        [].forEach.call(d.querySelectorAll('#assets-active .assetsCard'), function (c) {
+          var ti = c.querySelector('.timer'), e = ti ? Date.parse(ti.getAttribute('data-end') || '') : NaN, now = ti ? Date.parse(ti.getAttribute('data-now') || '') : NaN; if (isNaN(e)) return;
+          var k = !isNaN(te) ? Math.abs(e - te) : (e >= now ? e - now : Infinity); if (k < bd) { bd = k; best = c; }
+        });
+        var hd = cE('.acc .hd'); if (!best || !hd) return;
+        var nm = best.querySelector('.planHead .name'), am = best.querySelector('.depositBtn .value');
+        var el = document.createElement('div'); el.className = 'phx-dpn';
+        el.innerHTML = (RU ? 'по депозиту ' : 'deposit ') + '<b></b><span></span>';
+        el.querySelector('b').textContent = nm ? nm.textContent.trim() : ''; el.querySelector('span').textContent = am ? ' · ' + am.textContent.trim() : '';
+        hd.appendChild(el);
+      }).catch(function () {});
     })();
     /* nearest accrual: flip-digit countdown + LED cycle bar + accrual time in Berlin */
     (function () {
