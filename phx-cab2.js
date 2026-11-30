@@ -344,6 +344,36 @@
       var cr = fm.querySelector('.cardResult'); if (cr && !cr.querySelector('.phx-ct')) cr.insertAdjacentHTML('afterbegin', '<div class="phx-ct">' + E + '</div>');
       [].forEach.call(fm.querySelectorAll('img.payIcon'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); });
     });
+    /* tabs as glasses: each fills with the share of the user's open deposits in that line; arrow = change since last time */
+    (function () {
+      var tabs = root.querySelectorAll(':scope > .tabsList a[href^="#plans-"]'); if (!tabs.length) return;
+      var cat = {}, ids = [];
+      [].forEach.call(tabs, function (a) {
+        var id = a.getAttribute('href').slice(1), pane = document.getElementById(id); ids.push(id);
+        if (pane) [].forEach.call(pane.querySelectorAll('input[name="DepositForm[id_plan]"]'), function (i) { var n = (i.getAttribute('data-name') || '').trim().toLowerCase(); if (n) cat[n] = id; });
+        a.classList.add('phx-gl'); a.setAttribute('data-gl', id);
+        a.insertAdjacentHTML('afterbegin', '<span class="phx-liq"><i></i></span>');
+        a.insertAdjacentHTML('beforeend', '<span class="phx-gi"><b>0</b><em></em><small></small></span>');
+      });
+      var word = function (n) { if (!RU) return n === 1 ? 'deposit' : 'deposits'; var m = n % 100, k = n % 10; return (m > 10 && m < 20) ? 'депозитов' : k === 1 ? 'депозит' : (k > 1 && k < 5) ? 'депозита' : 'депозитов'; };
+      fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+        var d = new DOMParser().parseFromString(t, 'text/html'), st = {};
+        ids.forEach(function (id) { st[id] = 0; });
+        [].forEach.call(d.querySelectorAll('#assets-active .assetsCard'), function (c) { var nm = c.querySelector('.planHead .name'), id = cat[((nm && nm.textContent) || '').trim().toLowerCase()]; if (id) st[id]++; });
+        var tot = 0; ids.forEach(function (id) { tot += st[id]; });
+        var mem = {}; try { mem = JSON.parse(localStorage.getItem('phxGlass') || '{}'); } catch (e) {}
+        var last = mem.c || null, dif = mem.d || {};
+        if (last) { var ch = false; ids.forEach(function (id) { if ((last[id] || 0) !== st[id]) ch = true; }); if (ch) { dif = {}; ids.forEach(function (id) { dif[id] = st[id] - (last[id] || 0); }); } }
+        try { localStorage.setItem('phxGlass', JSON.stringify({ c: st, d: dif })); } catch (e) {}
+        [].forEach.call(tabs, function (a) {
+          var id = a.getAttribute('data-gl'), n = st[id] || 0, lv = n && tot ? 22 + 70 * n / tot : 0, df = dif[id] || 0;
+          a.querySelector('.phx-gi b').textContent = n; a.querySelector('.phx-gi em').textContent = word(n);
+          var sm = a.querySelector('.phx-gi small'); sm.textContent = df > 0 ? '▲ +' + df : df < 0 ? '▼ ' + df : ''; sm.className = df > 0 ? 'up' : df < 0 ? 'dn' : '';
+          a.classList.toggle('phx-empty', !n);
+          setTimeout(function () { a.querySelector('.phx-liq').style.height = lv + '%'; }, 80);
+        });
+      }).catch(function () {});
+    })();
     /* currency list keeps coloured icons even when the dropdown re-renders */
     var colr = function (r) { [].forEach.call(r.querySelectorAll('img.payIcon'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); }); };
     [].forEach.call(document.querySelectorAll('.planTabs .paymentSelect'), function (ps) { colr(ps); new MutationObserver(function () { colr(ps); }).observe(ps, { childList: true, subtree: true }); });
