@@ -239,7 +239,7 @@
       note.insertAdjacentHTML('afterbegin', '<span class="phx-ni">i</span>');
       var s3 = document.createElement('div'); s3.className = 'phx-s3';
       s3.innerHTML = '<span class="stepCount">' + (RU ? '03 шаг' : '03 step') + '</span><div><b>' + (RU ? 'Автоматическое зачисление' : 'Automatic crediting') + '</b><span>' + (RU ? 'Баланс пополнится сам, как только сеть подтвердит перевод' : 'Your balance is credited as soon as the network confirms the transfer') + '</span></div><i class="pl"></i>';
-      f.appendChild(s3);
+      note.parentNode.insertBefore(s3, note);
     }
     /* guided order: 1 currency → 2 wallet (generated once) → 3 top up */
     var G = RU ? { c1: 'Выберите валюту', w0: 'Получите кошелёк', w1: 'Ваш кошелёк для пополнения', p: 'Пополните баланс', lk: 'Сначала получите кошелёк в шаге 2 — потом можно пополнять',
