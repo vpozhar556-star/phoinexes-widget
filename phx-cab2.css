@@ -885,3 +885,8 @@ html.phx-cab2 .cabContent>.itemPanel.phx-glass .gg{max-width:92px}
 html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal{white-space:normal!important}
 html.phx-wal .cabContent.transactionForm .paymentCard .purseItem.phx-balw{flex-wrap:wrap!important;row-gap:10px!important}
 html.phx-wal .cabContent.transactionForm .paymentCard .purseItem.phx-balw .phx-bal{flex:0 0 100%!important;padding-left:0!important}
+html.phx-inv .phx-cur{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important}
+html.phx-inv .phx-cur button{grid-template-columns:24px minmax(0,1fr)!important;min-width:0;overflow:hidden}
+html.phx-inv .phx-cur span{overflow:hidden;white-space:nowrap}
+html.phx-inv .phx-cur b{flex:none}
+html.phx-inv .phx-cur em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px}
