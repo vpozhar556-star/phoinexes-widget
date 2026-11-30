@@ -651,3 +651,43 @@ html.phx-cab2 .rankInfo .phx-earn .ckK>div{padding:7px 10px!important}
 html.phx-cab2 .rankInfo .cabIconItem{padding-top:7px!important;padding-bottom:7px!important;min-height:0!important}
 html.phx-cab2 .structureLatest .textTitle{margin-bottom:10px!important}
 html.phx-cab2 .structureLatest .partnerCard{min-height:0!important;height:auto!important;padding:7px 12px!important}}
+/* «Вывод» (/withdraw/): wallets row on top, amount + confirmation below — same style as top-up */
+html.phx-wdr #withdraw-form{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important;align-items:stretch}
+html.phx-wdr #withdraw-form>.cabPanel{grid-row:auto!important;background-image:none!important;padding:24px 26px!important;display:flex!important;flex-direction:column}
+html.phx-wdr #withdraw-form>.cabPanel.row-2{grid-column:1/-1!important}
+html.phx-wdr #withdraw-form .currenciesList{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))!important}
+@media (max-width:900px){html.phx-wdr #withdraw-form{grid-template-columns:minmax(0,1fr)!important}}
+html.phx-wdr #withdraw-form .field-withdrawform-amount{margin:0!important}
+html.phx-wdr #withdraw-form .field-withdrawform-amount .itemLabel,html.phx-wdr #withdraw-form .codeItem .itemLabel{display:flex!important;align-items:center;gap:7px;font-size:13px!important;color:#c9c9d1!important;margin:0 0 8px!important;text-transform:none!important}
+html.phx-wdr #withdraw-form .codeItem .itemLabel svg{width:15px;height:15px;color:#ff8a4c}
+html.phx-wdr #withdraw-form .field-withdrawform-amount .inputContainer{display:flex!important;align-items:center;gap:10px;height:74px;padding:0 12px 0 20px!important;border-radius:16px!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.14)!important;clip-path:none!important;transition:border-color .2s,box-shadow .2s}
+html.phx-wdr #withdraw-form .field-withdrawform-amount .inputContainer:focus-within{border-color:color-mix(in srgb,var(--wcoin,#fd4b03) 80%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--wcoin,#fd4b03) 18%,transparent)}
+html.phx-wdr #withdraw-form .field-withdrawform-amount input{flex:1;min-width:0;width:auto!important;height:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;outline:0;font-size:34px!important;font-weight:600;color:#fff!important;clip-path:none!important}
+html.phx-wdr #withdraw-form .phx-cur{flex:none;color:#a9a9b3;font-size:13px;letter-spacing:.06em}
+html.phx-wdr #withdraw-form .button_all{position:static!important;flex:none;height:38px;padding:0 16px!important;border-radius:10px!important;background:rgba(253,75,3,.18)!important;border:1px solid rgba(253,75,3,.5)!important;color:#ffb08a!important;font-weight:700!important;font-size:13px!important;cursor:pointer;transform:none!important;inset:auto!important}
+html.phx-wdr #withdraw-form .button_all:hover{background:rgba(253,75,3,.3)!important;color:#fff!important}
+html.phx-wdr #withdraw-form .inputLimits{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0!important}
+html.phx-wdr #withdraw-form .inputLimits .limit{margin:0!important;padding:10px 12px!important;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+html.phx-wdr #withdraw-form .inputLimits .caption{display:block;font-size:11px!important;color:#8d8d97!important}
+html.phx-wdr #withdraw-form .inputLimits .values{margin:3px 0 0!important;color:#fff!important;font-weight:700;font-size:14px!important}
+html.phx-wdr #withdraw-form .checkRow{margin-top:18px!important}
+html.phx-wdr #withdraw-form .codeInput{display:flex!important;gap:10px!important;justify-content:flex-start!important}
+html.phx-wdr #withdraw-form .codeInput .inputContainer{width:50px!important;height:54px!important;margin:0!important;padding:0!important;border-radius:12px!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.14)!important;clip-path:none!important}
+html.phx-wdr #withdraw-form .codeInput .inputContainer:focus-within{border-color:#fd4b03!important;box-shadow:0 0 0 3px rgba(253,75,3,.18)}
+html.phx-wdr #withdraw-form .codeInput input{width:100%!important;height:100%!important;padding:0!important;text-align:center;font-size:22px!important;color:#fff!important;background:none!important;border:0!important;outline:0;box-shadow:none!important}
+html.phx-wdr #withdraw-form .phx-wh{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.08)}
+html.phx-wdr #withdraw-form .phx-wh .ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--coin,#fd4b03) 20%,transparent);box-shadow:0 0 20px color-mix(in srgb,var(--coin,#fd4b03) 35%,transparent)}
+html.phx-wdr #withdraw-form .phx-wh img{width:28px;height:28px;object-fit:contain}
+html.phx-wdr #withdraw-form .phx-wh b{font-size:24px;color:#fff;font-weight:700}
+html.phx-wdr #withdraw-form .phx-wh i{font-style:normal;font-size:12px;color:#a9a9b3;letter-spacing:.08em}
+html.phx-wdr #withdraw-form .resultList{margin:0!important;padding:0!important;background:none!important}
+html.phx-wdr #withdraw-form .calcResultLine{display:flex!important;justify-content:space-between;align-items:center;gap:12px;padding:11px 0!important;margin:0!important;background:none!important;border:0!important}
+html.phx-wdr #withdraw-form .calcResultLine::before,html.phx-wdr #withdraw-form .calcResultLine::after,html.phx-wdr #withdraw-form .calcResultLine .itemLabel::after{display:none!important}
+html.phx-wdr #withdraw-form .calcResultLine .itemLabel{font-size:13px!important;color:#a9a9b3!important;background:none!important;margin:0!important}
+html.phx-wdr #withdraw-form .calcResultLine .value{margin:0!important;color:#fff!important;font-weight:700;font-size:15px!important;background:none!important}
+html.phx-wdr #withdraw-form .calcResultLine.phx-get{margin-top:10px!important;padding:18px 20px!important;border-radius:16px!important;background:linear-gradient(135deg,rgba(253,75,3,.3),rgba(253,75,3,.06))!important;border:1px solid rgba(253,75,3,.45)!important}
+html.phx-wdr #withdraw-form .calcResultLine.phx-get .itemLabel{color:#ffd2bd!important}
+html.phx-wdr #withdraw-form .calcResultLine.phx-get .value{font-size:32px!important;color:#ff8a4c!important;line-height:1}
+html.phx-wdr #withdraw-form .btnContainer{margin-top:auto!important;padding-top:18px;width:100%}
+html.phx-wdr #withdraw-form .btnContainer .btnParent{width:100%}
+html.phx-wdr #withdraw-form .btnContainer .themeBtn{width:100%!important;height:54px!important;font-size:16px!important;font-weight:700}
