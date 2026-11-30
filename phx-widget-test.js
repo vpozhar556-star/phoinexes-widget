@@ -923,6 +923,10 @@ window.__phxTestFile = true;
         '.phx-pdfc .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}' +
         '.phx-pdfc .phx-pdl{padding:12px 10px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 0 1px #2c2c2c}' +
         '.phx-pdfc .phx-pdl:hover,.phx-pdfc .phx-pdl.cur{box-shadow:inset 0 0 0 1px #FD4B03}' +
+        '.phx-pdfc .bx:not(.op) .g .phx-pdl:not(:first-child){display:none}' +
+        '.phx-pdfc .more{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;cursor:pointer;font:12px/1 "Nasalization Rg",Arial,sans-serif;letter-spacing:1.5px;color:#fff;background:linear-gradient(135deg,#ff7a1f,#fd4b03);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:filter .2s}.phx-pdfc .more:hover{filter:brightness(1.12)}' +
+        '.phx-pdfc .bx.op .more{background:rgba(255,255,255,.05);color:#FD4B03;box-shadow:inset 0 0 0 1px #2c2c2c}' +
+        '.phx-pdfc .bx:not(.op){padding-top:26px;padding-bottom:26px}' +
         '@media (max-width:1000px){.phx-pdfc .bx{grid-template-columns:1fr;padding:24px 18px;gap:20px}}' +
         '@media (max-width:480px){.phx-pdfc .g{grid-template-columns:1fr 1fr}.phx-pdfc .phx-pdl em,.phx-pdfm .phx-pdl em,.phx-pdfc .phx-pdl i{display:none}}';
       document.head.appendChild(css);
@@ -965,6 +969,10 @@ window.__phxTestFile = true;
       if (ft && ft.parentNode) {
         var sec = document.createElement('section'); sec.className = 'phx-pdfc'; sec.id = 'presentation';
         sec.innerHTML = '<div class="container"><div class="bx"><div><div class="k">' + T[0] + '</div><h2>PHOINEXES <b>PDF</b></h2><p>' + T[1] + '</p><div class="n">' + T[3] + '</div></div>' + list + '</div></div>';
+        /* the language grid stays folded: only the visitor's language + a toggle to show all */
+        var g0 = sec.querySelector('.g'), bx0 = sec.querySelector('.bx'), tg = document.createElement('button');
+        tg.type = 'button'; tg.className = 'more'; tg.textContent = T[3] + ' \u25BE'; g0.appendChild(tg);
+        tg.addEventListener('click', function(){ var o = bx0.classList.toggle('op'); tg.textContent = o ? '\u25B4' : T[3] + ' \u25BE'; });
         ft.parentNode.insertBefore(sec, ft);
       }
     })();
