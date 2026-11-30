@@ -98,7 +98,9 @@
   if (BIG) { var dmax = window.innerWidth < 700 ? 500 : 1400, dl = N.filter(function (n) { return !keep[n.id]; }), dstep = Math.max(1, dl.length / dmax);
     for (var di = 0; di < dl.length; di += dstep) { var dn = dl[Math.floor(di)]; (dn.act ? dustA : dustI).push(dn); } }
   /* 2D map (default): a flat radial tree that does not rotate — drag moves it, wheel / buttons zoom; 3D is one click away */
-  var flat = true; try { flat = localStorage.getItem('phxFlat') !== '0'; } catch (e) {}
+  /* everyone starts in 2D; 3D only on a computer (phones/tablets always stay 2D) */
+  var MOB = false; try { MOB = matchMedia('(max-width:1024px), (pointer:coarse)').matches; } catch (e) {}
+  var flat = true;
   (function () {
     var hj = function (s, k) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) % 100003; var v = Math.sin(x * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
     var dep = { __root: 0 }, dOf = function (n) { if (dep[n.id] != null) return dep[n.id]; var c = [], p = n; while (p && dep[p.id] == null) { c.push(p); p = p.par ? byName[p.par] : null; } var b = p ? dep[p.id] : 0; for (var i = c.length - 1; i >= 0; i--) dep[c[i].id] = ++b; return dep[n.id]; };
@@ -674,11 +676,11 @@
   q('[data-a=zin]').addEventListener('click', function () { tz = Math.min(3, tz * 1.25); kick(); });
   q('[data-a=zout]').addEventListener('click', function () { tz = Math.max(.5, tz / 1.25); kick(); });
   q('[data-a=reset]').addEventListener('click', function () { rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; card.classList.remove('on'); kick(); });
-  q('[data-a=dim]').textContent = flat ? '3D' : '2D';
+  q('[data-a=dim]').textContent = flat ? '3D' : '2D'; if (MOB) q('[data-a=dim]').style.display = 'none';
   var hintUpd = function () { var l = q('.csLg'); if (l && l.lastChild) l.lastChild.textContent = flat ? (RU ? 'Тяните — двигать карту · колесо или два пальца — масштаб · нажмите на звезду' : 'Drag to move · wheel or two fingers to zoom · tap a star') : T.hint; };
   hintUpd();
   q('[data-a=dim]').addEventListener('click', function (e) {
-    flat = !flat; try { localStorage.setItem('phxFlat', flat ? '1' : '0'); } catch (x) {}
+    if (MOB) return; flat = !flat;
     e.currentTarget.textContent = flat ? '3D' : '2D'; setDim(); hintUpd(); rx = 0; ry = 0; tz = 1; sel = null; card.classList.remove('on'); fitted = false; fit(); cam = home.slice(); tc = home.slice(); kick();
   });
   q('input[type=text]').addEventListener('keydown', function (e) {
