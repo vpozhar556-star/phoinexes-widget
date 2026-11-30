@@ -901,45 +901,43 @@ window.__phxTestFile = true;
       var lc = document.querySelector('.siteHeader .langContainer'); if (lc) bar.appendChild(lc);
       if (bar.children.length) card.parentNode.insertBefore(bar, card.nextSibling);
       var btn = form.querySelector('button.themeBtn'); if (btn && !btn.querySelector('.sh')) { var sh = document.createElement('span'); sh.className = 'sh'; btn.appendChild(sh); }
-      /* background = phoenix eye (1672x941). Card sits in the dark space on the left; the only motion is on the eye:
-         fire sparks + a green Pulse "web" reflection in the iris, beating like a pulse */
-      var IW = 1672, IH = 941, EYE = { x: 1357, y: 386, r: 132, px: 1325, py: 395, pr: 46, lid: 318 }, HOLE = { x: 585, y: 470 };
+      /* performance: no live blur over the background, background not fixed, eye canvas only around the eye */
+      var pf = document.createElement('style'); pf.textContent = 'html.phx-lg body{background-attachment:scroll!important}html.phx-lg .phx-lgc,html.phx-lg .phx-lgb .su,html.phx-lg .phx-lgb .langHead{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.phx-lg .phx-lgc{background:linear-gradient(160deg,rgba(30,20,17,.96),rgba(10,9,11,.97))!important}html.phx-lg .phx-eye{position:fixed!important;inset:auto!important;pointer-events:none;z-index:0}'; document.head.appendChild(pf);
+      /* background = phoenix eye (1672x941). The only motion: small fire sparks drifting up from the iris.
+         Light by design: a small canvas just around the eye, pre-drawn glow sprites, ~30 fps, paused when the tab is hidden */
+      var IW = 1672, IH = 941, EYE = { x: 1357, y: 386, r: 132, lid: 318 }, HOLE = { x: 585, y: 470 };
       var cv = document.createElement('canvas'); cv.className = 'phx-eye'; document.body.appendChild(cv);
-      var g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, S = 1, OX = 0, OY = 0;
-      var map = function (x, y) { return [OX + x * S, OY + y * S]; };
+      var g = cv.getContext('2d'), S = 1, BX = 0, BY = 0, BW = 0, BH = 0, OX = 0, OY = 0;
       var lay = function () {
-        W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
-        var wide = W >= 1000, ppx = wide ? .5 : .8, ppy = wide ? .5 : .35;
+        var W = innerWidth, H = innerHeight, wide = W >= 1000, ppx = wide ? .5 : .8, ppy = wide ? .5 : .35;
         S = Math.max(W / IW, H / IH); OX = (W - IW * S) * ppx; OY = (H - IH * S) * ppy;
-        var hx = map(HOLE.x, HOLE.y)[0]; document.documentElement.style.setProperty('--lgx', Math.round(Math.max(240, Math.min(W - 240, hx))) + 'px');
+        var cx = OX + EYE.x * S, cy = OY + EYE.y * S, R = EYE.r * S;
+        BX = Math.round(cx - R * 1.7); BY = Math.round(cy - R * 2.4); BW = Math.round(R * 3.4); BH = Math.round(R * 3.6);
+        cv.width = BW; cv.height = BH; cv.style.left = BX + 'px'; cv.style.top = BY + 'px'; cv.style.width = BW + 'px'; cv.style.height = BH + 'px';
+        document.documentElement.style.setProperty('--lgx', Math.round(Math.max(240, Math.min(W - 240, OX + HOLE.x * S))) + 'px');
       };
-      lay(); addEventListener('resize', lay);
-      var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var sp = [], t0 = performance.now(), last = t0, spokes = [], i;
-      for (i = 0; i < 18; i++) spokes.push({ a: i / 18 * Math.PI * 2 + (Math.random() - .5) * .18, k: .55 + Math.random() * .45 });
+      lay(); var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(lay, 120); });
+      var sprite = function (c1, c2) { var s = document.createElement('canvas'); s.width = s.height = 32; var x = s.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff6d8'); gr.addColorStop(.25, c1); gr.addColorStop(.6, c2); gr.addColorStop(1, 'rgba(255,80,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return s; };
+      var SPR = [sprite('#ffc04a', 'rgba(255,110,20,.35)'), sprite('#ff8a2a', 'rgba(255,70,0,.3)')];
+      var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (RM) return;
+      var sp = [], last = 0, i;
       var spawn = function () {
-        var a = Math.random() * Math.PI * 2, rr = EYE.r * (.55 + Math.random() * .5);
-        var y = EYE.y + Math.sin(a) * rr; if (y < EYE.lid + 6) y = EYE.lid + 6 + Math.random() * 20;
-        sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (3 + Math.random() * 6), vy: -(8 + Math.random() * 14), life: 0, max: 2.4 + Math.random() * 2.2, s: .45 + Math.random() * .8, h: 20 + Math.random() * 25, w: Math.random() * 6.28, f: .6 + Math.random() * .8 });
+        var a = Math.random() * Math.PI * 2, rr = EYE.r * (.55 + Math.random() * .5), y = EYE.y + Math.sin(a) * rr; if (y < EYE.lid + 6) y = EYE.lid + 6 + Math.random() * 20;
+        sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (3 + Math.random() * 6), vy: -(8 + Math.random() * 14), life: 0, max: 2.4 + Math.random() * 2.2, s: 3 + Math.random() * 4, w: Math.random() * 6.28, f: .6 + Math.random() * .8, k: Math.random() < .5 ? 0 : 1 });
       };
       var frame = function (now) {
-        var dt = Math.min(.05, (now - last) / 1000); last = now; var t = (now - t0) / 1000;
-        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-        var c = map(EYE.x, EYE.y), R = EYE.r * S, P = map(EYE.px, EYE.py), PR = EYE.pr * S, LID = map(0, EYE.lid)[1];
-        /* heartbeat: two quick beats then rest (~1.1 s) */
-        var ph = t % 1.15, beat = Math.exp(-Math.pow((ph - .08) / .05, 2)) + .7 * Math.exp(-Math.pow((ph - .32) / .06, 2));
-        g.save(); g.globalCompositeOperation = 'screen';
-        /* fire sparks leaving the eye */
-        if (!RM) { var want = 45; for (i = sp.length; i < want; i++) if (Math.random() < .12) spawn(); }
+        requestAnimationFrame(frame);
+        if (document.hidden || now - last < 33) return;
+        var dt = Math.min(.08, (now - (last || now)) / 1000); last = now;
+        g.clearRect(0, 0, BW, BH); g.globalCompositeOperation = 'lighter';
+        if (sp.length < 34 && Math.random() < .5) spawn();
         for (i = sp.length - 1; i >= 0; i--) {
           var p = sp[i]; p.life += dt; if (p.life > p.max) { sp.splice(i, 1); continue; }
           p.x += (p.vx + Math.sin(p.w + p.life * p.f * 2) * 4) * dt; p.y += p.vy * dt; p.vy -= 3 * dt;
-          var q = map(p.x, p.y), k2 = Math.sin(Math.PI * p.life / p.max), sz = p.s * Math.max(.7, S) * (0.7 + k2 * .3);
-          g.fillStyle = 'hsla(' + p.h + ',100%,' + (55 + 25 * k2) + '%,' + (k2 * .95).toFixed(3) + ')'; g.shadowColor = 'rgba(255,110,20,.85)'; g.shadowBlur = 5;
-          g.beginPath(); g.arc(q[0], q[1], sz, 0, Math.PI * 2); g.fill();
+          var k = Math.sin(Math.PI * p.life / p.max), sz = p.s * Math.max(.7, S) * (.75 + k * .25);
+          g.globalAlpha = k * .95; g.drawImage(SPR[p.k], OX + p.x * S - BX - sz / 2, OY + p.y * S - BY - sz / 2, sz, sz);
         }
-        g.restore();
-        if (!RM) requestAnimationFrame(frame);
+        g.globalAlpha = 1;
       };
       requestAnimationFrame(frame);
     })();
