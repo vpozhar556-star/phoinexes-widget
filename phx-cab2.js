@@ -303,8 +303,20 @@
     var amt = f.querySelector('#withdrawform-amount'), box = amt && amt.parentNode, cur = document.createElement('span'); cur.className = 'phx-cur';
     if (box && all) box.insertBefore(cur, all);
     var lock = f.querySelector('.codeItem .itemLabel'); if (lock && !lock.querySelector('svg')) lock.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>');
-    var res = f.querySelector('.resultList'), hd = document.createElement('div'); hd.className = 'phx-wh'; if (res) res.parentNode.insertBefore(hd, res);
+    var res = f.querySelector('.resultList'), hd = document.createElement('div'); hd.className = 'phx-wh'; var sh3 = res && res.parentNode.querySelector('.stepHead'); if (sh3) sh3.appendChild(hd); else if (res) res.parentNode.insertBefore(hd, res);
     var lines = f.querySelectorAll('.calcResultLine'); if (lines[2]) lines[2].classList.add('phx-get');
+    /* «Финансовый код»: short explanation that folds out */
+    var ci = f.querySelector('.codeItem');
+    if (ci && !ci.querySelector('.phx-fcq')) {
+      var dq = document.createElement('details'); dq.className = 'phx-fcq';
+      dq.innerHTML = RU ? '<summary>Зачем нужен финансовый код?</summary><p>Это 6-значный код, который защищает вывод средств. Даже если кто-то узнает пароль от вашего кабинета, без этого кода вывести деньги он не сможет.</p><p>Никому не сообщайте код — ни в чатах, ни «менеджерам», ни поддержке. Если вы его забыли, напишите в поддержку.</p>'
+        : '<summary>Why do I need a finance code?</summary><p>It is a 6-digit code that protects your withdrawals. Even if someone learns your account password, they cannot withdraw money without this code.</p><p>Never share the code — not in chats, not with “managers”, not with support. If you forgot it, contact support.</p>';
+      ci.appendChild(dq);
+    }
+    /* big numbers with thousands separators: 99999 → 99 999 */
+    var NB = String.fromCharCode(160), grp = function (d) { var o = ''; while (d.length > 3) { o = NB + d.slice(-3) + o; d = d.slice(0, -3); } return d + o; };
+    var fmtEl = function (el) { var t = el.textContent, n = t.replace(/[0-9]+([.][0-9]+)?/g, function (m) { var i = m.indexOf('.'); return i < 0 ? grp(m) : grp(m.slice(0, i)) + m.slice(i); }); if (n !== t) el.textContent = n; };
+    ['withdraw_min', 'withdraw_max', 'withdraw_balance', 'withdrawal_get'].forEach(function (id) { var el = document.getElementById(id); if (!el) return; fmtEl(el); new MutationObserver(function () { fmtEl(el); }).observe(el, { childList: true, characterData: true, subtree: true }); });
     var sb = f.querySelector('button[type=submit]'); if (sb) sb.textContent = (RU ? 'Вывести' : 'Withdraw') + ' →';
     var upd = function () {
       var r = f.querySelector('input[name="WithdrawForm[id_wallet]"]:checked'); if (!r) return;
