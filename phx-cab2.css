@@ -1299,7 +1299,9 @@ html.phx-inv :is(.planListCard,.tarifCard) .planHead .count,html.phx-inv :is(.pl
 html.phx-inv .phx-pc .itemContainer,html.phx-inv .phx-pc .imageContainer{box-shadow:0 0 34px -14px var(--pb)!important}
 html.phx-inv .phx-pc .themeBtn{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 html.phx-inv .phx-pc .planHead .profit.profit,html.phx-inv body .phx-pc .value.accent.accent,html.phx-inv body .phx-pc .calcResultLine .value.value{color:var(--pa)!important}
-html.phx-inv .phx-pc .cardForm,html.phx-inv .phx-pc .cardResult{--pa:var(--ga);--pb:var(--gb);--pbg:var(--gbg);--pbd:var(--gbd)}html.phx-inv .phx-pc .cardResult .btnContainer{--pa:var(--oa);--pb:var(--ob)}
+html.phx-inv .phx-pc .cardResult{--pa:var(--ga);--pb:var(--gb)}html.phx-inv .phx-pc .cardResult .btnContainer{--pa:var(--oa);--pb:var(--ob)}
+/* plan right panels: plain dark like the base design (no green / orange tint or glow) */
+html.phx-inv .phx-pc :is(.cardForm,.cardResult),html.phx-inv .phx-pc :is(.cardForm,.cardResult) .itemContainer:not(.calcResultLine){background:rgba(255,255,255,.035)!important;border-color:rgba(255,255,255,.09)!important;box-shadow:none!important}
 html.phx-dep .phx-dh .ern .eb s{transition:height .6s cubic-bezier(.2,.8,.2,1)}html.phx-dep .phx-dh .ern .eb.ld s{animation:none!important}
 html.phx-cab2 .cabIconItem .cabIcon,html.phx-cab2 .cabIconItem .cabIcon::before{color:#fd6a1f!important}html.phx-cab2 .cabIconItem .cabIcon{filter:drop-shadow(0 0 6px rgba(253,75,3,.45))}
 html.phx-cab2 .rankInfo .partnersInfo .infoItem:not(.active):not(.inactive){background:linear-gradient(135deg,#ff8a2a,#fd4b03)!important;border-color:#fd4b03!important;box-shadow:0 14px 30px -14px rgba(253,75,3,.9)!important;color:#fff!important}html.phx-cab2 .rankInfo .partnersInfo .infoItem:not(.active):not(.inactive) .cabLabel{color:rgba(255,255,255,.85)!important}html.phx-cab2 .rankInfo .partnersInfo .infoItem:not(.active):not(.inactive) .cabValue{color:#fff!important}html.phx-cab2 .rankInfo .partnersInfo .infoItem:not(.active):not(.inactive)::before{color:#fff!important;border-color:#fff!important;filter:brightness(0) invert(1)}
@@ -1311,3 +1313,8 @@ html.phx-cab2 .acc.phx-soon{border-color:rgba(52,211,153,.75)!important;animatio
 html.phx-cab2 .acc.phx-soon .flip span{color:#4ade80!important;border-color:rgba(52,211,153,.5)!important;text-shadow:0 0 12px rgba(52,211,153,.8)!important}
 html.phx-cab2 .acc.phx-soon .phx-seg .s i.on,html.phx-cab2 .acc.phx-soon .phx-seg .s i.cur{background:#34d399!important;box-shadow:0 0 8px rgba(52,211,153,.7)!important}
 @keyframes phxSoon{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 36px 2px rgba(52,211,153,.55),inset 0 0 40px -10px rgba(52,211,153,.35)}}@keyframes phxSoonT{50%{opacity:.45}}
+/* partner payouts panels: use the full panel width (less inner padding) */
+html.phx-cab2 .cabContent>.phx-rh.cabPanel{padding:18px 12px 14px!important}
+html.phx-cab2 .cabContent>.phx-rp.cabPanel{padding:20px 16px!important}
+html.phx-cab2 .phx-rh .phx-it .md span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){html.phx-cab2 .cabContent>.phx-rh.cabPanel,html.phx-cab2 .cabContent>.phx-rp.cabPanel{padding:14px 10px!important}}
