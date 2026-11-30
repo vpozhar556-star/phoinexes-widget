@@ -285,6 +285,40 @@
     var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 120); });
   })();
 
+  /* ---------- «Вывод» (/withdraw/): same look as top-up — coin tiles in their colours, 3 steps, live summary ---------- */
+  (function () {
+    if (location.pathname.indexOf('/withdraw/') !== 0) return;
+    var f = document.getElementById('withdraw-form'); if (!f || f.__phxWd) return; f.__phxWd = true;
+    document.documentElement.classList.add('phx-wal', 'phx-wdr');
+    var TC = { ETH: '#7b93ff', XRP: '#23a6e0', SOL: '#a45cff', USDC: '#2f8cff', TON: '#0098ea', BNB: '#f3ba2f', BTC: '#f7931a', LTC: '#4a7fd4', TRX: '#ff2c4b', DASH: '#1c8de6', DOGE: '#c9a83b', USDT: '#26a17b' };
+    var TN = { 'USDT|ERC20': '#627eea', 'USDT|TRC20': '#ff2c4b', 'USDC|ERC20': '#00c2d1' };
+    var info = function (l) { var sp = l.querySelectorAll(':scope > span'), nm = sp[0] ? sp[0].textContent.trim() : '', raw = sp[1] ? sp[1].textContent.trim() : '', nt = (raw.toUpperCase().match(/ERC20|TRC20|BEP20/) || [''])[0]; return { nm: nm, nt: nt, c: TN[nm.toUpperCase() + '|' + nt] || TC[nm.toUpperCase()] || '' }; };
+    [].forEach.call(f.querySelectorAll('.currencyLabel'), function (l) {
+      var im = l.querySelector('.payIcon img'), s = im ? im.getAttribute('src') || '' : ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/'));
+      var o = info(l); if (o.c) l.style.setProperty('--coin', o.c);
+    });
+    var C = RU ? ['Выберите кошелёк', 'Укажите сумму', 'Подтверждение'] : ['Choose a wallet', 'Enter the amount', 'Confirmation'];
+    [].forEach.call(f.querySelectorAll('.stepHead .stepCaption'), function (c, i) { if (C[i]) c.textContent = C[i]; });
+    var all = f.querySelector('.button_all'); if (all) all.textContent = RU ? 'Всё' : 'All';
+    var amt = f.querySelector('#withdrawform-amount'), box = amt && amt.parentNode, cur = document.createElement('span'); cur.className = 'phx-cur';
+    if (box && all) box.insertBefore(cur, all);
+    var lock = f.querySelector('.codeItem .itemLabel'); if (lock && !lock.querySelector('svg')) lock.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>');
+    var res = f.querySelector('.resultList'), hd = document.createElement('div'); hd.className = 'phx-wh'; if (res) res.parentNode.insertBefore(hd, res);
+    var lines = f.querySelectorAll('.calcResultLine'); if (lines[2]) lines[2].classList.add('phx-get');
+    var sb = f.querySelector('button[type=submit]'); if (sb) sb.textContent = (RU ? 'Вывести' : 'Withdraw') + ' →';
+    var upd = function () {
+      var r = f.querySelector('input[name="WithdrawForm[id_wallet]"]:checked'); if (!r) return;
+      var l = f.querySelector('label[for="' + r.id + '"]'); if (!l) return;
+      var o = info(l), im = l.querySelector('img');
+      cur.textContent = r.getAttribute('data-currency') || o.nm;
+      hd.style.setProperty('--coin', o.c || '#fd4b03'); f.style.setProperty('--wcoin', o.c || '#fd4b03');
+      hd.innerHTML = '<span class="ic"><img alt=""></span><b></b><i></i>';
+      if (im) hd.querySelector('img').src = im.src; hd.querySelector('b').textContent = o.nm; hd.querySelector('i').textContent = o.nt;
+    };
+    f.addEventListener('change', function (e) { if (e.target && e.target.name === 'WithdrawForm[id_wallet]') setTimeout(upd, 30); });
+    upd();
+  })();
+
   /* ---------- «Мой офис» v3: dashboard cards built from the page's own numbers (originals stay hidden in place) ---------- */
   (function () {
     if (location.pathname.indexOf('/account/') !== 0) return;
