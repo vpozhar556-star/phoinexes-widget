@@ -1352,7 +1352,7 @@ html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxi .cabValue{font-size:12.5px!
 /* «Все дополнения» button removed */
 html.phx-cab2 .phx-slbtns .phx-slall{display:none!important}
 /* invest: profit tiles keep the number inside (the script shrinks long numbers) */
-html.phx-inv .calcResultLine{min-width:0!important}
-html.phx-inv .calcResultLine .value{white-space:nowrap!important;overflow:hidden!important;min-width:0!important;max-width:100%!important}
+html.phx-inv .calcResultLine:not(:last-child){min-width:0!important}
+html.phx-inv .calcResultLine:not(:last-child) .value{white-space:nowrap!important;overflow:hidden!important;min-width:0!important;max-width:100%!important}
 /* desktop: the left column (profile, menu, PDF) stays in view while the page scrolls, no empty strip under it */
 @media (min-width:1025px){html.phx-cab2 .cabLeftContent{position:sticky!important;top:8px!important;align-self:start!important}}
