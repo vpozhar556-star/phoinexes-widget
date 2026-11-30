@@ -686,7 +686,7 @@
   q('input[type=text]').addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return; e.preventDefault();
     var s = e.target.value.trim().toLowerCase(); if (!s) return;
-    var n = N.filter(function (m) { return m !== root && m.name.toLowerCase().indexOf(s) >= 0; })[0];
+    var n = N.filter(function (m) { return m !== root && m.name.toLowerCase() === s; })[0] || N.filter(function (m) { return m !== root && m.name.toLowerCase().indexOf(s) >= 0; })[0];
     if (n) { ensure(n); if (!vis(n)) { only = false; q('.csChk input').checked = false; fit(); } pick(n); }
   });
   view.addEventListener('pointerdown', function (e) {
