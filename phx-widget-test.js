@@ -2028,8 +2028,9 @@ window.__phxTestFile = true;
     it.innerHTML = '<div class="accordTitle faqTitle"><span class="cardCaption"></span></div><div class="accordContent faqContent"><div class="textContainer"></div></div>';
     it.querySelector('.cardCaption').textContent = d[0];
     var tc = it.querySelector('.textContainer'); d.slice(1).forEach(function (p) { var e = document.createElement('p'); e.textContent = p; tc.appendChild(e); });
-    var at = it.querySelector('.accordTitle'), ac = it.querySelector('.accordContent');
-    at.addEventListener('click', function () { var on = !it.classList.contains('active'); it.classList.toggle('active', on); at.classList.toggle('active', on); ac.classList.toggle('active', on); ac.style.maxHeight = on ? ac.scrollHeight + 'px' : ''; });
+    /* the site may bind its own accordion to this item too: toggle only if nothing else did */
+    if (!window.__phxFaqMaH) { window.__phxFaqMaH = 1; document.addEventListener('click', function (e) { var at = e.target.closest && e.target.closest('.phx-faq-ma .accordTitle'); if (!at) return; var it = at.parentNode, was = it.classList.contains('active');
+      setTimeout(function () { if (it.classList.contains('active') !== was) return; var on = !was, ac = it.querySelector('.accordContent'); it.classList.toggle('active', on); at.classList.toggle('active', on); ac.classList.toggle('active', on); ac.style.maxHeight = on ? ac.scrollHeight + 'px' : ''; }, 30); }, true); }
     list.appendChild(it);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
