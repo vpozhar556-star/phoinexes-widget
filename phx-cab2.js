@@ -644,7 +644,9 @@
         var L = [].slice.call(p.querySelectorAll('.tarifCard'));
         if (!L.length) L = [].filter.call(p.querySelectorAll('.swiper-slide'), function (s) { return s.querySelector('form'); });
         var n = L.length;
-        L.forEach(function (el, i) { var t = n > 1 ? i / (n - 1) : 0, h = (152 - 14 * t).toFixed(1); el.classList.add('phx-pc'); el.style.setProperty('--pa', hsl(150 - 10 * t, 72, 62 - 8 * t)); el.style.setProperty('--pb', hsl(152 - 14 * t, 78, 42 - 8 * t)); el.style.setProperty('--pbg', 'hsl(' + h + ' 80% 40% / ' + (0.12 + 0.3 * t).toFixed(3) + ')'); el.style.setProperty('--pbd', 'hsl(' + h + ' 75% 48% / ' + (0.3 + 0.45 * t).toFixed(3) + ')'); });
+        L.forEach(function (el, i) { var t = n > 1 ? i / (n - 1) : 0, h = (30 - 20 * t).toFixed(1), q = (152 - 14 * t).toFixed(1); el.classList.add('phx-pc'); el.style.setProperty('--pa', hsl(33 - 21 * t, 100, 66 - 6 * t)); el.style.setProperty('--pb', hsl(30 - 20 * t, 100, 55 - 7 * t)); el.style.setProperty('--oa', hsl(33 - 21 * t, 100, 66 - 6 * t)); el.style.setProperty('--ob', hsl(30 - 20 * t, 100, 55 - 7 * t)); el.style.setProperty('--pbg', 'hsl(' + h + ' 100% 50% / ' + (0.1 + 0.3 * t).toFixed(3) + ')'); el.style.setProperty('--pbd', 'hsl(' + h + ' 100% 55% / ' + (0.3 + 0.45 * t).toFixed(3) + ')');
+          /* the form + calculation panels on the right go green, light -> deep (the plan itself stays orange) */
+          el.style.setProperty('--ga', hsl(150 - 10 * t, 72, 62 - 8 * t)); el.style.setProperty('--gb', hsl(152 - 14 * t, 78, 42 - 8 * t)); el.style.setProperty('--gbg', 'hsl(' + q + ' 80% 40% / ' + (0.12 + 0.3 * t).toFixed(3) + ')'); el.style.setProperty('--gbd', 'hsl(' + q + ' 75% 48% / ' + (0.3 + 0.45 * t).toFixed(3) + ')'); });
       });
     };
     paint(); setTimeout(paint, 900);
@@ -767,7 +769,15 @@
         var nd = vals.filter(function (x) { return x[1] > 0; }).length;
         ern.querySelector('.ea').textContent = nd ? T.avg + ' ' + money(sum / nd) + ' / ' + T.day : '';
         eb.classList.toggle('dense', rng > 45);
-        eb.innerHTML = vals.map(function (x) { return '<i title="' + lbl(x[0]) + ' · ' + money(x[1]) + '"' + (x[1] && x[1] === mx ? ' class="hi"' : '') + '><s style="height:' + (x[1] ? Math.max(8, x[1] / mx * 100) : 4).toFixed(1) + '%"></s></i>'; }).join('');
+        /* bars are built once per range and then only resized (smooth), so loading more pages does not make the chart jump */
+        var hOf = function (x) { return (x[1] ? Math.max(8, x[1] / mx * 100) : 4).toFixed(1) + '%'; }, bars = eb.children;
+        if (bars.length === vals.length && eb.getAttribute('data-r') === String(rng)) {
+          vals.forEach(function (x, i) { var b = bars[i]; b.title = lbl(x[0]) + ' · ' + money(x[1]); b.className = x[1] && x[1] === mx ? 'hi' : ''; b.firstChild.style.height = hOf(x); });
+        } else {
+          eb.setAttribute('data-r', rng); eb.classList.remove('ld');
+          eb.innerHTML = vals.map(function (x) { return '<i title="' + lbl(x[0]) + ' · ' + money(x[1]) + '"' + (x[1] && x[1] === mx ? ' class="hi"' : '') + '><s style="height:' + hOf(x) + '"></s></i>'; }).join('');
+          setTimeout(function () { eb.classList.add('ld'); }, 1000);
+        }
         var step = Math.max(1, Math.ceil(rng / 8));
         ex.className = 'ex' + (rng > 45 ? ' dense' : '');
         ex.innerHTML = vals.map(function (x, i) { return '<span>' + ((i % step === 0 && rng - 1 - i >= step / 2) || i === rng - 1 ? '<em>' + lbl(x[0]) + '</em>' : '') + '</span>'; }).join('');
