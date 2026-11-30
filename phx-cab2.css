@@ -800,3 +800,10 @@ html.phx-inv .tabsPlanSlider .swiper-controls{background:none!important;clip-pat
 html.phx-inv .tabsPlanSlider .swiper-controls::before,html.phx-inv .tabsPlanSlider .swiper-controls::after{display:none!important}
 @media (max-width:900px){html.phx-inv :is(.planListCard,.tarifCard) .resultList{grid-template-columns:1fr 1fr!important}}
 html.phx-inv :is(.planListCard,.tarifCard) .planHead{position:relative!important;z-index:3!important}
+/* «Инвестировать»: currency picker on top, amount field under it */
+html.phx-inv :is(.planListCard,.tarifCard) .cardForm .amountContainer{flex-direction:column!important;align-items:stretch!important;height:auto!important;padding:0!important;background:none!important;border:0!important;gap:10px!important}
+html.phx-inv :is(.planListCard,.tarifCard) .cardForm .paymentSelect{order:-1;align-self:flex-start}
+html.phx-inv :is(.planListCard,.tarifCard) .cardForm .field-depositform-amount{display:flex!important;align-items:center;height:84px;padding:0 20px!important;border-radius:16px!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(253,75,3,.45)!important;transition:border-color .2s,box-shadow .2s}
+html.phx-inv :is(.planListCard,.tarifCard) .cardForm .field-depositform-amount:focus-within{border-color:#fd4b03!important;box-shadow:0 0 0 3px rgba(253,75,3,.2)}
+html.phx-inv :is(.planListCard,.tarifCard) .paymentSelect .choices__inner{padding:8px 14px!important;min-width:150px}
+html.phx-inv :is(.planListCard,.tarifCard) .paymentSelect .choices__list--dropdown .payIcon{width:22px!important;height:22px!important}
