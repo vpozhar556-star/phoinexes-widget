@@ -871,6 +871,6 @@ html.phx-cab2 .phx-d2 .hero .top{flex-direction:column!important;align-items:fle
 html.phx-cab2 .phx-d2 .hero{padding-bottom:26px!important}
 html.phx-wal .cabContent.transactionForm .paymentCard .purseItem{flex:1 1 auto!important;flex-wrap:nowrap!important;gap:22px!important;min-width:0}
 html.phx-wal .cabContent.transactionForm .paymentCard .purseItem>.purseHead{flex:none!important;width:auto!important;max-width:none!important;margin:0!important}
-html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal{flex:1 1 0;min-width:0;white-space:nowrap}
-html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal b{white-space:nowrap}
-@media (max-width:700px){html.phx-wal .cabContent.transactionForm .paymentCard .purseItem{flex-wrap:wrap!important}html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal{flex-basis:100%}}
+html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:48px!important;box-sizing:border-box}
+html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:700px){html.phx-wal .cabContent.transactionForm .paymentCard .purseItem{flex-wrap:wrap!important}html.phx-wal .cabContent.transactionForm .paymentCard .phx-bal{flex-basis:100%;padding-left:0!important}}
