@@ -716,6 +716,20 @@
       intro.appendChild(tg);
     }
   })();
+  /* ---------- glass fills (invest tabs, partner tiles) drawn as bar columns like the charts, not water ---------- */
+  (function () {
+    var put = function () {
+      [].forEach.call(document.querySelectorAll('.phx-liq, .phx-glass .gl'), function (el) {
+        if (el.querySelector('.phx-bars') || !el.offsetWidth) return;
+        var n = Math.max(12, Math.round(el.offsetWidth / 18)), hs = [], mx = 0, h = '';
+        for (var i = 0; i < n; i++) { var v = 58 + Math.round(42 * Math.abs(Math.sin(i * 1.7 + 0.5) * Math.cos(i * 0.45))); hs.push(v); if (v > mx) mx = v; }
+        hs.forEach(function (v, i) { h += '<i' + (v === mx ? ' class="hi"' : '') + ' style="height:' + v + '%;animation-delay:-' + (i * 0.41).toFixed(2) + 's"></i>'; mx = v === mx ? 1e9 : mx; });
+        var w = document.createElement('div'); w.className = 'phx-bars'; w.innerHTML = h; el.appendChild(w);
+      });
+    };
+    put(); [600, 1500, 3000, 6000].forEach(function (t) { setTimeout(put, t); });
+  })();
+
   if (location.pathname.indexOf('/partner/') !== 0) return;
   /* «Моя команда»: on wide screens the page title sits in one row with the three tiles */
   (function () {
