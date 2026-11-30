@@ -1017,6 +1017,91 @@
     }).catch(function () {});
   })();
 
+  /* ---------- shared loader: the user's own REFERRAL transactions (date, amount, partner, level) ---------- */
+  var refLoad = (function () {
+    var P = null;
+    return function () {
+      if (P) return P;
+      P = new Promise(function (res, rej) {
+        var CK = 'phxRefTx3', cached = null;
+        try { cached = JSON.parse(sessionStorage.getItem(CK) || 'null'); } catch (e) {}
+        if (cached && cached.t > Date.now() - 10 * 60e3) return res(cached.rows);
+        var rows = [], base = { 'Filter[from]': '', 'Filter[to]': '', 'Filter[type]': 'REFERRAL', 'Filter[status]': 'COMPLETED' };
+        var qs = function (o) { return Object.keys(o).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&'); };
+        var val = function (it, re) { var x = [].filter.call(it.querySelectorAll('.accordContent .item'), function (x) { return re.test((x.querySelector('.cabLabel') || {}).textContent || ''); })[0]; return x ? ((x.querySelector('.cabValue span') || {}).textContent || '').trim() : ''; };
+        /* all pages: page 1 tells how many there are, the rest load 6 at a time (the pager may show only a window, so keep extending) */
+        var one = function (p) {
+          var o = {}; for (var k in base) o[k] = base[k]; o.page = p;
+          return fetch('/transactions/?' + qs(o), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+            var d = new DOMParser().parseFromString(h, 'text/html'), out = [], last = p;
+            [].forEach.call(d.querySelectorAll('.pagination a'), function (a) { var n = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (n > last) last = n; });
+            [].forEach.call(d.querySelectorAll('.historyTable .accordItem'), function (it) {
+              var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
+              out.push({ id: v[0] || '', date: v[2] || '', amt: v[3] || '', user: val(it, /user|пользов/i), lvl: parseInt(val(it, /level|уров/i), 10) || 0 });
+            });
+            return { last: last, rows: out };
+          });
+        };
+        var got = {}, maxP = 1, asked = 1;
+        var more = function () {
+          var b = []; while (asked < Math.min(maxP, 400) && b.length < 6) b.push(++asked);
+          if (!b.length) return Promise.resolve();
+          return Promise.all(b.map(function (p) { return one(p).then(function (x) { got[p] = x.rows; if (x.rows.length && x.last > maxP) maxP = x.last; }).catch(function () {}); })).then(more);
+        };
+        one(1).then(function (x) { got[1] = x.rows; maxP = x.last; return more(); }).then(function () {
+          Object.keys(got).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) { rows.push.apply(rows, got[k]); });
+          try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), rows: rows })); } catch (e) {}
+          res(rows);
+        }).catch(rej);
+      });
+      return P;
+    };
+  })();
+
+  /* ---------- «История»: open a Referral row → more about that partner (deposit, turnover, sponsor, everything they brought you) ---------- */
+  (function () {
+    var tb = document.querySelector('.cabContent .historyTable'); if (!tb || location.pathname.indexOf('/transactions') !== 0) return;
+    var T = RU ? { h: 'О партнёре', dep: 'Депозит партнёра', tov: 'Оборот его структуры', reg: 'Зарегистрирован', up: 'Спонсор', st: 'Статус', tot: 'Всего принёс вам', n: 'Начислений', avg: 'Средняя выплата', fl: 'Первое → последнее', go: 'Найти в структуре →', load: 'Загрузка…', none: 'Нет данных по партнёру' }
+      : { h: 'About this partner', dep: 'Partner deposit', tov: 'Their structure turnover', reg: 'Registered', up: 'Sponsor', st: 'Status', tot: 'Brought you in total', n: 'Payouts', avg: 'Average payout', fl: 'First → last', go: 'Find in structure →', load: 'Loading…', none: 'No data for this partner' };
+    var st = document.createElement('style'); st.textContent =
+      '.phx-rx{grid-column:1/-1;width:100%;margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(253,75,3,.08),rgba(255,255,255,.02));border:1px solid rgba(253,75,3,.25);box-sizing:border-box}' +
+      '.phx-rx .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.phx-rx .rh b{color:#fff;font-size:14px;letter-spacing:.3px}.phx-rx .rh a{font:600 12px Arial,sans-serif;color:#ff8a4c!important;text-decoration:none}' +
+      '.phx-rx .rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.phx-rx .rg div{padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);min-width:0}' +
+      '.phx-rx .rg span{display:block;font:11px Arial,sans-serif;color:#8f8f9a}.phx-rx .rg b{display:block;margin-top:3px;color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phx-rx .rg .g b{color:#34d399}.phx-rx .rg .o b{color:#ff8a4c}' +
+      '.phx-rx .rm{font:12px Arial,sans-serif;color:#8f8f9a}';
+    document.head.appendChild(st);
+    var partLoad = (function () { var Pp = null; return function () { if (Pp) return Pp; Pp = new Promise(function (res) {
+      var CK = 'phxPart1'; try { var c = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (c && c.t > Date.now() - 10 * 60e3) return res(c.m); } catch (e) {}
+      fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html'), m = {};
+        [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) { var x = li.dataset; if (x.name && !m[x.name]) m[x.name] = { up: x.upline || '', st: x.status || '', dep: +x.personal || 0, tov: +x.turnover || 0, reg: x.careerSearchDate || '' }; });
+        try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), m: m })); } catch (e) {} res(m);
+      }).catch(function () { res({}); });
+    }); return Pp; }; })();
+    var userOf = function (it) { var x = [].filter.call(it.querySelectorAll('.accordContent .item'), function (x) { return /user|пользов/i.test((x.querySelector('.cabLabel') || {}).textContent || ''); })[0]; return x ? ((x.querySelector('.cabValue span') || x.querySelector('.cabValue') || {}).textContent || '').trim() : ''; };
+    var fill = function (it) {
+      var ac = it.querySelector('.accordContent'), nm = userOf(it); if (!ac || !nm || ac.querySelector('.phx-rx')) return;
+      var bx = document.createElement('div'); bx.className = 'phx-rx';
+      bx.innerHTML = '<div class="rh"><b></b><a href="/partner/"></a></div><div class="rm"></div>';
+      bx.querySelector('.rh b').textContent = T.h + ' · ' + nm; bx.querySelector('.rh a').textContent = T.go; bx.querySelector('.rm').textContent = T.load;
+      bx.querySelector('.rh a').addEventListener('click', function () { try { sessionStorage.setItem('phxFocus', nm); } catch (e) {} });
+      ac.appendChild(bx);
+      Promise.all([partLoad(), refLoad().catch(function () { return []; })]).then(function (R) {
+        var p = R[0][nm], rows = R[1].filter(function (r) { return r.user === nm; }), sum = 0, n = 0, ds = [];
+        rows.forEach(function (r) { var a = String(r.amt || '').trim().split(' '), cur = a.length > 1 ? a.pop() : 'USDT'; if (/^(USDT|USD|\$)$/i.test(cur)) { sum += parseFloat(a[0]) || 0; n++; } var m = /^(\d{1,2}\.\d{1,2}\.\d{4})/.exec(r.date || ''); if (m) ds.push(m[1]); });
+        var cell = function (c, l, v) { return v === '' || v == null ? '' : '<div class="' + c + '"><span>' + esc(l) + '</span><b>' + esc(v) + '</b></div>'; };
+        var html = '';
+        if (p) html += cell('o', T.dep, money(p.dep)) + cell('', T.tov, money(p.tov)) + cell('', T.reg, p.reg) + cell('', T.up, p.up) + cell('', T.st, p.st);
+        if (rows.length) html += cell('g', T.tot, money(sum)) + cell('', T.n, String(rows.length)) + cell('', T.avg, n ? money(sum / n) : '') + cell('', T.fl, ds.length ? ds[ds.length - 1] + ' → ' + ds[0] : '');
+        var rm = bx.querySelector('.rm'); if (!html) { rm.textContent = T.none; return; }
+        rm.remove(); var g = document.createElement('div'); g.className = 'rg'; g.innerHTML = html; bx.appendChild(g);
+      });
+    };
+    [].forEach.call(tb.querySelectorAll('.accordItem.k-ref'), function (it) {
+      var t = it.querySelector('.accordTitle') || it; t.addEventListener('click', function () { setTimeout(function () { fill(it); }, 30); });
+    });
+  })();
+
   if (location.pathname.indexOf('/partner/') !== 0) return;
   /* «Моя команда»: on wide screens the page title sits in one row with the three tiles */
   (function () {
@@ -1087,47 +1172,6 @@
       }
     });
     c.draw(30);
-  })();
-
-  /* ---------- shared loader: the user's own REFERRAL transactions (date, amount, partner, level) ---------- */
-  var refLoad = (function () {
-    var P = null;
-    return function () {
-      if (P) return P;
-      P = new Promise(function (res, rej) {
-        var CK = 'phxRefTx3', cached = null;
-        try { cached = JSON.parse(sessionStorage.getItem(CK) || 'null'); } catch (e) {}
-        if (cached && cached.t > Date.now() - 10 * 60e3) return res(cached.rows);
-        var rows = [], base = { 'Filter[from]': '', 'Filter[to]': '', 'Filter[type]': 'REFERRAL', 'Filter[status]': 'COMPLETED' };
-        var qs = function (o) { return Object.keys(o).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&'); };
-        var val = function (it, re) { var x = [].filter.call(it.querySelectorAll('.accordContent .item'), function (x) { return re.test((x.querySelector('.cabLabel') || {}).textContent || ''); })[0]; return x ? ((x.querySelector('.cabValue span') || {}).textContent || '').trim() : ''; };
-        /* all pages: page 1 tells how many there are, the rest load 6 at a time (the pager may show only a window, so keep extending) */
-        var one = function (p) {
-          var o = {}; for (var k in base) o[k] = base[k]; o.page = p;
-          return fetch('/transactions/?' + qs(o), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
-            var d = new DOMParser().parseFromString(h, 'text/html'), out = [], last = p;
-            [].forEach.call(d.querySelectorAll('.pagination a'), function (a) { var n = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (n > last) last = n; });
-            [].forEach.call(d.querySelectorAll('.historyTable .accordItem'), function (it) {
-              var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
-              out.push({ id: v[0] || '', date: v[2] || '', amt: v[3] || '', user: val(it, /user|пользов/i), lvl: parseInt(val(it, /level|уров/i), 10) || 0 });
-            });
-            return { last: last, rows: out };
-          });
-        };
-        var got = {}, maxP = 1, asked = 1;
-        var more = function () {
-          var b = []; while (asked < Math.min(maxP, 400) && b.length < 6) b.push(++asked);
-          if (!b.length) return Promise.resolve();
-          return Promise.all(b.map(function (p) { return one(p).then(function (x) { got[p] = x.rows; if (x.rows.length && x.last > maxP) maxP = x.last; }).catch(function () {}); })).then(more);
-        };
-        one(1).then(function (x) { got[1] = x.rows; maxP = x.last; return more(); }).then(function () {
-          Object.keys(got).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) { rows.push.apply(rows, got[k]); });
-          try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), rows: rows })); } catch (e) {}
-          res(rows);
-        }).catch(rej);
-      });
-      return P;
-    };
   })();
 
   /* ---------- «Моя команда»: referral earnings (from the user's own /transactions/ list, type Referral) ---------- */
