@@ -907,6 +907,18 @@
     }
   })();
 
+  /* ---------- rank icons: the PHOINEXES crystal set (phx-ranks.json) instead of the stock rank-N.svg, on every page ---------- */
+  (function () {
+    var sel = 'img[src*="/img/rank-"]'; if (!document.querySelector(sel)) return;
+    var swap = function (r) { [].forEach.call(document.querySelectorAll(sel), function (im) { var m = /rank-(\d)\.svg/.exec(im.getAttribute('src') || ''); if (m && r[+m[1] - 1]) { im.src = r[+m[1] - 1]; im.classList.add('phx-rk'); } }); };
+    var c = null; try { c = JSON.parse(localStorage.getItem('phxRk1') || 'null'); } catch (e) {}
+    if (c && c.r) { swap(c.r); setTimeout(function () { swap(c.r); }, 600); return; }
+    fetch('https://vpozhar556-star.github.io/phoinexes-widget/phx-ranks.json').then(function (r) { return r.json(); }).then(function (j) {
+      try { localStorage.setItem('phxRk1', JSON.stringify(j)); } catch (e) {}
+      swap(j.r); setTimeout(function () { swap(j.r); }, 600);
+    }).catch(function () {});
+  })();
+
   /* ---------- right sidebar: each currency card tinted green by how much is on it (USD value, log scale); empty = grey ---------- */
   (function () {
     var cards = [].slice.call(document.querySelectorAll('.balanceList .balanceCard')); if (!cards.length) return;
