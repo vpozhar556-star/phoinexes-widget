@@ -260,6 +260,8 @@
       var it = tc.querySelector('.inputContainer .inputText'), adr = it ? it.textContent.trim() : '', has = !!tc.querySelector('.copyBtn') || adr.length > 6;
       var sp = tc.querySelectorAll('.purseHead > span'), coin = esc((sp[0] ? sp[0].textContent.trim() : '') + (sp[1] && !sp[1].classList.contains('phx-dup') ? ' ' + sp[1].textContent.trim() : ''));
       tc.classList.toggle('phx-nowal', !has);
+      var lbs = ck && f.querySelector('label[for="' + ck.id + '"] .sum'), ph0 = tc.querySelector('.purseHead'), bl = tc.querySelector('.phx-bal');
+      if (ph0 && lbs) { if (!bl) { bl = document.createElement('div'); bl.className = 'phx-bal'; ph0.parentNode.insertBefore(bl, ph0.nextSibling); } bl.innerHTML = (RU ? 'Уже на балансе: ' : 'Already on balance: ') + '<b></b>'; bl.querySelector('b').textContent = lbs.textContent.trim() + ' ' + (sp[0] ? sp[0].textContent.trim() : ''); }
       var ci = tc.querySelector('.coloredPayIcon'), im = ci && ci.querySelector('img');
       if (im) { var cfit = function () { var nw = im.naturalWidth, nh = im.naturalHeight, bw = im.clientWidth, bh = im.clientHeight; if (!nw || !nh || !bw || !bh) return; var k = Math.min(bw / nw, bh / nh), rw = nw * k, rh = nh * k, d = Math.min(rw, rh);
         ci.style.setProperty('--phx-cx', (im.offsetLeft + (bw - rw) / 2) + 'px'); ci.style.setProperty('--phx-cy', (im.offsetTop + (bh - rh) / 2) + 'px'); ci.style.setProperty('--phx-cd', d + 'px'); };
