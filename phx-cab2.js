@@ -656,8 +656,9 @@
   (function () {
     var tabs = document.querySelector('.cabContent .assetsTabs'); if (!tabs || !tabs.querySelector('.assetsCard')) return;
     document.documentElement.classList.add('phx-dep');
-    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок', cyc: 'цикла', at: 'начисление', ber: 'Берлин' }
-      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson', cyc: 'of cycle', at: 'accrual', ber: 'Berlin' };
+    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок', cyc: 'цикла', at: 'начисление', ber: 'Берлин', inD: 'через', dd: 'дн.', ern: 'Заработок с депозитов · 30 дн.', so: [['def', 'По порядку'], ['end', 'Скоро закончатся'], ['next', 'Ближайшее начисление'], ['amt', 'Крупные сначала']] }
+      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson', cyc: 'of cycle', at: 'accrual', ber: 'Berlin', inD: 'in', dd: 'd', ern: 'Deposit earnings · 30 d', so: [['def', 'Default'], ['end', 'Ending soon'], ['next', 'Next accrual'], ['amt', 'Largest first']] };
+    var IDX = 0, pd = function (v) { var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(v || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime() : 0; };
     /* next-accrual timers as flip digits + 24-segment cycle bar, same as on «Мой офис» */
     var TK = [], two = function (v) { return (v < 10 ? '0' : '') + v; };
     var tickAll = function () { TK.forEach(function (k) {
@@ -710,7 +711,7 @@
       var bs = b.querySelectorAll('.two span'); bs[0].textContent = got.c; bs[1].textContent = will.c;
       if (timer) { q('.tmb span').textContent = cap(tx(tm.querySelector('.caption'))); q('.tmb').appendChild(timer);
         var t0 = Date.parse(timer.getAttribute('data-start') || ''), t1 = Date.parse(timer.getAttribute('data-end') || ''), toff = Date.parse(timer.getAttribute('data-now') || '') - Date.now();
-        if (t0 && t1 && t1 > t0 && !isNaN(toff)) {
+        if (active && t0 && t1 && t1 > t0 && !isNaN(toff)) {
           var dg = '', sg = '', at = ''; for (var z = 0; z < 8; z++) dg += (z && z % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; for (var z2 = 0; z2 < 24; z2++) sg += '<i></i>';
           try { at = new Date(t1 - toff).toLocaleString('ru-RU', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
           var fw = document.createElement('div'); fw.className = 'phx-flp';
@@ -721,6 +722,10 @@
       }
       if (all) { q('.pl span').textContent = ai ? cap(tx(ai.querySelector('.caption'))) : ''; var bar = q('.bar i'); requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = pc + '%'; }); }); }
       if (dl) { var a = document.createElement('a'); a.className = 'phx-dl'; a.href = dl.getAttribute('href'); a.innerHTML = IC.b + '<span></span>' + IC.d; a.querySelector('span').textContent = tx(dl) || T.dl; q('.ft').appendChild(a); }
+      /* data for sorting + «через N дн.» next to the closing date (≤ 7 days = highlighted) */
+      var ce = pd(cl.v), dLeft = ce ? Math.ceil((ce - Date.now()) / 864e5) : null;
+      c.setAttribute('data-phx-idx', IDX++); c.setAttribute('data-phx-end', ce || 9e15); c.setAttribute('data-phx-amt', num(dep.v)); c.setAttribute('data-phx-next', (timer && Date.parse(timer.getAttribute('data-end') || '')) || 9e15);
+      if (active && dLeft !== null && dLeft >= 0) { var lf = document.createElement('small'); lf.className = 'lf' + (dLeft <= 7 ? ' soon' : ''); lf.textContent = T.inD + ' ' + dLeft + ' ' + T.dd; var dd2 = b.querySelectorAll('.dts > div')[1]; if (dd2) dd2.appendChild(lf); if (dLeft <= 7) b.classList.add('soon'); }
       c.classList.add('phx-acd'); c.insertBefore(b, c.firstChild);
     };
     [].forEach.call(tabs.querySelectorAll('.tabContent'), function (p) { var on = /active$/.test(p.id) && !/not-active/.test(p.id); [].forEach.call(p.querySelectorAll('.assetsCard'), function (c) { build(c, on); }); });
@@ -733,6 +738,48 @@
     var r = function (v) { return (Math.round(v * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     if (tot.n) hd.querySelector('.sm').innerHTML = '<span>' + esc(T.act) + ' <b>' + tot.n + '</b></span><span>' + esc(T.sum) + ' <b>' + r(tot.dep) + ' ' + esc(tot.cur) + '</b></span><span class="o">' + esc(T.exp) + ' <b>+' + r(tot.exp) + ' ' + esc(tot.cur) + '</b></span>';
     tabs.insertBefore(hd, tabs.firstChild); if (ul) hd.appendChild(ul);
+    /* sorting: default / ending soon / next accrual / largest first (remembered) */
+    var srt = document.createElement('div'); srt.className = 'srt';
+    var sortBy = function (k) {
+      [].forEach.call(tabs.querySelectorAll('.assetsList'), function (l) {
+        var f = function (x, n) { return parseFloat(x.getAttribute('data-phx-' + n)) || 0; };
+        [].slice.call(l.children).filter(function (x) { return x.classList.contains('assetsCard'); }).sort(function (a, b2) { return k === 'end' ? f(a, 'end') - f(b2, 'end') : k === 'next' ? f(a, 'next') - f(b2, 'next') : k === 'amt' ? f(b2, 'amt') - f(a, 'amt') : f(a, 'idx') - f(b2, 'idx'); }).forEach(function (x) { l.appendChild(x); });
+      });
+      [].forEach.call(srt.querySelectorAll('button'), function (x) { x.classList.toggle('on', x.getAttribute('data-k') === k); });
+      try { localStorage.setItem('phxDepSort', k); } catch (e) {}
+    };
+    T.so.forEach(function (o) { var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('data-k', o[0]); bt.textContent = o[1]; bt.addEventListener('click', function () { sortBy(o[0]); }); srt.appendChild(bt); });
+    hd.querySelector('.l').appendChild(srt);
+    /* deposit earnings by day (last 30 days) as bars, between the title and the tabs */
+    var ern = document.createElement('div'); ern.className = 'ern'; ern.innerHTML = '<div class="eh"><span></span><b></b></div><div class="eb"></div>';
+    hd.insertBefore(ern, hd.querySelector('.l').nextSibling);
+    (function () {
+      var D = 30, nw = new Date(), d0 = new Date(nw.getFullYear(), nw.getMonth(), nw.getDate() - D + 1), by = {}, CK = 'phxDepEarn';
+      var draw = function () {
+        var eb = ern.querySelector('.eb'), mx = 0, sum = 0, vals = [];
+        for (var i = 0; i < D; i++) { var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i), v = by[key(d)] || 0; vals.push([d, v]); sum += v; if (v > mx) mx = v; }
+        ern.querySelector('.eh span').textContent = T.ern; ern.querySelector('.eh b').textContent = '+' + money(sum);
+        eb.innerHTML = vals.map(function (x) { return '<i title="' + lbl(x[0]) + ' · ' + money(x[1]) + '"' + (x[1] && x[1] === mx ? ' class="hi"' : '') + '><s style="height:' + (x[1] ? Math.max(8, x[1] / mx * 100) : 4).toFixed(1) + '%"></s></i>'; }).join('');
+      };
+      try { var cc = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (cc && cc.t > Date.now() - 6e5) { by = cc.by; draw(); return; } } catch (e) {}
+      draw();
+      var get = function (p) {
+        return fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=DEPOSIT_ACCRUAL&Filter%5Bstatus%5D=COMPLETED&page=' + p, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+          var dd = new DOMParser().parseFromString(h, 'text/html'), old = false, n = 0, last = 1;
+          [].forEach.call(dd.querySelectorAll('.pagination a'), function (a) { var x = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (x > last) last = x; });
+          [].forEach.call(dd.querySelectorAll('.historyTable .accordItem'), function (it) {
+            var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
+            var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(v[2] || ''), a = (v[3] || '').split(' '); if (!m) return; n++;
+            var dt = new Date(+m[3], +m[2] - 1, +m[1]); if (dt < d0) { old = true; return; }
+            if (!/^(USDT|USD)$/i.test(a[a.length - 1] || '')) return;
+            by[key(dt)] = (by[key(dt)] || 0) + (parseFloat(a[0].replace(/,/g, '')) || 0);
+          });
+          if (n && !old && p < last && p < 60) return get(p + 1);
+        });
+      };
+      get(1).catch(function () {}).then(function () { try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), by: by })); } catch (e) {} draw(); });
+    })();
+    var k0 = 'def'; try { k0 = localStorage.getItem('phxDepSort') || 'def'; } catch (e) {} sortBy(k0);
     /* intro text: title stays, the rest folds away */
     var intro = tabs.querySelector('.tabsIntroText');
     if (intro) {
