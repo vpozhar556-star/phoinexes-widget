@@ -473,18 +473,7 @@
     });
     chipFl.style.opacity = chipF.toFixed(2);
     if (accFx && now - accFx.t0 > 1600) accFx = null;
-    /* links: drawn in the static layer; here only the moving sparks */
-    shown.forEach(function (n) {
-      if (!n.par) return;
-      var a = P[n.par], b = P[n.id];
-      var curve = n.par === '__root', mx = (a.X + b.X) / 2, my = (a.Y + b.Y) / 2 - 30 * a.f * zoom;
-      if (!RM && n.live) {
-        var lc = loc(n.id, ph);
-        if (lc < WL) { var t = lc / WL, u = 1 - t, x = curve ? u * u * a.X + 2 * u * t * mx + t * t * b.X : a.X + (b.X - a.X) * t, y = curve ? u * u * a.Y + 2 * u * t * my + t * t * b.Y : a.Y + (b.Y - a.Y) * t;
-          spark(x, y, bad(n) ? 'o' : 'g'); }
-        else if (lc < WL + 450) flash(b, 1 - (lc - WL) / 450, !n.act || bad(n));
-      }
-    });
+    /* no looping decoration on the links: a green impulse runs only when a partner's deposit accrual brings you a referral payout (see flowDraw) */
     if (rootF >= 0) flash(rp, 1 - rootF, false, 2.2);
     if (flowDraw) flowDraw(now);
   };
@@ -595,13 +584,13 @@
       setTimeout(function () { var rpp = P[root.id]; if (!rpp) return;
         bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), '<span class="ic">▲</span><span class="tx"><b>' + String(it.lbl).replace(/[<>&]/g, '') + '</b><small>' + (RU ? 'начисление по депозиту' : 'deposit accrual') + '</small></span>'); }, 1150);
     };
-    /* while the page is open: check the newest referral payouts once a minute */
+    /* while the page is open: check the newest referral payouts every 30 s */
     setInterval(function () {
       if (document.hidden) return;
       fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=REFERRAL&Filter%5Bstatus%5D=COMPLETED&page=1', { credentials: 'same-origin' })
         .then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) { enqueue(parseTx(h)); }).catch(function () {});
       accGet();
-    }, 60000);
+    }, 30000);
     var useRows = function (rows) {
       refRows = rows; if (typeof onRef === 'function') onRef(rows);
       rows.forEach(function (r) {
