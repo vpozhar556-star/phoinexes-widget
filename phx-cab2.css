@@ -624,3 +624,9 @@ html.phx-wal .cabContent.transactionForm .currencyLabel:hover{border-color:color
 html.phx-wal .cabContent.transactionForm .currencyLabel .sum{color:color-mix(in srgb,var(--coin,#fd4b03) 80%,#fff)!important}
 html.phx-wal .cabContent.transactionForm input:checked+.currencyLabel,html.phx-wal .cabContent.transactionForm .currencyLabel.active{background:linear-gradient(135deg,color-mix(in srgb,var(--coin,#fd4b03) 38%,transparent),color-mix(in srgb,var(--coin,#fd4b03) 8%,transparent))!important;border-color:var(--coin,#fd4b03)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--coin,#fd4b03) 35%,transparent),0 10px 26px color-mix(in srgb,var(--coin,#fd4b03) 28%,transparent)!important}
 html.phx-wal .cabContent.transactionForm input:checked+.currencyLabel::after,html.phx-wal .cabContent.transactionForm .currencyLabel.active::after{background:var(--coin,#fd4b03)!important;box-shadow:0 0 10px color-mix(in srgb,var(--coin,#fd4b03) 70%,transparent)!important}
+/* wallets: network warning — orange, flashes now and then to catch the eye */
+html.phx-wal .phx-net{background:rgba(253,75,3,.12)!important;border-color:rgba(253,75,3,.55)!important;color:#ffcfb8!important;animation:phxNetBlink 4.5s ease-in-out infinite}
+html.phx-wal .phx-net b{color:#fff!important}
+html.phx-wal .phx-net i{background:#fd4b03!important;color:#fff!important}
+@keyframes phxNetBlink{0%,72%,100%{background:rgba(253,75,3,.12);border-color:rgba(253,75,3,.55);box-shadow:none}78%,90%{background:rgba(253,75,3,.32);border-color:#ff7a3d;box-shadow:0 0 0 2px rgba(253,75,3,.35),0 0 22px rgba(253,75,3,.45)}84%{background:rgba(253,75,3,.14);border-color:rgba(253,75,3,.6);box-shadow:0 0 10px rgba(253,75,3,.2)}}
+@media (prefers-reduced-motion:reduce){html.phx-wal .phx-net{animation:none}}
