@@ -254,6 +254,10 @@
       var it = tc.querySelector('.inputContainer .inputText'), adr = it ? it.textContent.trim() : '', has = !!tc.querySelector('.copyBtn') || adr.length > 6;
       var sp = tc.querySelectorAll('.purseHead > span'), coin = esc((sp[0] ? sp[0].textContent.trim() : '') + (sp[1] && !sp[1].classList.contains('phx-dup') ? ' ' + sp[1].textContent.trim() : ''));
       tc.classList.toggle('phx-nowal', !has);
+      var ci = tc.querySelector('.coloredPayIcon'), im = ci && ci.querySelector('img');
+      if (im) { var cfit = function () { var nw = im.naturalWidth, nh = im.naturalHeight, bw = im.clientWidth, bh = im.clientHeight; if (!nw || !nh || !bw || !bh) return; var k = Math.min(bw / nw, bh / nh), rw = nw * k, rh = nh * k, d = Math.min(rw, rh);
+        ci.style.setProperty('--phx-cx', (im.offsetLeft + (bw - rw) / 2) + 'px'); ci.style.setProperty('--phx-cy', (im.offsetTop + (bh - rh) / 2) + 'px'); ci.style.setProperty('--phx-cd', d + 'px'); };
+        if (im.complete) cfit(); else im.addEventListener('load', cfit, { once: true }); }
       var card = tc.querySelector('.paymentCard'), m = tc.querySelector('.phx-nwm');
       if (!has && card && !m) { m = document.createElement('div'); m.className = 'phx-nwm'; m.innerHTML = '<i>2</i><span>' + G.nw(coin) + '</span>'; var fi = card.querySelector('.formItem'); if (fi) fi.parentNode.insertBefore(m, fi.nextSibling); else card.appendChild(m); }
       if (h2) { h2.classList.toggle('phx-done', has); h2.classList.toggle('phx-cur', !has); var c2 = h2.querySelector('.stepCaption'); if (c2) c2.textContent = has ? G.w1 : G.w0; }
@@ -261,7 +265,7 @@
       if (s) { s.classList.toggle('phx-lock', !has); s.querySelector(':scope > div > b').textContent = G.p; s.querySelector(':scope > div > span').innerHTML = has ? G.pl(coin) : G.lk; }
     };
     f.addEventListener('change', function () { setTimeout(upd, 60); }); f.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.currencyLabel')) setTimeout(upd, 60); });
-    upd(); setTimeout(upd, 400);
+    upd(); setTimeout(upd, 400); var rzT; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(upd, 150); });
   })();
 
   /* ---------- page title moved into the top bar (between menu and language), font fitted to the free space ---------- */
