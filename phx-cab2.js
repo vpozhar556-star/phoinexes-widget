@@ -129,6 +129,34 @@
     var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
   })();
 
+  /* ---------- small screens / phones: the side profile card is hidden there, so the header card also shows the registration date and the upline ---------- */
+  (function () {
+    var src = document.querySelector('.cabLeftContent .welcomePanel'), dst = document.querySelector('.cabHeadContent .welcomePanel'); if (!src || !dst || dst.querySelector('.phx-wx')) return;
+    var it = [].slice.call(src.querySelectorAll('.welcomeItem')).slice(1); if (!it.length) return;
+    var box = document.createElement('div'); box.className = 'phx-wx';
+    it.forEach(function (x) { var c = x.cloneNode(true); c.className = 'phx-wxi'; box.appendChild(c); });
+    dst.appendChild(box); dst.classList.add('phx-hasx');
+    /* the header card is absolutely positioned under the bar: grow the header so the taller card does not cover the page */
+    var H = dst.closest('.cabHeader');
+    var fix = function () { if (!H) return; H.style.removeProperty('padding-bottom'); if (getComputedStyle(dst).display === 'none') return;
+      var ex = Math.ceil(dst.getBoundingClientRect().bottom - H.getBoundingClientRect().bottom); if (ex > 0) H.style.setProperty('padding-bottom', ((parseFloat(getComputedStyle(H).paddingBottom) || 0) + ex + 8) + 'px', 'important'); };
+    fix(); setTimeout(fix, 600); setTimeout(fix, 2000); window.addEventListener('load', fix);
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fix, 150); });
+  })();
+
+  /* ---------- sidebar currency cards: long amounts (50,050.00 USDT) shrink to fit the card instead of running past its edge ---------- */
+  (function () {
+    var fitV = function () {
+      [].forEach.call(document.querySelectorAll('.balanceCard .inner>.cabValue:not(:first-of-type)'), function (v) {
+        v.style.removeProperty('font-size'); if (!v.clientWidth) return;
+        var fs = parseFloat(getComputedStyle(v).fontSize) || 11;
+        while (v.scrollWidth > v.clientWidth + 1 && fs > 8) { fs -= .5; v.style.setProperty('font-size', fs + 'px', 'important'); }
+      });
+    };
+    fitV(); setTimeout(fitV, 800); setTimeout(fitV, 2500); window.addEventListener('load', fitV);
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fitV, 200); });
+  })();
+
   /* ---------- profile card: green AI AGENT chip (same look as the PHOINEXES PULSE chip) instead of the orb ---------- */
   (function () {
     var wp = document.querySelector('.cabLeftContent .welcomePanel'); if (!wp || wp.querySelector('.phx-agent')) return;
@@ -311,8 +339,8 @@
     var ci = f.querySelector('.codeItem');
     if (ci && !ci.querySelector('.phx-fcq')) {
       var dq = document.createElement('details'); dq.className = 'phx-fcq';
-      dq.innerHTML = RU ? '<summary>Зачем нужен финансовый код?</summary><p>Это 6-значный код, который защищает вывод средств. Даже если кто-то узнает пароль от вашего кабинета, без этого кода вывести деньги он не сможет.</p><p>Никому не сообщайте код — ни в чатах, ни «менеджерам», ни поддержке. Если вы его забыли, напишите в поддержку.</p>'
-        : '<summary>Why do I need a finance code?</summary><p>It is a 6-digit code that protects your withdrawals. Even if someone learns your account password, they cannot withdraw money without this code.</p><p>Never share the code — not in chats, not with “managers”, not with support. If you forgot it, contact support.</p>';
+      dq.innerHTML = RU ? '<summary>Зачем нужен финансовый код?</summary><p>Это 6-значный код, который защищает вывод средств. Даже если кто-то узнает пароль от вашего кабинета, без этого кода вывести деньги он не сможет.</p><p>Если вы его забыли, напишите в поддержку.</p>'
+        : '<summary>Why do I need a finance code?</summary><p>It is a 6-digit code that protects your withdrawals. Even if someone learns your account password, they cannot withdraw money without this code.</p><p>If you forgot it, contact support.</p>';
       /* the explanation sits above the code boxes */
       var cin = ci.querySelector('.codeInput'); if (cin) { dq.style.margin = '6px 0 12px'; ci.insertBefore(dq, cin); } else ci.appendChild(dq);
     }
@@ -1254,7 +1282,7 @@
         D.querySelector('.dh b').textContent = p.user;
         D.querySelector('.dh div span').textContent = (p.lvl ? p.lvl + ' ' + T.lv + ' · ' : '') + n + ' ' + T.pay;
         var K = D.querySelectorAll('.rpK div');
-        K[0].firstChild.textContent = T.tot; K[0].lastChild.textContent = money(p.usd) + (others(p.oth) ? ' · ' + others(p.oth) : '');
+        K[0].firstChild.textContent = T.tot; K[0].querySelector('b').textContent = money(p.usd); if (others(p.oth)) { var ot = document.createElement('small'); ot.className = 'ot'; ot.textContent = others(p.oth); K[0].appendChild(ot); }
         K[1].firstChild.textContent = T.first; K[1].lastChild.textContent = lbl(L2[0].d) + '.' + String(L2[0].d.getFullYear()).slice(-2);
         K[2].firstChild.textContent = T.last; K[2].lastChild.textContent = lbl(L2[n - 1].d) + '.' + String(L2[n - 1].d.getFullYear()).slice(-2);
         var us = L2.filter(function (x) { return x.usd; });
@@ -1512,8 +1540,16 @@
       if (!md) {
         md = document.createElement('div'); md.className = 'phx-slm';
         md.innerHTML = '<div class="bk"></div><div class="pn" role="dialog" aria-modal="true"><div class="hd"><b></b><em></em><button type="button" class="x">×</button></div><div class="ls"></div></div>';
-        md.querySelector('.hd b').textContent = ttl; md.querySelector('.hd em').textContent = n; md.querySelector('.x').setAttribute('aria-label', T2.close);
+        md.querySelector('.hd b').textContent = String(ttl).replace('стрктуре', 'структуре'); md.querySelector('.hd em').textContent = n; md.querySelector('.x').setAttribute('aria-label', T2.close);
         md.querySelector('.ls').appendChild(ul.cloneNode(true)); document.body.appendChild(md);
+        /* our style: a coloured avatar with the first letter, the level as a coloured chip, a level-coloured edge */
+        var SLC = ['#fd6a1f', '#ffb020', '#34d399', '#ff8a4c', '#22c55e', '#ffcf5c', '#6ee7b7', '#fd4b03'];
+        [].forEach.call(md.querySelectorAll('.partnerCard'), function (c) {
+          var nmE = c.querySelector('.nameItem .cabValue'), lvE = c.querySelector('.levelItem .cabValue'), lv = parseInt((lvE || {}).textContent, 10) || 1, av = c.querySelector('.ava');
+          c.style.setProperty('--lc', SLC[(lv - 1) % SLC.length]);
+          if (av && nmE) av.textContent = (nmE.textContent.trim().charAt(0) || '?').toUpperCase();
+          if (lvE) lvE.textContent = lv + ' ' + (RU ? 'ур.' : 'lvl');
+        });
         md.querySelector('.bk').addEventListener('click', close); md.querySelector('.x').addEventListener('click', close);
         md.querySelector('.ls').addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.partnerCard'); if (!c) return; close(); focus(c); });
       }
