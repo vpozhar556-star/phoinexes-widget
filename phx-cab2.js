@@ -473,12 +473,32 @@
     (function () {
       var y = 56 - 48 * Math.max(.12, Math.min(1, pc / 100)), m = 58 - (58 - y) * .4;
       var cv = 'M0 58 C50 57 80 ' + (m + 4).toFixed(1) + ' 120 ' + m.toFixed(1) + ' S170 ' + y.toFixed(1) + ' 196 ' + y.toFixed(1);
-      var g = document.createElement('div'); g.className = 'phx-grow gr phx-wq';
-      /* deposit payback as a glass filling with water, like the partner tiles */
-      var wh = Math.max(6, Math.min(100, pc));
-      g.innerHTML = '<div class="wq"></div><i class="dt"><b>' + Math.round(pc) + '%</b></i><em>' + T.pay + '</em>';
+      var g = document.createElement('div'); g.className = 'phx-grow gr phx-eb';
+      /* earnings by day as bars (like the partner charts): deposit accruals + referral + bonus, last 24 days; best day amber */
+      g.innerHTML = '<div class="eb"></div><i class="pb"><b>' + Math.round(pc) + '%</b></i><em>' + T.pay + '</em>';
       cE('.t-ern').appendChild(g);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { g.querySelector('.wq').style.height = wh + '%'; g.querySelector('.dt').style.top = Math.max(22, 100 - wh) + '%'; }); });
+      (function () {
+        var D = 24, now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - D + 1), by = {};
+        var draw = function () {
+          var eb = g.querySelector('.eb'), mx = 0, vals = [];
+          for (var i = 0; i < D; i++) { var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i), v = by[key(d)] || 0; vals.push([d, v]); if (v > mx) mx = v; }
+          eb.innerHTML = vals.map(function (x) { return '<i title="' + lbl(x[0]) + ' · ' + money(x[1]) + '"' + (x[1] && x[1] === mx ? ' class="hi"' : '') + '><s></s></i>'; }).join('');
+          var S = eb.querySelectorAll('s');
+          requestAnimationFrame(function () { requestAnimationFrame(function () { vals.forEach(function (x, i) { S[i].style.height = (x[1] ? Math.max(10, x[1] / mx * 100) : 5) + '%'; }); }); });
+        };
+        draw();
+        Promise.all(['DEPOSIT_ACCRUAL', 'REFERRAL', 'BONUS'].map(function (t) {
+          return fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=' + t + '&Filter%5Bstatus%5D=COMPLETED', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+            var dd = new DOMParser().parseFromString(h, 'text/html');
+            [].forEach.call(dd.querySelectorAll('.historyTable .accordItem'), function (it) {
+              var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
+              var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(v[2] || ''), a = (v[3] || '').split(' ');
+              if (!m || !/^(USDT|USD)$/i.test(a[a.length - 1] || '')) return;
+              var k = key(new Date(+m[3], +m[2] - 1, +m[1])); by[k] = (by[k] || 0) + (parseFloat(a[0].replace(/,/g, '')) || 0);
+            });
+          }).catch(function () {});
+        })).then(draw);
+      })();
     })();
     /* which deposit the nearest accrual belongs to */
     (function () {
@@ -913,5 +933,75 @@
       });
     };
     paint(); setTimeout(paint, 900);
+  })();
+  /* ---------- «Мои активы»: each deposit as a big plan card + a «Данные депозита» panel ---------- */
+  (function () {
+    var tabs = document.querySelector('.cabContent .assetsTabs'); if (!tabs || !tabs.querySelector('.assetsCard')) return;
+    document.documentElement.classList.add('phx-dep');
+    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок' }
+      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson' };
+    var IC = {
+      w: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 9h-6a3 3 0 0 0 0 6h6z"/></svg>',
+      c: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+      d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+      b: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/></svg>'
+    };
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var cap = function (s) { return s.replace(/:\s*$/, ''); };
+    var amt = function (v) { var m = v.split(' '), cur = m.length > 1 ? m.pop() : ''; return '<b>' + esc(m.join(' ')) + (cur ? '<small>' + esc(cur) + '</small>' : '') + '</b>'; };
+    var dtm = function (v) { var m = v.split(' '); return '<b>' + esc(m[0] || '—') + (m[1] ? '<em>' + esc(m[1]) + '</em>' : '') + '</b>'; };
+    var num = function (v) { return parseFloat(String(v).replace(/[^0-9.]/g, '')) || 0; };
+    var tot = { n: 0, dep: 0, exp: 0, cur: '' };
+    var build = function (c, active) {
+      if (c.classList.contains('phx-acd')) return;
+      var img = c.querySelector('.cardHead img'), its = c.querySelectorAll('.charsList .planCharItem'), hi = c.querySelectorAll('.headInfo .planCharItem');
+      var it = function (el) { return el ? { c: cap(tx(el.querySelector('.caption'))), v: tx(el.querySelector('.value')) } : { c: '', v: '' }; };
+      var term = it(hi[0]), dep = it(hi[1]), op = it(its[0]), cl = it(its[1]), got = it(its[2]), will = it(its[3]);
+      var ai = [].filter.call(its, function (x) { return x.querySelector('.num'); })[0];
+      var done = ai ? parseInt(tx(ai.querySelector('.accent')), 10) || 0 : 0, all = ai ? parseInt(tx(ai.querySelector('.num')), 10) || 0 : 0, pc = all ? Math.round(done / all * 100) : 0;
+      var tm = c.querySelector('.cardTimer'), timer = tm && tm.querySelector('.timer'), dl = c.querySelector('.btnContainer a[href]');
+      if (active) { tot.n++; tot.dep += num(dep.v); tot.exp += num(will.v); tot.cur = tot.cur || (dep.v.split(' ').pop() || ''); }
+      var b = document.createElement('div'); b.className = 'phx-ac' + (active ? '' : ' off');
+      b.innerHTML = '<div class="acL"><div class="bg"></div><div class="tp"><span class="cnt"></span><div class="nm"><b></b><span></span></div><span class="st"></span></div><div class="bt"><span></span>' + amt(dep.v) + '</div></div>' +
+        '<div class="acR"><div class="rh"><b></b>' + IC.w + '</div>' +
+        (term.v ? '<div class="tr">' + IC.c + '<span></span><b></b></div>' : '') +
+        '<div class="dts"><div><span></span>' + dtm(op.v) + '</div><div><span></span>' + dtm(cl.v) + '</div></div>' +
+        '<div class="two"><div class="bx"><span></span>' + amt(got.v) + '</div><div class="bx hi"><span></span>' + amt(will.v) + '</div></div>' +
+        (timer ? '<div class="tmb"><span></span></div>' : '') +
+        (all ? '<div class="pr"><div class="pl"><span></span><b>' + done + ' / ' + all + ' · ' + pc + '%</b></div><div class="bar"><i></i></div></div>' : '') +
+        '<div class="ft"></div></div>';
+      var q = function (s) { return b.querySelector(s); };
+      if (img) q('.bg').style.backgroundImage = 'url("' + img.src + '")';
+      q('.cnt').textContent = tx(c.querySelector('.planHead .count'));
+      q('.nm b').textContent = tx(c.querySelector('.planHead .name'));
+      q('.nm span').textContent = tx(c.querySelector('.planHead .profit')).replace(/^\(|\)$/g, '');
+      q('.st').textContent = active ? T.on : T.off;
+      q('.bt span').textContent = dep.c;
+      q('.rh b').textContent = T.data;
+      if (term.v) { q('.tr span').textContent = term.c; q('.tr b').textContent = term.v; }
+      var ds = b.querySelectorAll('.dts span'); ds[0].textContent = op.c; ds[1].textContent = cl.c;
+      var bs = b.querySelectorAll('.two span'); bs[0].textContent = got.c; bs[1].textContent = will.c;
+      if (timer) { q('.tmb span').textContent = cap(tx(tm.querySelector('.caption'))); q('.tmb').appendChild(timer); }
+      if (all) { q('.pl span').textContent = ai ? cap(tx(ai.querySelector('.caption'))) : ''; var bar = q('.bar i'); requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = pc + '%'; }); }); }
+      if (dl) { var a = document.createElement('a'); a.className = 'phx-dl'; a.href = dl.getAttribute('href'); a.innerHTML = IC.b + '<span></span>' + IC.d; a.querySelector('span').textContent = tx(dl) || T.dl; q('.ft').appendChild(a); }
+      c.classList.add('phx-acd'); c.insertBefore(b, c.firstChild);
+    };
+    [].forEach.call(tabs.querySelectorAll('.tabContent'), function (p) { var on = /active$/.test(p.id) && !/not-active/.test(p.id); [].forEach.call(p.querySelectorAll('.assetsCard'), function (c) { build(c, on); }); });
+    /* page head: title + summary on the left, tabs as a segmented switch on the right */
+    var ul = tabs.querySelector('.tabsList');
+    var hd = document.createElement('div'); hd.className = 'phx-dh';
+    hd.innerHTML = '<div class="l"><h2></h2><div class="sm"></div></div>';
+    hd.querySelector('h2').textContent = (document.title || '').split('|')[0].trim();
+    var r = function (v) { return (Math.round(v * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    if (tot.n) hd.querySelector('.sm').innerHTML = '<span>' + esc(T.act) + ' <b>' + tot.n + '</b></span><span>' + esc(T.sum) + ' <b>' + r(tot.dep) + ' ' + esc(tot.cur) + '</b></span><span class="o">' + esc(T.exp) + ' <b>+' + r(tot.exp) + ' ' + esc(tot.cur) + '</b></span>';
+    tabs.insertBefore(hd, tabs.firstChild); if (ul) hd.appendChild(ul);
+    /* intro text: title stays, the rest folds away */
+    var intro = tabs.querySelector('.tabsIntroText');
+    if (intro && intro.children.length > 1) {
+      intro.classList.add('phx-int'); tabs.appendChild(intro);
+      var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'phx-tg'; tg.textContent = T.more + ' ▾';
+      tg.addEventListener('click', function () { var o = intro.classList.toggle('open'); tg.textContent = (o ? T.less + ' ▴' : T.more + ' ▾'); });
+      intro.appendChild(tg);
+    }
   })();
 })();
