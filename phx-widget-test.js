@@ -881,7 +881,7 @@ window.__phxTestFile = true;
       if (!/^\/login\/?$/.test(location.pathname)) return;
       var si = document.querySelector('.signWrapper .signInner'), form = si && si.querySelector('form.signForm');
       if (!si || !form || document.querySelector('.phx-lgc')) return;
-      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=1';
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=2';
       lk.onload = function(){ document.documentElement.classList.add('phx-lg'); };
       document.head.appendChild(lk);
       var card = document.createElement('div'); card.className = 'phx-lgc';
