@@ -881,9 +881,10 @@
     var tb = document.querySelector('.cabContent .historyTable'); if (!tb || location.pathname.indexOf('/transactions') !== 0) return;
     document.documentElement.classList.add('phx-tx');
     var K = [
-      ['close', /закрыт|clos/i, '↺', '#a9a9b3', 1], ['add', /пополн|top.?up|add.?fund|refill/i, '↓', '#34d399', 1], ['wd', /вывод|withdraw/i, '↑', '#ff6a5a', -1],
-      ['acc', /начисл|accru/i, '+', '#34d399', 1], ['ref', /реферал|referr/i, '★', '#a78bfa', 1], ['bon', /бонус|bonus/i, '✦', '#ffb020', 1],
-      ['crs', /курс|course/i, '▣', '#38bdf8', -1], ['dep', /депозит|deposit/i, '◆', '#fd6a1f', -1]
+      /* only our two colours: green for money coming in, orange for referral / bonus / money going out */
+      ['close', /закрыт|clos/i, '↺', '#6ee7b7', 1], ['add', /пополн|top.?up|add.?fund|refill/i, '↓', '#34d399', 1], ['wd', /вывод|withdraw/i, '↑', '#ff6a3d', -1],
+      ['acc', /начисл|accru/i, '+', '#22c55e', 1], ['ref', /реферал|referr/i, '★', '#fd6a1f', 1], ['bon', /бонус|bonus/i, '✦', '#ffb020', 1],
+      ['crs', /курс|course/i, '▣', '#ff9a5c', -1], ['dep', /депозит|deposit/i, '◆', '#fd4b03', -1]
     ];
     var ST = [[/заверш|complet/i, 'ok'], [/ожида|pend/i, 'wait'], [/процесс|process/i, 'proc'], [/отмен|cancel/i, 'no']];
     var lastD = '', DH = null, TOT = { n: 0, inn: 0, out: 0, k: {} };
@@ -939,8 +940,9 @@
       var curT = new URL(location.href).searchParams.get('Filter[type]') || sel.value || '0';
       var bar = document.createElement('div'); bar.className = 'phx-tch';
       [].forEach.call(sel.options, function (o) {
-        var a = document.createElement('a'), uu = new URL(location.href); uu.searchParams.set('Filter[type]', o.value); uu.searchParams.delete('page');
-        a.href = uu.pathname + uu.search; a.textContent = o.textContent.trim();
+        /* the server needs every filter field (from / to / type / status), so the link carries the whole form */
+        var a = document.createElement('a'), fm = sel.closest('form'), fd = fm ? new URLSearchParams(new FormData(fm)) : new URLSearchParams(); fd.set('Filter[type]', o.value); ['Filter[from]', 'Filter[to]', 'Filter[status]'].forEach(function (k) { if (!fd.has(k)) fd.set(k, k === 'Filter[status]' ? '0' : ''); }); fd.delete('page');
+        a.href = ((fm && fm.getAttribute('action')) || location.pathname) + '?' + fd.toString(); a.textContent = o.textContent.trim();
         var kk = K.filter(function (q) { return q[1].test(o.textContent); })[0]; if (kk) a.style.setProperty('--kc', kk[3]);
         if (String(o.value) === String(curT)) a.className = 'on'; bar.appendChild(a);
       });
