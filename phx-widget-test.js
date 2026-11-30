@@ -876,6 +876,25 @@ window.__phxTestFile = true;
       document.addEventListener('phx-pulse-end', function(){ if (el) { clearTimeout(hideT); hideT = setTimeout(close, 3000); } });
     })();
 
+    /* Performance on every device: looping CSS animations pause while their block is off screen;
+       phones / weak devices ("phx-lite") also drop live background blur, the most expensive effect on mobile GPUs */
+    (function(){
+      var de = document.documentElement, nv = navigator, mm = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+      if (mm('(max-width: 900px)') || mm('(pointer: coarse)') || (nv.deviceMemory && nv.deviceMemory <= 4) || (nv.hardwareConcurrency && nv.hardwareConcurrency <= 4)) de.classList.add('phx-lite');
+      var st = document.createElement('style');
+      st.textContent = '.phx-off,.phx-off *,.phx-off *::before,.phx-off *::after{animation-play-state:paused!important}' +
+        'html.phx-lite *,html.phx-lite *::before,html.phx-lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}';
+      document.head.appendChild(st);
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('phx-off', !e.isIntersecting); }); }, { rootMargin: '150px 0px' });
+      var seen = [], scan = function () {
+        [].forEach.call(document.querySelectorAll('section, .cabPanel, .cabContent > *, .balanceList, .phx-ac, .phx-cs, footer'), function (el) {
+          if (seen.indexOf(el) < 0 && !el.closest('.phx-lgc')) { seen.push(el); io.observe(el); }
+        });
+      };
+      scan(); setTimeout(scan, 1500); setTimeout(scan, 4000);
+    })();
+
     /* "Ask your Question" floating Telegram tab: not used, hidden on every page */
     (function(){ var s = document.createElement('style'); s.textContent = '.fixedSocials{display:none!important}html body .imageCount,html body .planHead .count{display:none!important}'; document.head.appendChild(s); })();
 
@@ -907,7 +926,7 @@ window.__phxTestFile = true;
          Light by design: a small canvas just around the eye, pre-drawn glow sprites, ~30 fps, paused when the tab is hidden */
       var IW = 1672, IH = 941, EYE = { x: 1357, y: 386, r: 132, lid: 318 }, HOLE = { x: 585, y: 470 };
       var cv = document.createElement('canvas'); cv.className = 'phx-eye'; document.body.appendChild(cv);
-      var g = cv.getContext('2d'), S = 1, BX = 0, BY = 0, BW = 0, BH = 0, OX = 0, OY = 0;
+      var g = cv.getContext('2d'), S = 1, BX = 0, BY = 0, BW = 0, BH = 0, OX = 0, OY = 0, eyeOn = true, runF = 0;
       var lay = function () {
         var W = innerWidth, H = innerHeight, wide = W >= 1000, ppx = wide ? .5 : .8, ppy = wide ? .5 : .35;
         S = Math.max(W / IW, H / IH); OX = (W - IW * S) * ppx; OY = (H - IH * S) * ppy;
@@ -915,8 +934,11 @@ window.__phxTestFile = true;
         BX = Math.round(cx - R * 1.7); BY = Math.round(cy - R * 2.4); BW = Math.round(R * 3.4); BH = Math.round(R * 3.6);
         cv.width = BW; cv.height = BH; cv.style.left = BX + 'px'; cv.style.top = BY + 'px'; cv.style.width = BW + 'px'; cv.style.height = BH + 'px';
         document.documentElement.style.setProperty('--lgx', Math.round(Math.max(240, Math.min(W - 240, OX + HOLE.x * S))) + 'px');
+        /* run the sparks only when the eye is actually on screen and not hidden behind the login card (phones) */
+        var cr = card.getBoundingClientRect(), ex = cx, ey = cy, onS = ex > 0 && ex < W && ey > 0 && ey < H, under = ex > cr.left - R * .3 && ex < cr.right + R * .3 && ey > cr.top - R * .3 && ey < cr.bottom + R * .3;
+        eyeOn = onS && !under; cv.style.display = eyeOn ? '' : 'none'; if (eyeOn && typeof frame === 'function' && !runF) { runF = 1; requestAnimationFrame(frame); }
       };
-      lay(); var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(lay, 120); });
+      lay(); setTimeout(lay, 1200); var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(lay, 120); });
       var sprite = function (c1, c2) { var s = document.createElement('canvas'); s.width = s.height = 32; var x = s.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff6d8'); gr.addColorStop(.25, c1); gr.addColorStop(.6, c2); gr.addColorStop(1, 'rgba(255,80,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return s; };
       var SPR = [sprite('#ffc04a', 'rgba(255,110,20,.35)'), sprite('#ff8a2a', 'rgba(255,70,0,.3)')];
       var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (RM) return;
@@ -926,6 +948,7 @@ window.__phxTestFile = true;
         sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (3 + Math.random() * 6), vy: -(8 + Math.random() * 14), life: 0, max: 2.4 + Math.random() * 2.2, s: 3 + Math.random() * 4, w: Math.random() * 6.28, f: .6 + Math.random() * .8, k: Math.random() < .5 ? 0 : 1 });
       };
       var frame = function (now) {
+        if (!eyeOn) { runF = 0; return; }
         requestAnimationFrame(frame);
         if (document.hidden || now - last < 33) return;
         var dt = Math.min(.08, (now - (last || now)) / 1000); last = now;
@@ -939,7 +962,7 @@ window.__phxTestFile = true;
         }
         g.globalAlpha = 1;
       };
-      requestAnimationFrame(frame);
+      if (eyeOn) { runF = 1; requestAnimationFrame(frame); }
     })();
 
     /* PDF presentations: the header PDF icon opens a language chooser, plus a download block on the page (19 languages, files on GitHub Pages) */
