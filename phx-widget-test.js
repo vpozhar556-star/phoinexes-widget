@@ -877,7 +877,7 @@ window.__phxTestFile = true;
     })();
 
     /* "Ask your Question" floating Telegram tab: not used, hidden on every page */
-    (function(){ var s = document.createElement('style'); s.textContent = '.fixedSocials{display:none!important}'; document.head.appendChild(s); })();
+    (function(){ var s = document.createElement('style'); s.textContent = '.fixedSocials{display:none!important}html body .imageCount,html body .planHead .count{display:none!important}'; document.head.appendChild(s); })();
 
     /* Login page (test mode): fiery background, glass card with animated rim, logo, field icons, embers */
     (function(){
