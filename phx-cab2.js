@@ -644,7 +644,7 @@
         var L = [].slice.call(p.querySelectorAll('.tarifCard'));
         if (!L.length) L = [].filter.call(p.querySelectorAll('.swiper-slide'), function (s) { return s.querySelector('form'); });
         var n = L.length;
-        L.forEach(function (el, i) { var t = n > 1 ? i / (n - 1) : 0, h = (30 - 20 * t).toFixed(1); el.classList.add('phx-pc'); el.style.setProperty('--pa', hsl(33 - 21 * t, 100, 66 - 6 * t)); el.style.setProperty('--pb', hsl(30 - 20 * t, 100, 55 - 7 * t)); el.style.setProperty('--pbg', 'hsl(' + h + ' 100% 50% / ' + (0.1 + 0.3 * t).toFixed(3) + ')'); el.style.setProperty('--pbd', 'hsl(' + h + ' 100% 55% / ' + (0.3 + 0.45 * t).toFixed(3) + ')'); });
+        L.forEach(function (el, i) { var t = n > 1 ? i / (n - 1) : 0, h = (152 - 14 * t).toFixed(1); el.classList.add('phx-pc'); el.style.setProperty('--pa', hsl(150 - 10 * t, 72, 62 - 8 * t)); el.style.setProperty('--pb', hsl(152 - 14 * t, 78, 42 - 8 * t)); el.style.setProperty('--pbg', 'hsl(' + h + ' 80% 40% / ' + (0.12 + 0.3 * t).toFixed(3) + ')'); el.style.setProperty('--pbd', 'hsl(' + h + ' 75% 48% / ' + (0.3 + 0.45 * t).toFixed(3) + ')'); });
       });
     };
     paint(); setTimeout(paint, 900);
