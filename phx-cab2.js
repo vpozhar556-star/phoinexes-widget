@@ -709,7 +709,7 @@
     tabs.insertBefore(hd, tabs.firstChild); if (ul) hd.appendChild(ul);
     /* intro text: title stays, the rest folds away */
     var intro = tabs.querySelector('.tabsIntroText');
-    if (intro && intro.children.length > 1) {
+    if (intro) {
       intro.classList.add('phx-int'); tabs.appendChild(intro);
       var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'phx-tg'; tg.textContent = T.more + ' ▾';
       tg.addEventListener('click', function () { var o = intro.classList.toggle('open'); tg.textContent = (o ? T.less + ' ▴' : T.more + ' ▾'); });
