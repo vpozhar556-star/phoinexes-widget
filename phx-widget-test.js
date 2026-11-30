@@ -876,12 +876,15 @@ window.__phxTestFile = true;
       document.addEventListener('phx-pulse-end', function(){ if (el) { clearTimeout(hideT); hideT = setTimeout(close, 3000); } });
     })();
 
+    /* "Ask your Question" floating Telegram tab: not used, hidden on every page */
+    (function(){ var s = document.createElement('style'); s.textContent = '.fixedSocials{display:none!important}'; document.head.appendChild(s); })();
+
     /* Login page (test mode): fiery background, glass card with animated rim, logo, field icons, embers */
     (function(){
       if (!/^\/login\/?$/.test(location.pathname)) return;
       var si = document.querySelector('.signWrapper .signInner'), form = si && si.querySelector('form.signForm');
       if (!si || !form || document.querySelector('.phx-lgc')) return;
-      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=2';
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=3';
       lk.onload = function(){ document.documentElement.classList.add('phx-lg'); };
       document.head.appendChild(lk);
       var card = document.createElement('div'); card.className = 'phx-lgc';
@@ -891,6 +894,13 @@ window.__phxTestFile = true;
       var h1 = si.querySelector('.signTitle .heroTitle'); if (h1) card.appendChild(h1);
       card.appendChild(form);
       var sc = si.querySelector('.signContent') || si; sc.insertBefore(card, sc.firstChild);
+      /* only the window on screen: header hidden, Sign up + language moved under the card, logo leads home */
+      var lgL = card.querySelector('.lgL'); if (lgL) { var ha = document.createElement('a'); ha.href = '/'; ha.className = 'lgH'; lgL.parentNode.insertBefore(ha, lgL); ha.appendChild(lgL); }
+      var bar = document.createElement('div'); bar.className = 'phx-lgb';
+      var su = document.querySelector('.siteHeader .authLink a[href*="signup"]');
+      if (su) { var sa = document.createElement('a'); sa.href = su.getAttribute('href'); sa.className = 'su'; sa.textContent = (su.textContent || '').trim(); bar.appendChild(sa); }
+      var lc = document.querySelector('.siteHeader .langContainer'); if (lc) bar.appendChild(lc);
+      if (bar.children.length) card.parentNode.insertBefore(bar, card.nextSibling);
       var btn = form.querySelector('button.themeBtn'); if (btn && !btn.querySelector('.sh')) { var sh = document.createElement('span'); sh.className = 'sh'; btn.appendChild(sh); }
       if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         var em = document.createElement('div'); em.className = 'phx-emb';
