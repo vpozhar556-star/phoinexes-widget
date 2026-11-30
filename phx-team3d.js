@@ -660,7 +660,7 @@
     card.classList.add('on');
   };
   var pick = function (n) {
-    sel = n.id; tc = n === root ? home.slice() : n.p.slice(); tz = n === root ? 1 : (n.lvl === 1 ? 1.6 : 1.9);
+    sel = n.id; tc = n === root ? home.slice() : n.p.slice(); tz = n === root ? 1 : (n.lvl === 1 ? 2.6 : 3.8); view.classList.toggle('zm', n !== root);
     showCard(n); kick();
   };
   q('.csCard .tb').addEventListener('click', function () {
@@ -669,13 +669,17 @@
       if (BIG && n !== root) N.filter(function (m) { return !m.el && inTeam(m, n.id); }).sort(function (a, b) { return (b.act - a.act) || b.dep - a.dep; }).slice(0, 120).forEach(ensure); }
     showCard(n); kick();
   });
-  q('.csCard .x').addEventListener('click', function () { card.classList.remove('on'); sel = null; team = null; tc = home.slice(); tz = 1; kick(); });
+  /* «← Общий вид»: back from a zoomed-in partner to the whole constellation */
+  var backB = document.createElement('button'); backB.type = 'button'; backB.className = 'csBack'; backB.textContent = RU ? '← Общий вид' : '← Full view'; view.appendChild(backB);
+  backB.addEventListener('click', function (e) { e.stopPropagation(); rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; card.classList.remove('on'); view.classList.remove('zm'); kick(); });
+  backB.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  q('.csCard .x').addEventListener('click', function () { view.classList.remove('zm'); card.classList.remove('on'); sel = null; team = null; tc = home.slice(); tz = 1; kick(); });
 
   /* ---------- controls ---------- */
   q('.csChk input').addEventListener('change', function (e) { only = e.target.checked; fit(); kick(); });
-  q('[data-a=zin]').addEventListener('click', function () { tz = Math.min(3, tz * 1.25); kick(); });
+  q('[data-a=zin]').addEventListener('click', function () { tz = Math.min(5, tz * 1.25); kick(); });
   q('[data-a=zout]').addEventListener('click', function () { tz = Math.max(.5, tz / 1.25); kick(); });
-  q('[data-a=reset]').addEventListener('click', function () { rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; card.classList.remove('on'); kick(); });
+  q('[data-a=reset]').addEventListener('click', function () { view.classList.remove('zm'); rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; card.classList.remove('on'); kick(); });
   q('[data-a=dim]').textContent = flat ? '3D' : '2D'; if (MOB) q('[data-a=dim]').style.display = 'none';
   var hintUpd = function () { var l = q('.csLg'); if (l && l.lastChild) l.lastChild.textContent = flat ? (RU ? 'Тяните — двигать карту · колесо или два пальца — масштаб · нажмите на звезду' : 'Drag to move · wheel or two fingers to zoom · tap a star') : T.hint; };
   hintUpd();
@@ -699,7 +703,7 @@
     if (!ptrs[e.pointerId]) return;
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
     var ids = Object.keys(ptrs);
-    if (ids.length === 2 && pinch) { var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y); tz = zoom = Math.max(.5, Math.min(3, zoom * d / pinch)); pinch = d; moved += 10; kick(); return; }
+    if (ids.length === 2 && pinch) { var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y); tz = zoom = Math.max(.5, Math.min(5, zoom * d / pinch)); pinch = d; moved += 10; kick(); return; }
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; moved += Math.abs(dx) + Math.abs(dy);
     if (flat) { var kk = zoom * base || 1; cam = [cam[0] - dx / kk, cam[1] - dy / kk, cam[2]]; tc = cam.slice(); }
     else { ry += dx * .008; rx = Math.max(-1.25, Math.min(1.25, rx + dy * .006)); }
@@ -707,7 +711,7 @@
   });
   var up = function (e) { delete ptrs[e.pointerId]; if (!Object.keys(ptrs).length) { drag = null; pinch = 0; view.classList.remove('drag'); } };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up); view.addEventListener('pointerleave', up);
-  view.addEventListener('wheel', function (e) { e.preventDefault(); tz = Math.max(.5, Math.min(3, tz * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); kick(); }, { passive: false });
+  view.addEventListener('wheel', function (e) { e.preventDefault(); tz = Math.max(.5, Math.min(5, tz * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); kick(); }, { passive: false });
 
   /* ---------- run only while on screen ---------- */
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); }).observe(view);
