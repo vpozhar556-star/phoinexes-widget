@@ -214,7 +214,15 @@
       }
       var qr = tc.querySelector('.qrItem'); if (qr && !qr.querySelector('.phx-qrc')) qr.insertAdjacentHTML('beforeend', '<span class="phx-qrc">' + (RU ? 'Сканируйте' : 'Scan me') + '</span>');
       var cb = tc.querySelector('.copyBtn'); if (cb && !cb.querySelector('.phx-cp')) cb.insertAdjacentHTML('beforeend', '<span class="phx-cp">' + (RU ? 'Копировать' : 'Copy') + '</span>');
+      var ic = tc.querySelector('.coloredPayIcon');
+      if (ic && !ic.querySelector('.phx-orb2')) {
+        var e1 = 'M-160 0a160 52 0 1 0 320 0a160 52 0 1 0-320 0', e2 = 'M150 0a150 46 0 1 0-300 0a150 46 0 1 0 300 0';
+        ic.insertAdjacentHTML('afterbegin', '<span class="phx-orb2" aria-hidden="true"><svg viewBox="-165 -100 330 200"><g transform="rotate(-18)"><ellipse class="e1" rx="160" ry="52"/><circle class="d1" r="4"><animateMotion dur="7s" repeatCount="indefinite" path="' + e1 + '"/></circle></g><g transform="rotate(22)"><ellipse class="e2" rx="150" ry="46"/><circle class="d2" r="3.5"><animateMotion dur="9s" repeatCount="indefinite" path="' + e2 + '"/></circle><circle class="d3" r="3"><animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite" path="' + e2 + '"/></circle></g></svg></span>');
+      }
+      var inp = tc.querySelector('.inputContainer'); if (inp && cb && !inp.querySelector('.phx-wl')) inp.insertAdjacentHTML('afterbegin', '<svg class="phx-wl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zM3 7l12-4v4M16 13.5h2"/></svg>');
     });
+    /* coin tiles: coloured icons */
+    [].forEach.call(f.querySelectorAll('.currencyLabel .payIcon img'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); });
     /* USDT BEP20 is the standard network: first in the list and selected when the page opens */
     var bep = [].filter.call(f.querySelectorAll('.currencyLabel'), function (l) { var im = l.querySelector('img'); return im && /USDT_BEP20/i.test(im.getAttribute('src') || ''); })[0];
     if (bep) { var cbx = bep.closest('.currencyBtn'); if (cbx && cbx.parentNode && cbx.parentNode.firstElementChild !== cbx) cbx.parentNode.insertBefore(cbx, cbx.parentNode.firstElementChild); var sy = window.scrollY; bep.click(); [0, 250, 600].forEach(function (d) { setTimeout(function () { if (Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy); }, d); }); }
@@ -223,7 +231,7 @@
       note.insertAdjacentHTML('afterbegin', '<span class="phx-ni">i</span>');
       var s3 = document.createElement('div'); s3.className = 'phx-s3';
       s3.innerHTML = '<span class="stepCount">' + (RU ? '03 шаг' : '03 step') + '</span><div><b>' + (RU ? 'Автоматическое зачисление' : 'Automatic crediting') + '</b><span>' + (RU ? 'Баланс пополнится сам, как только сеть подтвердит перевод' : 'Your balance is credited as soon as the network confirms the transfer') + '</span></div><i class="pl"></i>';
-      note.parentNode.insertBefore(s3, note);
+      f.appendChild(s3);
     }
   })();
 
