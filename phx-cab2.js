@@ -733,6 +733,46 @@
     put(); [600, 1500, 3000, 6000].forEach(function (t) { setTimeout(put, t); });
   })();
 
+  /* ---------- «Партнерская программа»: rank ladder, progress cards, levels as a bar chart ---------- */
+  (function () {
+    var tabs = document.querySelector('.cabContent .programTabs'); if (!tabs) return;
+    document.documentElement.classList.add('phx-pi');
+    var T = RU ? { me: 'Ваш ранг', left: 'Осталось', done: 'Выполнено', lv: 'Уровни дохода', lvS: 'процент с депозитов партнёров на каждом уровне', lockT: function (n) { return 'Ещё ' + n + ' ур. закрыто — открываются на следующих рангах'; } }
+      : { me: 'Your rank', left: 'Left', done: 'Done', lv: 'Income levels', lvS: 'percent from partners’ deposits on each level', lockT: function (n) { return n + ' more levels locked — they open on the next ranks'; } };
+    var num = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
+    var links = [].slice.call(tabs.querySelectorAll('.tabsList a')), cur = -1;
+    links.forEach(function (a, i) { if (cur < 0 && a.classList.contains('active')) cur = i; });
+    links.forEach(function (a, i) {
+      var pane = null; try { pane = tabs.querySelector(a.getAttribute('href')); } catch (e) {}
+      var img = pane && pane.querySelector('.rankIcon img'), li = a.parentNode;
+      li.classList.add('phx-st'); if (i < cur) li.classList.add('done'); if (i === cur) li.classList.add('me');
+      if (img && !a.querySelector('.ri')) { var im = document.createElement('img'); im.className = 'ri'; im.src = img.src; im.alt = ''; a.insertBefore(im, a.firstChild); }
+      if (i === cur && !a.querySelector('em')) { var bd = document.createElement('em'); bd.textContent = T.me; a.appendChild(bd); }
+    });
+    var ul = tabs.querySelector('.tabsList'); if (ul) ul.style.setProperty('--prog', (cur < 1 ? 0 : cur / Math.max(1, links.length - 1) * 100).toFixed(1) + '%');
+    [].forEach.call(tabs.querySelectorAll('.tabContent'), function (pane) {
+      [].forEach.call(pane.querySelectorAll('.rankPlate'), function (pl) {
+        if (pl.querySelector('.phx-pf')) return;
+        var v = num((pl.querySelector('.turnoverInfo .value') || {}).textContent), n = num((pl.querySelector('.conditionInfo .infoItem .value') || {}).textContent), pc = n ? Math.min(100, v / n * 100) : 100;
+        var f = document.createElement('div'); f.className = 'phx-pf' + (pc >= 100 ? ' ok' : '');
+        f.innerHTML = '<b>' + (Math.round(pc * 10) / 10) + '%</b><span></span>';
+        f.querySelector('span').textContent = pc >= 100 ? '✓ ' + T.done : T.left + ' $' + Math.round(n - v).toLocaleString();
+        pl.appendChild(f);
+      });
+      var ll = pane.querySelector('.levelList'); if (!ll || pane.querySelector('.phx-lv')) return;
+      var open = [], locked = 0;
+      [].forEach.call(ll.querySelectorAll('.levelCard'), function (c) { var p = c.querySelector('.percent'); if (p) open.push({ l: ((c.querySelector('.level') || {}).textContent || '').replace(/\s+/g, ' ').trim(), p: p.textContent.trim() }); else locked++; });
+      if (!open.length) return;
+      var mx = Math.max.apply(null, open.map(function (o) { return num(o.p); }).concat([0.0001]));
+      var w = document.createElement('div'); w.className = 'phx-lv';
+      w.innerHTML = '<div class="lh"><b></b><span></span></div><div class="lc">' + open.map(function (o, i) { var h = Math.max(6, num(o.p) / mx * 100); return '<div class="col' + (i === 0 ? ' hi' : '') + '"><b>' + esc(o.p) + '</b><i><s style="height:' + h.toFixed(1) + '%;animation-delay:' + (i * 0.05).toFixed(2) + 's"></s></i><span>' + esc(o.l) + '</span></div>'; }).join('') + '</div>' +
+        (locked ? '<div class="lk"><span class="ic icon-lock"></span><span class="tx"></span></div>' : '');
+      w.querySelector('.lh b').textContent = T.lv; w.querySelector('.lh span').textContent = T.lvS;
+      if (locked) w.querySelector('.lk .tx').textContent = T.lockT(locked);
+      ll.parentNode.insertBefore(w, ll.nextSibling); ll.classList.add('phx-hid');
+    });
+  })();
+
   if (location.pathname.indexOf('/partner/') !== 0) return;
   /* «Моя команда»: on wide screens the page title sits in one row with the three tiles */
   (function () {
