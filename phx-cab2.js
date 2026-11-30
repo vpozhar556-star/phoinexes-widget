@@ -1138,8 +1138,8 @@
     var st = document.createElement('style'); st.textContent =
       'html.phx-rhx .cabContent>.phx-cs{flex:1 1 0%!important;width:auto!important;max-width:none!important;min-width:0!important}' +
       '.cabContent>.phx-rh{flex:0 0 380px;max-width:380px;box-sizing:border-box;margin:0 14px 0 0!important;display:flex;flex-direction:column;gap:12px;min-height:0;align-self:stretch}' +
-      '.phx-hrow{display:flex;gap:14px;align-items:stretch;width:100%;box-sizing:border-box}.phx-hrow>.phx-rh{flex:0 0 380px;max-width:380px;box-sizing:border-box;margin:0!important;display:flex;flex-direction:column;gap:12px;min-height:0;padding:18px 12px 14px!important}.phx-hrow>.phx-cs{flex:1 1 0%!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important}' +
-      '@media (max-width:1100px){.phx-hrow{flex-direction:column}.phx-hrow>.phx-rh{flex:none;max-width:100%}}' +
+      '.phx-hrow{display:flex;gap:14px;align-items:stretch;width:100%;box-sizing:border-box}.phx-hrow>.phx-rh{flex:0 0 380px;max-width:380px;box-sizing:border-box;margin:0!important;display:flex;flex-direction:column;gap:12px;min-height:0;padding:18px 12px 14px!important}.cabContent .phx-hrow>.phx-cs{flex:1 1 0%!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important}' +
+      '@media (max-width:1100px){.phx-hrow{flex-direction:column}.phx-hrow>.phx-rh{flex:none;max-width:100%}.cabContent .phx-hrow>.phx-cs{flex:none!important;width:100%!important}}' +
       '.cabContent>.phx-rp{flex:0 0 100%;max-width:100%;box-sizing:border-box;margin:14px 0!important;display:flex;flex-direction:column;gap:14px}' +
       '.phx-rh .rhH,.phx-rp .rhH{display:flex;flex-direction:column;gap:4px}.phx-rh .rhH b,.phx-rp .rhH b{color:#fff;font-size:15px;letter-spacing:.3px}.phx-rh .rhH span,.phx-rp .rhH span{font:12px Arial,sans-serif;color:#8f8f9a}' +
       '.phx-rh .rhK{display:grid;grid-template-columns:1fr 1fr;gap:8px}.phx-rh .rhK div,.phx-rp .rpK div{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}' +
