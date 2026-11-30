@@ -630,3 +630,4 @@ html.phx-wal .phx-net b{color:#fff!important}
 html.phx-wal .phx-net i{background:#fd4b03!important;color:#fff!important}
 @keyframes phxNetBlink{0%,72%,100%{background:rgba(253,75,3,.12);border-color:rgba(253,75,3,.55);box-shadow:none}78%,90%{background:rgba(253,75,3,.32);border-color:#ff7a3d;box-shadow:0 0 0 2px rgba(253,75,3,.35),0 0 22px rgba(253,75,3,.45)}84%{background:rgba(253,75,3,.14);border-color:rgba(253,75,3,.6);box-shadow:0 0 10px rgba(253,75,3,.2)}}
 @media (prefers-reduced-motion:reduce){html.phx-wal .phx-net{animation:none}}
+html.phx-wal .cabContent.transactionForm .paymentPanel .phx-s3{grid-column:auto;margin:14px 0 6px!important;border-radius:16px!important;padding:14px 18px!important}
