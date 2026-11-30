@@ -583,12 +583,12 @@ html.phx-ttl1 .cabContent>.phx-ttl{order:-2;flex:0 0 auto;display:flex;align-ite
 html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon::before{content:"";position:absolute;inset:-24px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,color-mix(in srgb,var(--card-color) 85%,#fff) 32%,transparent 48%,transparent 66%,rgba(253,120,50,.9) 82%,transparent 96%);filter:blur(16px);opacity:.9;animation:phxSpin 6s linear infinite;pointer-events:none}
 html.phx-wal .cabContent.transactionForm .paymentCard .coloredPayIcon::after{content:"";position:absolute;inset:-4px;border-radius:50%;animation:phxRipple 2.8s ease-out infinite;pointer-events:none}
 @keyframes phxRipple{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--card-color) 60%,transparent),0 0 30px color-mix(in srgb,var(--card-color) 50%,transparent)}100%{box-shadow:0 0 0 30px transparent,0 0 30px color-mix(in srgb,var(--card-color) 20%,transparent)}}
-/* «Мой офис»: background image for the «Баланс · Пульс» banner */
-html.phx-cab2 .phx-d2 .hero{background:linear-gradient(90deg,rgba(20,7,2,.86) 0%,rgba(20,7,2,.6) 30%,rgba(20,7,2,.12) 52%,rgba(20,7,2,0) 64%),url("https://vpozhar556-star.github.io/phoinexes-widget/phx-hero.jpg?v=1") center 46%/cover no-repeat,#2a0e04!important}
-html.phx-cab2 .phx-d2 .hero .wm,html.phx-cab2 .phx-d2 .hero .wave{display:none!important}
-html.phx-cab2 .phx-d2 .hero::after{background:linear-gradient(90deg,rgba(16,5,1,0) 62%,rgba(16,5,1,.35) 80%,rgba(16,5,1,.6) 100%)!important}
-html.phx-cab2 .phx-d2 .hero .v{text-shadow:0 4px 24px rgba(0,0,0,.55)!important}
-@media (max-width:700px){html.phx-cab2 .phx-d2 .hero{background-position:0 0,58% 40%,0 0!important;background-size:auto,cover,auto!important}html.phx-cab2 .phx-d2 .hero{padding-bottom:20px!important}}
+/* «Мой офис»: banner — orange on the left (as before), city image on the right half fading into it */
+html.phx-cab2 .phx-d2 .hero .wm{display:none!important}
+html.phx-cab2 .phx-d2 .hero .wave{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 34%,transparent 56%);mask-image:linear-gradient(90deg,#000 0,#000 34%,transparent 56%)}
+html.phx-cab2 .phx-d2 .hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:64%;z-index:0;pointer-events:none;background:url("https://vpozhar556-star.github.io/phoinexes-widget/phx-hero.jpg?v=1") right bottom/auto 185% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 20%,#000 42%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 20%,#000 42%)}
+html.phx-cab2 .phx-d2 .hero::after{background:linear-gradient(180deg,rgba(16,5,1,.3) 0%,rgba(16,5,1,0) 45%)!important}
+@media (max-width:700px){html.phx-cab2 .phx-d2 .hero::before{width:100%;background-size:auto 150%;-webkit-mask-image:linear-gradient(180deg,transparent 15%,rgba(0,0,0,.6) 45%,#000 75%);mask-image:linear-gradient(180deg,transparent 15%,rgba(0,0,0,.6) 45%,#000 75%)}}
 /* wallets: round coin icons, no duplicate network pill, guided steps 1→2→3 */
 html.phx-wal .cabContent.transactionForm .coloredPayIcon img,html.phx-wal .cabContent.transactionForm .payIcon img{object-fit:contain!important}
 html.phx-wal .cabContent.transactionForm .purseHead>span.phx-dup{display:none!important}
@@ -611,3 +611,5 @@ html.phx-cab2 .cabHeadContent>.cabHeadMenu,html.phx-cab2 .cabHeadContent>.langCo
 html.phx-cab2 .cabHeadContent>.phx-htl{flex:1 1 0;min-width:0;align-self:center;text-align:right;padding:0 16px 0 10px;font:400 clamp(16px,1.35vw,28px)/1.1 "Nasalization Rg",sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 0 22px rgba(253,75,3,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.phx-cab2 .cabHeadContent>.phx-htl::first-letter{color:#fd4b03}
 html.phx-ttl1 .cabContent>.phx-ttl{display:none!important}
+html.phx-wal .cabContent.transactionForm .purseHead>span:not(.name){display:none!important}
+@media (min-width:1200px){html.phx-cab2 .cabContent.teamDashboard>.rankInfo{flex:1 1 0!important;min-width:0!important;max-width:none!important;width:auto!important}}
