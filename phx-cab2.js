@@ -394,7 +394,7 @@
       var mark = function () { [].forEach.call(g.children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === sel.value); }); };
       g.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; sel.value = b.getAttribute('data-v'); sel.dispatchEvent(new Event('change', { bubbles: true })); mark(); });
       sel.addEventListener('change', mark);
-      cf.insertBefore(g, ac); cf.classList.add('phx-hascur'); mark();
+      ac.parentNode.insertBefore(g, ac); cf.classList.add('phx-hascur'); mark();
     });
     /* currency list keeps coloured icons even when the dropdown re-renders */
     var colr = function (r) { [].forEach.call(r.querySelectorAll('img.payIcon'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); }); };
