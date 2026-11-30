@@ -920,7 +920,7 @@ window.__phxTestFile = true;
       var spawn = function () {
         var a = Math.random() * Math.PI * 2, rr = EYE.r * (.55 + Math.random() * .5);
         var y = EYE.y + Math.sin(a) * rr; if (y < EYE.lid + 6) y = EYE.lid + 6 + Math.random() * 20;
-        sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (6 + Math.random() * 14), vy: -(10 + Math.random() * 26), life: 0, max: 1.1 + Math.random() * 1.6, s: 1 + Math.random() * 2.2, h: 20 + Math.random() * 25 });
+        sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (3 + Math.random() * 6), vy: -(8 + Math.random() * 14), life: 0, max: 2.4 + Math.random() * 2.2, s: .45 + Math.random() * .8, h: 20 + Math.random() * 25, w: Math.random() * 6.28, f: .6 + Math.random() * .8 });
       };
       var frame = function (now) {
         var dt = Math.min(.05, (now - last) / 1000); last = now; var t = (now - t0) / 1000;
@@ -928,17 +928,14 @@ window.__phxTestFile = true;
         var c = map(EYE.x, EYE.y), R = EYE.r * S, P = map(EYE.px, EYE.py), PR = EYE.pr * S, LID = map(0, EYE.lid)[1];
         /* heartbeat: two quick beats then rest (~1.1 s) */
         var ph = t % 1.15, beat = Math.exp(-Math.pow((ph - .08) / .05, 2)) + .7 * Math.exp(-Math.pow((ph - .32) / .06, 2));
-        /* the iris ring flares with every beat */
         g.save(); g.globalCompositeOperation = 'screen';
-        var fl = g.createRadialGradient(c[0], c[1], R * .85, c[0], c[1], R * 1.25); fl.addColorStop(0, 'rgba(255,120,30,0)'); fl.addColorStop(.25, 'rgba(255,110,20,' + (.08 + .22 * beat).toFixed(3) + ')'); fl.addColorStop(1, 'rgba(255,90,10,0)');
-        g.fillStyle = fl; g.beginPath(); g.arc(c[0], c[1], R * 1.25, 0, Math.PI * 2); g.fill();
         /* fire sparks leaving the eye */
-        if (!RM) { var want = 60; for (i = sp.length; i < want; i++) if (Math.random() < .35) spawn(); }
+        if (!RM) { var want = 45; for (i = sp.length; i < want; i++) if (Math.random() < .12) spawn(); }
         for (i = sp.length - 1; i >= 0; i--) {
           var p = sp[i]; p.life += dt; if (p.life > p.max) { sp.splice(i, 1); continue; }
-          p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= 8 * dt; p.vx += (Math.random() - .5) * 20 * dt;
-          var q = map(p.x, p.y), k2 = 1 - p.life / p.max, sz = p.s * Math.max(.6, S) * (0.6 + k2 * .6);
-          g.fillStyle = 'hsla(' + p.h + ',100%,' + (55 + 25 * k2) + '%,' + (k2 * .95).toFixed(3) + ')'; g.shadowColor = 'rgba(255,110,20,.9)'; g.shadowBlur = 8;
+          p.x += (p.vx + Math.sin(p.w + p.life * p.f * 2) * 4) * dt; p.y += p.vy * dt; p.vy -= 3 * dt;
+          var q = map(p.x, p.y), k2 = Math.sin(Math.PI * p.life / p.max), sz = p.s * Math.max(.7, S) * (0.7 + k2 * .3);
+          g.fillStyle = 'hsla(' + p.h + ',100%,' + (55 + 25 * k2) + '%,' + (k2 * .95).toFixed(3) + ')'; g.shadowColor = 'rgba(255,110,20,.85)'; g.shadowBlur = 5;
           g.beginPath(); g.arc(q[0], q[1], sz, 0, Math.PI * 2); g.fill();
         }
         g.restore();
