@@ -361,10 +361,18 @@
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), visible = true, raf = 0, t0 = performance.now();
   /* phones / weak devices: lower canvas resolution and ~30 fps while idle */
   var LITE = !!((window.matchMedia && (matchMedia('(max-width: 900px)').matches || matchMedia('(pointer: coarse)').matches)) || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)), lastF = 0;
+  /* perf: static layer (dust, links, chip traces) is cached in an offscreen canvas and only redrawn when the view changes; glows are pre-rendered sprites (no shadowBlur per frame) */
+  var sc = document.createElement('canvas'), sg = sc.getContext('2d'), stD = true, stT = 0;
+  var mkSpr = function (c, core) { var k = document.createElement('canvas'); k.width = k.height = 40; var x = k.getContext('2d'), gr = x.createRadialGradient(20, 20, 0, 20, 20, 20);
+    gr.addColorStop(0, core); gr.addColorStop(.16, core); gr.addColorStop(.3, 'rgba(' + c + ',.75)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); x.fillStyle = gr; x.fillRect(0, 0, 40, 40); return k; };
+  var SPR = { o: mkSpr('253,110,30', '#ffe2cc'), g: mkSpr('46,230,107', '#eafff1'), G: mkSpr('52,211,153', '#f3fff7') };
+  var mkFl = function (c) { var k = document.createElement('canvas'); k.width = k.height = 64; var x = k.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(' + c + ',.55)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return k; };
+  var FL = { o: mkFl('253,110,30'), g: mkFl('46,230,107') };
   var vis = function (n) { return !!n.el && (n === root || (team && inTeam(n, team)) || (only ? n.hasAct : true)); };
   var size = function () {
-    var r = view.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : (W < 700 ? 1.5 : 2));
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var r = view.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 1.5);
+    cv.width = sc.width = Math.round(W * dpr); cv.height = sc.height = Math.round(H * dpr); stD = true;
     fit();
   };
   var fit = function () {
@@ -413,6 +421,7 @@
     });
   };
   var layoutDom = function () {
+    stD = true;
     E.forEach(function (n) { P[n.id] = proj(n.p); });
     var many = E.filter(vis).length > 22;
     E.forEach(function (n) {
@@ -437,7 +446,8 @@
 
   var draw = function (now) {
     var ph = RM ? 0 : now - t0, WL = 560;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    if (stD || now - stT > 1500) { stD = false; stT = now; drawStatic(); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(sc, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     var shown = E.filter(vis), rp = P.__root, rr = 32 * Math.max(.4, Math.min(1.6, rp.f * zoom * Math.min(1, base * 1.3)));
     /* chip -> core traces: soft curved "veiled" lines that fade toward the core */
     var c = P.__chip, ck = c.ck, chipF = 0, rootF = -1;
@@ -446,37 +456,24 @@
     if (sv) {
       var sx = sv.X + 28 * ck, sy = sv.Y - 6 * ck, ex = c.X - 62 * ck, ey = c.Y, qx = (sx + ex) / 2, qy = sy - 26 * ck;
       g.save(); g.setLineDash([4, 6]); g.lineDashOffset = RM ? 0 : -ph / 45; g.strokeStyle = 'rgba(' + GC + ',.55)'; g.lineWidth = 1.4;
-      g.shadowColor = meOff ? 'transparent' : 'rgba(46,230,107,.5)'; g.shadowBlur = 6; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(qx, qy, ex, ey); g.stroke(); g.restore();
+      g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(qx, qy, ex, ey); g.stroke(); g.restore();
       if (!RM && !meOff) { var tp = (ph % 2600) / 2600, up = 1 - tp; spark(up * up * sx + 2 * up * tp * qx + tp * tp * ex, up * up * sy + 2 * up * tp * qy + tp * tp * ey, 'g'); }
     }
     var bz = function (t, a, b, cc, d) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * cc + t * t * t * d; };
     [-14, 0, 14].forEach(function (o, i) {
       var x1 = c.X + 60 * ck, y1 = c.Y + o * ck, x2 = rp.X - rr * .85, y2 = rp.Y + o * .35, dx = x2 - x1;
       var ax = x1 + dx * .35, ay = y1 + o * ck * 2.4 + (i - 1) * 5, bx = x1 + dx * .68, by = y2 - o * 1.8 - (i - 1) * 3;
-      var path = function () { g.beginPath(); g.moveTo(x1, y1); g.bezierCurveTo(ax, ay, bx, by, x2, y2); };
-      g.strokeStyle = 'rgba(' + GC + ',.09)'; g.lineWidth = 7; path(); g.stroke();
-      var gr = g.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, 'rgba(' + GC + ',.6)'); gr.addColorStop(.55, 'rgba(' + GC + ',.28)'); gr.addColorStop(1, meOff ? 'rgba(120,120,130,.15)' : 'rgba(255,150,70,.18)');
-      g.strokeStyle = gr; g.lineWidth = i === 1 ? 1.5 : 1; g.shadowColor = 'rgba(' + GC + ',.55)'; g.shadowBlur = meOff ? 0 : 8; path(); g.stroke(); g.shadowBlur = 0;
       if (accFx && !meOff) { var t = now - accFx.t0 - i * 140;
         if (t >= 0 && t < 700) { var f = t / 700; spark(bz(f, x1, ax, bx, x2), bz(f, y1, ay, by, y2), 'g'); spark(bz(Math.max(0, f - .06), x1, ax, bx, x2), bz(Math.max(0, f - .06), y1, ay, by, y2), 'g'); }
         if (t >= 0 && t < 350) chipF = Math.max(chipF, 1 - t / 350); if (t >= 700 && t < 1150) rootF = Math.max(rootF, (t - 700) / 450); }
     });
     chipFl.style.opacity = chipF.toFixed(2);
     if (accFx && now - accFx.t0 > 1600) accFx = null;
-    /* dust: the partners that are not drawn as stars */
-    if (dustA.length || dustI.length) {
-      var dd = function (arr, col) { g.fillStyle = col; for (var i = 0; i < arr.length; i++) { var pp = proj(arr[i].p); if (pp.f < .35) continue; var s2 = Math.max(1, 1.7 * pp.f * zoom); g.fillRect(pp.X - s2 / 2, pp.Y - s2 / 2, s2, s2); } };
-      g.globalAlpha = .7; dd(dustA, '#ff9a5c'); if (!only || team) { g.globalAlpha = .35; dd(dustI, '#c8c8d2'); } g.globalAlpha = 1;
-    }
-    /* links */
+    /* links: drawn in the static layer; here only the moving sparks */
     shown.forEach(function (n) {
       if (!n.par) return;
-      var a = P[n.par], b = P[n.id], hot = n.act || n.id === sel || n.par === sel;
-      var op = Math.max(.2, Math.min(1, ((a.f + b.f) / 2 - .55) * 1.9));
-      g.globalAlpha = op; g.strokeStyle = hot ? 'rgba(253,75,3,.85)' : 'rgba(255,255,255,.13)'; g.lineWidth = hot ? 1.6 : 1;
+      var a = P[n.par], b = P[n.id];
       var curve = n.par === '__root', mx = (a.X + b.X) / 2, my = (a.Y + b.Y) / 2 - 30 * a.f * zoom;
-      g.beginPath(); g.moveTo(a.X, a.Y); if (curve) g.quadraticCurveTo(mx, my, b.X, b.Y); else g.lineTo(b.X, b.Y); g.stroke();
-      g.globalAlpha = 1;
       if (!RM && n.hasAct) {
         var lc = loc(n.id, ph);
         if (lc < WL) { var t = lc / WL, u = 1 - t, x = curve ? u * u * a.X + 2 * u * t * mx + t * t * b.X : a.X + (b.X - a.X) * t, y = curve ? u * u * a.Y + 2 * u * t * my + t * t * b.Y : a.Y + (b.Y - a.Y) * t;
@@ -487,14 +484,41 @@
     if (rootF >= 0) flash(rp, 1 - rootF, false, 2.2);
     if (flowDraw) flowDraw(now);
   };
-  var spark = function (x, y, kind) {
-    g.fillStyle = kind === 'o' ? '#ffe2cc' : '#eafff1'; g.shadowColor = kind === 'o' ? 'rgba(253,110,30,.95)' : 'rgba(46,230,107,.95)'; g.shadowBlur = 12;
-    g.beginPath(); g.arc(x, y, 3.2, 0, 6.283); g.fill(); g.shadowBlur = 0;
-  };
+  var spark = function (x, y, kind) { g.drawImage(SPR[kind] || SPR.g, x - 10, y - 10, 20, 20); };
   var flash = function (p, a, orange, mul) {
-    var r = (14 + 12 * a) * (mul || 1) * Math.max(.6, p.f * zoom), gr = g.createRadialGradient(p.X, p.Y, 0, p.X, p.Y, r);
-    var c = orange ? '253,110,30' : '46,230,107'; gr.addColorStop(0, 'rgba(' + c + ',' + (.55 * a).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(p.X, p.Y, r, 0, 6.283); g.fill();
+    var r = (14 + 12 * a) * (mul || 1) * Math.max(.6, p.f * zoom); if (a <= 0) return;
+    g.globalAlpha = Math.min(1, a); g.drawImage(orange ? FL.o : FL.g, p.X - r, p.Y - r, r * 2, r * 2); g.globalAlpha = 1;
+  };
+  /* static layer: dust, links (batched by style), chip -> core traces */
+  var drawStatic = function () {
+    var G = sg; G.setTransform(1, 0, 0, 1, 0, 0); G.clearRect(0, 0, sc.width, sc.height); G.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var c = P.__chip, rp = P.__root; if (!c || !rp) return;
+    var ck = c.ck, rr = 32 * Math.max(.4, Math.min(1.6, rp.f * zoom * Math.min(1, base * 1.3))), GC = meOff ? '120,120,130' : '46,230,107';
+    [-14, 0, 14].forEach(function (o, i) {
+      var x1 = c.X + 60 * ck, y1 = c.Y + o * ck, x2 = rp.X - rr * .85, y2 = rp.Y + o * .35, dx = x2 - x1;
+      var ax = x1 + dx * .35, ay = y1 + o * ck * 2.4 + (i - 1) * 5, bx = x1 + dx * .68, by = y2 - o * 1.8 - (i - 1) * 3;
+      var path = function () { G.beginPath(); G.moveTo(x1, y1); G.bezierCurveTo(ax, ay, bx, by, x2, y2); };
+      G.strokeStyle = 'rgba(' + GC + ',.09)'; G.lineWidth = 7; path(); G.stroke();
+      var gr = G.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, 'rgba(' + GC + ',.6)'); gr.addColorStop(.55, 'rgba(' + GC + ',.28)'); gr.addColorStop(1, meOff ? 'rgba(120,120,130,.15)' : 'rgba(255,150,70,.18)');
+      G.strokeStyle = gr; G.lineWidth = i === 1 ? 1.5 : 1; G.shadowColor = 'rgba(' + GC + ',.55)'; G.shadowBlur = meOff ? 0 : 8; path(); G.stroke(); G.shadowBlur = 0;
+    });
+    if (dustA.length || dustI.length) {
+      var dd = function (arr, col) { G.fillStyle = col; for (var i = 0; i < arr.length; i++) { var pp = proj(arr[i].p); if (pp.f < .35) continue; var s2 = Math.max(1, 1.7 * pp.f * zoom); G.fillRect(pp.X - s2 / 2, pp.Y - s2 / 2, s2, s2); } };
+      G.globalAlpha = .7; dd(dustA, '#ff9a5c'); if (!only || team) { G.globalAlpha = .35; dd(dustI, '#c8c8d2'); } G.globalAlpha = 1;
+    }
+    /* links grouped into a few paths: (hot / cold) x 4 opacity buckets */
+    var B = {};
+    E.filter(vis).forEach(function (n) {
+      if (!n.par) return;
+      var a = P[n.par], b = P[n.id]; if (!a || !b) return;
+      var hot = n.act || n.id === sel || n.par === sel, op = Math.max(.2, Math.min(1, ((a.f + b.f) / 2 - .55) * 1.9)), k = (hot ? 'h' : 'c') + Math.round(op * 4);
+      (B[k] = B[k] || []).push([a, b, n.par === '__root']);
+    });
+    Object.keys(B).forEach(function (k) {
+      var hot = k.charAt(0) === 'h'; G.globalAlpha = +k.slice(1) / 4; G.strokeStyle = hot ? 'rgba(253,75,3,.85)' : 'rgba(255,255,255,.13)'; G.lineWidth = hot ? 1.6 : 1;
+      G.beginPath(); B[k].forEach(function (L) { var a = L[0], b = L[1]; G.moveTo(a.X, a.Y); if (L[2]) G.quadraticCurveTo((a.X + b.X) / 2, (a.Y + b.Y) / 2 - 30 * a.f * zoom, b.X, b.Y); else G.lineTo(b.X, b.Y); }); G.stroke();
+    });
+    G.globalAlpha = 1;
   };
 
   /* ---------- referral income: impulse from the paying partner up the chain to you, ▲ / ▼ marks ---------- */
@@ -640,14 +664,14 @@
       var e = t * t * (3 - 2 * t), u = 1 - e;
       var x = curve ? e * e * a.X + 2 * u * e * mx + u * u * b.X : b.X + (a.X - b.X) * e, y = curve ? e * e * a.Y + 2 * u * e * my + u * u * b.Y : b.Y + (a.Y - b.Y) * e;
       if (i === 0 && t < .3) flash(b, 1 - t / .3, false, 1.4);
-      g.fillStyle = '#f3fff7'; g.shadowColor = 'rgba(52,211,153,1)'; g.shadowBlur = 16; g.beginPath(); g.arc(x, y, 4.4, 0, 6.283); g.fill(); g.shadowBlur = 0;
+      g.drawImage(SPR.G, x - 13, y - 13, 26, 26);
     };
   })();
 
   var loop = function (now) {
     raf = 0;
     if (!visible || document.hidden) return;
-    if (LITE && !drag && now - lastF < 32) { raf = requestAnimationFrame(loop); return; }
+    if (!drag && now - lastF < (LITE ? 40 : 32)) { raf = requestAnimationFrame(loop); return; }
     lastF = now;
     var k = .14, mv = Math.abs(tc[0] - cam[0]) + Math.abs(tc[1] - cam[1]) + Math.abs(tc[2] - cam[2]) > .3 || Math.abs(tz - zoom) > .002;
     if (mv) { cam = [cam[0] + (tc[0] - cam[0]) * k, cam[1] + (tc[1] - cam[1]) * k, cam[2] + (tc[2] - cam[2]) * k]; zoom += (tz - zoom) * k; dirty = true; }
