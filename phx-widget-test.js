@@ -2029,7 +2029,7 @@ window.__phxTestFile = true;
     it.querySelector('.cardCaption').textContent = d[0];
     var tc = it.querySelector('.textContainer'); d.slice(1).forEach(function (p) { var e = document.createElement('p'); e.textContent = p; tc.appendChild(e); });
     var at = it.querySelector('.accordTitle'), ac = it.querySelector('.accordContent');
-    at.addEventListener('click', function () { var on = !it.classList.contains('active'); it.classList.toggle('active', on); at.classList.toggle('active', on); ac.style.maxHeight = on ? ac.scrollHeight + 'px' : ''; });
+    at.addEventListener('click', function () { var on = !it.classList.contains('active'); it.classList.toggle('active', on); at.classList.toggle('active', on); ac.classList.toggle('active', on); ac.style.maxHeight = on ? ac.scrollHeight + 'px' : ''; });
     list.appendChild(it);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
