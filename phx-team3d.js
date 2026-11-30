@@ -2,9 +2,12 @@
    Data: the site's own "My structure" modal (#modal-structure .structureList li[data-name]). Read-only: nothing is sent anywhere. */
 (function () {
   if (window.__phxTeam3d) return; window.__phxTeam3d = true;
-  if (location.pathname.indexOf('/partner/') !== 0) return;
-  var modal = document.getElementById('modal-structure'), content = document.querySelector('.cabContent');
-  if (!modal || !content) return;
+  /* «Моя команда», and the home page «Мой офис» (in place of the BTC chart; there the structure is read from /partner/) */
+  var HOME = /^\/account\/?$/.test(location.pathname);
+  if (location.pathname.indexOf('/partner/') !== 0 && !HOME) return;
+  var main = function () {
+  var modal = document.getElementById('modal-structure'), content = document.querySelector('.cabContent'), slot = HOME ? document.querySelector('.cabContent .chartInfo') : null;
+  if (!modal || !content || (HOME && !slot)) return;
 
   var RU = /^ru/i.test(document.documentElement.lang || '');
   var T = RU ? {
@@ -213,6 +216,7 @@
   q('[data-a=zout]').setAttribute('aria-label', T.zout); q('[data-a=zin]').setAttribute('aria-label', T.zin); q('[data-a=reset]').setAttribute('aria-label', T.reset);
   q('.csCard .x').setAttribute('aria-label', T.close);
   content.insertBefore(sec, content.firstChild);
+  if (slot) { slot.parentNode.insertBefore(sec, slot); slot.style.setProperty('display', 'none', 'important'); sec.classList.add('phx-cshome'); }
 
   var view = q('.csV'), cv = q('canvas'), g = cv.getContext('2d'), chipEl = q('.csChip'), chipFl = q('.csChip .fl'), card = q('.csCard'), srvEl = q('.csSrv');
   srvEl.querySelector('.cc').textContent = CC;
@@ -761,4 +765,18 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
   window.addEventListener('resize', function () { size(); kick(); });
   size(); kick();
+  };
+  if (!HOME) return main();
+  var go = function () {
+    fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), m = d.getElementById('modal-structure'); if (!m) return;
+      [].forEach.call(d.querySelectorAll('#modal-structure img, .structureLevelsList img'), function (i) { i.remove(); });
+      var box = document.createElement('div'); box.hidden = true; box.className = 'phx-csdata';
+      box.appendChild(document.importNode(m, true));
+      [].forEach.call(d.querySelectorAll('.structureLevelsList'), function (x) { box.appendChild(document.importNode(x, true)); });
+      document.body.appendChild(box); main();
+    }).catch(function () {});
+  };
+  /* wait until the dashboard is built (its chart panel exists) */
+  var tries = 0; (function w() { if (document.querySelector('.cabContent .chartInfo')) go(); else if (++tries < 30) setTimeout(w, 300); })();
 })();
