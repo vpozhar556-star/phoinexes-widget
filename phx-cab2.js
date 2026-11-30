@@ -344,6 +344,9 @@
       var cr = fm.querySelector('.cardResult'); if (cr && !cr.querySelector('.phx-ct')) cr.insertAdjacentHTML('afterbegin', '<div class="phx-ct">' + E + '</div>');
       [].forEach.call(fm.querySelectorAll('img.payIcon'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); });
     });
+    /* currency list keeps coloured icons even when the dropdown re-renders */
+    var colr = function (r) { [].forEach.call(r.querySelectorAll('img.payIcon'), function (im) { var s = im.getAttribute('src') || ''; if (s.indexOf('/_ps/') >= 0) im.setAttribute('src', s.replace('/_ps/', '/_psc/')); }); };
+    [].forEach.call(document.querySelectorAll('.planTabs .paymentSelect'), function (ps) { colr(ps); new MutationObserver(function () { colr(ps); }).observe(ps, { childList: true, subtree: true }); });
   })();
 
   /* ---------- «Мой офис» v3: dashboard cards built from the page's own numbers (originals stay hidden in place) ---------- */
