@@ -1055,3 +1055,34 @@ html.phx-pi .phx-lv .lk .ic{font-size:16px;color:#6f6f78}
 @media (max-width:1100px){html.phx-pi .statusPanel{grid-template-columns:auto minmax(0,1fr)}html.phx-pi .statusPanel .rankPlate{grid-column:1/-1}html.phx-pi .programTabs .tabsList{grid-template-columns:repeat(3,minmax(0,1fr))}html.phx-pi .programTabs .tabsList::before,html.phx-pi .programTabs .tabsList::after{display:none}}
 @media (max-width:700px){html.phx-pi .phx-lv{padding:14px}html.phx-pi .phx-lv .lc{height:150px;gap:4px}html.phx-pi .phx-lv .col b{font-size:10px}html.phx-pi .phx-lv .col span{font-size:8.5px}html.phx-pi .statusPanel{padding:16px!important}html.phx-pi .statusPanel .rankIcon img{width:64px;height:64px}html.phx-pi .statusPanel .rankInfo .value{font-size:26px!important}html.phx-pi .programTabs .tabsList a .ri{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){html.phx-pi .phx-lv .col s{animation:none}}
+html.phx-pi .phx-lv .col i{position:relative;display:block!important}html.phx-pi .phx-lv .col s{position:absolute;left:0;right:0;bottom:0}
+html.phx-tx .phx-tch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+html.phx-tx .phx-tch a{--kc:#fd4b03;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#c9c9d1;font:600 12px Arial,sans-serif;text-decoration:none;transition:border-color .2s,background .2s,color .2s}
+html.phx-tx .phx-tch a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kc);box-shadow:0 0 8px var(--kc)}
+html.phx-tx .phx-tch a:hover{border-color:color-mix(in srgb,var(--kc) 60%,transparent);color:#fff}
+html.phx-tx .phx-tch a.on{background:color-mix(in srgb,var(--kc) 20%,transparent);border-color:var(--kc);color:#fff}
+html.phx-tx .phx-dday{margin:20px 4px 8px;font:700 12px Arial,sans-serif;color:#8f8f9a;letter-spacing:.03em}
+html.phx-tx .phx-dday:first-child{margin-top:0}
+html.phx-tx .historyTable .accordItem.phx-ti{margin:0 0 8px!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.07)!important;border-left:3px solid var(--kc)!important;background:linear-gradient(90deg,color-mix(in srgb,var(--kc) 10%,transparent),rgba(255,255,255,.02) 45%)!important;overflow:hidden}
+html.phx-tx .phx-ti .operationLine{display:grid!important;grid-template-columns:42px minmax(150px,1.3fr) minmax(0,.6fr) minmax(130px,1fr) minmax(0,.7fr) 130px;grid-template-areas:"ic op id sum fee st" "ic dt id sum fee st";align-items:center;column-gap:16px;row-gap:2px;padding-right:56px!important}
+html.phx-tx .phx-ti .operationLine>.item{margin:0!important;padding:0!important;min-width:0;width:auto!important}
+html.phx-tx .phx-ic{grid-area:ic;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 17px Arial,sans-serif;color:var(--kc);background:color-mix(in srgb,var(--kc) 16%,transparent);border:1px solid color-mix(in srgb,var(--kc) 45%,transparent)}
+html.phx-tx .it-op{grid-area:op}html.phx-tx .it-dt{grid-area:dt}html.phx-tx .it-id{grid-area:id}html.phx-tx .it-sum{grid-area:sum;text-align:right}html.phx-tx .it-fee{grid-area:fee}html.phx-tx .it-st{grid-area:st;text-align:right}
+html.phx-tx .it-op .cabLabel,html.phx-tx .it-dt .cabLabel{display:none!important}
+html.phx-tx .it-op .cabValue{font-size:15px;font-weight:700;color:#fff}
+html.phx-tx .it-dt .cabValue{font:12px Arial,sans-serif;color:#8f8f9a}
+html.phx-tx .it-id .cabValue{font:12px ui-monospace,Menlo,Consolas,monospace;color:#9a9aa4}
+html.phx-tx .it-sum .sum{font-size:19px!important;font-weight:700;color:#fff!important;white-space:nowrap}
+html.phx-tx .it-sum .sum[data-s="+"]{color:#34d399!important}
+html.phx-tx .it-sum .sum[data-s]::before{content:attr(data-s);margin-right:2px}
+html.phx-tx .it-sum .postfix{font-size:11px;opacity:.75}
+html.phx-tx .it-fee.zero{opacity:.4}
+html.phx-tx .it-st .status{display:inline-block;padding:4px 11px;border-radius:999px;font:700 11px Arial,sans-serif;color:#c9c9d1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15)}
+html.phx-tx .it-st .status.s-ok{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.45)}
+html.phx-tx .it-st .status.s-wait{color:#ffd27a;background:rgba(255,176,32,.12);border-color:rgba(255,176,32,.45)}
+html.phx-tx .it-st .status.s-proc{color:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.45)}
+html.phx-tx .it-st .status.s-no{color:#fca5a5;background:rgba(255,90,90,.12);border-color:rgba(255,90,90,.45)}
+html.phx-tx .pagination ul{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+html.phx-tx .pagination li a,html.phx-tx .pagination li span{display:flex!important;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border-radius:10px!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.04)!important;color:#c9c9d1!important}
+html.phx-tx .pagination li.active a{background:linear-gradient(135deg,rgba(253,110,40,.35),rgba(253,75,3,.12))!important;border-color:rgba(253,110,40,.65)!important;color:#fff!important}
+@media (max-width:900px){html.phx-tx .phx-ti .operationLine{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"ic op sum" "ic dt st";padding-right:44px!important;column-gap:12px}html.phx-tx .it-id,html.phx-tx .it-fee{display:none!important}html.phx-tx .it-sum .cabLabel,html.phx-tx .it-st .cabLabel{display:none!important}html.phx-tx .it-sum .sum{font-size:16px!important}html.phx-tx .it-op .cabValue{font-size:14px}}
