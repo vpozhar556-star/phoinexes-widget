@@ -1199,7 +1199,11 @@
           var w = Math.max(p.usd > 0 ? 4 : 0, p.usd / max * 100);
           requestAnimationFrame(function () { requestAnimationFrame(function () { b.querySelector('.br s').style.width = w + '%'; }); });
         });
-        if (arr.length > 8) { var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'rpMore'; mb.textContent = open ? T.less : T.all + ' · ' + arr.length; mb.addEventListener('click', function () { open = !open; draw(); }); B.appendChild(mb); }
+        if (arr.length > 8) {
+          /* when the full list is open, «Свернуть» is at the top too and the bottom one follows the screen */
+          var mk = function (top) { var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'rpMore' + (top ? ' top' : (open ? ' stk' : '')); mb.textContent = open ? T.less + ' ▴' : T.all + ' · ' + arr.length + ' ▾'; mb.addEventListener('click', function () { open = !open; draw(); if (!open) rp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); return mb; };
+          if (open) B.insertBefore(mk(true), B.firstChild); B.appendChild(mk(false));
+        }
         btns.forEach(function (b) { b.classList.toggle('on', b._p === sel); });
       };
       draw(); detail(sel);
