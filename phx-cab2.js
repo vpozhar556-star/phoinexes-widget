@@ -918,6 +918,7 @@
       '.phx-it{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-left:3px solid var(--lc);flex:none}' +
       '.phx-it .av{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 14px Arial,sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),var(--lc) 60%);box-shadow:0 0 12px -2px var(--lc)}' +
       '.phx-it .md{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}.phx-it .md b{color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.phx-it .md span{font:11px Arial,sans-serif;color:#8f8f9a}' +
+      '.phx-it.go{cursor:pointer;transition:border-color .2s,background .2s}.phx-it.go:hover{background:rgba(253,75,3,.07);border-color:rgba(253,75,3,.35)}.phx-it.on{background:rgba(253,75,3,.12);border-color:rgba(253,75,3,.6)}' +
       '.phx-it .md i{font-style:normal;color:var(--lc);font-weight:700}.phx-it .rt{flex:none;text-align:right;display:flex;flex-direction:column;gap:3px}.phx-it .rt b{color:#34d399;font-size:13px;white-space:nowrap}.phx-it .rt span{font:11px Arial,sans-serif;color:#8f8f9a}' +
       '.phx-rp .rpG{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}' +
       '.phx-rp .rpB{display:flex;flex-direction:column;gap:6px}.phx-rp .rpR{position:relative;display:grid;grid-template-columns:24px minmax(90px,150px) minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03);color:#c9c9d1;cursor:pointer;text-align:left;font:inherit;transition:border-color .2s,background .2s}' +
@@ -967,9 +968,16 @@
       el.querySelector('.md b').textContent = x.user;
       el.querySelector('.md span').innerHTML = (x.lvl ? '<i>' + x.lvl + ' ' + T.lv + '</i> · ' : '') + esc(T.dep);
       el.querySelector('.rt b').textContent = fmtA(x); el.querySelector('.rt span').textContent = dt(x.d);
+      el.classList.add('go'); el.addEventListener('click', function () { [].forEach.call(document.querySelectorAll('.phx-it.on'), function (o) { o.classList.remove('on'); }); el.classList.add('on'); focusCs(x.user); });
       return el;
     };
     var others = function (o) { return Object.keys(o).map(function (k) { return '+' + (Math.round(o[k] * 1e4) / 1e4) + ' ' + k; }).join(', '); };
+    /* click a partner -> find and open them on the constellation */
+    var focusCs = function (name) {
+      var cs = document.querySelector('.phx-cs'), inp = cs && cs.querySelector('.csTools input[type=text]'); if (!inp || !name) return;
+      inp.value = name; inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      var r = cs.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) cs.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
 
     refLoad().then(function (rows) {
       var X = rows.map(parse).filter(Boolean).sort(function (a, b) { return b.d - a.d; });
@@ -1027,7 +1035,7 @@
           b.innerHTML = '<span class="no">' + (i + 1) + '</span><span class="nm"></span><span class="br"><s></s></span><span class="am"><b></b></span>';
           b.querySelector('.nm').textContent = p.user; if (p.lvl) { var li = document.createElement('i'); li.textContent = p.lvl + ' ' + T.lv; b.querySelector('.nm').appendChild(li); }
           b.querySelector('.am b').textContent = money(p.usd); b.querySelector('.am').appendChild(document.createTextNode(p.list.length + ' ' + T.pay + (others(p.oth) ? ' · ' + others(p.oth) : '')));
-          b.addEventListener('click', function () { detail(p); });
+          b.addEventListener('click', function () { detail(p); focusCs(p.user); });
           B.appendChild(b); btns.push(b);
           var w = Math.max(p.usd > 0 ? 4 : 0, p.usd / max * 100);
           requestAnimationFrame(function () { requestAnimationFrame(function () { b.querySelector('.br s').style.width = w + '%'; }); });
