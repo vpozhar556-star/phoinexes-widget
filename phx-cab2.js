@@ -392,7 +392,10 @@
         g.appendChild(b);
       });
       var mark = function () { [].forEach.call(g.children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === sel.value); }); };
-      g.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; sel.value = b.getAttribute('data-v'); sel.dispatchEvent(new Event('change', { bubbles: true })); mark(); });
+      /* on phones only the chosen currency shows; «Все валюты» opens the rest */
+      var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'phx-ctg'; g.appendChild(tg);
+      var tgT = function () { var o = g.classList.contains('open'); tg.textContent = o ? (RU ? 'Свернуть ▴' : 'Collapse ▴') : (RU ? 'Все валюты ▾' : 'All currencies ▾'); }; tgT();
+      g.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button'); if (!b) return; if (b === tg) { g.classList.toggle('open'); tgT(); return; } sel.value = b.getAttribute('data-v'); sel.dispatchEvent(new Event('change', { bubbles: true })); mark(); g.classList.remove('open'); tgT(); });
       sel.addEventListener('change', mark);
       ac.parentNode.insertBefore(g, ac); cf.classList.add('phx-hascur'); mark();
     });
@@ -730,7 +733,7 @@
         var w = document.createElement('div'); w.className = 'phx-bars'; w.innerHTML = h; el.appendChild(w);
       });
     };
-    put(); [600, 1500, 3000, 6000].forEach(function (t) { setTimeout(put, t); });
+    put(); var tries = 0, iv = setInterval(function () { put(); if (++tries > 30) clearInterval(iv); }, 800);
   })();
 
   /* ---------- «Партнерская программа»: rank ladder, progress cards, levels as a bar chart ---------- */
