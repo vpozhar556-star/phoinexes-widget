@@ -359,9 +359,11 @@
   var W = 0, H = 0, dpr = 1, rx = 0, ry = 0, zoom = 1, tz = 1, cam = [0, 0, 0], tc = [0, 0, 0], home = [0, 0, 0], fitted = false, base = 1;
   var only = true, team = null, sel = null, dirty = true, moved = 0, drag = null, ptrs = {}, pinch = 0;
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), visible = true, raf = 0, t0 = performance.now();
+  /* phones / weak devices: lower canvas resolution and ~30 fps while idle */
+  var LITE = !!((window.matchMedia && (matchMedia('(max-width: 900px)').matches || matchMedia('(pointer: coarse)').matches)) || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)), lastF = 0;
   var vis = function (n) { return !!n.el && (n === root || (team && inTeam(n, team)) || (only ? n.hasAct : true)); };
   var size = function () {
-    var r = view.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2);
+    var r = view.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : (W < 700 ? 1.5 : 2));
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     fit();
   };
@@ -645,6 +647,8 @@
   var loop = function (now) {
     raf = 0;
     if (!visible || document.hidden) return;
+    if (LITE && !drag && now - lastF < 32) { raf = requestAnimationFrame(loop); return; }
+    lastF = now;
     var k = .14, mv = Math.abs(tc[0] - cam[0]) + Math.abs(tc[1] - cam[1]) + Math.abs(tc[2] - cam[2]) > .3 || Math.abs(tz - zoom) > .002;
     if (mv) { cam = [cam[0] + (tc[0] - cam[0]) * k, cam[1] + (tc[1] - cam[1]) * k, cam[2] + (tc[2] - cam[2]) * k]; zoom += (tz - zoom) * k; dirty = true; }
     if (dirty) { layoutDom(); dirty = false; }
