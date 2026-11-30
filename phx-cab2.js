@@ -908,6 +908,40 @@
     }
   })();
 
+  /* ---------- right sidebar: each currency card tinted green by how much is on it (USD value, log scale); empty = grey ---------- */
+  (function () {
+    var cards = [].slice.call(document.querySelectorAll('.balanceList .balanceCard')); if (!cards.length) return;
+    var kOf = function (src) { var m = /\/([A-Za-z0-9_]+)\.svg/.exec(src || ''); if (!m) return ''; var p = m[1].toUpperCase().split('_'); return (p[0] === 'USDT' || p[0] === 'USDC') && p[1] ? p[0] + '_' + p[1] : p[0]; };
+    var CG = { BTC: 'bitcoin', ETH: 'ethereum', TRX: 'tron', LTC: 'litecoin', XRP: 'ripple', BNB: 'binancecoin', DASH: 'dash', SOL: 'solana', TON: 'the-open-network', DOGE: 'dogecoin' };
+    var paint = function (bal, px) {
+      cards.forEach(function (c) {
+        var im = c.querySelector('.payIcon img'), k = kOf(im ? im.getAttribute('src') : ''), a = bal[k] || 0, base = k.split('_')[0];
+        var usd = /^(USDT|USDC)$/.test(base) ? a : a * (px[base] || 0);
+        var t = usd > 0 ? Math.min(1, Math.log(usd + 1) / Math.log(10001)) : (a > 0 ? 0.08 : 0);
+        c.classList.toggle('phx-bz', !(a > 0)); c.classList.toggle('phx-bg', a > 0);
+        c.style.setProperty('--gt', (0.07 + 0.43 * t).toFixed(3));
+        c.title = a > 0 ? (RU ? 'На балансе: ' : 'On balance: ') + a + ' ' + base + (usd ? ' ≈ ' + money(usd) : '') : '';
+      });
+    };
+    var go = function (bal) {
+      var px = {}; try { var pc = JSON.parse(sessionStorage.getItem('phxPx') || 'null'); if (pc && pc.t > Date.now() - 6e5) px = pc.px; } catch (e) {}
+      paint(bal, px);
+      if (!Object.keys(bal).some(function (k) { var b = k.split('_')[0]; return bal[k] > 0 && CG[b] && !px[b]; })) return;
+      fetch('https://api.coingecko.com/api/v3/simple/price?ids=' + Object.keys(CG).map(function (k) { return CG[k]; }).join(',') + '&vs_currencies=usd').then(function (r) { return r.json(); }).then(function (j) {
+        Object.keys(CG).forEach(function (k) { if (j[CG[k]]) px[k] = j[CG[k]].usd; });
+        try { sessionStorage.setItem('phxPx', JSON.stringify({ t: Date.now(), px: px })); } catch (e) {}
+        paint(bal, px);
+      }).catch(function () {});
+    };
+    try { var cc = JSON.parse(sessionStorage.getItem('phxBalCur') || 'null'); if (cc && cc.t > Date.now() - 3e5) { go(cc.bal); return; } } catch (e) {}
+    fetch('/invest/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), sel = d.querySelector('.paymentSelect select'), bal = {};
+      if (sel) [].forEach.call(sel.options, function (o) { var ic = ''; try { ic = JSON.parse(o.getAttribute('data-custom-properties') || '{}').icon || ''; } catch (e) {} var k = kOf(ic); if (k) bal[k] = parseFloat(String(o.getAttribute('data-sum') || '0').replace(/,/g, '')) || 0; });
+      try { sessionStorage.setItem('phxBalCur', JSON.stringify({ t: Date.now(), bal: bal })); } catch (e) {}
+      go(bal);
+    }).catch(function () {});
+  })();
+
   if (location.pathname.indexOf('/partner/') !== 0) return;
   /* «Моя команда»: on wide screens the page title sits in one row with the three tiles */
   (function () {
