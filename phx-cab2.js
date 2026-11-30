@@ -656,8 +656,17 @@
   (function () {
     var tabs = document.querySelector('.cabContent .assetsTabs'); if (!tabs || !tabs.querySelector('.assetsCard')) return;
     document.documentElement.classList.add('phx-dep');
-    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок' }
-      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson' };
+    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок', cyc: 'цикла', at: 'начисление', ber: 'Берлин' }
+      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson', cyc: 'of cycle', at: 'accrual', ber: 'Berlin' };
+    /* next-accrual timers as flip digits + 24-segment cycle bar, same as on «Мой офис» */
+    var TK = [], two = function (v) { return (v < 10 ? '0' : '') + v; };
+    var tickAll = function () { TK.forEach(function (k) {
+      var now = Date.now() + k.off, left = Math.max(0, Math.floor((k.en - now) / 1000)), q2 = Math.max(0, Math.min(1, (now - k.st) / (k.en - k.st))), kk = Math.min(23, Math.floor(q2 * 24));
+      var str = two(Math.min(99, Math.floor(left / 86400))) + two(Math.floor(left % 86400 / 3600)) + two(Math.floor(left % 3600 / 60)) + two(left % 60);
+      for (var i = 0; i < 8; i++) if (k.ds[i].textContent !== str[i]) { k.ds[i].textContent = str[i]; k.ds[i].classList.remove('fx'); void k.ds[i].offsetWidth; k.ds[i].classList.add('fx'); }
+      k.pc.textContent = Math.floor(q2 * 100) + '%';
+      if (kk !== k.lk) { k.lk = kk; [].forEach.call(k.segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
+    }); };
     var IC = {
       w: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 9h-6a3 3 0 0 0 0 6h6z"/></svg>',
       c: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
@@ -699,12 +708,23 @@
       if (term.v) { q('.tr span').textContent = term.c; q('.tr b').textContent = term.v; }
       var ds = b.querySelectorAll('.dts span'); ds[0].textContent = op.c; ds[1].textContent = cl.c;
       var bs = b.querySelectorAll('.two span'); bs[0].textContent = got.c; bs[1].textContent = will.c;
-      if (timer) { q('.tmb span').textContent = cap(tx(tm.querySelector('.caption'))); q('.tmb').appendChild(timer); }
+      if (timer) { q('.tmb span').textContent = cap(tx(tm.querySelector('.caption'))); q('.tmb').appendChild(timer);
+        var t0 = Date.parse(timer.getAttribute('data-start') || ''), t1 = Date.parse(timer.getAttribute('data-end') || ''), toff = Date.parse(timer.getAttribute('data-now') || '') - Date.now();
+        if (t0 && t1 && t1 > t0 && !isNaN(toff)) {
+          var dg = '', sg = '', at = ''; for (var z = 0; z < 8; z++) dg += (z && z % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; for (var z2 = 0; z2 < 24; z2++) sg += '<i></i>';
+          try { at = new Date(t1 - toff).toLocaleString('ru-RU', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+          var fw = document.createElement('div'); fw.className = 'phx-flp';
+          fw.innerHTML = '<div class="flip">' + dg + '</div><div class="phx-seg"><div class="s">' + sg + '</div><div class="c"><span><b></b> ' + esc(T.cyc) + '</span><span>' + esc(T.at + ' ' + at + ' ' + T.ber) + '</span></div></div>';
+          q('.tmb').classList.add('fl'); q('.tmb').appendChild(fw);
+          TK.push({ st: t0, en: t1, off: toff, ds: fw.querySelectorAll('.flip span'), segs: fw.querySelectorAll('.s i'), pc: fw.querySelector('.c b'), lk: -1 });
+        }
+      }
       if (all) { q('.pl span').textContent = ai ? cap(tx(ai.querySelector('.caption'))) : ''; var bar = q('.bar i'); requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = pc + '%'; }); }); }
       if (dl) { var a = document.createElement('a'); a.className = 'phx-dl'; a.href = dl.getAttribute('href'); a.innerHTML = IC.b + '<span></span>' + IC.d; a.querySelector('span').textContent = tx(dl) || T.dl; q('.ft').appendChild(a); }
       c.classList.add('phx-acd'); c.insertBefore(b, c.firstChild);
     };
     [].forEach.call(tabs.querySelectorAll('.tabContent'), function (p) { var on = /active$/.test(p.id) && !/not-active/.test(p.id); [].forEach.call(p.querySelectorAll('.assetsCard'), function (c) { build(c, on); }); });
+    if (TK.length) { tickAll(); setInterval(tickAll, 1000); }
     /* page head: title + summary on the left, tabs as a segmented switch on the right */
     var ul = tabs.querySelector('.tabsList');
     var hd = document.createElement('div'); hd.className = 'phx-dh';
