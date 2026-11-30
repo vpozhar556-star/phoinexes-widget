@@ -1195,3 +1195,14 @@ html.phx-cab2 .phx-cs .csN.sel i{position:relative;box-shadow:0 0 0 3px #22d3ee,
 html.phx-cab2 .phx-cs .csN.sel i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #22d3ee;animation:phxSelR 1.5s ease-out infinite;pointer-events:none}
 html.phx-cab2 .phx-cs .csN.sel .lb{color:#67e8f9!important;font-weight:700}
 @keyframes phxSelR{from{transform:scale(.7);opacity:1}to{transform:scale(1.9);opacity:0}}
+html.phx-dep .phx-dh .phx-new{display:inline-flex;align-items:center;margin-top:12px;height:38px;padding:0 18px;border-radius:11px;background:linear-gradient(135deg,#ff7a1f,#fd4b03);border:1px solid #fd4b03;color:#fff;font:700 13px Arial,sans-serif;text-decoration:none;box-shadow:0 10px 24px -10px rgba(253,75,3,.9);transition:transform .2s,box-shadow .2s}
+html.phx-dep .phx-dh .phx-new:hover{transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(253,75,3,1)}
+html.phx-dep .phx-ac.soon .acR{background:linear-gradient(135deg,rgba(220,38,38,.26),rgba(120,20,20,.10) 55%,rgba(255,255,255,.02))!important;border-color:rgba(239,68,68,.75)!important;animation:phxWarn 1.6s ease-in-out infinite}
+html.phx-dep .phx-ac.soon .acL{border-color:rgba(239,68,68,.85)!important;animation:phxWarn 1.6s ease-in-out infinite}
+@keyframes phxWarn{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}50%{box-shadow:0 0 30px 0 rgba(239,68,68,.6)}}
+html.phx-dep .phx-ac .warn{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.65);color:#fecaca;font:700 12.5px Arial,sans-serif}
+html.phx-dep .phx-ac .warn span{animation:phxWarnT 1s ease-in-out infinite}
+html.phx-dep .phx-ac .warn a{flex:none;padding:6px 12px;border-radius:8px;background:#ef4444;color:#fff;text-decoration:none;font:700 12px Arial,sans-serif}
+@keyframes phxWarnT{0%,100%{opacity:1}50%{opacity:.35}}
+html.phx-dep .phx-ac .dts small.lf.soon{background:rgba(239,68,68,.3)!important;border-color:#ef4444!important;animation:phxWarnT 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.phx-dep .phx-ac.soon .acR,html.phx-dep .phx-ac.soon .acL,html.phx-dep .phx-ac .warn span{animation:none}}
