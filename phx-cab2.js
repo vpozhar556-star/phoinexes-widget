@@ -833,7 +833,21 @@
           el.style.setProperty('--ga', hsl(150 - 10 * t, 72, 62 - 8 * t)); el.style.setProperty('--gb', hsl(152 - 14 * t, 78, 42 - 8 * t)); el.style.setProperty('--gbg', 'hsl(' + q + ' 80% 40% / ' + (0.12 + 0.3 * t).toFixed(3) + ')'); el.style.setProperty('--gbd', 'hsl(' + q + ' 75% 48% / ' + (0.3 + 0.45 * t).toFixed(3) + ')'); });
       });
     };
-    paint(); setTimeout(paint, 900);
+    /* each plan in the colours of its own picture (the eye set): hue, saturation */
+    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var tint = function () {
+      panes.forEach(function (p) {
+        [].forEach.call(p.querySelectorAll('.phx-pc'), function (el) {
+          var nm = el.querySelector('.planHead .name'), k = ((nm && nm.textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
+          var h = c[0], sa = c[1], v = function (l, a) { return 'hsl(' + h + ' ' + sa + '% ' + l + '%' + (a != null ? ' / ' + a : '') + ')'; };
+          el.classList.add('phx-pk'); el.style.setProperty('--ph', h); el.style.setProperty('--ps', sa + '%');
+          el.style.setProperty('--pa', v(68)); el.style.setProperty('--pb', v(54)); el.style.setProperty('--oa', v(68)); el.style.setProperty('--ob', v(52));
+          el.style.setProperty('--ga', v(70)); el.style.setProperty('--gb', v(50));
+          el.style.setProperty('--pbg', v(50, .16)); el.style.setProperty('--pbd', v(56, .45)); el.style.setProperty('--gbg', v(45, .2)); el.style.setProperty('--gbd', v(55, .5));
+        });
+      });
+    };
+    paint(); tint(); setTimeout(function () { paint(); tint(); }, 900);
     /* Medium plans stacked one under another, like Pulse+ and Pulse Pro (no side slider) */
     var mw = document.querySelector('#plans-medium .tabsPlanSlider');
     if (mw) { try { if (mw.swiper) mw.swiper.destroy(true, true); } catch (e) {} mw.classList.add('phx-vl'); }
