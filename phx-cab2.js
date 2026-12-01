@@ -237,7 +237,7 @@
     var W = document.querySelector('.cabWrapper'); if (!W) return;
     var RX = /(\$\s?)(\d{4,})(\.\d+)?|(\d{4,})(\.\d+)?(?=\s?(?:USDT|USDC|USD)\b)/g, grp = function (d) { return d.replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
     var run = function () {
-      var tw = document.createTreeWalker(W, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName) || (p.closest && p.closest('.cabHeader .datetimeContainer, [contenteditable]'))) return 2; return /\d{4}|\$\s?\d|\d\s?(USDT|USDC|USD)\b/.test(n.nodeValue) ? 1 : 2; } }), n, hit = [];
+      var tw = document.createTreeWalker(W, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName) || (p.closest && p.closest('.cabHeader .datetimeContainer, [contenteditable], #modal-structure, .structureList, .phx-cs, .phx-csdata, .phx-csfs'))) return 2; return /\d{4}|\$\s?\d|\d\s?(USDT|USDC|USD)\b/.test(n.nodeValue) ? 1 : 2; } }), n, hit = [];
       while ((n = tw.nextNode())) hit.push(n);
       var par = [];
       hit.forEach(function (n) { var t = n.nodeValue, v = t.replace(RX, function (m, cu, a, b, c, d) { return cu !== undefined ? cu + grp(a) + (b || '') : grp(c) + (d || ''); }); if (v !== t) n.nodeValue = v; if (/\$\s?\d|\d\s?(USDT|USDC|USD)\b/.test(v)) par.push(n.parentNode); });
@@ -257,9 +257,10 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { reset(); later(100); });
     window.addEventListener('load', function () { reset(); later(200); });
     new MutationObserver(function (m) {
-      for (var i = 0; i < m.length; i++) { var t = m[i].type === 'characterData' ? m[i].target.nodeValue : (m[i].addedNodes.length ? (m[i].target.textContent || '') : ''); if (/\d{4}/.test(t)) { later(); return; } }
+      /* the huge structure list and the constellation change all the time and hold no money to format — skip them (keeps «Моя команда» fast) */
+      for (var i = 0; i < m.length; i++) { var tg = m[i].target, el = tg.nodeType === 1 ? tg : tg.parentNode; if (el && el.closest && el.closest('#modal-structure, .structureList, .phx-cs, .phx-csdata, .phx-csfs')) continue; var t = m[i].type === 'characterData' ? tg.nodeValue : (m[i].addedNodes.length ? [].map.call(m[i].addedNodes, function (x) { return x.textContent || ''; }).join(' ') : ''); if (/\d{4}/.test(t)) { later(); return; } }
     }).observe(W, { childList: true, subtree: true, characterData: true });
-    window.addEventListener('resize', function () { [].forEach.call(W.querySelectorAll('*'), function (e) { if (e.__phxFit) e.__phxFit = null; }); later(300); });
+    var lw = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth === lw) return; lw = window.innerWidth; reset(); later(300); });
   })();
 
   /* ---------- «Latest News» / TAP block under the cabinet: lined up with the content column (no empty strip on the left) ---------- */
