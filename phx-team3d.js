@@ -630,18 +630,21 @@
     }
 
     var chainOf = function (n) { var c = [n]; while (n.par) { n = byName[n.par]; c.push(n); } return c; };
-    /* bubbles never sit on top of each other: a new one steps up above any bubble still on screen nearby */
-    var bubs = [];
+    /* event pop-ups go into a small feed on the LEFT edge (newest on top, max 4) — they no longer cover the constellation */
+    var feed = document.createElement('div'); feed.className = 'csFeed'; view.appendChild(feed);
+    var fst = document.createElement('style');
+    fst.textContent = '.phx-cs .csFeed{position:absolute;left:10px;top:10px;z-index:2600;width:250px;max-width:calc(100% - 20px);display:flex;flex-direction:column;gap:6px;pointer-events:none}' +
+      '.phx-cs .csFeed .csBub{position:relative!important;left:auto!important;top:auto!important;transform:none!important;animation:phxFeedIn .35s ease-out both!important;white-space:normal;padding:5px 12px 5px 5px;transition:opacity .5s,transform .5s}' +
+      '.phx-cs .csFeed .csBub.out{opacity:0;transform:translateX(-14px)!important}' +
+      '.phx-cs .csFeed .csBub .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;display:block}' +
+      '@keyframes phxFeedIn{0%{opacity:0;transform:translateX(-16px)}100%{opacity:1;transform:none}}' +
+      '@media (max-width:700px){.phx-cs .csFeed{width:210px;top:auto;bottom:10px;flex-direction:column-reverse}.phx-cs .csFeed .csBub .tx small{max-width:150px}}';
+    document.head.appendChild(fst);
     var bubble = function (x, y, html, cls) {
       var b = document.createElement('div'); b.className = 'csBub' + (cls ? ' ' + cls : ''); b.innerHTML = html;
-      b.style.visibility = 'hidden'; view.appendChild(b);
-      var bw = b.offsetWidth || 220, bh = (b.offsetHeight || 38) + 8, now = Date.now();
-      bubs = bubs.filter(function (o) { return now - o.t < 3000; });
-      x = Math.max(bw / 2 + 6, Math.min(W - bw / 2 - 6, x)); y = y - 26;
-      for (var k = 0; k < 8; k++) { var c = bubs.filter(function (o) { return Math.abs(o.x - x) < (o.w + bw) / 2 + 6 && Math.abs(o.y - y) < bh; })[0]; if (!c) break; y = c.y - bh; }
-      y = Math.max(bh, y); bubs.push({ x: x, y: y, w: bw, t: now });
-      b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.visibility = '';
-      setTimeout(function () { b.remove(); }, 3000);
+      feed.insertBefore(b, feed.firstChild);
+      while (feed.children.length > 4) feed.removeChild(feed.lastChild);
+      setTimeout(function () { b.classList.add('out'); setTimeout(function () { b.remove(); }, 520); }, 4200);
     };
     /* ================= live team feed: real pulses only, new partners, sleeping branches, today's summary, rank ring, day replay ================= */
     var T3 = RU ? { nw: 'новый', nwB: 'Новый партнёр', dep: 'пополнил депозит', dn: 'депозит уменьшился', clB: 'Депозит закрыт', today: 'Сегодня', newP: 'Новые партнёры', ref: 'Реферальные', ups: 'Пополнения', cls: 'Закрытия', acc: 'Начислено вам',
