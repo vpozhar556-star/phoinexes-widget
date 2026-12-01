@@ -1560,3 +1560,5 @@ html.phx-cab2 .phx-d2 .lg .lh>a.go.inh{margin:0!important;height:34px!important;
 html.phx-cab2 .phx-d2 .lg .lgb>.turn.in{flex:1 1 100%!important}
 /* banner flag more transparent so the picture shows through */
 html.phx-cab2 .phx-d2 .hero .phx-hfl{opacity:.42!important}
+/* phones / tablets: the empty social-icons box in the header is not shown */
+@media (max-width:1024px){html.phx-cab2 .cabHeader .cabHeadRight:not(.phx-clockR){display:none!important}}
