@@ -880,6 +880,24 @@
               out += '<line class="wk ' + (up ? 'u' : 'd') + '" x1="' + cx.toFixed(2) + '" x2="' + cx.toFixed(2) + '" y1="' + Y(x.h) + '" y2="' + Y(x.l) + '"/><rect class="' + (up ? 'u' : 'd') + '" x="' + (cx - cw * .32).toFixed(2) + '" width="' + (cw * .64).toFixed(2) + '" y="' + y1.toFixed(2) + '" height="' + Math.max(.6, y2 - y1).toFixed(2) + '"/>'; });
             var gg = sv.querySelector('g.cd'); if (!gg) { gg = document.createElementNS('http://www.w3.org/2000/svg', 'g'); gg.setAttribute('class', 'cd'); sv.appendChild(gg); }
             gg.innerHTML = out; sv.classList.add('phx-cdl');
+            /* point at / tap a candle: its time (London) and open / high / low / close */
+            sv.__b = b; if (!sv.__tip) { sv.__tip = 1;
+              var tip = document.createElement('div'); tip.className = 'phx-ctip'; r.appendChild(tip);
+              var f2 = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: v < 10 ? 4 : 2 }); };
+              var show = function (cx) {
+                var bb = sv.__b, rc = sv.getBoundingClientRect(); if (!bb || !rc.width) return;
+                var i = Math.max(0, Math.min(bb.length - 1, Math.floor((cx - rc.left) / rc.width * bb.length))), x = bb[i], ch = x.o ? (x.c - x.o) / x.o * 100 : 0, tm = '';
+                try { tm = new Date(x.t).toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' }); } catch (e) {}
+                tip.innerHTML = '<b>' + tm + ' London</b><span>O ' + f2(x.o) + ' · H ' + f2(x.h) + '</span><span>L ' + f2(x.l) + ' · C ' + f2(x.c) + '</span><i class="' + (ch >= 0 ? 'u' : 'd') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</i>';
+                var rr = r.getBoundingClientRect(), z = rr.width / (r.offsetWidth || rr.width) || 1, left = (cx - rr.left) / z;
+                tip.style.left = Math.max(8, Math.min(r.offsetWidth - 200, left - 95)) + 'px'; tip.classList.add('on');
+              };
+              sv.addEventListener('mousemove', function (e) { show(e.clientX); });
+              sv.addEventListener('mouseleave', function () { tip.classList.remove('on'); });
+              sv.addEventListener('touchstart', function (e) { if (e.touches[0]) show(e.touches[0].clientX); }, { passive: true });
+              sv.addEventListener('touchmove', function (e) { if (e.touches[0]) show(e.touches[0].clientX); }, { passive: true });
+              sv.addEventListener('touchend', function () { setTimeout(function () { tip.classList.remove('on'); }, 1800); });
+            }
           }
         });
       };
