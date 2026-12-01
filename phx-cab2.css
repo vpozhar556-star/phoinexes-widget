@@ -1362,3 +1362,5 @@ html.phx-cab2 .balanceInnerHead .balanceItem{min-width:0!important}
 html.phx-cab2 .balanceInnerHead .cabValue{display:block!important;white-space:nowrap!important;overflow:hidden!important;max-width:100%!important}
 html.phx-cab2 .balanceCard .inner{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 html.phx-cab2 .balanceCard .inner>.cabValue:not(:first-of-type){overflow:hidden!important;min-width:0!important}
+/* «Моя команда»: no background charts on the orange tiles (they merged with the text) */
+html.phx-cab2 .teamDashboard>.phx-glass .gl,html.phx-cab2 .teamDashboard>.phx-glass .phx-bars{display:none!important}
