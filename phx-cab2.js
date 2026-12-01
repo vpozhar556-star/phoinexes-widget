@@ -152,6 +152,8 @@
     var fit = function () {
       Rc.style.removeProperty('margin-top'); R.classList.remove('phx-liftR');
       if (window.innerWidth < 1025 || Hr.classList.contains('phx-clockR')) return;
+      /* only when the header bar really ends before the right column (on some laptop widths it runs under it — then nothing is lifted) */
+      var hb = H.getBoundingClientRect(), rb = Rc.getBoundingClientRect(); if (!Hr.offsetWidth || !rb.width || hb.right > rb.left + 2) return;
       var d = Math.round(top(H) - top(Rc));
       if (d < 0 && d > -300) { Rc.style.setProperty('margin-top', d + 'px', 'important'); R.classList.add('phx-liftR'); }
     };
