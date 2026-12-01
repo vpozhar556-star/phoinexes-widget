@@ -193,7 +193,7 @@
     var run = function () {
       if (window.innerWidth > 1024) return;
       [].forEach.call(document.querySelectorAll('.cabHeader > *, .cabHeader .cabHeadContent > *, .cabRightContent > *, .cabRightContent > * > *'), function (el) {
-        if (el.classList.contains('phx-empty-h') || !el.offsetHeight) return;
+        if (el.classList.contains('phx-empty-h') || !el.offsetHeight || el.classList.contains('burger') || el.querySelector('.burger')) return;
         var txt = (el.innerText || '').replace(/\s+/g, ''), media = [].some.call(el.querySelectorAll('img,svg,canvas,input,button,a'), function (m) { return m.offsetWidth > 0 && m.offsetHeight > 0; });
         if (!txt && !media) el.classList.add('phx-empty-h');
       });
