@@ -1396,3 +1396,9 @@ html.phx-cab2 .phx-d2 .c.team .rkb{display:flex;flex-direction:column;align-item
 html.phx-cab2 .phx-d2 .c.team .rkb img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(253,90,10,.7))}
 html.phx-cab2 .phx-d2 .c.team .rkb b{font-size:16px;font-weight:700;color:#ffb48a;letter-spacing:.02em}
 @media (max-width:700px){html.phx-cab2 .phx-d2 .c.team .rkb img{width:90px;height:90px}}
+/* «Инвестировать»: each plan card tinted in the colour of its picture */
+html.phx-inv .phx-pc.phx-pk :is(.cardForm,.cardResult){background:linear-gradient(135deg,hsl(var(--ph) var(--ps) 40% / .17),hsl(var(--ph) var(--ps) 25% / .06) 55%,rgba(255,255,255,.02))!important;border-color:hsl(var(--ph) var(--ps) 55% / .38)!important;box-shadow:0 0 34px -16px hsl(var(--ph) var(--ps) 55%)!important}
+html.phx-inv .phx-pc.phx-pk :is(.cardForm,.cardResult) .itemContainer:not(.calcResultLine){background:hsl(var(--ph) var(--ps) 40% / .08)!important;border-color:hsl(var(--ph) var(--ps) 55% / .22)!important}
+html.phx-inv .phx-pc.phx-pk .planCharItem{background:linear-gradient(135deg,hsl(var(--ph) var(--ps) 45% / .12),rgba(255,255,255,.02))!important;border-color:hsl(var(--ph) var(--ps) 55% / .3)!important}
+html.phx-inv .phx-pc.phx-pk .calcResultLine:not(:last-child){background:hsl(var(--ph) var(--ps) 40% / .08)!important;border-color:hsl(var(--ph) var(--ps) 55% / .25)!important}
+html.phx-inv .phx-pc.phx-pk .imageContainer{border-color:hsl(var(--ph) var(--ps) 58% / .6)!important;box-shadow:0 0 36px -12px hsl(var(--ph) var(--ps) 55%)!important}
