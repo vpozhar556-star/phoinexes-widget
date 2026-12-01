@@ -1364,3 +1364,6 @@ html.phx-cab2 .balanceCard .inner{min-width:0!important;max-width:100%!important
 html.phx-cab2 .balanceCard .inner>.cabValue:not(:first-of-type){overflow:hidden!important;min-width:0!important}
 /* «Моя команда»: no background charts on the orange tiles (they merged with the text) */
 html.phx-cab2 .teamDashboard>.phx-glass .gl,html.phx-cab2 .teamDashboard>.phx-glass .phx-bars{display:none!important}
+/* right clock: the time always fits its card */
+html.phx-cab2 .cabHeader .phx-clockR .datetimeContainer{overflow:hidden!important;min-width:0!important}
+html.phx-cab2 .cabHeader .phx-clockR .time{font-size:clamp(20px,1.55vw,30px)!important;letter-spacing:.03em!important;white-space:nowrap!important;max-width:100%!important}
