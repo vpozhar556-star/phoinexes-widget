@@ -1504,7 +1504,10 @@
     var othBtn = function (txt) {
       var w = document.createElement('div'); w.className = 'phx-oth'; w.innerHTML = '<button type="button"></button><span></span>';
       var b = w.querySelector('button'), lb = (RU ? 'Другие валюты' : 'Other currencies');
-      b.textContent = lb + ' ▾'; w.querySelector('span').textContent = txt;
+      b.textContent = lb + ' ▾';
+      /* each coin in its own colour */
+      var CL = { SOL: '#b07bff', BTC: '#f7931a', USDC: '#4a9bff', ETH: '#8fa2ff', XRP: '#35b6ee', BNB: '#f3ba2f', TRX: '#ff4b63', LTC: '#6b9be6', TON: '#2fb4ff', DOGE: '#d8b84a', DASH: '#3fa2f0', USDT: '#2fbf8f' }, sp0 = w.querySelector('span');
+      String(txt).split(', ').forEach(function (x, i) { var k = (x.split(' ').pop() || '').toUpperCase(), e = document.createElement('i'); e.textContent = x; e.style.color = CL[k] || '#c9c9d1'; if (i) sp0.appendChild(document.createTextNode(' ')); sp0.appendChild(e); });
       b.addEventListener('click', function (e) { e.stopPropagation(); var o = w.classList.toggle('open'); b.textContent = lb + (o ? ' ▴' : ' ▾'); });
       return w;
     };
