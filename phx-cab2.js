@@ -106,6 +106,20 @@
   '@media (prefers-reduced-motion:reduce){.phx-ch .ckB i{transition:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
+  /* ---------- plan pictures: the PHOINEXES eye set (plan-<name>.webp) on every plan card ---------- */
+  (function () {
+    var PL = 'nova helix quantum titan genesis elysium prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
+    var run = function () {
+      [].forEach.call(document.querySelectorAll('.planHead .name'), function (nm) {
+        var k = (nm.textContent || '').trim().toLowerCase(); if (k === 'alpha') k = 'alfa'; if (PL.indexOf(k) < 0) return;
+        var c = nm.closest('.planListCard,.tarifCard,.assetsCard,.itemContainer') || nm.parentNode.parentNode, im = c && c.querySelector('.imageContainer img, img.planImage, .planImage img');
+        if (!im || im.classList.contains('phx-pimg')) return;
+        im.removeAttribute('srcset'); im.src = B + k + '.webp'; im.classList.add('phx-pimg'); if (im.parentNode) im.parentNode.classList.add('phx-pimgc');
+      });
+    };
+    run(); setTimeout(run, 800); setTimeout(run, 2500);
+  })();
+
   /* ---------- clock: move it into the empty top-right corner (desktop only), social icon hidden there ---------- */
   (function () {
     var d = document.querySelector('.cabHeadContent .datetimeContainer'), r = document.querySelector('.cabHeader .cabHeadRight');
