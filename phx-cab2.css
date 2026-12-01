@@ -1512,3 +1512,14 @@ html.phx-pi .phx-lg .t.hi{background:linear-gradient(160deg,rgba(253,110,40,.45)
 @keyframes phxLu{0%{color:#34d399;text-shadow:0 0 12px rgba(52,211,153,.7)}100%{color:#fff;text-shadow:none}}
 @keyframes phxLd{0%{color:#ff6b5e;text-shadow:0 0 12px rgba(255,90,76,.7)}100%{color:#fff;text-shadow:none}}
 html.phx-cab2 .phx-d2 .coin .pr.lu{animation:phxLu 1.2s ease-out}html.phx-cab2 .phx-d2 .coin .pr.ld{animation:phxLd 1.2s ease-out}
+/* header corner: no social icon (it is in the footer); with the balance card lifted the empty corner is hidden */
+html.phx-cab2 .cabHeader .socialsList{display:none!important}
+@media (min-width:1025px){html.phx-liftR .cabHeader .cabHeadRight{visibility:hidden!important}html.phx-liftR.phx-cab2 .cabContainer{overflow-x:clip!important;overflow-y:visible!important}html.phx-liftR.phx-cab2 .cabRightContent{position:relative;z-index:3}}
+/* balance card buttons: all alike, the one under the cursor turns black */
+html.phx-cab2 .phx-d2 .hero .bt a,html.phx-cab2 .phx-d2 .hero .bt a.b1{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.25)!important;box-shadow:none!important;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+html.phx-cab2 .phx-d2 .hero .bt a:hover,html.phx-cab2 .phx-d2 .hero .bt a:focus-visible,html.phx-cab2 .phx-d2 .hero .bt a:active{background:#0d0d10!important;border-color:#0d0d10!important;box-shadow:0 8px 22px rgba(0,0,0,.35)!important}
+/* coin rows: the line stretches over the free width (computer) */
+@media (min-width:701px){html.phx-cab2 .phx-d2 .coin svg{flex:1 1 auto!important;min-width:120px;max-width:none!important;margin-left:28px!important}}
+/* «Другие валюты» small toggle under a sum */
+.phx-oth{margin-top:4px}.phx-oth button{height:22px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#a9a9b3;font:600 11px Arial,sans-serif;cursor:pointer}.phx-oth button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.phx-oth span{display:none;margin-top:5px;font:11px/1.45 Arial,sans-serif;color:#8f8f9a;white-space:normal}.phx-oth.open span{display:block}
