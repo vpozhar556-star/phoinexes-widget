@@ -109,13 +109,13 @@
   /* ---------- plan pictures: the PHOINEXES eye set (plan-<name>.webp) on every plan card ---------- */
   (function () {
     /* Medium plans (nova … elysium) keep their own pictures everywhere, as on «Инвестировать» */
-    var PL = 'prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
+    var PL = 'prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus pyrogenesis'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
     var run = function () {
       [].forEach.call(document.querySelectorAll('.planHead .name'), function (nm) {
         var k = (nm.textContent || '').trim().toLowerCase(); if (k === 'alpha') k = 'alfa'; if (PL.indexOf(k) < 0) return;
         var c = nm.closest('.planListCard,.tarifCard,.assetsCard,.itemContainer') || nm.parentNode.parentNode, im = c && c.querySelector('.imageContainer img, img.planImage, .planImage img');
         if (!im || im.classList.contains('phx-pimg') || im.closest('#plans-medium')) return;
-        im.removeAttribute('srcset'); im.src = B + k + '.webp'; im.classList.add('phx-pimg'); if (im.parentNode) im.parentNode.classList.add('phx-pimgc');
+        im.removeAttribute('srcset'); im.src = B + (k === 'pyrogenesis' ? 'firebird' : k) + '.webp'; im.classList.add('phx-pimg'); if (im.parentNode) im.parentNode.classList.add('phx-pimgc');
       });
     };
     run(); setTimeout(run, 800); setTimeout(run, 2500);
@@ -1725,7 +1725,7 @@
   })();
   /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
   (function () {
-    var PK = { prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
     var run = function () {
       [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
         var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
