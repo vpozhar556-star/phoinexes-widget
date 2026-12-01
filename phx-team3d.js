@@ -362,7 +362,7 @@
 
   /* ---------- state ---------- */
   var W = 0, H = 0, dpr = 1, rx = 0, ry = 0, zoom = 1, tz = 1, cam = [0, 0, 0], tc = [0, 0, 0], home = [0, 0, 0], fitted = false, base = 1;
-  var only = true, team = null, sel = null, dirty = true, moved = 0, drag = null, ptrs = {}, pinch = 0;
+  var only = true, team = null, TS = null, sel = null, dirty = true, moved = 0, drag = null, ptrs = {}, pinch = 0;
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), visible = true, raf = 0, t0 = performance.now();
   /* phones / weak devices: lower canvas resolution and ~30 fps while idle */
   var LITE = !!((window.matchMedia && (matchMedia('(max-width: 900px)').matches || matchMedia('(pointer: coarse)').matches)) || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)), lastF = 0;
@@ -438,9 +438,9 @@
       el.style.transform = 'translate3d(' + p.X.toFixed(1) + 'px,' + p.Y.toFixed(1) + 'px,0)';
       el.firstChild.style.transform = 'scale(' + s.toFixed(3) + ')';
       /* the chosen partner is always on top of every other star, fully visible */
-      el.style.zIndex = n.id === sel ? '2500' : String(Math.round(1000 - p.z));
-      el.style.opacity = n === root || n.id === sel ? '1' : Math.max(.3, Math.min(1, (p.f - .55) * 1.9)).toFixed(2);
-      el.classList.toggle('sh', n !== root && (n.isNew || n.wk || (n.act && (!BIG || LBL[n.id] || n.lvl === 1)) || n.id === sel || (!many && (n.lvl <= 2 || team))));
+      el.style.zIndex = n.id === sel ? '2500' : TS && TS[n.id] ? String(2000 - Math.round(p.z)) : String(Math.round(1000 - p.z));
+      el.style.opacity = n === root || n.id === sel || (TS && TS[n.id]) ? '1' : TS ? '0.12' : Math.max(.3, Math.min(1, (p.f - .55) * 1.9)).toFixed(2);
+      el.classList.toggle('sh', n !== root && (n.isNew || n.wk || (n.act && (!BIG || LBL[n.id] || n.lvl === 1)) || n.id === sel || !!(TS && TS[n.id]) || (!many && (n.lvl <= 2 || team))));
       el.classList.toggle('sel', n.id === sel);
     });
     var c = proj(CHIP), ck = Math.max(.35, Math.min(1.3, c.f * zoom * Math.min(1, base * 1.25)));
@@ -911,21 +911,28 @@
   };
   q('.csCard .tb').addEventListener('click', function () {
     var n = byName[sel]; if (!n) return;
-    if (team === n.id) { team = null; tz = n === root ? 1 : 1.6; } else { team = n.id; tz = n === root ? 1 : 1.15;
-      if (BIG && n !== root) N.filter(function (m) { return !m.el && inTeam(m, n.id); }).sort(function (a, b) { return (b.act - a.act) || b.dep - a.dep; }).slice(0, 120).forEach(ensure); }
+    if (team === n.id) { team = null; TS = null; tz = n === root ? 1 : 1.6; } else { team = n.id; tz = n === root ? 1 : 1.15;
+      if (BIG && n !== root) N.filter(function (m) { return !m.el && inTeam(m, n.id); }).sort(function (a, b) { return (b.act - a.act) || b.dep - a.dep; }).slice(0, 120).forEach(ensure);
+      /* the team stands out: everyone else dims, the camera frames the partner and the whole team, every name is shown */
+      TS = {}; TS[n.id] = 1; var mem = N.filter(function (m) { return m !== n && inTeam(m, n.id); }); mem.forEach(function (m) { TS[m.id] = 1; });
+      if (n !== root) { var pts = [n].concat(mem).filter(function (m) { return m.p; }), cx = 0, cy = 0, cz = 0; pts.forEach(function (m) { cx += m.p[0]; cy += m.p[1]; cz += m.p[2]; }); cx /= pts.length; cy /= pts.length; cz /= pts.length;
+        var dmax = 0; pts.forEach(function (m) { dmax = Math.max(dmax, Math.hypot(m.p[0] - cx, m.p[1] - cy, m.p[2] - cz)); });
+        var R0 = 1; N.forEach(function (m) { if (m.p) R0 = Math.max(R0, Math.hypot(m.p[0], m.p[1], m.p[2])); });
+        tc = [cx, cy, cz]; tz = Math.max(1.3, Math.min(4.5, .55 * R0 / Math.max(dmax, R0 * .06))); }
+    }
     showCard(n); kick();
   });
   /* «← Общий вид»: back from a zoomed-in partner to the whole constellation */
   var backB = document.createElement('button'); backB.type = 'button'; backB.className = 'csBack'; backB.textContent = RU ? '← Общий вид' : '← Full view'; view.appendChild(backB);
-  backB.addEventListener('click', function (e) { e.stopPropagation(); rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; card.classList.remove('on'); view.classList.remove('zm'); kick(); });
+  backB.addEventListener('click', function (e) { e.stopPropagation(); rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; TS = null; card.classList.remove('on'); view.classList.remove('zm'); kick(); });
   backB.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
-  q('.csCard .x').addEventListener('click', function () { view.classList.remove('zm'); card.classList.remove('on'); sel = null; team = null; tc = home.slice(); tz = 1; kick(); });
+  q('.csCard .x').addEventListener('click', function () { view.classList.remove('zm'); card.classList.remove('on'); sel = null; team = null; TS = null; tc = home.slice(); tz = 1; kick(); });
 
   /* ---------- controls ---------- */
   q('.csChk input').addEventListener('change', function (e) { only = e.target.checked; fit(); kick(); });
   q('[data-a=zin]').addEventListener('click', function () { tz = Math.min(5, tz * 1.25); kick(); });
   q('[data-a=zout]').addEventListener('click', function () { tz = Math.max(.5, tz / 1.25); kick(); });
-  q('[data-a=reset]').addEventListener('click', function () { try { localStorage.removeItem(V3); } catch (e) {} view.classList.remove('zm'); rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; card.classList.remove('on'); kick(); });
+  q('[data-a=reset]').addEventListener('click', function () { try { localStorage.removeItem(V3); } catch (e) {} view.classList.remove('zm'); rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; TS = null; card.classList.remove('on'); kick(); });
   q('[data-a=dim]').textContent = flat ? '3D' : '2D'; if (MOB) q('[data-a=dim]').style.display = 'none';
   var hintUpd = function () { var l = q('.csLg'); if (l && l.lastChild) l.lastChild.textContent = flat ? (RU ? 'Тяните — двигать карту · колесо или два пальца — масштаб · нажмите на звезду' : 'Drag to move · wheel or two fingers to zoom · tap a star') : (RU ? 'Тяните — вращать в любую сторону · Shift или правая кнопка — двигать · колесо — масштаб · вид запоминается' : 'Drag to rotate freely · Shift or right button to move · wheel to zoom · the view is remembered'); };
   hintUpd();
