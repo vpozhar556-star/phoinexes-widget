@@ -1384,6 +1384,26 @@ window.__phxTestFile = true;
         th: '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#a51931"/><rect y="2.33" width="20" height="9.33" fill="#f4f5f8"/><rect y="4.67" width="20" height="4.67" fill="#2d2a4a"/></svg>'
       };
       var N = { en: 'English', ru: 'Русский', vi: 'Tiếng Việt', my: 'Bahasa Melayu', th: 'ไทย' };
+      /* more flags: every language of the site (simplified, 20×14) */
+      F.ms = F.my;
+      F.de = '<svg viewBox="0 0 20 14"><rect width="20" height="4.67" fill="#000"/><rect y="4.67" width="20" height="4.67" fill="#dd0000"/><rect y="9.33" width="20" height="4.67" fill="#ffce00"/></svg>';
+      F.es = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#c60b1e"/><rect y="3.5" width="20" height="7" fill="#ffc400"/></svg>';
+      F.fr = '<svg viewBox="0 0 20 14"><rect width="6.67" height="14" fill="#0055a4"/><rect x="6.67" width="6.67" height="14" fill="#fff"/><rect x="13.33" width="6.67" height="14" fill="#ef4135"/></svg>';
+      F.it = '<svg viewBox="0 0 20 14"><rect width="6.67" height="14" fill="#009246"/><rect x="6.67" width="6.67" height="14" fill="#fff"/><rect x="13.33" width="6.67" height="14" fill="#ce2b37"/></svg>';
+      F.pl = '<svg viewBox="0 0 20 14"><rect width="20" height="7" fill="#fff"/><rect y="7" width="20" height="7" fill="#dc143c"/></svg>';
+      F.pt = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.6 18.2,7 10,12.4 1.8,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg>';
+      F.ja = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><circle cx="10" cy="7" r="4.2" fill="#bc002d"/></svg>';
+      F.ko = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><path d="M6.5 7a3.5 3.5 0 0 1 7 0z" fill="#cd2e3a"/><path d="M6.5 7a3.5 3.5 0 0 0 7 0z" fill="#0047a0"/><g stroke="#000" stroke-width=".7"><path d="M2.2 2.6l2 1.4M2.6 2l2 1.4M15.8 11.4l2-1.4M15.4 10.8l2-1.4M15.8 2.6l2 1.4M2.2 11.4l2-1.4"/></g></svg>';
+      F.hi = '<svg viewBox="0 0 20 14"><rect width="20" height="4.67" fill="#ff9933"/><rect y="4.67" width="20" height="4.67" fill="#fff"/><rect y="9.33" width="20" height="4.67" fill="#138808"/><circle cx="10" cy="7" r="1.8" fill="none" stroke="#000080" stroke-width=".5"/></svg>';
+      F.ar = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#006c35"/><rect x="5" y="8.6" width="10" height=".9" fill="#fff"/><path d="M6 5.2h8M7 6.4h6" stroke="#fff" stroke-width=".7"/></svg>';
+      F.fa = '<svg viewBox="0 0 20 14"><rect width="20" height="4.67" fill="#239f40"/><rect y="4.67" width="20" height="4.67" fill="#fff"/><rect y="9.33" width="20" height="4.67" fill="#da0000"/><circle cx="10" cy="7" r="1.4" fill="#da0000"/></svg>';
+      F.fi = F.fil = '<svg viewBox="0 0 20 14"><rect width="20" height="7" fill="#0038a8"/><rect y="7" width="20" height="7" fill="#ce1126"/><polygon points="0,0 12,7 0,14" fill="#fff"/><circle cx="3.8" cy="7" r="1.5" fill="#fcd116"/></svg>';
+      F.ka = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><rect x="8.6" width="2.8" height="14" fill="#ff0000"/><rect y="5.6" width="20" height="2.8" fill="#ff0000"/><g fill="#ff0000"><rect x="3.6" y="1.4" width=".9" height="2.6"/><rect x="2.75" y="2.25" width="2.6" height=".9"/><rect x="15.5" y="1.4" width=".9" height="2.6"/><rect x="14.65" y="2.25" width="2.6" height=".9"/><rect x="3.6" y="10" width=".9" height="2.6"/><rect x="2.75" y="10.85" width="2.6" height=".9"/><rect x="15.5" y="10" width=".9" height="2.6"/><rect x="14.65" y="10.85" width="2.6" height=".9"/></g></svg>';
+      F.am = '<svg viewBox="0 0 20 14"><rect width="20" height="4.67" fill="#078930"/><rect y="4.67" width="20" height="4.67" fill="#fcdd09"/><rect y="9.33" width="20" height="4.67" fill="#da121a"/><circle cx="10" cy="7" r="3" fill="#0f47af"/><polygon points="10,4.7 10.6,6.4 12.3,6.4 10.9,7.4 11.4,9.1 10,8.1 8.6,9.1 9.1,7.4 7.7,6.4 9.4,6.4" fill="#fcdd09"/></svg>';
+      F.tr = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#e30a17"/><circle cx="7.5" cy="7" r="3.3" fill="#fff"/><circle cx="8.4" cy="7" r="2.6" fill="#e30a17"/><polygon points="11.2,7 13.6,6.2 12.1,8.2 12.1,5.8 13.6,7.8" fill="#fff"/></svg>';
+      F.zh = '<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#de2910"/><polygon points="4,1.6 4.7,3.6 6.8,3.6 5.1,4.9 5.8,6.9 4,5.7 2.2,6.9 2.9,4.9 1.2,3.6 3.3,3.6" fill="#ffde00"/></svg>';
+      F.id = '<svg viewBox="0 0 20 14"><rect width="20" height="7" fill="#ce1126"/><rect y="7" width="20" height="7" fill="#fff"/></svg>';
+      Object.assign(N, { ms: 'Bahasa Melayu', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano', pl: 'Polski', pt: 'Português', ja: '日本語', ko: '한국어', hi: 'हिन्दी', ar: 'العربية', fa: 'فارسی', fi: 'Filipino', fil: 'Filipino', ka: 'ქართული', am: 'አማርኛ', tr: 'Türkçe', zh: '中文', id: 'Indonesia' });
       var GLL = '01#%$▲▼/AIX<>';
       var st = document.createElement('style');
       st.textContent = '.langMenu{left:auto !important;right:0 !important;width:auto !important;min-width:200px !important}' +
