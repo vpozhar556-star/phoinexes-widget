@@ -841,7 +841,7 @@
       var c0 = cE('.coin'); if (!c0 || w.querySelector('.coin.x')) return;
       var L = [['ethereum', 'ETH', 'Ethereum'], ['binancecoin', 'BNB', 'BNB Chain']], rows = {}, after = c0;
       /* coin pictures from the page itself (right-column currency cards) — CoinGecko images are only a fallback */
-      var loc = {}; [].forEach.call(document.querySelectorAll('.balanceCard'), function (bc) { var im = bc.querySelector('.payIcon img'), nm = (((bc.querySelector('.inner > .cabValue') || bc.querySelector('.cabValue') || {}).textContent) || '').trim().toUpperCase().split(/\s+/)[0]; if (im && nm && !loc[nm]) loc[nm] = im.getAttribute('src'); });
+      var loc = {}; [].forEach.call(document.querySelectorAll('.balanceCard'), function (bc) { var im = bc.querySelector('.payIcon img'), nm = (((bc.querySelector('.inner > .cabValue') || bc.querySelector('.cabValue') || {}).textContent) || '').trim().toUpperCase().split(/\s+/)[0]; if (im && nm && !loc[nm]) loc[nm] = (im.getAttribute('src') || '').replace('/_ps/', '/_psc/'); });
       L.forEach(function (x) { var r = c0.cloneNode(true); r.classList.add('x'); var ri = r.querySelector('img'); ri.removeAttribute('src'); if (loc[x[1]]) ri.src = loc[x[1]]; ri.addEventListener('error', function () { ri.style.visibility = 'hidden'; }); r.querySelector('.nm b').textContent = x[1]; r.querySelector('.nm span').textContent = x[2];
         r.querySelector('.pr').textContent = '…'; r.querySelector('.chg').textContent = ''; r.querySelector('svg path').setAttribute('d', ''); after.parentNode.insertBefore(r, after.nextSibling); after = r; rows[x[0]] = r; });
       var load = function () {
@@ -1932,7 +1932,7 @@
     var IM = {};
     [].forEach.call(document.querySelectorAll('.balanceCard'), function (bc) {
       var im = bc.querySelector('.payIcon img'), nm = (((bc.querySelector('.inner > .cabValue') || bc.querySelector('.cabValue') || {}).textContent) || '').trim().toUpperCase().split(/\s+/)[0];
-      if (im && nm && !IM[nm]) IM[nm] = im.getAttribute('src');
+      if (im && nm && !IM[nm]) IM[nm] = (im.getAttribute('src') || '').replace('/_ps/', '/_psc/');
     });
     [].forEach.call(acs, function (b) {
       var bt = b.querySelector('.bt'); if (!bt || bt.querySelector('.phx-cce')) return;
