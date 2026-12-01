@@ -1704,4 +1704,15 @@
     b.addEventListener('click', open);
     ul.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.partnerCard'); if (c) focus(c); });
   })();
+  /* ---------- «Мои активы»: each deposit card in the colours of its plan picture ---------- */
+  (function () {
+    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var run = function () {
+      [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
+        var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
+        b.classList.add('phx-pk'); b.style.setProperty('--ph', c[0]); b.style.setProperty('--ps', c[1] + '%');
+      });
+    };
+    run(); setTimeout(run, 700); setTimeout(run, 2500);
+  })();
 })();
