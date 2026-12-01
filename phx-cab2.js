@@ -1944,4 +1944,21 @@
       bt.appendChild(e);
     });
   })();
+
+  /* ---------- «Мой офис»: on narrower computer windows the right column (balance + currencies) drops over the banner — it is hidden then (the banner shows the balance) ---------- */
+  (function () {
+    var R = document.documentElement, n = 0;
+    var fit = function () {
+      var Rc = document.querySelector('.cabRightContent'), D = document.querySelector('.phx-d2on');
+      R.classList.remove('phx-hideR');
+      if (!Rc || !D || window.innerWidth < 1025) return;
+      var a = Rc.getBoundingClientRect(), b = D.getBoundingClientRect();
+      if (!a.width || !b.width) return;
+      var ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 24 && oy > 24) R.classList.add('phx-hideR');
+    };
+    var iv = setInterval(function () { fit(); if (++n > 12) clearInterval(iv); }, 800);
+    window.addEventListener('load', fit);
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
+  })();
 })();
