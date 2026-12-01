@@ -1508,3 +1508,7 @@ html.phx-pi .phx-lg .t.hi{background:linear-gradient(160deg,rgba(253,110,40,.45)
 @media (max-width:1024px){html.phx-cab2 .balanceHead{display:none!important}}
 /* phones: rank emblem to the right of the partners wheel */
 @media (max-width:700px){html.phx-cab2 .phx-d2 .c.team .ocol{flex-direction:row;align-items:center;justify-content:center;gap:14px;width:100%}html.phx-cab2 .phx-d2 .c.team .rkb{order:2}html.phx-cab2 .phx-d2 .c.team .rkb img{width:84px;height:84px}}
+/* live coin price: a short green / red flash on each change */
+@keyframes phxLu{0%{color:#34d399;text-shadow:0 0 12px rgba(52,211,153,.7)}100%{color:#fff;text-shadow:none}}
+@keyframes phxLd{0%{color:#ff6b5e;text-shadow:0 0 12px rgba(255,90,76,.7)}100%{color:#fff;text-shadow:none}}
+html.phx-cab2 .phx-d2 .coin .pr.lu{animation:phxLu 1.2s ease-out}html.phx-cab2 .phx-d2 .coin .pr.ld{animation:phxLd 1.2s ease-out}
