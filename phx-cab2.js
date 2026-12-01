@@ -147,8 +147,11 @@
   /* ---------- sidebar currency cards: long amounts (50,050.00 USDT) shrink to fit the card instead of running past its edge ---------- */
   (function () {
     var fitV = function () {
-      [].forEach.call(document.querySelectorAll('.balanceCard .inner>.cabValue:not(:first-of-type)'), function (v) {
+      [].forEach.call(document.querySelectorAll('.balanceCard .inner>.cabValue:not(:first-of-type), .balanceInnerHead .cabValue'), function (v) {
         v.style.removeProperty('font-size'); if (!v.clientWidth) return;
+        /* the coin is already in the card title: a long amount drops its «USDT» tail first */
+        if (v.__phxFull) v.textContent = v.__phxFull;
+        if (v.scrollWidth > v.clientWidth + 1 && v.closest('.balanceCard')) { var t = v.textContent.trim(), m = /^(.*\d)\s+[A-Z]{2,5}$/.exec(t); if (m) { v.__phxFull = t; v.title = t; v.textContent = m[1]; } }
         var fs = parseFloat(getComputedStyle(v).fontSize) || 11;
         while (v.scrollWidth > v.clientWidth + 1 && fs > 8) { fs -= .5; v.style.setProperty('font-size', fs + 'px', 'important'); }
       });
