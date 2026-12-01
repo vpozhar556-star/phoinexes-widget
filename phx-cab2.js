@@ -767,7 +767,7 @@
       var at = ''; try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
       var sg = ''; for (var z = 0; z < 24; z++) sg += '<i></i>';
       var seg = document.createElement('div'); seg.className = 'phx-seg';
-      seg.innerHTML = '<div class="s">' + sg + '</div><div class="c"><span><b></b> ' + T.cyc + '</span><span>' + T.at + ' ' + at + ' ' + T.berlin + '</span></div>';
+      seg.innerHTML = '<div class="s">' + sg + '</div><div class="c"><span><b></b> ' + T.cyc + '</span><span class="phx-at">' + T.at + ' ' + at + ' ' + T.berlin + '</span></div>';
       box.insertBefore(seg, cE('.acc .ft'));
       var segs = seg.querySelectorAll('.s i'), pcE = seg.querySelector('.c b'), ds = fl.querySelectorAll('span'), lk = -1;
       var two = function (v) { v = Math.min(99, v); return (v < 10 ? '0' : '') + v; };
@@ -779,6 +779,26 @@
         if (kk !== lk) { lk = kk; [].forEach.call(segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
         /* last 5 minutes before the accrual: the panel flickers green */
         var soon = left > 0 && left <= 300; if (soon !== box.classList.contains('phx-soon')) box.classList.toggle('phx-soon', soon);
+        /* countdown over: take the next deposit in line (fresh timers from «Мои активы»), retry every 20 s until it is there */
+        if (!left && !busy && Date.now() - tried > 20000) { tried = Date.now(); busy = true; nextUp(); }
+      };
+      var busy = false, tried = 0;
+      var nextUp = function () {
+        fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+          var d = new DOMParser().parseFromString(t, 'text/html'), best = null;
+          [].forEach.call(d.querySelectorAll('#assets-active .assetsCard'), function (c) {
+            var ti = c.querySelector('.timer'); if (!ti) return;
+            var e = Date.parse(ti.getAttribute('data-end') || ''), n = Date.parse(ti.getAttribute('data-now') || ''), s0 = Date.parse(ti.getAttribute('data-start') || '');
+            if (isNaN(e) || isNaN(n) || e <= n + 1000) return;
+            if (!best || e < best.e) best = { e: e, n: n, s: (s0 > 0 && s0 < e) ? s0 : e - 864e5, c: c };
+          });
+          busy = false; if (!best) return;
+          en = best.e; st = best.s; off = best.n - Date.now(); lk = -1;
+          try { var a2 = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); seg.querySelector('.phx-at').textContent = T.at + ' ' + a2 + ' ' + T.berlin; } catch (e2) {}
+          var dp = box.querySelector('.phx-dpn'), nm = best.c.querySelector('.planHead .name'), am = best.c.querySelector('.depositBtn .value');
+          if (dp) { dp.querySelector('b').textContent = nm ? nm.textContent.trim() : ''; dp.querySelector('span').textContent = am ? ' · ' + am.textContent.trim() : ''; dp.classList.remove('phx-dpnew'); void dp.offsetWidth; dp.classList.add('phx-dpnew'); }
+          tick();
+        }).catch(function () { busy = false; });
       };
       var sb = document.createElement('div'); sb.className = 'phx-soonb'; sb.textContent = RU ? 'Скоро начисление' : 'Accrual soon'; box.appendChild(sb);
       tick(); setInterval(tick, 1000);
