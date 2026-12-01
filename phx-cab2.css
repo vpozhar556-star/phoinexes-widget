@@ -1388,3 +1388,5 @@ html.phx-inv .phx-cur i{font-size:16px!important;font-weight:700;color:color-mix
 /* plan pictures (eye set): brighter, eye kept on the right, lighter shade under the plan name */
 html.phx-cab2 img.phx-pimg{opacity:1!important;object-fit:cover!important;object-position:right center!important}
 html.phx-inv :is(.planListCard,.tarifCard) .imageContainer.phx-pimgc::after{background:linear-gradient(90deg,rgba(6,4,4,.7) 0%,rgba(6,4,4,.25) 45%,rgba(6,4,4,0) 70%)!important}
+/* coin rows: percent change without the coloured pill */
+html.phx-cab2 .phx-d2 .coin .chg{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-weight:700;font-size:13px!important}
