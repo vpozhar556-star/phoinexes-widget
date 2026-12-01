@@ -1533,3 +1533,9 @@ html.phx-cab2 .phx-d2 .coin svg.phx-cdl>path{display:none!important}
 html.phx-cab2 .phx-d2 .coin svg .cd rect.u{fill:#34d399}html.phx-cab2 .phx-d2 .coin svg .cd rect.d{fill:#ff6b5e}
 html.phx-cab2 .phx-d2 .coin svg .cd line{stroke-width:1;vector-effect:non-scaling-stroke}html.phx-cab2 .phx-d2 .coin svg .cd line.u{stroke:#34d399}html.phx-cab2 .phx-d2 .coin svg .cd line.d{stroke:#ff6b5e}
 html.phx-cab2 .phx-d2 .coin svg{height:40px!important;overflow:visible}
+/* «Другие валюты»: closed by default (beats the panel's own span rule) */
+html.phx-cab2 .phx-oth:not(.open)>span{display:none!important}html.phx-cab2 .phx-oth.open>span{display:block!important}
+/* language flag: reaches the right edge and the full height of the header bar (offsets set by the script) */
+html.phx-cab2 .cabHeadContent .langHead .phx-flag{width:300px!important;border-radius:0 17px 17px 0!important;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.75) 55%,#000 75%)!important;mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.75) 55%,#000 75%)!important}
+html.phx-cab2 .cabHeadContent .langHead{padding-right:190px!important}
+@media (max-width:700px){html.phx-cab2 .cabHeadContent .langHead .phx-flag{width:150px!important}html.phx-cab2 .cabHeadContent .langHead{padding-right:96px!important}}
