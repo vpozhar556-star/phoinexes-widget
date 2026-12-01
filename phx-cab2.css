@@ -1528,3 +1528,8 @@ html.phx-cab2 .cabHeadContent>.langContainer{align-self:stretch;display:flex;ali
 html.phx-cab2 .cabHeadContent .langHead{position:relative;height:auto!important;min-height:100%;padding:0 84px 0 6px!important;align-self:stretch}
 html.phx-cab2 .cabHeadContent .langHead .phx-flag{position:absolute!important;right:0;top:0;bottom:0;width:80px!important;height:auto!important;margin:0!important;border-radius:0 12px 12px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 25%,#000 70%)!important;mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 25%,#000 70%)!important}
 html.phx-cab2 .cabHeadContent .langHead .phx-flag svg{width:100%!important;height:100%!important}
+/* coin rows: candles instead of a line */
+html.phx-cab2 .phx-d2 .coin svg.phx-cdl>path{display:none!important}
+html.phx-cab2 .phx-d2 .coin svg .cd rect.u{fill:#34d399}html.phx-cab2 .phx-d2 .coin svg .cd rect.d{fill:#ff6b5e}
+html.phx-cab2 .phx-d2 .coin svg .cd line{stroke-width:1;vector-effect:non-scaling-stroke}html.phx-cab2 .phx-d2 .coin svg .cd line.u{stroke:#34d399}html.phx-cab2 .phx-d2 .coin svg .cd line.d{stroke:#ff6b5e}
+html.phx-cab2 .phx-d2 .coin svg{height:40px!important;overflow:visible}
