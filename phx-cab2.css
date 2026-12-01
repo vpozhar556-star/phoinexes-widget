@@ -1584,3 +1584,5 @@ html.phx-dep .phx-ac .phx-cce{position:absolute;right:20px;bottom:20px;z-index:2
 html.phx-dep .phx-ac .phx-cce img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 html.phx-dep .phx-ac.off .phx-cce{filter:grayscale(.5) brightness(.8)}
 @media (max-width:700px){html.phx-dep .phx-ac .phx-cce{width:44px;height:44px;right:14px;bottom:14px}html.phx-dep .phx-ac .phx-cce img{width:32px;height:32px}}
+/* «Пополнение»: the currency list panel always grows with the list (no coins cut off at the bottom, e.g. after choosing USDT BEP20) */
+html.phx-wal .cabContent.transactionForm *:has(> .currenciesList){height:auto!important;max-height:none!important;overflow:visible!important}
