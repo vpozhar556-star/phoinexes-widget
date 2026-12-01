@@ -1539,3 +1539,13 @@ html.phx-cab2 .phx-oth:not(.open)>span{display:none!important}html.phx-cab2 .phx
 html.phx-cab2 .cabHeadContent .langHead .phx-flag{width:300px!important;border-radius:0 17px 17px 0!important;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.75) 55%,#000 75%)!important;mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.75) 55%,#000 75%)!important}
 html.phx-cab2 .cabHeadContent .langHead{padding-right:190px!important}
 @media (max-width:700px){html.phx-cab2 .cabHeadContent .langHead .phx-flag{width:150px!important}html.phx-cab2 .cabHeadContent .langHead{padding-right:96px!important}}
+/* «Мой офис»: «Оборот структуры» inside «Орбита команды»; «Всего заработано» + «Ближайшее начисление» stretched over the row */
+html.phx-cab2 .phx-d2 .r2.r2x{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.phx-cab2 .phx-d2 .r2.r2x>.acc{grid-column:auto!important;grid-row:auto!important}
+html.phx-cab2 .phx-d2 .lg.lgx>.ft2{display:none!important}
+html.phx-cab2 .phx-d2 .lg .lgb{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;margin-top:4px}
+html.phx-cab2 .phx-d2 .lg .lgb>a.go{align-self:flex-end}
+html.phx-cab2 .phx-d2 .lg .lgb>.turn.in{flex:1 1 260px;min-width:0;min-height:0!important;margin:0!important;padding:12px 16px!important;border-radius:14px!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+html.phx-cab2 .phx-d2 .lg .lgb>.turn.in .v{font-size:clamp(22px,2vw,32px)!important;margin:6px 0 4px!important}
+html.phx-cab2 .phx-d2 .lg .lgb>.turn.in .side>div:first-child{display:none!important}
+@media (max-width:700px){html.phx-cab2 .phx-d2 .r2.r2x{grid-template-columns:minmax(0,1fr)!important}html.phx-cab2 .phx-d2 .lg .lgb{flex-direction:column}html.phx-cab2 .phx-d2 .lg .lgb>a.go{align-self:flex-start}}
