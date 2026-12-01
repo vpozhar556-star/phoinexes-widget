@@ -199,6 +199,54 @@
     setTimeout(run, 300); setTimeout(run, 1500); setTimeout(run, 4000);
   })();
 
+  /* ---------- finance code: «Сохранить код» downloads a short English text file with the code and what it is for (made on the device, nothing is sent) ---------- */
+  (function () {
+    var run = function () {
+      [].forEach.call(document.querySelectorAll('.codeInput'), function (ci) {
+        var bx = [].slice.call(ci.querySelectorAll('input')); if (bx.length < 4 || ci.parentNode.querySelector('.phx-fsave')) return;
+        /* asked once: until the code has been saved on this device the withdrawal waits for it; afterwards the button is not shown again */
+        var who = (((document.querySelector('.welcomePanel .name') || {}).textContent) || '').trim(), SK = 'phxFcSaved:' + who, done = false; try { done = !!localStorage.getItem(SK); } catch (x) {}
+        if (done) return;
+        var fm = ci.closest('form'), locked = !!fm;
+        var stop = function (e) { if (!locked) return; var t = e.type === 'submit' || (e.target.closest && e.target.closest('button[type=submit],input[type=submit],.themeBtn')); if (!t) return; e.preventDefault(); e.stopImmediatePropagation(); msg.textContent = RU ? 'Сначала сохраните код в файл — это нужно один раз' : 'Save the code to a file first — needed only once'; msg.className = 'err'; w.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+        if (fm) { fm.addEventListener('submit', stop, true); fm.addEventListener('click', stop, true); fm.classList.add('phx-fclock'); }
+        var w = document.createElement('div'); w.className = 'phx-fsave';
+        w.innerHTML = '<button type="button"></button><span></span>';
+        var b = w.querySelector('button'), msg = w.querySelector('span');
+        b.textContent = RU ? '💾 Сохранить код в файл' : '💾 Save the code to a file';
+        b.addEventListener('click', function (e) {
+          e.preventDefault();
+          var code = bx.map(function (x) { return String(x.value || '').replace(/\D/g, ''); }).join('');
+          if (code.length !== bx.length) { msg.textContent = RU ? 'Сначала введите все ' + bx.length + ' цифр' : 'Enter all ' + bx.length + ' digits first'; msg.className = 'err'; return; }
+          var nm = (((document.querySelector('.welcomePanel .name') || {}).textContent) || '').trim();
+          var when = ''; try { when = new Date().toLocaleString('en-GB', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' }) + ' (Berlin time)'; } catch (x) { when = new Date().toISOString(); }
+          var t = [
+            'PHOINEXES - FINANCIAL CODE', '==========================', '',
+            (nm ? 'Account:        ' + nm : ''), 'Saved on:       ' + when, '',
+            'YOUR FINANCIAL CODE:  ' + code, '',
+            'What is it?',
+            'The financial code is a ' + bx.length + '-digit code that protects your withdrawals.',
+            'Even if someone learns your account password, they cannot withdraw',
+            'funds without this code. You enter it every time you request a withdrawal.', '',
+            'Keep it safe:',
+            '- Never share it with anyone. PHOINEXES support will never ask for it.',
+            '- Keep this file in a private place (a password manager is best).',
+            '- Do not leave it on shared or public devices; delete it there.',
+            '- If you forget the code, contact PHOINEXES support.', '',
+            'https://phoinexes.com'
+          ].filter(function (x, i) { return x !== '' || i !== 3; }).join('\r\n');
+          var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + t], { type: 'text/plain;charset=utf-8' }));
+          a.download = 'PHOINEXES-financial-code.txt'; document.body.appendChild(a); a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+          msg.textContent = RU ? '✓ Файл сохранён — храните его в надёжном месте. Теперь можно выводить' : '✓ Saved — keep the file in a safe place. You can withdraw now'; msg.className = 'ok';
+          locked = false; if (fm) fm.classList.remove('phx-fclock'); try { localStorage.setItem(SK, String(Date.now())); } catch (x) {}
+        });
+        ci.parentNode.insertBefore(w, ci.nextSibling);
+      });
+    };
+    run(); setTimeout(run, 1200); setTimeout(run, 3500);
+  })();
+
   /* ---------- small screens / phones: the side profile card is hidden there, so the header card also shows the registration date and the upline ---------- */
   (function () {
     var src = document.querySelector('.cabLeftContent .welcomePanel'), dst = document.querySelector('.cabHeadContent .welcomePanel'); if (!src || !dst || dst.querySelector('.phx-wx')) return;
