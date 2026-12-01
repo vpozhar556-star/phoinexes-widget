@@ -165,7 +165,7 @@
     var W = document.querySelector('.cabWrapper'); if (!W) return;
     var RX = /(\$\s?)(\d{4,})(\.\d+)?|(\d{4,})(\.\d+)?(?=\s?(?:USDT|USDC|USD)\b)/g, grp = function (d) { return d.replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
     var run = function () {
-      var tw = document.createTreeWalker(W, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName) || (p.closest && p.closest('.cabHeader .datetimeContainer, [contenteditable]'))) return 2; return /\d{4}/.test(n.nodeValue) ? 1 : 2; } }), n, hit = [];
+      var tw = document.createTreeWalker(W, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName) || (p.closest && p.closest('.cabHeader .datetimeContainer, [contenteditable]'))) return 2; return /\d{4}|\$\s?\d|\d\s?(USDT|USDC|USD)\b/.test(n.nodeValue) ? 1 : 2; } }), n, hit = [];
       while ((n = tw.nextNode())) hit.push(n);
       var par = [];
       hit.forEach(function (n) { var t = n.nodeValue, v = t.replace(RX, function (m, cu, a, b, c, d) { return cu !== undefined ? cu + grp(a) + (b || '') : grp(c) + (d || ''); }); if (v !== t) n.nodeValue = v; if (/\$\s?\d|\d\s?(USDT|USDC|USD)\b/.test(v)) par.push(n.parentNode); });
@@ -179,7 +179,11 @@
       });
     };
     var tm = 0, later = function (ms) { clearTimeout(tm); tm = setTimeout(run, ms || 400); };
-    later(900); setTimeout(run, 3000);
+    /* fonts arrive later and make the numbers wider: measure again then */
+    var reset = function () { [].forEach.call(W.querySelectorAll('*'), function (e) { if (e.__phxFit) e.__phxFit = null; }); };
+    later(900); setTimeout(run, 3000); setTimeout(function () { reset(); run(); }, 6000);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { reset(); later(100); });
+    window.addEventListener('load', function () { reset(); later(200); });
     new MutationObserver(function (m) {
       for (var i = 0; i < m.length; i++) { var t = m[i].type === 'characterData' ? m[i].target.nodeValue : (m[i].addedNodes.length ? (m[i].target.textContent || '') : ''); if (/\d{4}/.test(t)) { later(); return; } }
     }).observe(W, { childList: true, subtree: true, characterData: true });
