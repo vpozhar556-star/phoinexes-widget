@@ -1413,11 +1413,13 @@ html.phx-inv .phx-pc.phx-pk :is(.cardForm,.cardResult){background:linear-gradien
 html.phx-inv .phx-pc.phx-pk .planCharItem{background:linear-gradient(135deg,hsl(var(--ph) var(--ps) 45% / .2),hsl(var(--ph) var(--ps) 30% / .04))!important;border-color:hsl(var(--ph) var(--ps) 58% / .4)!important}
 html.phx-inv .phx-pc.phx-pk .planCharItem .themeIcon{color:hsl(var(--ph) var(--ps) 70%)!important;background:hsl(var(--ph) var(--ps) 45% / .18)!important;border-color:hsl(var(--ph) var(--ps) 58% / .55)!important}
 html.phx-inv .phx-pc.phx-pk .planHead .profit{color:hsl(var(--ph) var(--ps) 70%)!important}
-/* «Инвестировать»: Pulse + and Pulse Pro tabs softly glow / wink to draw attention (until opened) */
-@keyframes phxTabWink{0%,100%{box-shadow:0 0 0 1px rgba(255,190,70,.18),0 0 0 0 rgba(255,170,40,0);border-color:rgba(255,190,70,.25);color:#9a9aa4;text-shadow:none}50%{box-shadow:0 0 0 1px rgba(255,190,70,.6),0 0 26px -4px rgba(255,170,40,.55);border-color:rgba(255,200,90,.7);color:#ffe2a8;text-shadow:0 0 14px rgba(255,190,70,.75)}}
-@keyframes phxTabTxt{0%,100%{color:#9a9aa4;text-shadow:none}50%{color:#ffe2a8;text-shadow:0 0 14px rgba(255,190,70,.75)}}
-@keyframes phxTabShine{0%{background-position:-160% 0}55%,100%{background-position:260% 0}}
-html.phx-inv .planTabs .tabsList li:nth-child(n+2) a:not(.active){animation:phxTabWink 2.4s ease-in-out infinite!important;background-image:linear-gradient(105deg,transparent 35%,rgba(255,210,120,.16) 50%,transparent 65%)!important;background-size:60% 100%!important;background-repeat:no-repeat!important;animation-name:phxTabWink,phxTabShine!important;animation-duration:2.4s,3.6s!important;animation-timing-function:ease-in-out,linear!important;animation-iteration-count:infinite!important}
-html.phx-inv .planTabs .tabsList li:nth-child(n+2) a:not(.active) :is(.linkInner,span,b){animation:phxTabTxt 2.4s ease-in-out infinite}
-html.phx-inv .planTabs .tabsList li:nth-child(3) a:not(.active),html.phx-inv .planTabs .tabsList li:nth-child(3) a:not(.active) :is(.linkInner,span,b){animation-delay:1.2s!important}
-@media (prefers-reduced-motion:reduce){html.phx-inv .planTabs .tabsList li a,html.phx-inv .planTabs .tabsList li a *{animation:none!important}}
+/* «Инвестировать»: Pulse + and Pulse Pro tabs glow / wink / shine (while not opened) — done with overlays, the tab's own !important styles stay */
+@keyframes phxTabGlow{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes phxTabLit{0%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,180,60,0))}50%{filter:brightness(1.45) drop-shadow(0 0 14px color-mix(in srgb,var(--gc,#ffb020) 70%,transparent))}}
+@keyframes phxTabShine{0%{transform:translateX(-130%) skewX(-18deg)}60%,100%{transform:translateX(330%) skewX(-18deg)}}
+html.phx-inv .planTabs>.tabsList li:nth-child(n+2):has(>a.phx-gl:not(.active)){animation:phxTabLit 2.4s ease-in-out infinite}
+html.phx-inv .planTabs>.tabsList li:nth-child(3):has(>a.phx-gl:not(.active)){animation-delay:1.2s}
+html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:3!important;pointer-events:none;border-radius:inherit;background:none!important;box-shadow:inset 0 0 0 1.5px var(--gc),inset 0 0 30px color-mix(in srgb,var(--gc) 32%,transparent)!important;animation:phxTabGlow 2.4s ease-in-out infinite}
+html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::before{content:""!important;display:block!important;position:absolute!important;top:0;bottom:0;left:0;width:35%;z-index:3!important;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,230,160,.22),transparent)!important;animation:phxTabShine 3.6s ease-in-out infinite}
+html.phx-inv .planTabs>.tabsList li:nth-child(3)>a.phx-gl:not(.active)::after,html.phx-inv .planTabs>.tabsList li:nth-child(3)>a.phx-gl:not(.active)::before{animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){html.phx-inv .planTabs>.tabsList li,html.phx-inv .planTabs>.tabsList a::before,html.phx-inv .planTabs>.tabsList a::after{animation:none!important}}
