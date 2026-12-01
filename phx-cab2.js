@@ -1652,6 +1652,24 @@
       draw(); detail(sel);
     }).catch(function () { rh.querySelector('.rhL').innerHTML = '<div class="rhM">' + esc(T.err) + '</div>'; rp.querySelector('.rpB').innerHTML = '<div class="rhM">' + esc(T.err) + '</div>'; });
   })();
+  /* ---------- day / night switch (header, next to the language): day = white-orange, night = as now; remembered on this device ---------- */
+  (function () {
+    var R = document.documentElement, K = 'phxTheme', day = false;
+    try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
+    var set = function (v) { day = v; R.classList.toggle('phx-day', v); try { localStorage.setItem(K, v ? 'day' : 'night'); } catch (e) {} if (b) { b.classList.toggle('on', v); b.title = v ? (RU ? 'Ночной режим' : 'Night mode') : (RU ? 'Дневной режим' : 'Day mode'); } };
+    var b = null; set(day);
+    var mount = function () {
+      if (document.querySelector('.phx-dn')) return;
+      var lh = document.querySelector('.cabHeadContent .langHead');
+      b = document.createElement('button'); b.type = 'button'; b.className = 'phx-dn' + (lh ? '' : ' fx');
+      b.innerHTML = '<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+      b.addEventListener('click', function () { R.classList.add('phx-dnfx'); set(!day); setTimeout(function () { R.classList.remove('phx-dnfx'); }, 450); });
+      if (lh) lh.parentNode.insertBefore(b, lh); else document.body.appendChild(b);
+      set(day);
+    };
+    mount(); setTimeout(mount, 1200);
+  })();
+
   /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
   (function () {
     var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
