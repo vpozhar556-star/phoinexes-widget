@@ -1643,3 +1643,63 @@ html.phx-cab2 .phx-ctip.on{display:flex}html.phx-cab2 .phx-ctip b{color:#fff;fon
 /* banner buttons: more contrast on the bright banner — dark glass, clear border, sharp text (hover stays black) */
 html.phx-cab2 .phx-d2 .hero .bt a,html.phx-cab2 .phx-d2 .hero .bt a.b1{background:rgba(12,6,8,.46)!important;border:1px solid rgba(255,255,255,.55)!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55);box-shadow:0 4px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 html.phx-cab2 .phx-d2 .hero .bt a:hover,html.phx-cab2 .phx-d2 .hero .bt a:focus-visible,html.phx-cab2 .phx-d2 .hero .bt a:active{background:#0d0d10!important;border-color:#0d0d10!important;box-shadow:0 8px 22px rgba(0,0,0,.45)!important}
+/* «Мой офис» → Income: «Следующие начисления» — small panels like «Ближайшее начисление» (coin rows hidden) */
+.phx-d2 .inc.phx-nxon .coin{display:none!important}
+.phx-nx{margin-top:14px}
+.phx-nx .nh{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.phx-nx .nh b{color:#fff;font-size:15px}.phx-nx .nh small{color:#8f8f9a;font-size:12px}
+.phx-nx .nh a{margin-left:auto;color:#ff8a4c;font-size:12px;text-decoration:none;white-space:nowrap}.phx-nx .nh a:hover{color:#fff}
+.phx-nx .nl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phx-nx .nsk{height:118px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(255,255,255,.07),rgba(255,255,255,.03));background-size:200% 100%;animation:phxNxSk 1.4s linear infinite}
+@keyframes phxNxSk{to{background-position:-200% 0}}
+.phx-nx .nr{min-width:0;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);transition:border-color .2s,background .2s}
+.phx-nx .nr:hover{border-color:rgba(253,75,3,.35);background:rgba(253,75,3,.05)}
+.phx-nx .nr.hid{display:none}
+.phx-nx .nr.on{grid-column:1/-1;border-color:rgba(253,75,3,.45)}
+.phx-nx .nt{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;cursor:pointer}
+.phx-nx .nhd{display:flex;align-items:center;gap:8px;min-width:0}
+.phx-nx .ni{display:none}
+.phx-nx .np{flex:none;width:24px;height:24px;border-radius:7px;background:#fd4b03 center/cover no-repeat;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.phx-nx .nn{min-width:0;display:flex;align-items:baseline;gap:6px;overflow:hidden}
+.phx-nx .nn b{color:#ff8a4c;font-size:13px;white-space:nowrap}.phx-nx .nn small{color:#8f8f9a;font-size:11px;white-space:nowrap}
+.phx-nx .na{margin-left:auto;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.phx-nx .nar{font-style:normal;color:#8f8f9a;font-size:11px;transition:transform .2s}.phx-nx .nr.on .nar{transform:rotate(180deg);color:#ff8a4c}
+.phx-nx .nfl{display:flex;align-items:center;gap:3px;margin-top:9px}
+.phx-nx .nfl span{flex:1 1 0;max-width:30px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(180deg,#222227 0%,#222227 49%,#1a1a1e 51%,#1a1a1e 100%);border:1px solid rgba(255,255,255,.06);font-size:18px;font-weight:700;color:#fd4b03;text-shadow:0 0 10px rgba(253,75,3,.5)}
+.phx-nx .nfl span.fx{animation:phxFlip .45s ease-out}
+.phx-nx .nfl i{font-style:normal;color:#55555f;font-size:14px;font-weight:700}
+.phx-nx .nsg{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin-top:9px}
+.phx-nx .nsg i{height:7px;border-radius:2px;background:rgba(255,255,255,.07)}
+.phx-nx .nsg i.on{background:linear-gradient(180deg,#ff8a4c,#fd4b03);box-shadow:0 0 5px rgba(253,75,3,.4)}
+.phx-nx .nsg i.cur{background:#ffb07a;box-shadow:0 0 6px #fd4b03}
+.phx-nx .nft{display:flex;justify-content:space-between;gap:6px;margin-top:6px;font:10px/1.2 Arial,sans-serif;color:#8f8f9a;white-space:nowrap}
+.phx-nx .nft b{color:#ff8a4c}.phx-nx .nft .nat{overflow:hidden;text-overflow:ellipsis}
+.phx-nx .nr.soon .nfl span{color:#4ade80;border-color:rgba(52,211,153,.5);text-shadow:0 0 10px rgba(52,211,153,.8)}
+.phx-nx .nr.soon .nsg i.on,.phx-nx .nr.soon .nsg i.cur{background:#34d399;box-shadow:0 0 6px rgba(52,211,153,.7)}
+.phx-nx .nd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}.phx-nx .nr.on .nd{grid-template-rows:1fr}
+.phx-nx .ng{overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 12px}
+.phx-nx .nr.on .ng{padding:0 12px 12px}
+.phx-nx .ng>div{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);min-width:0}
+.phx-nx .ng span{display:block;font-size:10px;color:#8f8f9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phx-nx .ng b{display:block;margin-top:3px;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phx-nx .ng .hi b{color:#34d399}
+.phx-nx .nmore{grid-column:1/-1;all:unset;box-sizing:border-box;grid-column:1/-1;text-align:center;padding:8px;border-radius:10px;border:1px dashed rgba(255,255,255,.14);color:#ff8a4c;font-size:12px;cursor:pointer}
+.phx-nx .nmore:hover{border-color:rgba(253,75,3,.5);color:#fff}
+.phx-nx .nemp{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);color:#8f8f9a;font-size:13px}
+.phx-nx .nemp a{color:#ff8a4c;text-decoration:none}
+@media (max-width:700px){.phx-nx .nl{grid-template-columns:minmax(0,1fr)}.phx-nx .ng{grid-template-columns:repeat(2,minmax(0,1fr))}.phx-nx .nfl span{height:30px;font-size:16px}}
+/* «Партнёрская программа» → Income levels (many levels): no crowded percent row on top — a legend of level ranges under the chart, chip lights its bars */
+html.phx-pi .phx-lv.phx-lvm .lc.many .col b{display:none!important}
+html.phx-pi .phx-lv .lgd{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+html.phx-pi .phx-lv .lgc{display:inline-flex;align-items:baseline;gap:7px;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);cursor:pointer;transition:border-color .2s,background .2s;white-space:nowrap}
+html.phx-pi .phx-lv .lgc em{font:11px Arial,sans-serif;font-style:normal;color:#9a9aa4}
+html.phx-pi .phx-lv .lgc b{font-size:13px;color:#ff8a4c}
+html.phx-pi .phx-lv .lgc.hi b{color:#ffb020}
+html.phx-pi .phx-lv .lgc:hover,html.phx-pi .phx-lv .lgc.on{border-color:rgba(253,75,3,.55);background:rgba(253,75,3,.1)}
+html.phx-pi .phx-lv .lc.dim .col s{opacity:.25;transition:opacity .2s}
+html.phx-pi .phx-lv .lc.dim .col.sel s{opacity:1;box-shadow:0 0 12px -2px #fd4b03}
+@media (max-width:700px){html.phx-pi .phx-lv .lgc{padding:4px 8px}html.phx-pi .phx-lv .lgc b{font-size:12px}}
+/* stray white corner dots: rank tabs (not-done) and the Pulse tabs keep no site corner decoration */
+html.phx-pi .programTabs .tabsList li:not(.done) a::after{display:none!important}
+html.phx-inv .planTabs>.tabsList li::before,html.phx-inv .planTabs>.tabsList li::after,html.phx-inv .planTabs>.tabsList .decor{display:none!important}
+html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;transform:none!important;clip-path:none!important;-webkit-mask:none!important;mask:none!important;border:0!important}
