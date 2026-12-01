@@ -1703,13 +1703,7 @@ html.phx-pi .phx-lv .lc.dim .col.sel s{opacity:1;box-shadow:0 0 12px -2px #fd4b0
 html.phx-pi .programTabs .tabsList li:not(.done) a::after{display:none!important}
 html.phx-inv .planTabs>.tabsList li::before,html.phx-inv .planTabs>.tabsList li::after,html.phx-inv .planTabs>.tabsList .decor{display:none!important}
 html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;transform:none!important;clip-path:none!important;-webkit-mask:none!important;mask:none!important;border:0!important}
-/* ---------- day mode (button ☀/☾ in the header): the whole cabinet turned light — white with our orange; pictures keep their real colours ---------- */
-html.phx-cab2.phx-day{filter:invert(1) hue-rotate(180deg);background:#000}
-html.phx-cab2.phx-day img,html.phx-cab2.phx-day video,html.phx-cab2.phx-day canvas,html.phx-cab2.phx-day picture,html.phx-cab2.phx-day iframe,
-html.phx-cab2.phx-day .phx-ac .bg,html.phx-cab2.phx-day .phx-nx .np,html.phx-cab2.phx-day .phx-hfl,html.phx-cab2.phx-day .phx-d2 .hero::before,
-html.phx-cab2.phx-day .phx-ph .hc .ey,html.phx-cab2.phx-day [style*="background-image"]{filter:invert(1) hue-rotate(180deg)}
-html.phx-cab2.phx-day picture img,html.phx-cab2.phx-day [style*="background-image"] img{filter:none}
-html.phx-cab2.phx-dnfx,html.phx-cab2.phx-dnfx body{transition:filter .4s ease}
+/* day / night switch button (the day palette itself is built in phx-cab2.js) */
 .phx-dn{position:relative;flex:none;width:40px;height:40px;margin:0 10px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#ffb07a;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:border-color .2s,background .2s,transform .2s;vertical-align:middle}
 .phx-dn:hover{border-color:#fd4b03;background:rgba(253,75,3,.12);transform:rotate(15deg)}
 .phx-dn svg{position:absolute;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,transform .4s}
