@@ -1628,3 +1628,8 @@ html.phx-inv .calcResultLine:last-child{display:flex!important;flex-direction:co
 html.phx-inv .calcResultLine:last-child>*{text-align:left!important;max-width:100%!important;margin:0!important}
 html.phx-inv .calcResultLine:last-child .value,html.phx-inv .calcResultLine:last-child .value span{font-size:22px!important;white-space:nowrap!important}
 }
+/* banner flag on the LEFT half (under the balance), fading to the right; soft enough that the sum stays clearly readable */
+html.phx-cab2 .phx-d2 .hero .phx-hfl{left:0!important;right:auto!important;width:50%!important;opacity:.3!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask:linear-gradient(90deg,#000 0%,#000 35%,rgba(0,0,0,.5) 65%,transparent 100%)!important;mask:linear-gradient(90deg,#000 0%,#000 35%,rgba(0,0,0,.5) 65%,transparent 100%)!important}
+html.phx-cab2 .phx-d2 .hero .top{position:relative;z-index:2}
+html.phx-cab2 .phx-d2 .hero .v{text-shadow:0 2px 3px rgba(80,20,0,.55),0 6px 28px rgba(110,25,0,.45)!important}
+html.phx-cab2 .phx-d2 .hero .sm,html.phx-cab2 .phx-d2 .hero .kk{text-shadow:0 1px 3px rgba(80,20,0,.6)}
