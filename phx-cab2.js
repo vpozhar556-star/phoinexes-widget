@@ -160,6 +160,51 @@
     var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fitV, 200); });
   })();
 
+  /* ---------- money everywhere in the cabinet with thousands commas ($2038601.78 → $2,038,601.78); a long amount shrinks to fit instead of «$29664862....» ---------- */
+  (function () {
+    var W = document.querySelector('.cabWrapper'); if (!W) return;
+    var RX = /(\$\s?)(\d{4,})(\.\d+)?|(\d{4,})(\.\d+)?(?=\s?(?:USDT|USDC|USD)\b)/g, grp = function (d) { return d.replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var run = function () {
+      var tw = document.createTreeWalker(W, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName) || (p.closest && p.closest('.cabHeader .datetimeContainer, [contenteditable]'))) return 2; return /\d{4}/.test(n.nodeValue) ? 1 : 2; } }), n, hit = [];
+      while ((n = tw.nextNode())) hit.push(n);
+      var par = [];
+      hit.forEach(function (n) { var t = n.nodeValue, v = t.replace(RX, function (m, cu, a, b, c, d) { return cu !== undefined ? cu + grp(a) + (b || '') : grp(c) + (d || ''); }); if (v !== t) n.nodeValue = v; if (/\$\s?\d|\d\s?(USDT|USDC|USD)\b/.test(v)) par.push(n.parentNode); });
+      par.forEach(function (el) {
+        if (!el || el.__phxFit === el.textContent || !el.clientWidth) return;
+        var cs = getComputedStyle(el); if (cs.overflow === 'visible' && cs.textOverflow !== 'ellipsis') return;
+        el.style.removeProperty('font-size');
+        var fs = parseFloat(getComputedStyle(el).fontSize) || 14, mn = Math.max(9, fs * .5);
+        while (el.scrollWidth > el.clientWidth + 1 && fs > mn) { fs -= 1; el.style.setProperty('font-size', fs + 'px', 'important'); }
+        el.__phxFit = el.textContent;
+      });
+    };
+    var tm = 0, later = function (ms) { clearTimeout(tm); tm = setTimeout(run, ms || 400); };
+    later(900); setTimeout(run, 3000);
+    new MutationObserver(function (m) {
+      for (var i = 0; i < m.length; i++) { var t = m[i].type === 'characterData' ? m[i].target.nodeValue : (m[i].addedNodes.length ? (m[i].target.textContent || '') : ''); if (/\d{4}/.test(t)) { later(); return; } }
+    }).observe(W, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('resize', function () { [].forEach.call(W.querySelectorAll('*'), function (e) { if (e.__phxFit) e.__phxFit = null; }); later(300); });
+  })();
+
+  /* ---------- «Latest News» / TAP block under the cabinet: lined up with the content column (no empty strip on the left) ---------- */
+  (function () {
+    var C = document.querySelector('.cabContent'); if (!C) return;
+    var al = function () {
+      var c = C.getBoundingClientRect(); if (!c.width) return;
+      [].forEach.call(document.querySelectorAll('section.phx-news > .container, section.phx-tap > .container'), function (k) {
+        if (k.closest('.cabContent')) return;
+        k.style.removeProperty('margin-left'); k.style.removeProperty('width');
+        if (window.innerWidth < 1025) return;
+        var p = k.parentNode.getBoundingClientRect();
+        k.style.setProperty('max-width', 'none', 'important'); k.style.setProperty('box-sizing', 'border-box', 'important');
+        k.style.setProperty('padding-left', '0', 'important'); k.style.setProperty('padding-right', '0', 'important');
+        k.style.setProperty('margin-left', Math.round(c.left - p.left) + 'px', 'important'); k.style.setProperty('width', Math.round(c.width) + 'px', 'important');
+      });
+    };
+    var n = 0; (function w() { al(); if (++n < 24) setTimeout(w, 500); })();
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(al, 200); });
+  })();
+
   /* ---------- profile card: green AI AGENT chip (same look as the PHOINEXES PULSE chip) instead of the orb ---------- */
   (function () {
     var wp = document.querySelector('.cabLeftContent .welcomePanel'); if (!wp || wp.querySelector('.phx-agent')) return;
@@ -693,7 +738,7 @@
       var pr = tx(q('.chartInfo .tradingInfo .sum')), ch = q('.chartInfo .tradingInfo .progress'), dn = ch && ch.classList.contains('down');
       var im = cE('.coin img'); if (ic && im.getAttribute('src') !== ic.getAttribute('src')) im.setAttribute('src', ic.getAttribute('src'));
       cE('.coin .nm b').textContent = code; cE('.coin .nm span').textContent = NM[code] || '';
-      cE('.coin .pr').textContent = pr ? '$' + pr.replace(/\$/g, '') : '';
+      cE('.coin .pr').textContent = pr ? '$' + pr.replace(/\$/g, '').replace(/^(\d+)/, function (m) { return m.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }) : '';
       var ce = cE('.coin .chg'); ce.textContent = (dn ? '↘ ' : '↗ ') + tx(ch); ce.className = 'chg ' + (dn ? 'd' : 'u');
       var hs = tc ? [].map.call(tc.querySelectorAll('.column .inner'), function (e) { return parseFloat(e.style.height) || 0; }) : [];
       var path = cE('.coin svg path');
@@ -704,6 +749,27 @@
       path.setAttribute('class', dn ? 'd' : 'u');
     };
     coin();
+    /* two more coins under BTC (ETH, BNB): live price, 24 h change and a 2-day line (CoinGecko) */
+    (function () {
+      var c0 = cE('.coin'); if (!c0 || w.querySelector('.coin.x')) return;
+      var L = [['ethereum', 'ETH', 'Ethereum'], ['binancecoin', 'BNB', 'BNB Chain']], rows = {}, after = c0;
+      L.forEach(function (x) { var r = c0.cloneNode(true); r.classList.add('x'); r.querySelector('img').removeAttribute('src'); r.querySelector('.nm b').textContent = x[1]; r.querySelector('.nm span').textContent = x[2];
+        r.querySelector('.pr').textContent = '…'; r.querySelector('.chg').textContent = ''; r.querySelector('svg path').setAttribute('d', ''); after.parentNode.insertBefore(r, after.nextSibling); after = r; rows[x[0]] = r; });
+      var load = function () {
+        fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=' + L.map(function (x) { return x[0]; }).join(',') + '&sparkline=true&price_change_percentage=24h').then(function (r) { return r.json(); }).then(function (a) {
+          (a || []).forEach(function (m) { var r = rows[m.id]; if (!r) return;
+            if (m.image) r.querySelector('img').src = m.image;
+            r.querySelector('.pr').textContent = '$' + Number(m.current_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            var pc = +m.price_change_percentage_24h || 0, dn = pc < 0, ce = r.querySelector('.chg'); ce.textContent = (dn ? '↘ ' : '↗ +') + pc.toFixed(2) + '%'; ce.className = 'chg ' + (dn ? 'd' : 'u');
+            var hs = ((m.sparkline_in_7d || {}).price || []).slice(-48).filter(function (v, i) { return i % 2 === 0; }), ph = r.querySelector('svg path');
+            if (hs.length > 1) { var lo = Math.min.apply(null, hs), hi = Math.max.apply(null, hs), sp = hi - lo || 1;
+              ph.setAttribute('d', hs.map(function (v, i) { return (i ? 'L' : 'M') + (i / (hs.length - 1) * 160).toFixed(1) + ' ' + (36 - (v - lo) / sp * 32).toFixed(1); }).join(' ')); }
+            ph.setAttribute('class', dn ? 'd' : 'u');
+          });
+        }).catch(function () {});
+      };
+      load(); setInterval(load, 180000);
+    })();
     if (tc) {
       var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
       svg.setAttribute('class', 'phx-tl'); dot.setAttribute('r', '4'); svg.appendChild(path); svg.appendChild(dot);
