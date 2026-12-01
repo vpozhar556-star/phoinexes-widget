@@ -1603,3 +1603,9 @@ html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass)
 }
 /* phones: «Инвестировать» calculation — the long last line («Общая прибыль + Инвестиционный капитал») stacks: caption on top, sum below, nothing runs past the edge */
 @media (max-width:700px){html.phx-inv :is(.planListCard,.tarifCard) .calcResultLine:last-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;padding:14px 16px!important}html.phx-inv :is(.planListCard,.tarifCard) .calcResultLine:last-child>*{text-align:left!important;max-width:100%!important;margin:0!important}html.phx-inv :is(.planListCard,.tarifCard) .calcResultLine:last-child .value{font-size:24px!important;white-space:nowrap!important}html.phx-inv :is(.planListCard,.tarifCard) .calcResultLine:not(:last-child) .value{font-size:17px!important}html.phx-inv :is(.planListCard,.tarifCard) .calcResultLine{min-width:0!important;padding:12px!important}}
+/* profile card (computer, narrow columns): «Добро пожаловать» and the name never run under the settings gear */
+@media (min-width:1025px){html.phx-cab2 .cabLeftContent .welcomePanel,html.phx-cab2 .cabLeftContent .welcomePanel.phx-has-agent{grid-template-columns:50px minmax(0,1fr) 36px!important;column-gap:10px!important}
+html.phx-cab2 .cabLeftContent .welcomePanel .welcomeItem:first-of-type{min-width:0!important;overflow:hidden}
+html.phx-cab2 .cabLeftContent .welcomePanel .welcomeItem:first-of-type .cabLabel{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:10.5px!important}
+html.phx-cab2 .cabLeftContent .welcomePanel .welcomeItem:first-of-type .name{white-space:nowrap!important;display:block;width:100%;font-size:clamp(14px,1.15vw,18px)!important}
+html.phx-cab2 .cabLeftContent .welcomePanel .settingsLink{width:36px!important;height:36px!important;justify-self:end}}
