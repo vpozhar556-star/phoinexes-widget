@@ -1445,6 +1445,7 @@
     var others = function (o) { return Object.keys(o).map(function (k) { return '+' + (Math.round(o[k] * 1e4) / 1e4) + ' ' + k; }).join(', '); };
     /* click a partner -> find and open them on the constellation */
     var focusCs = function (name) {
+      if (window.__phxCsOpen && name) return window.__phxCsOpen(name);
       var cs = document.querySelector('.phx-cs'), inp = cs && cs.querySelector('.csTools input[type=text]'); if (!inp || !name) return;
       inp.value = name; inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
       var r = cs.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) cs.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1732,6 +1733,7 @@
     var T2 = RU ? { all: 'Все дополнения', close: 'Закрыть' } : { all: 'All additions', close: 'Close' };
     var focus = function (c) {
       var nm = ((c && c.querySelector('.nameItem .cabValue')) || {}).textContent; nm = (nm || '').trim();
+      if (window.__phxCsOpen && nm) return window.__phxCsOpen(nm);
       var cs = document.querySelector('.phx-cs'), inp = cs && cs.querySelector('.csTools input[type=text]'); if (!inp || !nm) return;
       inp.value = nm; inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
       cs.scrollIntoView({ behavior: 'smooth', block: 'center' });
