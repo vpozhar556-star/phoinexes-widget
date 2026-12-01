@@ -221,7 +221,7 @@
           var code = bx.map(function (x) { return String(x.value || '').replace(/\D/g, ''); }).join('');
           if (code.length !== bx.length) { msg.textContent = RU ? 'Сначала введите все ' + bx.length + ' цифр' : 'Enter all ' + bx.length + ' digits first'; msg.className = 'err'; return; }
           var nm = (((document.querySelector('.welcomePanel .name') || {}).textContent) || '').trim();
-          var when = ''; try { when = new Date().toLocaleString('en-GB', { timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short' }) + ' (Berlin time)'; } catch (x) { when = new Date().toISOString(); }
+          var when = ''; try { when = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London', dateStyle: 'medium', timeStyle: 'short' }) + ' (London time)'; } catch (x) { when = new Date().toISOString(); }
           var t = [
             'PHOINEXES - FINANCIAL CODE', '==========================', '',
             (nm ? 'Account:        ' + nm : ''), 'Saved on:       ' + when, '',
@@ -682,13 +682,13 @@
       bal: 'Баланс', top: '+ Пополнить баланс', ern: 'Всего заработано', dep: 'Сумма депозитов', act: 'Активные депозиты', vault: 'в сейфе проекта', pay: 'окупаемость депозитов',
       work: 'работают сейчас', none: 'нет активных', acc: 'Ближайшее начисление', cyc: 'цикла', at: 'начисление', turn: 'Оборот структуры', rank: 'Ранг', last: 'Последний партнёр',
       team: 'Моя команда', open: 'Открыть →', prt: 'партнёров', on: 'активных', off: 'неактивных', inc: 'Доход', fromA: 'от начислений', d1: '1 день', d7: '7 дней', d30: '30 дней',
-      link: 'Моя реферальная ссылка', copy: 'Копировать', berlin: 'Берлин',
+      link: 'Моя реферальная ссылка', copy: 'Копировать', berlin: 'Лондон',
       pulse: 'Баланс · Пульс', dpd: 'Пополнено', wd: 'Выведено', topS: 'Пополнить', wdB: 'Вывести', inv: 'Инвестировать', orbit: 'Орбита команды', actN: 'Активных депозитов'
     } : {
       bal: 'Balance', top: '+ Top up balance', ern: 'Total earned', dep: 'Total deposits', act: 'Active deposits', vault: 'in the project vault', pay: 'deposit payback',
       work: 'working now', none: 'none active', acc: 'Nearest accrual', cyc: 'of cycle', at: 'accrual', turn: 'Turnover of the structure', rank: 'Rank', last: 'Last partner',
       team: 'My team', open: 'Open →', prt: 'partners', on: 'active', off: 'inactive', inc: 'Income', fromA: 'from accruals', d1: '1 day', d7: '7 days', d30: '30 days',
-      link: 'My referral link', copy: 'Copy', berlin: 'Berlin',
+      link: 'My referral link', copy: 'Copy', berlin: 'London',
       pulse: 'Balance · Pulse', dpd: 'Deposited', wd: 'Withdrawn', topS: 'Top up', wdB: 'Withdraw', inv: 'Invest', orbit: 'Team orbit', actN: 'Active deposits'
     };
     var SV = function (p) { return '<span class="phx-ic"><svg viewBox="0 0 24 24">' + p + '</svg></span>'; };
@@ -803,7 +803,7 @@
         hd.appendChild(el);
       }).catch(function () {});
     })();
-    /* nearest accrual: flip-digit countdown + LED cycle bar + accrual time in Berlin */
+    /* nearest accrual: flip-digit countdown + LED cycle bar + accrual time in London (site time) */
     (function () {
       var tm = q('.totalItem .timer'), box = cE('.acc'), fl = cE('.acc .flip');
       var dg = ''; for (var z0 = 0; z0 < 6; z0++) dg += (z0 && z0 % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; fl.innerHTML = dg;
@@ -811,7 +811,7 @@
       var p = function (a) { return Date.parse(tm.getAttribute(a) || ''); };
       var st = p('data-start'), en = p('data-end'), off = p('data-now') - Date.now();
       if (!(st && en && en > st) || isNaN(off)) return;
-      var at = ''; try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+      var at = ''; try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
       var sg = ''; for (var z = 0; z < 24; z++) sg += '<i></i>';
       var seg = document.createElement('div'); seg.className = 'phx-seg';
       seg.innerHTML = '<div class="s">' + sg + '</div><div class="c"><span><b></b> ' + T.cyc + '</span><span>' + T.at + ' ' + at + ' ' + T.berlin + '</span></div>';
@@ -1020,8 +1020,8 @@
   (function () {
     var tabs = document.querySelector('.cabContent .assetsTabs'); if (!tabs || !tabs.querySelector('.assetsCard')) return;
     document.documentElement.classList.add('phx-dep');
-    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок', cyc: 'цикла', at: 'начисление', ber: 'Берлин', inD: 'через', dd: 'дн.', wr: 'Депозит закроется через', nw2: 'Открыть новый', newD: '+ Открыть новый депозит', ern: 'Заработок с депозитов', avg: 'в среднем', day: 'день', sl: 'Сортировка', so: [['def', 'По порядку'], ['end', 'Скоро закончатся'], ['next', 'Ближайшее начисление'], ['amt', 'Крупные сначала']] }
-      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson', cyc: 'of cycle', at: 'accrual', ber: 'Berlin', inD: 'in', dd: 'd', wr: 'Deposit closes in', nw2: 'Open a new one', newD: '+ Open a new deposit', ern: 'Deposit earnings', avg: 'avg', day: 'day', sl: 'Sort', so: [['def', 'Default'], ['end', 'Ending soon'], ['next', 'Next accrual'], ['amt', 'Largest first']] };
+    var T = RU ? { data: 'Данные депозита', on: 'Активен', off: 'Завершён', act: 'Активных', sum: 'В работе', exp: 'Ожидается', more: 'Подробнее', less: 'Свернуть', dl: 'Скачать урок', cyc: 'цикла', at: 'начисление', ber: 'Лондон', inD: 'через', dd: 'дн.', wr: 'Депозит закроется через', nw2: 'Открыть новый', newD: '+ Открыть новый депозит', ern: 'Заработок с депозитов', avg: 'в среднем', day: 'день', sl: 'Сортировка', so: [['def', 'По порядку'], ['end', 'Скоро закончатся'], ['next', 'Ближайшее начисление'], ['amt', 'Крупные сначала']] }
+      : { data: 'Deposit details', on: 'Active', off: 'Closed', act: 'Active', sum: 'Invested', exp: 'Expected', more: 'Read more', less: 'Collapse', dl: 'Download lesson', cyc: 'of cycle', at: 'accrual', ber: 'London', inD: 'in', dd: 'd', wr: 'Deposit closes in', nw2: 'Open a new one', newD: '+ Open a new deposit', ern: 'Deposit earnings', avg: 'avg', day: 'day', sl: 'Sort', so: [['def', 'Default'], ['end', 'Ending soon'], ['next', 'Next accrual'], ['amt', 'Largest first']] };
     var IDX = 0, pd = function (v) { var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(v || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime() : 0; };
     /* next-accrual timers as flip digits + 24-segment cycle bar, same as on «Мой офис» */
     var TK = [], two = function (v) { return (v < 10 ? '0' : '') + v; };
@@ -1077,7 +1077,7 @@
         var t0 = Date.parse(timer.getAttribute('data-start') || ''), t1 = Date.parse(timer.getAttribute('data-end') || ''), toff = Date.parse(timer.getAttribute('data-now') || '') - Date.now();
         if (active && t0 && t1 && t1 > t0 && !isNaN(toff)) {
           var dg = '', sg = '', at = ''; for (var z = 0; z < 8; z++) dg += (z && z % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; for (var z2 = 0; z2 < 24; z2++) sg += '<i></i>';
-          try { at = new Date(t1 - toff).toLocaleString('ru-RU', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+          try { at = new Date(t1 - toff).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
           var fw = document.createElement('div'); fw.className = 'phx-flp';
           fw.innerHTML = '<div class="flip">' + dg + '</div><div class="phx-seg"><div class="s">' + sg + '</div><div class="c"><span><b></b> ' + esc(T.cyc) + '</span><span>' + esc(T.at + ' ' + at + ' ' + T.ber) + '</span></div></div>';
           q('.tmb').classList.add('fl'); q('.tmb').appendChild(fw);
