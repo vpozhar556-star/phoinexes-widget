@@ -1652,6 +1652,127 @@
       draw(); detail(sel);
     }).catch(function () { rh.querySelector('.rhL').innerHTML = '<div class="rhM">' + esc(T.err) + '</div>'; rp.querySelector('.rpB').innerHTML = '<div class="rhM">' + esc(T.err) + '</div>'; });
   })();
+  /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
+  (function () {
+    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var run = function () {
+      [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
+        var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
+        b.classList.add('phx-pk'); b.style.setProperty('--ph', c[0]); b.style.setProperty('--ps', c[1] + '%');
+      });
+    };
+    run(); setTimeout(run, 700); setTimeout(run, 2500);
+  })();
+  /* ---------- «Мои активы»: emblem of the currency the deposit was opened in (active and closed) ---------- */
+  (function () {
+    var acs = document.querySelectorAll('.phx-ac'); if (!acs.length) return;
+    var CC = { USDT: '#26a17b', USDC: '#2775ca', BTC: '#f7931a', ETH: '#627eea', BNB: '#f3ba2f', TRX: '#eb0029', LTC: '#345d9d', XRP: '#23a6e0', SOL: '#9945ff', TON: '#0098ea', DOGE: '#c2a633', DASH: '#008ce7' };
+    /* icons the page already has: the currency cards in the right column (code -> picture) */
+    var IM = {};
+    [].forEach.call(document.querySelectorAll('.balanceCard'), function (bc) {
+      var im = bc.querySelector('.payIcon img'), nm = (((bc.querySelector('.inner > .cabValue') || bc.querySelector('.cabValue') || {}).textContent) || '').trim().toUpperCase().split(/\s+/)[0];
+      if (im && nm && !IM[nm]) IM[nm] = (im.getAttribute('src') || '').replace('/_ps/', '/_psc/');
+    });
+    [].forEach.call(acs, function (b) {
+      var bt = b.querySelector('.bt'); if (!bt || bt.querySelector('.phx-cce')) return;
+      var code = ((((bt.querySelector('small') || {}).textContent) || '').trim().toUpperCase().match(/[A-Z]{2,5}/) || [''])[0]; if (!code) return;
+      var own = b.parentNode && [].filter.call(b.parentNode.querySelectorAll('img[src*="_ps"]'), function (x) { return !b.contains(x); })[0];
+      var src = own ? own.getAttribute('src').replace('/_ps/', '/_psc/') : IM[code];
+      var e = document.createElement('span'); e.className = 'phx-cce'; e.title = code; e.style.setProperty('--cc', CC[code] || '#fd4b03');
+      if (src) { var i = document.createElement('img'); i.alt = code; i.src = src; e.appendChild(i); } else e.textContent = code.charAt(0);
+      bt.appendChild(e);
+    });
+  })();
+
+  /* ---------- «Мой офис»: on narrower computer windows the right column (balance + currencies) drops over the banner — it is hidden then (the banner shows the balance) ---------- */
+  (function () {
+    var R = document.documentElement, n = 0;
+    var fit = function () {
+      var Rc = document.querySelector('.cabRightContent'), D = document.querySelector('.phx-d2on');
+      R.classList.remove('phx-hideR');
+      if (!Rc || !D || window.innerWidth < 1025) return;
+      var a = Rc.getBoundingClientRect(), b = D.getBoundingClientRect();
+      if (!a.width || !b.width) return;
+      var ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 24 && oy > 24) R.classList.add('phx-hideR');
+    };
+    var iv = setInterval(function () { fit(); if (++n > 12) clearInterval(iv); }, 800);
+    window.addEventListener('load', fit);
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
+  })();
+
+  /* ---------- «Мой офис»: in the Income card the coin rows give way to «Ближайшие начисления» — deposits in order of their next accrual, each opens with its details ---------- */
+  (function () {
+    var box = document.querySelector('.phx-d2 .c.inc'); if (!box || box.querySelector('.phx-nx')) return;
+    var T = RU ? { h: 'Следующие начисления', sub: 'по депозитам', at: 'начисление', ldn: 'Лондон', op: 'Открыт', cl: 'Закроется', got: 'Получено', will: 'Ожидается', acc: 'Начислений', all: 'Показать все', less: 'Свернуть', go: 'К депозитам', now: 'начисляется…', none: 'Нет активных депозитов', inv: 'Открыть депозит' }
+      : { h: 'Next accruals', sub: 'by deposit', at: 'accrual', ldn: 'London', op: 'Opened', cl: 'Closes', got: 'Received', will: 'Expected', acc: 'Accruals', all: 'Show all', less: 'Collapse', go: 'Deposits', now: 'accruing…', none: 'No active deposits', inv: 'Open a deposit' };
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var cap = function (v) { return v.replace(/:\s*$/, ''); };
+    var two = function (v) { return (v < 10 ? '0' : '') + v; };
+    var nx = document.createElement('div'); nx.className = 'phx-nx';
+    nx.innerHTML = '<div class="nh"><b></b><small></small><a href="/deposits/"></a></div><div class="nl"><div class="nsk"></div><div class="nsk"></div><div class="nsk"></div></div>';
+    nx.querySelector('.nh b').textContent = T.h; nx.querySelector('.nh small').textContent = T.sub; nx.querySelector('.nh a').textContent = T.go + ' →';
+    box.appendChild(nx); box.classList.add('phx-nxon');
+    var L = [], open = false, LIM = 4;
+    var tick = function () {
+      L.forEach(function (d) {
+        var now = Date.now() + d.off, left = Math.max(0, Math.floor((d.en - now) / 1000)), q = Math.max(0, Math.min(1, (now - d.st) / (d.en - d.st)));
+        var s = two(Math.min(99, Math.floor(left / 3600))) + two(Math.floor(left % 3600 / 60)) + two(left % 60), kk = Math.min(23, Math.floor(q * 24));
+        for (var i = 0; i < 6; i++) if (d.ds[i].textContent !== s[i]) { d.ds[i].textContent = s[i]; d.ds[i].classList.remove('fx'); void d.ds[i].offsetWidth; d.ds[i].classList.add('fx'); }
+        d.pc.textContent = Math.floor(q * 100) + '%';
+        if (kk !== d.lk) { d.lk = kk; [].forEach.call(d.sg, function (e, j) { e.className = j < kk ? 'on' : (j === kk ? 'cur' : ''); }); }
+        d.r.classList.toggle('soon', left > 0 && left <= 300); d.r.classList.toggle('due', !left);
+      });
+    };
+    var draw = function () {
+      var nl = nx.querySelector('.nl'); nl.innerHTML = '';
+      if (!L.length) { nl.innerHTML = '<div class="nemp"><span></span><a href="/invest/"></a></div>'; nl.querySelector('span').textContent = T.none; nl.querySelector('a').textContent = T.inv + ' →'; return; }
+      L.forEach(function (d, i) {
+        var r = d.r; r.classList.toggle('hid', !open && i >= LIM); nl.appendChild(r);
+        r.querySelector('.ni').textContent = i + 1;
+      });
+      if (L.length > LIM) { var m = document.createElement('button'); m.type = 'button'; m.className = 'nmore'; m.textContent = open ? T.less + ' ▴' : T.all + ' (' + L.length + ') ▾'; m.addEventListener('click', function () { open = !open; draw(); }); nl.appendChild(m); }
+    };
+    var load = function () {
+      fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var dd = new DOMParser().parseFromString(h, 'text/html'), out = [];
+        [].forEach.call(dd.querySelectorAll('#assets-active .assetsCard'), function (c) {
+          var ti = c.querySelector('.timer'); if (!ti) return;
+          var st = Date.parse(ti.getAttribute('data-start') || ''), en = Date.parse(ti.getAttribute('data-end') || ''), off = Date.parse(ti.getAttribute('data-now') || '') - Date.now();
+          if (!(en > 0) || isNaN(off)) return; if (!(st > 0) || st >= en) st = en - 864e5;
+          var its = c.querySelectorAll('.charsList .planCharItem'), hi = c.querySelectorAll('.headInfo .planCharItem');
+          var it = function (el) { return el ? { c: cap(tx(el.querySelector('.caption'))), v: tx(el.querySelector('.value')) } : { c: '', v: '' }; };
+          var dep = it(hi[1]), op = it(its[0]), cl = it(its[1]), got = it(its[2]), will = it(its[3]);
+          var ai = [].filter.call(its, function (x) { return x.querySelector('.num'); })[0], done = ai ? parseInt(tx(ai.querySelector('.accent')), 10) || 0 : 0, all = ai ? parseInt(tx(ai.querySelector('.num')), 10) || 0 : 0;
+          var img = c.querySelector('.cardHead img'), nm = tx(c.querySelector('.planHead .name')), pf = tx(c.querySelector('.planHead .profit')).replace(/^\(|\)$/g, '');
+          var am = dep.v || tx(c.querySelector('.depositBtn .value')), at = '';
+          try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+          var r = document.createElement('div'); r.className = 'nr';
+          var dg = '', sg = ''; for (var z = 0; z < 6; z++) dg += (z && z % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; for (var z2 = 0; z2 < 24; z2++) sg += '<i></i>';
+          r.innerHTML = '<button type="button" class="nt"><span class="nhd"><span class="ni"></span><span class="np"></span><span class="nn"><b></b><small></small></span><span class="na"></span><i class="nar">▾</i></span>' +
+            '<span class="nfl">' + dg + '</span><span class="nsg">' + sg + '</span><span class="nft"><span><b class="npc">0%</b> ' + (RU ? 'цикла' : 'of cycle') + '</span><span class="nat"></span></span></button>' +
+            '<div class="nd"><div class="ng"></div></div>';
+          var q = function (s) { return r.querySelector(s); };
+          if (img) q('.np').style.backgroundImage = 'url("' + img.src + '")'; else q('.np').textContent = (nm || '?').charAt(0);
+          q('.nn b').textContent = nm; q('.nn small').textContent = pf; q('.na').textContent = am; q('.nat').textContent = T.at + ' ' + at + ' ' + T.ldn;
+          var g = q('.ng'), add = function (k, v, cls) { if (!v) return; var e = document.createElement('div'); if (cls) e.className = cls; e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = k; e.querySelector('b').textContent = v; g.appendChild(e); };
+          add(op.c || T.op, op.v); add(cl.c || T.cl, cl.v); add(got.c || T.got, got.v); add(will.c || T.will, will.v, 'hi');
+          if (all) add(ai ? cap(tx(ai.querySelector('.caption'))) || T.acc : T.acc, done + ' / ' + all + ' · ' + Math.round(done / all * 100) + '%');
+          add(RU ? 'Следующее начисление' : 'Next accrual', at + ' ' + T.ldn);
+          q('.nt').addEventListener('click', function () { var on = !r.classList.contains('on'); [].forEach.call(nx.querySelectorAll('.nr.on'), function (x) { x.classList.remove('on'); }); r.classList.toggle('on', on); });
+          out.push({ r: r, st: st, en: en, off: off, ds: r.querySelectorAll('.nfl span'), sg: r.querySelectorAll('.nsg i'), pc: q('.npc'), lk: -1 });
+        });
+        out.sort(function (a, b) { return a.en - b.en; });
+        /* the very nearest one is already the big panel above — here the ones after it */
+        if (out.length > 1) out.shift();
+        L = out; draw(); tick();
+      }).catch(function () { var nl = nx.querySelector('.nl'); if (nl.querySelector('.nsk')) nl.innerHTML = ''; });
+    };
+    load(); setInterval(tick, 1000);
+    /* after an accrual has passed — fresh list (next timers) */
+    setInterval(function () { if (!document.hidden && L.some(function (d) { return Date.now() + d.off > d.en + 20000; })) load(); }, 30000);
+  })();
+
   if (location.pathname.indexOf('/partner/') !== 0) return;
   /* «Моя команда»: on wide screens the page title sits in one row with the three tiles */
   (function () {
@@ -1886,17 +2007,7 @@
     b.addEventListener('click', open);
     ul.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.partnerCard'); if (c) focus(c); });
   })();
-  /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
-  (function () {
-    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
-    var run = function () {
-      [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
-        var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
-        b.classList.add('phx-pk'); b.style.setProperty('--ph', c[0]); b.style.setProperty('--ps', c[1] + '%');
-      });
-    };
-    run(); setTimeout(run, 700); setTimeout(run, 2500);
-  })();
+
   /* ---------- «Партнерская программа» v2: hero (current rank + eye picture, next rank), flat rank row with statuses, level rates as tiles ---------- */
   (function () {
     var tabs = document.querySelector('.cabContent .programTabs'); if (!tabs || tabs.querySelector('.phx-ph')) return;
@@ -1938,114 +2049,5 @@
       var lh = lv.querySelector('.lh'); if (lh && !lh.querySelector('.bd')) { var bd = document.createElement('em'); bd.className = 'bd'; bd.textContent = D.o.length + ' ' + T.open; lh.appendChild(bd); }
       var lc = lv.querySelector('.lc'); lv.insertBefore(g, lc ? lc.nextSibling : null); lv.classList.add('phx-lg2');
     });
-  })();
-  /* ---------- «Мои активы»: emblem of the currency the deposit was opened in (active and closed) ---------- */
-  (function () {
-    var acs = document.querySelectorAll('.phx-ac'); if (!acs.length) return;
-    var CC = { USDT: '#26a17b', USDC: '#2775ca', BTC: '#f7931a', ETH: '#627eea', BNB: '#f3ba2f', TRX: '#eb0029', LTC: '#345d9d', XRP: '#23a6e0', SOL: '#9945ff', TON: '#0098ea', DOGE: '#c2a633', DASH: '#008ce7' };
-    /* icons the page already has: the currency cards in the right column (code -> picture) */
-    var IM = {};
-    [].forEach.call(document.querySelectorAll('.balanceCard'), function (bc) {
-      var im = bc.querySelector('.payIcon img'), nm = (((bc.querySelector('.inner > .cabValue') || bc.querySelector('.cabValue') || {}).textContent) || '').trim().toUpperCase().split(/\s+/)[0];
-      if (im && nm && !IM[nm]) IM[nm] = (im.getAttribute('src') || '').replace('/_ps/', '/_psc/');
-    });
-    [].forEach.call(acs, function (b) {
-      var bt = b.querySelector('.bt'); if (!bt || bt.querySelector('.phx-cce')) return;
-      var code = ((((bt.querySelector('small') || {}).textContent) || '').trim().toUpperCase().match(/[A-Z]{2,5}/) || [''])[0]; if (!code) return;
-      var own = b.parentNode && [].filter.call(b.parentNode.querySelectorAll('img[src*="_ps"]'), function (x) { return !b.contains(x); })[0];
-      var src = own ? own.getAttribute('src').replace('/_ps/', '/_psc/') : IM[code];
-      var e = document.createElement('span'); e.className = 'phx-cce'; e.title = code; e.style.setProperty('--cc', CC[code] || '#fd4b03');
-      if (src) { var i = document.createElement('img'); i.alt = code; i.src = src; e.appendChild(i); } else e.textContent = code.charAt(0);
-      bt.appendChild(e);
-    });
-  })();
-
-  /* ---------- «Мой офис»: on narrower computer windows the right column (balance + currencies) drops over the banner — it is hidden then (the banner shows the balance) ---------- */
-  (function () {
-    var R = document.documentElement, n = 0;
-    var fit = function () {
-      var Rc = document.querySelector('.cabRightContent'), D = document.querySelector('.phx-d2on');
-      R.classList.remove('phx-hideR');
-      if (!Rc || !D || window.innerWidth < 1025) return;
-      var a = Rc.getBoundingClientRect(), b = D.getBoundingClientRect();
-      if (!a.width || !b.width) return;
-      var ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (ox > 24 && oy > 24) R.classList.add('phx-hideR');
-    };
-    var iv = setInterval(function () { fit(); if (++n > 12) clearInterval(iv); }, 800);
-    window.addEventListener('load', fit);
-    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
-  })();
-
-  /* ---------- «Мой офис»: in the Income card the coin rows give way to «Ближайшие начисления» — deposits in order of their next accrual, each opens with its details ---------- */
-  (function () {
-    var box = document.querySelector('.phx-d2 .c.inc'); if (!box || box.querySelector('.phx-nx')) return;
-    var T = RU ? { h: 'Следующие начисления', sub: 'по депозитам', at: 'начисление', ldn: 'Лондон', op: 'Открыт', cl: 'Закроется', got: 'Получено', will: 'Ожидается', acc: 'Начислений', all: 'Показать все', less: 'Свернуть', go: 'К депозитам', now: 'начисляется…', none: 'Нет активных депозитов', inv: 'Открыть депозит' }
-      : { h: 'Next accruals', sub: 'by deposit', at: 'accrual', ldn: 'London', op: 'Opened', cl: 'Closes', got: 'Received', will: 'Expected', acc: 'Accruals', all: 'Show all', less: 'Collapse', go: 'Deposits', now: 'accruing…', none: 'No active deposits', inv: 'Open a deposit' };
-    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
-    var cap = function (v) { return v.replace(/:\s*$/, ''); };
-    var two = function (v) { return (v < 10 ? '0' : '') + v; };
-    var nx = document.createElement('div'); nx.className = 'phx-nx';
-    nx.innerHTML = '<div class="nh"><b></b><small></small><a href="/deposits/"></a></div><div class="nl"><div class="nsk"></div><div class="nsk"></div><div class="nsk"></div></div>';
-    nx.querySelector('.nh b').textContent = T.h; nx.querySelector('.nh small').textContent = T.sub; nx.querySelector('.nh a').textContent = T.go + ' →';
-    box.appendChild(nx); box.classList.add('phx-nxon');
-    var L = [], open = false, LIM = 4;
-    var tick = function () {
-      L.forEach(function (d) {
-        var now = Date.now() + d.off, left = Math.max(0, Math.floor((d.en - now) / 1000)), q = Math.max(0, Math.min(1, (now - d.st) / (d.en - d.st)));
-        var s = two(Math.min(99, Math.floor(left / 3600))) + two(Math.floor(left % 3600 / 60)) + two(left % 60), kk = Math.min(23, Math.floor(q * 24));
-        for (var i = 0; i < 6; i++) if (d.ds[i].textContent !== s[i]) { d.ds[i].textContent = s[i]; d.ds[i].classList.remove('fx'); void d.ds[i].offsetWidth; d.ds[i].classList.add('fx'); }
-        d.pc.textContent = Math.floor(q * 100) + '%';
-        if (kk !== d.lk) { d.lk = kk; [].forEach.call(d.sg, function (e, j) { e.className = j < kk ? 'on' : (j === kk ? 'cur' : ''); }); }
-        d.r.classList.toggle('soon', left > 0 && left <= 300); d.r.classList.toggle('due', !left);
-      });
-    };
-    var draw = function () {
-      var nl = nx.querySelector('.nl'); nl.innerHTML = '';
-      if (!L.length) { nl.innerHTML = '<div class="nemp"><span></span><a href="/invest/"></a></div>'; nl.querySelector('span').textContent = T.none; nl.querySelector('a').textContent = T.inv + ' →'; return; }
-      L.forEach(function (d, i) {
-        var r = d.r; r.classList.toggle('hid', !open && i >= LIM); nl.appendChild(r);
-        r.querySelector('.ni').textContent = i + 1;
-      });
-      if (L.length > LIM) { var m = document.createElement('button'); m.type = 'button'; m.className = 'nmore'; m.textContent = open ? T.less + ' ▴' : T.all + ' (' + L.length + ') ▾'; m.addEventListener('click', function () { open = !open; draw(); }); nl.appendChild(m); }
-    };
-    var load = function () {
-      fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
-        var dd = new DOMParser().parseFromString(h, 'text/html'), out = [];
-        [].forEach.call(dd.querySelectorAll('#assets-active .assetsCard'), function (c) {
-          var ti = c.querySelector('.timer'); if (!ti) return;
-          var st = Date.parse(ti.getAttribute('data-start') || ''), en = Date.parse(ti.getAttribute('data-end') || ''), off = Date.parse(ti.getAttribute('data-now') || '') - Date.now();
-          if (!(en > 0) || isNaN(off)) return; if (!(st > 0) || st >= en) st = en - 864e5;
-          var its = c.querySelectorAll('.charsList .planCharItem'), hi = c.querySelectorAll('.headInfo .planCharItem');
-          var it = function (el) { return el ? { c: cap(tx(el.querySelector('.caption'))), v: tx(el.querySelector('.value')) } : { c: '', v: '' }; };
-          var dep = it(hi[1]), op = it(its[0]), cl = it(its[1]), got = it(its[2]), will = it(its[3]);
-          var ai = [].filter.call(its, function (x) { return x.querySelector('.num'); })[0], done = ai ? parseInt(tx(ai.querySelector('.accent')), 10) || 0 : 0, all = ai ? parseInt(tx(ai.querySelector('.num')), 10) || 0 : 0;
-          var img = c.querySelector('.cardHead img'), nm = tx(c.querySelector('.planHead .name')), pf = tx(c.querySelector('.planHead .profit')).replace(/^\(|\)$/g, '');
-          var am = dep.v || tx(c.querySelector('.depositBtn .value')), at = '';
-          try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
-          var r = document.createElement('div'); r.className = 'nr';
-          var dg = '', sg = ''; for (var z = 0; z < 6; z++) dg += (z && z % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; for (var z2 = 0; z2 < 24; z2++) sg += '<i></i>';
-          r.innerHTML = '<button type="button" class="nt"><span class="nhd"><span class="ni"></span><span class="np"></span><span class="nn"><b></b><small></small></span><span class="na"></span><i class="nar">▾</i></span>' +
-            '<span class="nfl">' + dg + '</span><span class="nsg">' + sg + '</span><span class="nft"><span><b class="npc">0%</b> ' + (RU ? 'цикла' : 'of cycle') + '</span><span class="nat"></span></span></button>' +
-            '<div class="nd"><div class="ng"></div></div>';
-          var q = function (s) { return r.querySelector(s); };
-          if (img) q('.np').style.backgroundImage = 'url("' + img.src + '")'; else q('.np').textContent = (nm || '?').charAt(0);
-          q('.nn b').textContent = nm; q('.nn small').textContent = pf; q('.na').textContent = am; q('.nat').textContent = T.at + ' ' + at + ' ' + T.ldn;
-          var g = q('.ng'), add = function (k, v, cls) { if (!v) return; var e = document.createElement('div'); if (cls) e.className = cls; e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = k; e.querySelector('b').textContent = v; g.appendChild(e); };
-          add(op.c || T.op, op.v); add(cl.c || T.cl, cl.v); add(got.c || T.got, got.v); add(will.c || T.will, will.v, 'hi');
-          if (all) add(ai ? cap(tx(ai.querySelector('.caption'))) || T.acc : T.acc, done + ' / ' + all + ' · ' + Math.round(done / all * 100) + '%');
-          add(RU ? 'Следующее начисление' : 'Next accrual', at + ' ' + T.ldn);
-          q('.nt').addEventListener('click', function () { var on = !r.classList.contains('on'); [].forEach.call(nx.querySelectorAll('.nr.on'), function (x) { x.classList.remove('on'); }); r.classList.toggle('on', on); });
-          out.push({ r: r, st: st, en: en, off: off, ds: r.querySelectorAll('.nfl span'), sg: r.querySelectorAll('.nsg i'), pc: q('.npc'), lk: -1 });
-        });
-        out.sort(function (a, b) { return a.en - b.en; });
-        /* the very nearest one is already the big panel above — here the ones after it */
-        if (out.length > 1) out.shift();
-        L = out; draw(); tick();
-      }).catch(function () { var nl = nx.querySelector('.nl'); if (nl.querySelector('.nsk')) nl.innerHTML = ''; });
-    };
-    load(); setInterval(tick, 1000);
-    /* after an accrual has passed — fresh list (next timers) */
-    setInterval(function () { if (!document.hidden && L.some(function (d) { return Date.now() + d.off > d.en + 20000; })) load(); }, 30000);
   })();
 })();
