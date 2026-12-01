@@ -161,8 +161,17 @@
 
   /* ---------- language flag stretched over the full height of the bar (no letter-boxing) ---------- */
   (function () {
-    var go = function () { [].forEach.call(document.querySelectorAll('.cabHeadContent .langHead .phx-flag svg'), function (s) { s.setAttribute('preserveAspectRatio', 'none'); }); };
-    go(); setTimeout(go, 800); setTimeout(go, 2500);
+    var go = function () {
+      [].forEach.call(document.querySelectorAll('.cabHeadContent .langHead .phx-flag svg'), function (s) { s.setAttribute('preserveAspectRatio', 'none'); });
+      /* stretch the flag to the bar's right edge, top and bottom (the bar has its own padding) */
+      var bar = document.querySelector('.cabHeader .cabHeadContent'), lh = bar && bar.querySelector('.langHead'), fl = lh && lh.querySelector('.phx-flag'); if (!fl || !lh.offsetWidth) return;
+      var b = bar.getBoundingClientRect(), l = lh.getBoundingClientRect(), z = l.width / lh.offsetWidth || 1;
+      fl.style.setProperty('right', -Math.max(0, (b.right - 1 - l.right) / z) + 'px', 'important');
+      fl.style.setProperty('top', -Math.max(0, (l.top - b.top - 1) / z) + 'px', 'important');
+      fl.style.setProperty('bottom', -Math.max(0, (b.bottom - 1 - l.bottom) / z) + 'px', 'important');
+    };
+    go(); setTimeout(go, 800); setTimeout(go, 2500); window.addEventListener('load', go);
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(go, 150); });
   })();
 
   /* ---------- small screens / phones: the side profile card is hidden there, so the header card also shows the registration date and the upline ---------- */
