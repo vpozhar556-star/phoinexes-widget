@@ -186,6 +186,19 @@
     put();
   })();
 
+  /* ---------- phones / tablets: boxes left empty at the top (social icons, balance moved away) are hidden ---------- */
+  (function () {
+    var run = function () {
+      if (window.innerWidth > 1024) return;
+      [].forEach.call(document.querySelectorAll('.cabHeader > *, .cabHeader .cabHeadContent > *, .cabRightContent > *, .cabRightContent > * > *'), function (el) {
+        if (el.classList.contains('phx-empty-h') || !el.offsetHeight) return;
+        var txt = (el.innerText || '').replace(/\s+/g, ''), media = [].some.call(el.querySelectorAll('img,svg,canvas,input,button,a'), function (m) { return m.offsetWidth > 0 && m.offsetHeight > 0; });
+        if (!txt && !media) el.classList.add('phx-empty-h');
+      });
+    };
+    setTimeout(run, 300); setTimeout(run, 1500); setTimeout(run, 4000);
+  })();
+
   /* ---------- small screens / phones: the side profile card is hidden there, so the header card also shows the registration date and the upline ---------- */
   (function () {
     var src = document.querySelector('.cabLeftContent .welcomePanel'), dst = document.querySelector('.cabHeadContent .welcomePanel'); if (!src || !dst || dst.querySelector('.phx-wx')) return;
