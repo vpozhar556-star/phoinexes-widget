@@ -159,6 +159,12 @@
     var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
   })();
 
+  /* ---------- language flag stretched over the full height of the bar (no letter-boxing) ---------- */
+  (function () {
+    var go = function () { [].forEach.call(document.querySelectorAll('.cabHeadContent .langHead .phx-flag svg'), function (s) { s.setAttribute('preserveAspectRatio', 'none'); }); };
+    go(); setTimeout(go, 800); setTimeout(go, 2500);
+  })();
+
   /* ---------- small screens / phones: the side profile card is hidden there, so the header card also shows the registration date and the upline ---------- */
   (function () {
     var src = document.querySelector('.cabLeftContent .welcomePanel'), dst = document.querySelector('.cabHeadContent .welcomePanel'); if (!src || !dst || dst.querySelector('.phx-wx')) return;
