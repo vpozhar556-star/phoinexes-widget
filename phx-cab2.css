@@ -1402,3 +1402,9 @@ html.phx-inv .phx-pc.phx-pk :is(.cardForm,.cardResult) .itemContainer:not(.calcR
 html.phx-inv .phx-pc.phx-pk .planCharItem{background:linear-gradient(135deg,hsl(var(--ph) var(--ps) 45% / .12),rgba(255,255,255,.02))!important;border-color:hsl(var(--ph) var(--ps) 55% / .3)!important}
 html.phx-inv .phx-pc.phx-pk .calcResultLine:not(:last-child){background:hsl(var(--ph) var(--ps) 40% / .08)!important;border-color:hsl(var(--ph) var(--ps) 55% / .25)!important}
 html.phx-inv .phx-pc.phx-pk .imageContainer{border-color:hsl(var(--ph) var(--ps) 58% / .6)!important;box-shadow:0 0 36px -12px hsl(var(--ph) var(--ps) 55%)!important}
+/* «Мои активы»: eye pictures show the eye (right part), card in the plan's colour */
+html.phx-dep .phx-ac.phx-pk .acL .bg{background-position:84% center!important}
+html.phx-dep .phx-ac.phx-pk .acL{border-color:hsl(var(--ph) var(--ps) 58% / .55)!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.9),0 0 46px -20px hsl(var(--ph) var(--ps) 55%)!important}
+html.phx-dep .phx-ac.phx-pk .nm span{color:hsl(var(--ph) var(--ps) 70%)!important}
+html.phx-dep .phx-ac.phx-pk .acR{background:linear-gradient(160deg,hsl(var(--ph) var(--ps) 40% / .16),hsl(var(--ph) var(--ps) 25% / .05) 55%,rgba(255,255,255,.02))!important;border-color:hsl(var(--ph) var(--ps) 55% / .35)!important}
+html.phx-dep .phx-ac.phx-pk.off .acL{border-color:rgba(255,255,255,.14)!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.9)!important}
