@@ -1558,3 +1558,5 @@ html.phx-cab2 .phx-d2 .hero .phx-hfl svg{display:block;width:100%;height:100%}
 html.phx-cab2 .phx-d2 .lg .lh{display:flex!important;align-items:center;justify-content:flex-start!important;gap:14px;flex-wrap:wrap}
 html.phx-cab2 .phx-d2 .lg .lh>a.go.inh{margin:0!important;height:34px!important;padding:0 14px!important;font-size:13px!important}
 html.phx-cab2 .phx-d2 .lg .lgb>.turn.in{flex:1 1 100%!important}
+/* banner flag more transparent so the picture shows through */
+html.phx-cab2 .phx-d2 .hero .phx-hfl{opacity:.42!important}
