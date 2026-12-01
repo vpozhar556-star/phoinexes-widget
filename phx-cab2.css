@@ -1452,3 +1452,55 @@ html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{
 html.phx-inv .planTabs>.tabsList li:nth-child(3):has(>a.phx-gl:not(.active)),html.phx-inv .planTabs>.tabsList li:nth-child(3)>a.phx-gl:not(.active)::after{animation-delay:3.5s!important}
 /* phones/tablets: «Всего заработано» — the daily bars go under the amount instead of over it */
 @media (max-width:1024px){html.phx-cab2 .phx-d2 .t-ern{padding-bottom:14px!important;min-height:0!important}html.phx-cab2 .phx-d2 .t-ern .phx-grow.phx-eb{position:relative!important;left:auto;right:auto;bottom:auto;top:auto!important;height:104px!important;margin:12px -4px 0}}
+/* language button: plain «RU ˅» with the flag fading in on the right — no pill, no border */
+html.phx-cab2 .cabHeadContent .langHead,html.phx-cab2 .langHead{display:inline-flex!important;align-items:center;gap:6px;background:none!important;border:0!important;box-shadow:none!important;padding:4px 0 4px 2px!important;font-weight:700;letter-spacing:.04em}
+html.phx-cab2 .langHead .phx-flag{order:9;display:inline-block;width:36px!important;height:24px!important;margin:0 0 0 4px!important;vertical-align:middle;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 30%,#000 80%);mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 30%,#000 80%)}
+html.phx-cab2 .langHead .phx-flag svg,html.phx-cab2 .langHead .phx-flag img{width:100%!important;height:100%!important;display:block}
+/* phones / tablets: header row without boxes, smaller logo, compact profile line, cleaner balance */
+@media (max-width:1024px){
+html.phx-cab2 .cabHeader .cabHeadContent{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.phx-cab2 .cabHeader .logoLink{width:42px!important;height:42px!important}html.phx-cab2 .cabHeader .logoLink img{height:42px!important}
+html.phx-cab2 .cabHeadContent .welcomePanel .phx-wx{gap:4px 16px!important;margin-top:8px;padding-top:8px}
+html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxi{flex-direction:row!important;align-items:baseline;gap:5px!important}
+html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxi .cabLabel{font-size:11px!important}
+html.phx-cab2 .balanceHead::after{display:none!important}
+html.phx-cab2 .balanceHead .sum{font-size:32px!important;line-height:1.15!important}
+}
+/* «Партнерская программа» v2: hero with the current rank + eye picture, next-rank card, flat rank row, level rate tiles */
+html.phx-pi .phx-ph{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:14px;margin:0 0 14px}
+html.phx-pi .phx-ph .hc{position:relative;overflow:hidden;isolation:isolate;min-height:250px;display:flex;align-items:center;padding:30px 34px;border-radius:22px;background:#0b0605;border:1px solid rgba(253,110,40,.45);box-shadow:0 0 40px -18px rgba(253,90,10,.8)}
+html.phx-pi .phx-ph .hc .ey{position:absolute;inset:0;z-index:-2;background:#0b0605 url("https://vpozhar556-star.github.io/phoinexes-widget/plan-firebird.webp") 100% center/cover no-repeat}
+html.phx-pi .phx-ph .hc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0605 0%,rgba(11,6,5,.9) 32%,rgba(11,6,5,.2) 62%,rgba(11,6,5,0) 80%)}
+html.phx-pi .phx-ph .tx{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+html.phx-pi .phx-ph .lb{font:600 14px Arial,sans-serif;color:#ffb48a;letter-spacing:.02em}
+html.phx-pi .phx-ph .hc .rn{font-size:68px;line-height:1;color:#fff;letter-spacing:.01em;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+html.phx-pi .phx-ph .cnt{display:inline-flex;align-items:baseline;gap:6px;margin-top:6px;padding:7px 12px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(253,110,40,.4);font:12px Arial,sans-serif;color:#c9c9d1}
+html.phx-pi .phx-ph .cnt b{font-size:16px;color:#ffb48a}html.phx-pi .phx-ph .cnt i{font-style:normal}
+html.phx-pi .phx-ph .nx{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:24px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1)}
+html.phx-pi .phx-ph .nx .tp{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html.phx-pi .phx-ph .nx .tp>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+html.phx-pi .phx-ph .nx .lb{color:#a9a9b3}
+html.phx-pi .phx-ph .nx .rn{font-size:38px;line-height:1.05;color:#fff;overflow-wrap:anywhere}
+html.phx-pi .phx-ph .nx .ri{flex:none;width:96px;height:96px;object-fit:contain;filter:grayscale(.6) brightness(.85) drop-shadow(0 0 14px rgba(255,255,255,.15))}
+html.phx-pi .phx-ph .nx .go{height:46px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff7a1f,#fd4b03);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer;box-shadow:0 10px 24px -10px rgba(253,75,3,.9);transition:transform .2s,box-shadow .2s}
+html.phx-pi .phx-ph .nx .go:hover{transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(253,75,3,1)}
+html.phx-pi .phx-ph.top .nx{justify-content:center}
+/* flat rank row: icon left, name + status */
+html.phx-pi .programTabs .tabsList li.phx-r2{margin-bottom:0!important}
+html.phx-pi .programTabs .tabsList li.phx-r2+li::before,html.phx-pi .programTabs .tabsList::before,html.phx-pi .programTabs .tabsList::after{display:none!important}
+html.phx-pi .programTabs .tabsList{align-items:stretch!important;padding:8px!important;border-radius:20px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07)}
+html.phx-pi .programTabs .tabsList li.phx-r2>a{display:grid!important;grid-template-columns:48px minmax(0,1fr);grid-auto-rows:auto;align-content:center;column-gap:12px;row-gap:2px;justify-items:start;text-align:left;padding:12px 14px!important;min-height:76px}
+html.phx-pi .programTabs .tabsList li.phx-r2>a>img.ri{grid-row:1/3;grid-column:1;width:48px!important;height:48px!important;margin:0!important;align-self:center}
+html.phx-pi .programTabs .tabsList li.phx-r2>a>em{display:none!important}
+html.phx-pi .programTabs .tabsList li.phx-r2>a .ss{grid-column:2;font:600 11px Arial,sans-serif;color:#8f8f9a;white-space:nowrap}
+html.phx-pi .programTabs .tabsList li.phx-r2>a .ss.ok{color:#34d399}html.phx-pi .programTabs .tabsList li.phx-r2>a .ss.me{color:#ffb48a}html.phx-pi .programTabs .tabsList li.phx-r2>a .ss.nx{color:#c9c9d1}
+/* level rates as tiles */
+html.phx-pi .phx-lv.phx-lg2 .lc{display:none!important}
+html.phx-pi .phx-lv .lh{position:relative}html.phx-pi .phx-lv .lh .bd{position:absolute;right:0;top:0;padding:4px 10px;border-radius:9px;font:700 11px Arial,sans-serif;font-style:normal;color:#ffb48a;background:rgba(253,75,3,.1);border:1px solid rgba(253,110,40,.45)}
+html.phx-pi .phx-lg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+html.phx-pi .phx-lg .t{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:96px;padding:14px;border-radius:14px;background:linear-gradient(160deg,rgba(253,110,40,calc(.06 + .3 * var(--k))),rgba(255,255,255,.025));border:1px solid rgba(253,110,40,calc(.12 + .45 * var(--k)))}
+html.phx-pi .phx-lg .t span{font:12px Arial,sans-serif;color:#a9a9b3}
+html.phx-pi .phx-lg .t b{font-size:24px;line-height:1;color:#ffd2b3}
+html.phx-pi .phx-lg .t.hi{background:linear-gradient(160deg,rgba(253,110,40,.45),rgba(253,75,3,.12));border-color:rgba(253,140,60,.8);box-shadow:0 10px 26px -14px rgba(253,90,10,.9)}html.phx-pi .phx-lg .t.hi b{color:#fff}
+@media (max-width:1100px){html.phx-pi .phx-ph{grid-template-columns:1fr}html.phx-pi .phx-lg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:700px){html.phx-pi .phx-ph .hc{min-height:200px;padding:22px}html.phx-pi .phx-ph .hc .rn{font-size:44px}html.phx-pi .phx-ph .hc::after{background:linear-gradient(90deg,#0b0605 0%,rgba(11,6,5,.85) 45%,rgba(11,6,5,.15) 100%)}html.phx-pi .phx-ph .nx .rn{font-size:28px}html.phx-pi .phx-ph .nx .ri{width:70px;height:70px}html.phx-pi .phx-lg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}html.phx-pi .phx-lg .t{min-height:76px;padding:10px}html.phx-pi .phx-lg .t b{font-size:20px}html.phx-pi .programTabs .tabsList li.phx-r2>a{grid-template-columns:36px minmax(0,1fr);padding:10px!important;min-height:62px}html.phx-pi .programTabs .tabsList li.phx-r2>a>img.ri{width:36px!important;height:36px!important}}
