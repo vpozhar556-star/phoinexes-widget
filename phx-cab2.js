@@ -1734,4 +1734,46 @@
     };
     run(); setTimeout(run, 700); setTimeout(run, 2500);
   })();
+  /* ---------- «Партнерская программа» v2: hero (current rank + eye picture, next rank), flat rank row with statuses, level rates as tiles ---------- */
+  (function () {
+    var tabs = document.querySelector('.cabContent .programTabs'); if (!tabs || tabs.querySelector('.phx-ph')) return;
+    var links = [].slice.call(tabs.querySelectorAll('.tabsList a')), cur = -1;
+    links.forEach(function (a, i) { if (cur < 0 && a.parentNode.classList.contains('me')) cur = i; });
+    if (cur < 0) links.forEach(function (a, i) { if (cur < 0 && a.classList.contains('active')) cur = i; });
+    if (cur < 0) return;
+    var T = RU ? { cur: 'Ваш текущий ранг', of: 'из', lvO: 'уровней открыто', next: 'Следующий ранг', cond: 'Условия ранга', top: 'Максимальный ранг', topS: 'Все уровни открыты', st: ['✓ Достигнут', 'Ваш ранг', 'Следующий', '🔒 Закрыт'], rates: 'Ставки по уровням', rS: 'Процент с депозитов партнёров', open: 'открыто', lvl: 'Уровень' }
+      : { cur: 'Your current rank', of: 'of', lvO: 'levels open', next: 'Next rank', cond: 'Rank conditions', top: 'Top rank', topS: 'All levels are open', st: ['✓ Reached', 'Your rank', 'Next', '🔒 Locked'], rates: 'Rates by level', rS: 'Percent from partners’ deposits', open: 'open', lvl: 'Level' };
+    var nm = function (a) { var c = a.cloneNode(true); [].forEach.call(c.querySelectorAll('em,img,small,.decor'), function (x) { x.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); };
+    var paneOf = function (a) { try { return tabs.querySelector(a.getAttribute('href')); } catch (e) { return null; } };
+    var lvls = function (pane) { var o = [], lk = 0; if (pane) [].forEach.call(pane.querySelectorAll('.levelList .levelCard'), function (c) { var p = c.querySelector('.percent'); if (p) o.push({ n: (((c.querySelector('.level') || {}).textContent || '').match(/\d+/) || [o.length + 1])[0], p: p.textContent.trim() }); else lk++; }); return { o: o, lk: lk }; };
+    /* rank row: status line under each name */
+    links.forEach(function (a, i) {
+      if (a.querySelector('.ss')) return; var s = document.createElement('small'); s.className = 'ss ' + (i < cur ? 'ok' : i === cur ? 'me' : i === cur + 1 ? 'nx' : 'lk');
+      s.textContent = T.st[i < cur ? 0 : i === cur ? 1 : i === cur + 1 ? 2 : 3]; a.appendChild(s); a.parentNode.classList.add('phx-r2');
+    });
+    /* hero */
+    var L = lvls(paneOf(links[cur])), nx = links[cur + 1], h = document.createElement('div'); h.className = 'phx-ph';
+    h.innerHTML = '<div class="hc"><div class="ey"></div><div class="tx"><span class="lb"></span><b class="rn"></b><span class="cnt"><b></b><i></i></span></div></div>' +
+      '<div class="nx"><div class="tp"><div><span class="lb"></span><b class="rn"></b></div><img class="ri" alt=""></div><button type="button" class="go"></button></div>';
+    var q = function (x) { return h.querySelector(x); };
+    q('.hc .lb').textContent = T.cur; q('.hc .rn').textContent = nm(links[cur]);
+    if (L.o.length) { q('.cnt b').textContent = L.o.length + ' ' + T.of + ' ' + (L.o.length + L.lk); q('.cnt i').textContent = T.lvO; } else q('.cnt').remove();
+    if (nx) {
+      q('.nx .lb').textContent = T.next; q('.nx .rn').textContent = nm(nx); var ni = nx.querySelector('img.ri'); if (ni) q('.nx .ri').src = ni.src; else q('.nx .ri').remove();
+      q('.go').textContent = T.cond + ' ›';
+      q('.go').addEventListener('click', function () { nx.click(); setTimeout(function () { var p = paneOf(nx), sp = p && (p.querySelector('.statusPanel') || p); if (sp) sp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150); });
+    } else { q('.nx .lb').textContent = T.top; q('.nx .rn').textContent = T.topS; q('.nx .ri').remove(); q('.go').remove(); h.classList.add('top'); }
+    tabs.insertBefore(h, tabs.firstChild);
+    /* level rates as tiles (each rank tab) */
+    links.forEach(function (a) {
+      var pane = paneOf(a), lv = pane && pane.querySelector('.phx-lv'); if (!lv || lv.querySelector('.phx-lg')) return;
+      var D = lvls(pane); if (!D.o.length) return;
+      var num = function (s) { return parseFloat(String(s).replace(',', '.').replace(/[^0-9.]/g, '')) || 0; }, mx = Math.max.apply(null, D.o.map(function (x) { return num(x.p); }).concat([0.0001]));
+      var g = document.createElement('div'); g.className = 'phx-lg';
+      g.innerHTML = D.o.map(function (x, i) { var k = num(x.p) / mx; return '<div class="t' + (i === 0 ? ' hi' : '') + '" style="--k:' + k.toFixed(3) + '"><span>' + esc(T.lvl + ' ' + x.n) + '</span><b>' + esc(x.p) + '</b></div>'; }).join('');
+      var hb = lv.querySelector('.lh b'), hs = lv.querySelector('.lh span'); if (hb) hb.textContent = T.rates; if (hs) hs.textContent = T.rS;
+      var lh = lv.querySelector('.lh'); if (lh && !lh.querySelector('.bd')) { var bd = document.createElement('em'); bd.className = 'bd'; bd.textContent = D.o.length + ' ' + T.open; lh.appendChild(bd); }
+      var lc = lv.querySelector('.lc'); lv.insertBefore(g, lc ? lc.nextSibling : null); lv.classList.add('phx-lg2');
+    });
+  })();
 })();
