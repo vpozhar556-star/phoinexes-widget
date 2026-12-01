@@ -1444,3 +1444,9 @@ html.phx-inv .planTabs :is(.cardResult,.btnContainer) .themeBtn:hover{animation-
 @media (prefers-reduced-motion:reduce){html.phx-inv .planTabs .themeBtn{animation:none!important}}
 /* «Мои активы»: any eye picture shows the eye itself (works even before the plan colours apply) */
 html.phx-dep .phx-ac .acL .bg[style*="plan-"]{background-position:93% center!important;background-size:cover!important}
+/* tabs wink much less often: one soft flash about every 7 s, Pulse Pro half a cycle later */
+@keyframes phxTabGlow2{0%,22%,100%{opacity:0}9%{opacity:1}}
+@keyframes phxTabLit2{0%,22%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(255,180,60,0))}9%{filter:brightness(1.45) drop-shadow(0 0 14px color-mix(in srgb,var(--gc,#ffb020) 70%,transparent))}}
+html.phx-inv .planTabs>.tabsList li:nth-child(n+2):has(>a.phx-gl:not(.active)){animation:phxTabLit2 7s ease-in-out infinite!important}
+html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{animation:phxTabGlow2 7s ease-in-out infinite!important}
+html.phx-inv .planTabs>.tabsList li:nth-child(3):has(>a.phx-gl:not(.active)),html.phx-inv .planTabs>.tabsList li:nth-child(3)>a.phx-gl:not(.active)::after{animation-delay:3.5s!important}
