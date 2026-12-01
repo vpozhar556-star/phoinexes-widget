@@ -901,7 +901,8 @@
         var a = document.createElement('span'); a.textContent = r[0]; var b = document.createElement('b'); b.style.color = /●/.test(r[1]) ? (/online|онлайн/.test(r[1]) ? '#34d399' : '#ff5a4c') : '#fff'; b.textContent = r[1]; d.appendChild(a); d.appendChild(b); up.appendChild(d); });
     }
     var tb = q('.csCard .tb'); tb.disabled = !dn; tb.classList.toggle('off', team === n.id);
-    tb.textContent = !dn ? T.noteam : team === n.id ? T.hide : T.team + ' (' + dn + ')';
+    /* a partner on your deepest open level may have a team below it — those levels are not visible to you, so say that instead of «no team» */
+    tb.textContent = !dn ? (n !== root && n.lvl >= maxLvl ? (RU ? 'Его команда — глубже ваших открытых уровней' : 'Their team is below your open levels') : T.noteam) : team === n.id ? T.hide : T.team + ' (' + dn + ')';
     card.classList.add('on');
   };
   var pick = function (n) {
@@ -1020,7 +1021,7 @@
     '.phx-cspost .pp{display:flex;flex-direction:column;align-items:center;gap:8px}.phx-cspost .pp b{font-size:20px;color:#fff}.phx-cspost .pp span{font:13px/1.4 Arial,sans-serif;color:#c9c9d1;max-width:300px}.phx-cspost .pp em{font:700 12px Arial,sans-serif;font-style:normal;color:#ffb07a}' +
     '.phx-cspost .go{margin-top:8px;height:46px;padding:0 22px;border:0;border-radius:13px;background:linear-gradient(135deg,#ff7a1f,#fd4b03);color:#fff;font:700 14px Arial,sans-serif;box-shadow:0 10px 24px -10px rgba(253,75,3,.9);cursor:pointer}' +
     '.phx-csfs{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;padding:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));background:#050507}.phx-csfs.on{display:flex}' +
-    '.phx-csfs>.phx-cs{flex:1 1 auto;min-height:0;margin:0!important;width:100%!important;max-width:100%!important}.phx-csfs>.phx-cs .csV{flex:1 1 auto;height:auto!important;min-height:0}' +
+    '.phx-csfs>.phx-cs{flex:1 1 auto;min-height:0;margin:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box;display:flex!important;flex-direction:column;gap:10px;padding:12px!important;position:relative}.phx-csfs>.phx-cs .csV{flex:1 1 auto;height:auto!important;min-height:320px}' +
     '.phx-csfs>.xx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,14,.85);color:#fff;font:400 24px/1 Arial,sans-serif;cursor:pointer}' +
     '.phx-csfs>.phx-cs .csH{padding-right:52px}.phx-csfs .ld{margin:auto;font:13px Arial,sans-serif;color:#a9a9b3}html.phx-csopen,html.phx-csopen body{overflow:hidden!important}';
   document.head.appendChild(gst);
