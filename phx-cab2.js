@@ -952,6 +952,8 @@
     };
     T.so.forEach(function (o) { var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('data-k', o[0]); bt.textContent = o[1]; bt.addEventListener('click', function () { sortBy(o[0]); }); srt.querySelector('.grp').appendChild(bt); });
     var tw2 = tabs.querySelector('.phx-tw'); if (tw2) { tw2.parentNode.insertBefore(srt, tw2); srt.insertBefore(tw2, srt.firstChild); } else hd.querySelector('.l').appendChild(srt);
+    /* «Открыть новый депозит» sits in the free space of the tabs bar; the summary chips row above is removed */
+    if (tw2) { srt.insertBefore(nb, tw2.nextSibling); nb.classList.add('in'); hd.classList.add('phx-nol'); }
     /* deposit earnings by day across the free width of the header; range 7 / 30 / 90 days, dates under the bars */
     var ern = document.createElement('div'); ern.className = 'ern';
     ern.innerHTML = '<div class="eh"><span class="t"></span><div class="rg"></div><b></b></div><div class="eb"></div><div class="ex"></div><div class="ea"></div>';
