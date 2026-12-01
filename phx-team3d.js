@@ -1023,6 +1023,8 @@
      opened, the constellation fills the screen; closed, it is hidden and stops drawing */
   var RUg = /^ru/i.test(document.documentElement.lang || ''), G = RUg ? { t: 'Созвездие команды', s: 'Вся ваша структура в 3D и 2D', b: '✦ Войти в созвездие', p: 'партнёров', x: 'Закрыть', l: 'Загрузка…' }
     : { t: 'Team constellation', s: 'Your whole structure in 3D and 2D', b: '✦ Enter the constellation', p: 'partners', x: 'Close', l: 'Loading…' };
+  /* phones / tablets: there is no 3D mode there — the poster says so */
+  if (MOBG) G.s = RUg ? 'Вся ваша структура в 2D · 3D-режим — на компьютере' : 'Your whole structure in 2D · 3D mode is on a computer';
   var gst = document.createElement('style');
   gst.textContent = '.phx-cspost::before{content:"";position:absolute;inset:-30px;z-index:0;background:radial-gradient(3px 3px at 48% 40%,#ff9a5c,transparent 5px),radial-gradient(3px 3px at 52% 46%,#ffb07a,transparent 5px),radial-gradient(3px 3px at 45% 52%,#ff8a4c,transparent 5px),radial-gradient(4px 4px at 55% 35%,#ff7a2f,transparent 6px),radial-gradient(3px 3px at 60% 50%,#ffc59a,transparent 5px),radial-gradient(3px 3px at 40% 30%,#ff8a4c,transparent 5px),radial-gradient(3px 3px at 65% 28%,#ff9a5c,transparent 5px),radial-gradient(3px 3px at 35% 60%,#9a9aa4,transparent 5px),radial-gradient(3px 3px at 70% 62%,#9a9aa4,transparent 5px),radial-gradient(30% 35% at 52% 42%,rgba(253,110,40,.35),transparent 70%);filter:blur(5px);opacity:.9}' +
     '.phx-cspost>.pp{position:relative;z-index:1;padding:22px 26px;border-radius:18px;background:rgba(8,8,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08)}' +
