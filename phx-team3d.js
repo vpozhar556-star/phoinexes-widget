@@ -987,8 +987,8 @@
   })();
   if (window.__phxCsMount) window.__phxCsMount(sec);
   };
-  /* phones / tablets: the constellation is not built until the user opens it (see the end of this file) */
-  var GATE = false; try { GATE = matchMedia('(max-width:1024px), (pointer:coarse)').matches; } catch (e) {}
+  /* the constellation is not built until the user enters it (see the end of this file): phones open it full screen, computers in place */
+  var GATE = true, MOBG = false; try { MOBG = matchMedia('(max-width:1024px), (pointer:coarse)').matches; } catch (e) {}
   if (!HOME && !GATE) return main();
   var go = function () {
     fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
@@ -1008,10 +1008,13 @@
   if (!GATE) return boot();
   /* phones / tablets: a light poster instead of the constellation, so the page scrolls freely and nothing runs in the background;
      opened, the constellation fills the screen; closed, it is hidden and stops drawing */
-  var RUg = /^ru/i.test(document.documentElement.lang || ''), G = RUg ? { t: 'Созвездие команды', s: 'Вся ваша структура в 3D — откройте, чтобы смотреть и вращать', b: '✦ Открыть созвездие', p: 'партнёров', x: 'Закрыть', l: 'Загрузка…' }
-    : { t: 'Team constellation', s: 'Your whole structure in 3D — open it to explore and rotate', b: '✦ Open the constellation', p: 'partners', x: 'Close', l: 'Loading…' };
+  var RUg = /^ru/i.test(document.documentElement.lang || ''), G = RUg ? { t: 'Созвездие команды', s: 'Вся ваша структура в 3D — войдите, чтобы смотреть и вращать', b: '✦ Войти в созвездие', p: 'партнёров', x: 'Закрыть', l: 'Загрузка…' }
+    : { t: 'Team constellation', s: 'Your whole structure in 3D — enter to explore and rotate', b: '✦ Enter the constellation', p: 'partners', x: 'Close', l: 'Loading…' };
   var gst = document.createElement('style');
-  gst.textContent = '.phx-cspost{position:relative;overflow:hidden;min-height:220px;display:flex!important;align-items:center;justify-content:center;text-align:center;padding:26px 18px!important;border-radius:20px!important;background:radial-gradient(60% 70% at 50% 55%,rgba(253,90,10,.28),transparent 70%),radial-gradient(2px 2px at 22% 30%,#ffb07a,transparent 3px),radial-gradient(2px 2px at 70% 22%,#ff8a4c,transparent 3px),radial-gradient(1.5px 1.5px at 80% 70%,#ffc59a,transparent 3px),radial-gradient(1.5px 1.5px at 30% 75%,#ff9a5c,transparent 3px),radial-gradient(2px 2px at 55% 40%,#fff,transparent 3px),linear-gradient(180deg,#120a07,#07070a)!important;border:1px solid rgba(253,110,40,.35)!important}' +
+  gst.textContent = '.phx-cspost::before{content:"";position:absolute;inset:-30px;z-index:0;background:radial-gradient(3px 3px at 48% 40%,#ff9a5c,transparent 5px),radial-gradient(3px 3px at 52% 46%,#ffb07a,transparent 5px),radial-gradient(3px 3px at 45% 52%,#ff8a4c,transparent 5px),radial-gradient(4px 4px at 55% 35%,#ff7a2f,transparent 6px),radial-gradient(3px 3px at 60% 50%,#ffc59a,transparent 5px),radial-gradient(3px 3px at 40% 30%,#ff8a4c,transparent 5px),radial-gradient(3px 3px at 65% 28%,#ff9a5c,transparent 5px),radial-gradient(3px 3px at 35% 60%,#9a9aa4,transparent 5px),radial-gradient(3px 3px at 70% 62%,#9a9aa4,transparent 5px),radial-gradient(30% 35% at 52% 42%,rgba(253,110,40,.35),transparent 70%);filter:blur(5px);opacity:.9}' +
+    '.phx-cspost>.pp{position:relative;z-index:1;padding:22px 26px;border-radius:18px;background:rgba(8,8,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08)}' +
+    '@media (min-width:1025px){.phx-cspost{min-height:560px}}' +
+    '.phx-cspost{position:relative;overflow:hidden;min-height:220px;display:flex!important;align-items:center;justify-content:center;text-align:center;padding:26px 18px!important;border-radius:20px!important;background:radial-gradient(60% 70% at 50% 55%,rgba(253,90,10,.28),transparent 70%),radial-gradient(2px 2px at 22% 30%,#ffb07a,transparent 3px),radial-gradient(2px 2px at 70% 22%,#ff8a4c,transparent 3px),radial-gradient(1.5px 1.5px at 80% 70%,#ffc59a,transparent 3px),radial-gradient(1.5px 1.5px at 30% 75%,#ff9a5c,transparent 3px),radial-gradient(2px 2px at 55% 40%,#fff,transparent 3px),linear-gradient(180deg,#120a07,#07070a)!important;border:1px solid rgba(253,110,40,.35)!important}' +
     '.phx-cspost .pp{display:flex;flex-direction:column;align-items:center;gap:8px}.phx-cspost .pp b{font-size:20px;color:#fff}.phx-cspost .pp span{font:13px/1.4 Arial,sans-serif;color:#c9c9d1;max-width:300px}.phx-cspost .pp em{font:700 12px Arial,sans-serif;font-style:normal;color:#ffb07a}' +
     '.phx-cspost .go{margin-top:8px;height:46px;padding:0 22px;border:0;border-radius:13px;background:linear-gradient(135deg,#ff7a1f,#fd4b03);color:#fff;font:700 14px Arial,sans-serif;box-shadow:0 10px 24px -10px rgba(253,75,3,.9);cursor:pointer}' +
     '.phx-csfs{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;padding:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));background:#050507}.phx-csfs.on{display:flex}' +
@@ -1028,6 +1031,7 @@
   var booted = false, pend = '', live = null;
   var find = function (nm) { var ip = live && live.querySelector('.csTools input[type=text]'); if (!ip || !nm) return; ip.value = nm; setTimeout(function () { ip.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }, 400); };
   var open = function () {
+    if (!MOBG) { if (!booted) { booted = true; post.querySelector('.go').textContent = G.l; post.querySelector('.go').disabled = true; boot(); } return; }
     fs.classList.add('on'); document.documentElement.classList.add('phx-csopen');
     if (!booted) { booted = true; boot(); } else window.dispatchEvent(new Event('resize'));
   };
@@ -1035,12 +1039,14 @@
   fs.querySelector('.xx').addEventListener('click', close);
   post.querySelector('.go').addEventListener('click', open);
   window.__phxCsMount = function (sec) {
-    live = sec; var ld = fs.querySelector('.ld'); if (ld) ld.remove(); fs.appendChild(sec);
+    live = sec;
+    if (!MOBG) { if (post.parentNode) { post.parentNode.replaceChild(sec, post); } setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30); if (pend) { find(pend); pend = ''; } return; }
+    var ld = fs.querySelector('.ld'); if (ld) ld.remove(); fs.appendChild(sec);
     setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30);
     if (pend) { find(pend); pend = ''; }
   };
   /* other blocks («найти в созвездии»): open it and look the partner up */
-  window.__phxCsOpen = function (nm) { if (live) { open(); find(nm); } else { pend = nm || ''; open(); } };
+  window.__phxCsOpen = function (nm) { if (live) { open(); find(nm); if (!MOBG) live.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { pend = nm || ''; open(); } };
   var put = function () {
     var content = document.querySelector('.cabContent'); if (!content) return false;
     if (HOME) { var sl = content.querySelector('.chartInfo'); if (!sl) return false; sl.parentNode.insertBefore(post, sl); sl.style.setProperty('display', 'none', 'important'); post.classList.add('phx-cshome'); }
