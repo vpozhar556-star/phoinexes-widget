@@ -630,15 +630,15 @@
     }
 
     var chainOf = function (n) { var c = [n]; while (n.par) { n = byName[n.par]; c.push(n); } return c; };
-    /* event pop-ups go into a small feed on the LEFT edge (newest on top, max 4) — they no longer cover the constellation */
+    /* event pop-ups go into a small feed at the BOTTOM-left, above the legend (newest at the bottom, max 4) — they no longer cover the constellation */
     var feed = document.createElement('div'); feed.className = 'csFeed'; view.appendChild(feed);
     var fst = document.createElement('style');
-    fst.textContent = '.phx-cs .csFeed{position:absolute;left:10px;top:10px;z-index:2600;width:250px;max-width:calc(100% - 20px);display:flex;flex-direction:column;gap:6px;pointer-events:none}' +
+    fst.textContent = '.phx-cs .csFeed{position:absolute;left:10px;top:auto;bottom:44px;z-index:2600;width:250px;max-width:calc(100% - 20px);display:flex;flex-direction:column-reverse;gap:6px;pointer-events:none}' +
       '.phx-cs .csFeed .csBub{position:relative!important;left:auto!important;top:auto!important;transform:none!important;animation:phxFeedIn .35s ease-out both!important;white-space:normal;padding:5px 12px 5px 5px;transition:opacity .5s,transform .5s}' +
       '.phx-cs .csFeed .csBub.out{opacity:0;transform:translateX(-14px)!important}' +
       '.phx-cs .csFeed .csBub .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;display:block}' +
       '@keyframes phxFeedIn{0%{opacity:0;transform:translateX(-16px)}100%{opacity:1;transform:none}}' +
-      '@media (max-width:700px){.phx-cs .csFeed{width:210px;top:auto;bottom:10px;flex-direction:column-reverse}.phx-cs .csFeed .csBub .tx small{max-width:150px}}';
+      '@media (max-width:700px){.phx-cs .csFeed{width:210px;top:auto;bottom:44px;flex-direction:column-reverse}.phx-cs .csFeed .csBub .tx small{max-width:150px}}';
     document.head.appendChild(fst);
     var bubble = function (x, y, html, cls) {
       var b = document.createElement('div'); b.className = 'csBub' + (cls ? ' ' + cls : ''); b.innerHTML = html;
