@@ -1609,3 +1609,22 @@ html.phx-cab2 .cabLeftContent .welcomePanel .welcomeItem:first-of-type{min-width
 html.phx-cab2 .cabLeftContent .welcomePanel .welcomeItem:first-of-type .cabLabel{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:10.5px!important}
 html.phx-cab2 .cabLeftContent .welcomePanel .welcomeItem:first-of-type .name{white-space:nowrap!important;display:block;width:100%;font-size:clamp(14px,1.15vw,18px)!important}
 html.phx-cab2 .cabLeftContent .welcomePanel .settingsLink{width:36px!important;height:36px!important;justify-self:end}}
+/* phones — fixes from screenshots */
+@media (max-width:700px){
+/* «Моя команда»: panels with a title + several figures stack — title on top, each figure on its own full-width line (no letters broken into columns) */
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead){flex-wrap:wrap!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead)>*{flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead) :is(.cabLabel,.cabValue,.caption,.value,span,p){white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead) :is(.textTitle,.title,h2,h3){font-size:14px!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead) :has(> .cabIconItem){display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead) .cabIconItem>*:not(.cabIcon){flex:1 1 auto;min-width:0}
+/* «Мои активы»: the two tabs fit the screen, the counter never runs off */
+html.phx-dep .phx-srt .phx-tw .tabsList{width:100%!important;display:flex!important}
+html.phx-dep .phx-srt .phx-tw .tabsList li{flex:1 1 0!important;min-width:0!important}
+html.phx-dep .phx-srt .phx-tw .tabsList a{white-space:normal!important;text-align:center;justify-content:center!important;font-size:12px!important;line-height:1.2!important;padding:9px 6px!important;gap:6px!important}
+html.phx-dep .phx-srt .phx-tw .tabsList a em{flex:none}
+/* «Инвестировать», every plan: the long total line stacks, the sum stays inside */
+html.phx-inv .calcResultLine:last-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+html.phx-inv .calcResultLine:last-child>*{text-align:left!important;max-width:100%!important;margin:0!important}
+html.phx-inv .calcResultLine:last-child .value,html.phx-inv .calcResultLine:last-child .value span{font-size:22px!important;white-space:nowrap!important}
+}
