@@ -166,6 +166,7 @@
   '.phx-cs .csN.sh .lb,.phx-cs .csN:hover .lb{display:block}' +
   '.phx-cs .csN.lf .lb{left:auto;right:100%;margin:0 2px 0 0;text-align:right}.phx-cs .csN:hover{z-index:2000!important}' +
   '.phx-cs .csN.sel i{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 16px rgba(253,110,30,.9)!important}' +
+  '.phx-cs .csN.sel .lb{display:block!important;margin-left:14px;padding:6px 10px;border-radius:10px;background:rgba(8,8,12,.92);border:1px solid rgba(253,110,40,.6);box-shadow:0 8px 24px rgba(0,0,0,.6);color:#fff;font-size:12px;text-shadow:none}' +
   '.phx-cs .csN.rt{width:70px;height:70px;margin:-35px 0 0 -35px}' +
   '.phx-cs .csN.rt i{width:64px;height:64px;background:radial-gradient(circle,#fff 0,#ffb07a 25%,#fd4b03 55%,#5a1400);box-shadow:0 0 46px rgba(253,90,10,.9),0 0 100px rgba(253,75,3,.4);display:flex;align-items:center;justify-content:center;font:800 12px Arial,sans-serif;color:#2a0a00;overflow:hidden}' +
   '.phx-cs .csN.rt.nl .lb{display:none!important}' +
@@ -436,8 +437,9 @@
       var s = n === root ? Math.max(.4, Math.min(1.6, p.f * zoom * Math.min(1, base * 1.3))) : Math.max(.45, Math.min(2.2, p.f * zoom * Math.sqrt(base * 1.4)));
       el.style.transform = 'translate3d(' + p.X.toFixed(1) + 'px,' + p.Y.toFixed(1) + 'px,0)';
       el.firstChild.style.transform = 'scale(' + s.toFixed(3) + ')';
-      el.style.zIndex = String(Math.round(1000 - p.z));
-      el.style.opacity = n === root ? '1' : Math.max(.3, Math.min(1, (p.f - .55) * 1.9)).toFixed(2);
+      /* the chosen partner is always on top of every other star, fully visible */
+      el.style.zIndex = n.id === sel ? '2500' : String(Math.round(1000 - p.z));
+      el.style.opacity = n === root || n.id === sel ? '1' : Math.max(.3, Math.min(1, (p.f - .55) * 1.9)).toFixed(2);
       el.classList.toggle('sh', n !== root && (n.isNew || n.wk || (n.act && (!BIG || LBL[n.id] || n.lvl === 1)) || n.id === sel || (!many && (n.lvl <= 2 || team))));
       el.classList.toggle('sel', n.id === sel);
     });
