@@ -677,7 +677,9 @@
     /* «Оборот структуры» moves into «Орбита команды» (next to «Открыть команду»); the two remaining tiles share the row */
     (function () {
       var tn = w.querySelector('.r2 .turn'), lg = w.querySelector('.c.team .lg'), go = lg && lg.querySelector('a.go'), r2 = w.querySelector('.r2'); if (!tn || !go || !r2) return;
-      var wr = document.createElement('div'); wr.className = 'lgb'; go.parentNode.insertBefore(wr, go); wr.appendChild(go); wr.appendChild(tn);
+      var wr = document.createElement('div'); wr.className = 'lgb'; go.parentNode.insertBefore(wr, go); wr.appendChild(tn);
+      /* «Открыть команду» right after the «Орбита команды» title */
+      var lh = lg.querySelector('.lh'), tt = lh && lh.querySelector('.tt'); if (tt) { tt.parentNode.insertBefore(go, tt.nextSibling); go.classList.add('inh'); }
       tn.classList.add('in'); r2.classList.add('r2x'); lg.classList.add('lgx');
     })();
     var cE = function (s) { return w.querySelector(s); };
