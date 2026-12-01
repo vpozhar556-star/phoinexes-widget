@@ -1739,7 +1739,7 @@ window.__phxTestFile = true;
         /* art panel: right part of the card, fades into the dark side */
         '.phx-tap .art{position:absolute;right:0;top:0;width:62%;height:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0,#000 28%);mask:linear-gradient(90deg,transparent 0,#000 28%);user-select:none;-webkit-tap-highlight-color:transparent}' +
         '.phx-tap .art .sc{position:absolute;left:0;top:0;width:100%;height:100%;background:50% 50%/cover no-repeat;transition:opacity 1s ease}' +
-        '.phx-tap .art .kb{animation:phxKb 20s ease-in-out infinite alternate;will-change:transform}' +
+        '.phx-tap .art .kb{animation:none}' +
         '@keyframes phxKb{from{transform:scale(1) translateX(0)}to{transform:scale(1.05) translateX(-1%)}}' +
         '.phx-tap .art canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}' +
         '.phx-tap .art .cap{position:absolute;right:18px;bottom:16px;padding:7px 10px;font:11px/1 "Nasalization Rg",Arial,sans-serif;letter-spacing:2px;color:#fff;background:rgba(10,10,10,.65);box-shadow:inset 0 0 0 1px rgba(253,75,3,.6)}' +
@@ -1832,8 +1832,7 @@ window.__phxTestFile = true;
         else { run = true; requestAnimationFrame(fr); }
       };
       if (V === 1) {
-        art.insertAdjacentHTML('beforeend', '<div class="hud">EMERALD TYRANT \u00B7 BOSS<div class="bar"><i></i></div></div>');
-        canvasFx('embers');
+        /* boss slide: the picture only, no effects over it */
       } else if (V === 2) {
         canvasFx('embers');
         var SK = [['skin-1', 'EPIC', '#b35cff'], ['skin-2', 'LEGENDARY', '#FD4B03'], ['skin-3', 'RARE', '#3aa0ff']];
