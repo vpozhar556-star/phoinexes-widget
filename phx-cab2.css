@@ -1523,3 +1523,8 @@ html.phx-cab2 .phx-d2 .hero .bt a:hover,html.phx-cab2 .phx-d2 .hero .bt a:focus-
 /* «Другие валюты» small toggle under a sum */
 .phx-oth{margin-top:4px}.phx-oth button{height:22px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#a9a9b3;font:600 11px Arial,sans-serif;cursor:pointer}.phx-oth button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
 .phx-oth span{display:none;margin-top:5px;font:11px/1.45 Arial,sans-serif;color:#8f8f9a;white-space:normal}.phx-oth.open span{display:block}
+/* language button: the flag fills the full height of the bar on the right and fades into the «RU ˅» text */
+html.phx-cab2 .cabHeadContent>.langContainer{align-self:stretch;display:flex;align-items:stretch}
+html.phx-cab2 .cabHeadContent .langHead{position:relative;height:auto!important;min-height:100%;padding:0 84px 0 6px!important;align-self:stretch}
+html.phx-cab2 .cabHeadContent .langHead .phx-flag{position:absolute!important;right:0;top:0;bottom:0;width:80px!important;height:auto!important;margin:0!important;border-radius:0 12px 12px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 25%,#000 70%)!important;mask:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 25%,#000 70%)!important}
+html.phx-cab2 .cabHeadContent .langHead .phx-flag svg{width:100%!important;height:100%!important}
