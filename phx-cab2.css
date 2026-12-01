@@ -1718,3 +1718,6 @@ html.phx-cab2.phx-dnfx,html.phx-cab2.phx-dnfx body{transition:filter .4s ease}
 .phx-dn.on .sun{opacity:0;transform:rotate(90deg) scale(.6)}.phx-dn.on .moon{opacity:1;transform:none}
 .phx-dn.fx{position:fixed;left:16px;bottom:70px;z-index:9990}
 @media (max-width:700px){.phx-dn{width:34px;height:34px;margin:0 6px}.phx-dn svg{width:17px;height:17px}}
+/* «Ближайшее начисление»: the next deposit takes over after the countdown — its name flashes in */
+html.phx-cab2 .phx-d2 .acc .hd .phx-dpn.phx-dpnew{animation:phxDpNew .9s ease-out}
+@keyframes phxDpNew{0%{opacity:0;transform:translateY(-6px)}60%{opacity:1;text-shadow:0 0 14px rgba(253,75,3,.8)}100%{transform:none;text-shadow:none}}
