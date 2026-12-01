@@ -1586,3 +1586,10 @@ html.phx-dep .phx-ac.off .phx-cce{filter:grayscale(.5) brightness(.8)}
 @media (max-width:700px){html.phx-dep .phx-ac .phx-cce{width:44px;height:44px;right:14px;bottom:14px}html.phx-dep .phx-ac .phx-cce img{width:32px;height:32px}}
 /* «Пополнение»: the currency list panel always grows with the list (no coins cut off at the bottom, e.g. after choosing USDT BEP20) */
 html.phx-wal .cabContent.transactionForm *:has(> .currenciesList){height:auto!important;max-height:none!important;overflow:visible!important}
+/* «Вывод» step 3: the big coin gets the same effects as on «Пополнение» — a turning glow in the coin colour + orange, and a soft ripple */
+@keyframes phxRippleC{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coin,#fd4b03) 60%,transparent),0 0 30px color-mix(in srgb,var(--coin,#fd4b03) 50%,transparent)}100%{box-shadow:0 0 0 30px transparent,0 0 30px color-mix(in srgb,var(--coin,#fd4b03) 20%,transparent)}}
+html.phx-wdr #withdraw-form .stepHead .phx-wh .ic{position:relative!important;overflow:visible!important;isolation:isolate;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--coin,#fd4b03) 35%,#000),rgba(0,0,0,.2) 75%)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--coin,#fd4b03) 55%,transparent)!important}
+html.phx-wdr #withdraw-form .stepHead .phx-wh .ic::before{content:"";position:absolute;inset:-24px;z-index:-1;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,color-mix(in srgb,var(--coin,#fd4b03) 85%,#fff) 32%,transparent 48%,transparent 66%,rgba(253,120,50,.9) 82%,transparent 96%);filter:blur(16px);opacity:.9;animation:phxSpin 6s linear infinite;pointer-events:none}
+html.phx-wdr #withdraw-form .stepHead .phx-wh .ic::after{content:"";position:absolute;inset:-4px;border-radius:50%;animation:phxRippleC 2.8s ease-out infinite;pointer-events:none}
+html.phx-wdr #withdraw-form .stepHead .phx-wh .ic img{position:relative;z-index:1;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--coin,#fd4b03) 75%,transparent))}
+@media (prefers-reduced-motion:reduce){html.phx-wdr #withdraw-form .stepHead .phx-wh .ic::before,html.phx-wdr #withdraw-form .stepHead .phx-wh .ic::after{animation:none}}
