@@ -113,7 +113,7 @@
       [].forEach.call(document.querySelectorAll('.planHead .name'), function (nm) {
         var k = (nm.textContent || '').trim().toLowerCase(); if (k === 'alpha') k = 'alfa'; if (PL.indexOf(k) < 0) return;
         var c = nm.closest('.planListCard,.tarifCard,.assetsCard,.itemContainer') || nm.parentNode.parentNode, im = c && c.querySelector('.imageContainer img, img.planImage, .planImage img');
-        if (!im || im.classList.contains('phx-pimg')) return;
+        if (!im || im.classList.contains('phx-pimg') || im.closest('#plans-medium')) return;
         im.removeAttribute('srcset'); im.src = B + k + '.webp'; im.classList.add('phx-pimg'); if (im.parentNode) im.parentNode.classList.add('phx-pimgc');
       });
     };
@@ -837,6 +837,7 @@
     var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
     var tint = function () {
       panes.forEach(function (p) {
+        if (p.id === 'plans-medium') return;
         [].forEach.call(p.querySelectorAll('.phx-pc'), function (el) {
           var nm = el.querySelector('.planHead .name'), k = ((nm && nm.textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
           var h = c[0], sa = c[1], v = function (l, a) { return 'hsl(' + h + ' ' + sa + '% ' + l + '%' + (a != null ? ' / ' + a : '') + ')'; };
