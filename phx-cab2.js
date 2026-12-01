@@ -857,7 +857,7 @@
           });
         }).catch(function () {});
       };
-      load(); setInterval(load, 180000);
+      load(); setInterval(function () { if (!w.querySelector('.inc.phx-nxon')) load(); }, 180000);
     })();
     /* live mode: price + 24 h change of every coin row every 3 s (Binance public market data); the line keeps the last ~2 h and its last point moves live; paused while the tab is hidden */
     (function () {
@@ -908,7 +908,7 @@
         }).catch(function () {});
       };
       var tick = function () {
-        if (document.hidden) return;
+        if (document.hidden || w.querySelector('.inc.phx-nxon')) return;
         var ss = rows().map(sym).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); if (!ss.length) return;
         ss.forEach(seed);
         fetch(API + 'ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(ss))).then(function (r) { return r.json(); }).then(function (a) {
@@ -1206,6 +1206,21 @@
         (locked ? '<div class="lk"><span class="ic icon-lock"></span><span class="tx"></span></div>' : '');
       w.querySelector('.lh b').textContent = T.lv; w.querySelector('.lh span').textContent = T.lvS;
       if (locked) w.querySelector('.lk .tx').textContent = T.lockT(locked);
+      /* many levels: the percents go to a legend under the chart — «Ур. 9–30 · 1%» — instead of a crowded row on top; pointing at a chip lights its bars */
+      if (many) {
+        var runs = []; open.forEach(function (o, i) { var r = runs[runs.length - 1]; if (r && r.p === o.p) r.b = i; else runs.push({ a: i, b: i, p: o.p }); });
+        var lg = document.createElement('div'), cols = w.querySelectorAll('.lc .col'), lc = w.querySelector('.lc'); lg.className = 'lgd';
+        runs.forEach(function (r, k) {
+          var c = document.createElement('span'); c.className = 'lgc' + (k === 0 ? ' hi' : '');
+          c.innerHTML = '<em></em><b></b>'; c.querySelector('em').textContent = (RU ? 'Ур. ' : 'Lvl ') + (r.a + 1) + (r.b > r.a ? '–' + (r.b + 1) : '');
+          c.querySelector('b').textContent = r.p;
+          var on = function (v) { lc.classList.toggle('dim', v); for (var j = r.a; j <= r.b; j++) cols[j].classList.toggle('sel', v); c.classList.toggle('on', v); };
+          c.addEventListener('mouseenter', function () { on(true); }); c.addEventListener('mouseleave', function () { on(false); });
+          c.addEventListener('click', function () { var v = !c.classList.contains('on'); [].forEach.call(lg.querySelectorAll('.lgc.on'), function (x) { x.dispatchEvent(new Event('mouseleave')); }); on(v); });
+          lg.appendChild(c);
+        });
+        lc.parentNode.insertBefore(lg, lc.nextSibling); w.classList.add('phx-lvm');
+      }
       ll.parentNode.insertBefore(w, ll.nextSibling); ll.classList.add('phx-hid');
     });
   })();
@@ -1960,5 +1975,77 @@
     var iv = setInterval(function () { fit(); if (++n > 12) clearInterval(iv); }, 800);
     window.addEventListener('load', fit);
     var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
+  })();
+
+  /* ---------- «Мой офис»: in the Income card the coin rows give way to «Ближайшие начисления» — deposits in order of their next accrual, each opens with its details ---------- */
+  (function () {
+    var box = document.querySelector('.phx-d2 .c.inc'); if (!box || box.querySelector('.phx-nx')) return;
+    var T = RU ? { h: 'Следующие начисления', sub: 'по депозитам', at: 'начисление', ldn: 'Лондон', op: 'Открыт', cl: 'Закроется', got: 'Получено', will: 'Ожидается', acc: 'Начислений', all: 'Показать все', less: 'Свернуть', go: 'К депозитам', now: 'начисляется…', none: 'Нет активных депозитов', inv: 'Открыть депозит' }
+      : { h: 'Next accruals', sub: 'by deposit', at: 'accrual', ldn: 'London', op: 'Opened', cl: 'Closes', got: 'Received', will: 'Expected', acc: 'Accruals', all: 'Show all', less: 'Collapse', go: 'Deposits', now: 'accruing…', none: 'No active deposits', inv: 'Open a deposit' };
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var cap = function (v) { return v.replace(/:\s*$/, ''); };
+    var two = function (v) { return (v < 10 ? '0' : '') + v; };
+    var nx = document.createElement('div'); nx.className = 'phx-nx';
+    nx.innerHTML = '<div class="nh"><b></b><small></small><a href="/deposits/"></a></div><div class="nl"><div class="nsk"></div><div class="nsk"></div><div class="nsk"></div></div>';
+    nx.querySelector('.nh b').textContent = T.h; nx.querySelector('.nh small').textContent = T.sub; nx.querySelector('.nh a').textContent = T.go + ' →';
+    box.appendChild(nx); box.classList.add('phx-nxon');
+    var L = [], open = false, LIM = 4;
+    var tick = function () {
+      L.forEach(function (d) {
+        var now = Date.now() + d.off, left = Math.max(0, Math.floor((d.en - now) / 1000)), q = Math.max(0, Math.min(1, (now - d.st) / (d.en - d.st)));
+        var s = two(Math.min(99, Math.floor(left / 3600))) + two(Math.floor(left % 3600 / 60)) + two(left % 60), kk = Math.min(23, Math.floor(q * 24));
+        for (var i = 0; i < 6; i++) if (d.ds[i].textContent !== s[i]) { d.ds[i].textContent = s[i]; d.ds[i].classList.remove('fx'); void d.ds[i].offsetWidth; d.ds[i].classList.add('fx'); }
+        d.pc.textContent = Math.floor(q * 100) + '%';
+        if (kk !== d.lk) { d.lk = kk; [].forEach.call(d.sg, function (e, j) { e.className = j < kk ? 'on' : (j === kk ? 'cur' : ''); }); }
+        d.r.classList.toggle('soon', left > 0 && left <= 300); d.r.classList.toggle('due', !left);
+      });
+    };
+    var draw = function () {
+      var nl = nx.querySelector('.nl'); nl.innerHTML = '';
+      if (!L.length) { nl.innerHTML = '<div class="nemp"><span></span><a href="/invest/"></a></div>'; nl.querySelector('span').textContent = T.none; nl.querySelector('a').textContent = T.inv + ' →'; return; }
+      L.forEach(function (d, i) {
+        var r = d.r; r.classList.toggle('hid', !open && i >= LIM); nl.appendChild(r);
+        r.querySelector('.ni').textContent = i + 1;
+      });
+      if (L.length > LIM) { var m = document.createElement('button'); m.type = 'button'; m.className = 'nmore'; m.textContent = open ? T.less + ' ▴' : T.all + ' (' + L.length + ') ▾'; m.addEventListener('click', function () { open = !open; draw(); }); nl.appendChild(m); }
+    };
+    var load = function () {
+      fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var dd = new DOMParser().parseFromString(h, 'text/html'), out = [];
+        [].forEach.call(dd.querySelectorAll('#assets-active .assetsCard'), function (c) {
+          var ti = c.querySelector('.timer'); if (!ti) return;
+          var st = Date.parse(ti.getAttribute('data-start') || ''), en = Date.parse(ti.getAttribute('data-end') || ''), off = Date.parse(ti.getAttribute('data-now') || '') - Date.now();
+          if (!(en > 0) || isNaN(off)) return; if (!(st > 0) || st >= en) st = en - 864e5;
+          var its = c.querySelectorAll('.charsList .planCharItem'), hi = c.querySelectorAll('.headInfo .planCharItem');
+          var it = function (el) { return el ? { c: cap(tx(el.querySelector('.caption'))), v: tx(el.querySelector('.value')) } : { c: '', v: '' }; };
+          var dep = it(hi[1]), op = it(its[0]), cl = it(its[1]), got = it(its[2]), will = it(its[3]);
+          var ai = [].filter.call(its, function (x) { return x.querySelector('.num'); })[0], done = ai ? parseInt(tx(ai.querySelector('.accent')), 10) || 0 : 0, all = ai ? parseInt(tx(ai.querySelector('.num')), 10) || 0 : 0;
+          var img = c.querySelector('.cardHead img'), nm = tx(c.querySelector('.planHead .name')), pf = tx(c.querySelector('.planHead .profit')).replace(/^\(|\)$/g, '');
+          var am = dep.v || tx(c.querySelector('.depositBtn .value')), at = '';
+          try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+          var r = document.createElement('div'); r.className = 'nr';
+          var dg = '', sg = ''; for (var z = 0; z < 6; z++) dg += (z && z % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; for (var z2 = 0; z2 < 24; z2++) sg += '<i></i>';
+          r.innerHTML = '<button type="button" class="nt"><span class="nhd"><span class="ni"></span><span class="np"></span><span class="nn"><b></b><small></small></span><span class="na"></span><i class="nar">▾</i></span>' +
+            '<span class="nfl">' + dg + '</span><span class="nsg">' + sg + '</span><span class="nft"><span><b class="npc">0%</b> ' + (RU ? 'цикла' : 'of cycle') + '</span><span class="nat"></span></span></button>' +
+            '<div class="nd"><div class="ng"></div></div>';
+          var q = function (s) { return r.querySelector(s); };
+          if (img) q('.np').style.backgroundImage = 'url("' + img.src + '")'; else q('.np').textContent = (nm || '?').charAt(0);
+          q('.nn b').textContent = nm; q('.nn small').textContent = pf; q('.na').textContent = am; q('.nat').textContent = T.at + ' ' + at + ' ' + T.ldn;
+          var g = q('.ng'), add = function (k, v, cls) { if (!v) return; var e = document.createElement('div'); if (cls) e.className = cls; e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = k; e.querySelector('b').textContent = v; g.appendChild(e); };
+          add(op.c || T.op, op.v); add(cl.c || T.cl, cl.v); add(got.c || T.got, got.v); add(will.c || T.will, will.v, 'hi');
+          if (all) add(ai ? cap(tx(ai.querySelector('.caption'))) || T.acc : T.acc, done + ' / ' + all + ' · ' + Math.round(done / all * 100) + '%');
+          add(RU ? 'Следующее начисление' : 'Next accrual', at + ' ' + T.ldn);
+          q('.nt').addEventListener('click', function () { var on = !r.classList.contains('on'); [].forEach.call(nx.querySelectorAll('.nr.on'), function (x) { x.classList.remove('on'); }); r.classList.toggle('on', on); });
+          out.push({ r: r, st: st, en: en, off: off, ds: r.querySelectorAll('.nfl span'), sg: r.querySelectorAll('.nsg i'), pc: q('.npc'), lk: -1 });
+        });
+        out.sort(function (a, b) { return a.en - b.en; });
+        /* the very nearest one is already the big panel above — here the ones after it */
+        if (out.length > 1) out.shift();
+        L = out; draw(); tick();
+      }).catch(function () { var nl = nx.querySelector('.nl'); if (nl.querySelector('.nsk')) nl.innerHTML = ''; });
+    };
+    load(); setInterval(tick, 1000);
+    /* after an accrual has passed — fresh list (next timers) */
+    setInterval(function () { if (!document.hidden && L.some(function (d) { return Date.now() + d.off > d.en + 20000; })) load(); }, 30000);
   })();
 })();
