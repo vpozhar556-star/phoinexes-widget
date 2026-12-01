@@ -962,6 +962,19 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
   window.addEventListener('resize', function () { size(); kick(); });
   size(); kick();
+  /* came from «История → Найти в структуре»: open that partner */
+  (function () {
+    var f = ''; try { f = sessionStorage.getItem('phxFocus') || ''; sessionStorage.removeItem('phxFocus'); } catch (e) {}
+    if (!f && location.hash.indexOf('#phxf=') === 0) f = decodeURIComponent(location.hash.slice(6));
+    if (!f || HOME) return; var s = f.toLowerCase();
+    var n = N.filter(function (m) { return m !== root && m.name.toLowerCase() === s; })[0]; if (!n) return;
+    setTimeout(function () {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      var ip = q('input[type=text]'); ip.value = n.name;
+      ensure(n); if (!vis(n)) { only = false; q('.csChk input').checked = false; fit(); } pick(n);
+      var r = view.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, window.pageYOffset + r.top - 90), behavior: 'smooth' });
+    }, 700);
+  })();
   };
   if (!HOME) return main();
   var go = function () {
