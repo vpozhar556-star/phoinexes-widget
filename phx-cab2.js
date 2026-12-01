@@ -815,7 +815,7 @@
     /* live mode: price + 24 h change of every coin row every 3 s (Binance public market data); the line keeps the last ~2 h and its last point moves live; paused while the tab is hidden */
     (function () {
       if (!cE('.coin')) return;
-      var LV = {}, buf = {}, pushed = {}, API = 'https://data-api.binance.vision/api/v3/';
+      var LV = {}, buf = {}, API = 'https://data-api.binance.vision/api/v3/';
       var rows = function () { return [].slice.call(w.querySelectorAll('.coin')); };
       var sym = function (r) { var c = (((r.querySelector('.nm b') || {}).textContent) || '').trim().toUpperCase(); return /^[A-Z]{2,6}$/.test(c) && !/^USD/.test(c) ? c + 'USDT' : ''; };
       var fmt = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: v < 10 ? 4 : 2 }); };
@@ -824,16 +824,22 @@
           var s = sym(r), m = LV[s]; if (!m) return;
           var pe = r.querySelector('.pr'), nv = fmt(m.p); if (pe.textContent !== nv) { pe.textContent = nv; pe.classList.remove('lu', 'ld'); void pe.offsetWidth; pe.classList.add(m.dir < 0 ? 'ld' : 'lu'); }
           var dn = m.c < 0, ce = r.querySelector('.chg'); ce.textContent = (dn ? '↘ ' : '↗ +') + m.c.toFixed(2) + '%'; ce.className = 'chg ' + (dn ? 'd' : 'u');
-          var b = buf[s], ph = r.querySelector('svg path');
-          if (b && b.length > 1) { var lo = Math.min.apply(null, b), hi = Math.max.apply(null, b), sp = hi - lo || 1;
-            ph.setAttribute('d', b.map(function (v, i) { return (i ? 'L' : 'M') + (i / (b.length - 1) * 160).toFixed(1) + ' ' + (36 - (v - lo) / sp * 32).toFixed(1); }).join(' ')); }
-          ph.setAttribute('class', dn ? 'd' : 'u');
+          /* candles: body open→close, wick high→low; green up, red down */
+          var b = buf[s], sv = r.querySelector('svg');
+          if (b && b.length > 1 && sv) {
+            var lo = Math.min.apply(null, b.map(function (x) { return x.l; })), hi = Math.max.apply(null, b.map(function (x) { return x.h; })), sp = hi - lo || 1, n = b.length, cw = 160 / n;
+            var Y = function (v) { return (38 - (v - lo) / sp * 36).toFixed(2); }, out = '';
+            b.forEach(function (x, i) { var cx = (i + .5) * cw, up = x.c >= x.o, y1 = +Y(Math.max(x.o, x.c)), y2 = +Y(Math.min(x.o, x.c));
+              out += '<line class="wk ' + (up ? 'u' : 'd') + '" x1="' + cx.toFixed(2) + '" x2="' + cx.toFixed(2) + '" y1="' + Y(x.h) + '" y2="' + Y(x.l) + '"/><rect class="' + (up ? 'u' : 'd') + '" x="' + (cx - cw * .32).toFixed(2) + '" width="' + (cw * .64).toFixed(2) + '" y="' + y1.toFixed(2) + '" height="' + Math.max(.6, y2 - y1).toFixed(2) + '"/>'; });
+            var gg = sv.querySelector('g.cd'); if (!gg) { gg = document.createElementNS('http://www.w3.org/2000/svg', 'g'); gg.setAttribute('class', 'cd'); sv.appendChild(gg); }
+            gg.innerHTML = out; sv.classList.add('phx-cdl');
+          }
         });
       };
       var seed = function (s) {
         if (buf[s] || seed[s]) return; seed[s] = 1;
-        fetch(API + 'klines?symbol=' + s + '&interval=3m&limit=40').then(function (r) { return r.json(); }).then(function (k) {
-          if (!Array.isArray(k) || !k.length) return; buf[s] = k.map(function (x) { return +x[4]; }); pushed[s] = Date.now(); liveApply();
+        fetch(API + 'klines?symbol=' + s + '&interval=5m&limit=48').then(function (r) { return r.json(); }).then(function (k) {
+          if (!Array.isArray(k) || !k.length) return; buf[s] = k.map(function (x) { return { t: +x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4] }; }); liveApply();
         }).catch(function () {});
       };
       var tick = function () {
@@ -845,7 +851,8 @@
           a.forEach(function (t) {
             var p = +t.lastPrice; if (!p) return; var o = LV[t.symbol];
             LV[t.symbol] = { p: p, c: +t.priceChangePercent || 0, dir: o ? (p > o.p ? 1 : p < o.p ? -1 : o.dir) : 1 };
-            var b = buf[t.symbol]; if (b) { if (Date.now() - (pushed[t.symbol] || 0) > 180000) { b.push(p); if (b.length > 40) b.shift(); pushed[t.symbol] = Date.now(); } else b[b.length - 1] = p; }
+            var b = buf[t.symbol], lc = b && b[b.length - 1];
+            if (lc) { if (Date.now() >= lc.t + 300000) { b.push({ t: lc.t + 300000, o: lc.c, h: Math.max(lc.c, p), l: Math.min(lc.c, p), c: p }); if (b.length > 48) b.shift(); } else { lc.c = p; if (p > lc.h) lc.h = p; if (p < lc.l) lc.l = p; } }
           });
           liveApply();
         }).catch(function () {});
