@@ -375,7 +375,8 @@
   var FL = { o: mkFl('253,110,30'), g: mkFl('46,230,107') };
   var vis = function (n) { return !!n.el && (n === root || (team && inTeam(n, team)) || (only ? (n.hasAct || n.xv || n.xw) : true)); };
   var size = function () {
-    var r = view.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 1.5);
+    /* layout size (not the zoomed on-screen size) so labels, ring and stars line up when the page uses CSS zoom */
+    var r = view.getBoundingClientRect(); W = view.clientWidth || r.width; H = view.clientHeight || r.height; dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 1.5);
     cv.width = sc.width = Math.round(W * dpr); cv.height = sc.height = Math.round(H * dpr); stD = true;
     fit();
   };
@@ -519,7 +520,7 @@
   (function () {
     var T2 = RU ? { toYou: 'вам', from: 'от', up: 'доход от партнёра', down: 'депозит партнёра уменьшился', got: 'принёс', ref: 'реферальный бонус' }
                 : { toYou: 'to you', from: 'from', up: 'income from a partner', down: 'partner deposit went down', got: 'earned you', ref: 'referral bonus' };
-    var fmtO = function (amt) { var p = String(amt).split(' '), v = parseFloat(p[0]) || 0; return (Math.round(v * 100) / 100) + ' ' + (p[1] || ''); };
+    var fmtO = function (amt) { var p = String(amt).split(' '), v = parseFloat(p[0]) || 0, a = Math.abs(v); return (a >= 1 || !a ? String(Math.round(v * 100) / 100) : String(+v.toPrecision(3))) + ' ' + (p[1] || ''); };
     var st2 = document.createElement('style');
     st2.textContent = '.phx-cs .csN .lb .ar{display:block;font-weight:700;font-size:10px;line-height:1.3}.phx-cs .csN .lb .ar.u{color:#34d399}.phx-cs .csN .lb .ar.d{color:#ff5a4c}' +
       '.phx-cs .csBub{position:absolute;left:0;top:0;z-index:2500;pointer-events:none;display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:999px;background:linear-gradient(135deg,rgba(12,34,22,.94),rgba(6,14,10,.94));border:1px solid rgba(52,211,153,.55);box-shadow:0 0 24px rgba(52,211,153,.35),inset 0 1px 0 rgba(255,255,255,.08);white-space:nowrap;transform:translate(-50%,-100%);animation:phxBub 3s ease-out forwards}' +
@@ -627,9 +628,18 @@
     }
 
     var chainOf = function (n) { var c = [n]; while (n.par) { n = byName[n.par]; c.push(n); } return c; };
+    /* bubbles never sit on top of each other: a new one steps up above any bubble still on screen nearby */
+    var bubs = [];
     var bubble = function (x, y, html, cls) {
-      var b = document.createElement('div'); b.className = 'csBub' + (cls ? ' ' + cls : ''); b.innerHTML = html; b.style.left = x + 'px'; b.style.top = (y - 26) + 'px';
-      view.appendChild(b); setTimeout(function () { b.remove(); }, 3000);
+      var b = document.createElement('div'); b.className = 'csBub' + (cls ? ' ' + cls : ''); b.innerHTML = html;
+      b.style.visibility = 'hidden'; view.appendChild(b);
+      var bw = b.offsetWidth || 220, bh = (b.offsetHeight || 38) + 8, now = Date.now();
+      bubs = bubs.filter(function (o) { return now - o.t < 3000; });
+      x = Math.max(bw / 2 + 6, Math.min(W - bw / 2 - 6, x)); y = y - 26;
+      for (var k = 0; k < 8; k++) { var c = bubs.filter(function (o) { return Math.abs(o.x - x) < (o.w + bw) / 2 + 6 && Math.abs(o.y - y) < bh; })[0]; if (!c) break; y = c.y - bh; }
+      y = Math.max(bh, y); bubs.push({ x: x, y: y, w: bw, t: now });
+      b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.visibility = '';
+      setTimeout(function () { b.remove(); }, 3000);
     };
     /* ================= live team feed: real pulses only, new partners, sleeping branches, today's summary, rank ring, day replay ================= */
     var T3 = RU ? { nw: 'новый', nwB: 'Новый партнёр', dep: 'пополнил депозит', dn: 'депозит уменьшился', clB: 'Депозит закрыт', today: 'Сегодня', newP: 'Новые партнёры', ref: 'Реферальные', ups: 'Пополнения', cls: 'Закрытия', acc: 'Начислено вам',
