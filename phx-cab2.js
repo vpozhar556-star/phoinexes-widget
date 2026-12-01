@@ -1252,7 +1252,8 @@
       var bx = document.createElement('div'); bx.className = 'phx-rx';
       bx.innerHTML = '<div class="rh"><b></b><a href="/partner/"></a></div><div class="rm"></div>';
       bx.querySelector('.rh b').textContent = T.h + ' · ' + nm; bx.querySelector('.rh a').textContent = T.go; bx.querySelector('.rm').textContent = T.load;
-      bx.querySelector('.rh a').addEventListener('click', function () { try { sessionStorage.setItem('phxFocus', nm); } catch (e) {} });
+      var ga = bx.querySelector('.rh a'); ga.href = '/partner/#phxf=' + encodeURIComponent(nm);
+      ga.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); try { sessionStorage.setItem('phxFocus', nm); } catch (x) {} location.href = '/partner/#phxf=' + encodeURIComponent(nm); });
       ac.appendChild(bx);
       Promise.all([partLoad(), refLoad().catch(function () { return []; })]).then(function (R) {
         var p = R[0][nm], rows = R[1].filter(function (r) { return r.user === nm; }), sum = 0, n = 0, ds = [];
