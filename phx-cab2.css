@@ -1640,3 +1640,6 @@ html.phx-cab2 .phx-ctip{position:absolute;top:4px;z-index:6;width:190px;display:
 html.phx-cab2 .phx-ctip.on{display:flex}html.phx-cab2 .phx-ctip b{color:#fff;font-size:12px}html.phx-cab2 .phx-ctip i{font-style:normal;font-weight:700}html.phx-cab2 .phx-ctip i.u{color:#34d399}html.phx-cab2 .phx-ctip i.d{color:#ff6b5e}
 /* «Мой офис»: right column that drops over the banner on narrower computer windows — hidden (see phx-hideR in phx-cab2.js) */
 @media (min-width:1025px){html.phx-cab2.phx-hideR .cabRightContent{display:none!important}}
+/* banner buttons: more contrast on the bright banner — dark glass, clear border, sharp text (hover stays black) */
+html.phx-cab2 .phx-d2 .hero .bt a,html.phx-cab2 .phx-d2 .hero .bt a.b1{background:rgba(12,6,8,.46)!important;border:1px solid rgba(255,255,255,.55)!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55);box-shadow:0 4px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.phx-cab2 .phx-d2 .hero .bt a:hover,html.phx-cab2 .phx-d2 .hero .bt a:focus-visible,html.phx-cab2 .phx-d2 .hero .bt a:active{background:#0d0d10!important;border-color:#0d0d10!important;box-shadow:0 8px 22px rgba(0,0,0,.45)!important}
