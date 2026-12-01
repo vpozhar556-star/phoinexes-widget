@@ -1562,3 +1562,7 @@ html.phx-cab2 .phx-d2 .lg .lgb>.turn.in{flex:1 1 100%!important}
 html.phx-cab2 .phx-d2 .hero .phx-hfl{opacity:.42!important}
 /* phones / tablets: the empty social-icons box in the header is not shown */
 @media (max-width:1024px){html.phx-cab2 .cabHeader .cabHeadRight:not(.phx-clockR){display:none!important}}
+/* «Другие валюты»: chips, each coin in its colour */
+html.phx-cab2 .phx-oth>span i{display:inline-block;font-style:normal;font-weight:700;margin:2px 6px 0 0;white-space:nowrap}
+/* phones: compact referral link card — title on top, link + copy + QR in one row */
+@media (max-width:700px){html.phx-cab2 .cabContent .linkInfo{flex-wrap:wrap!important;align-items:flex-end!important;gap:8px!important;padding:12px!important}html.phx-cab2 .linkInfo .phx-lt{flex:1 1 100%!important;margin:0!important}html.phx-cab2 .linkInfo .formItem{flex:1 1 0!important;min-width:0!important}html.phx-cab2 .linkInfo .qrItem{flex:0 0 auto!important;align-self:flex-end!important;margin:0!important}html.phx-cab2 .linkInfo .qrItem .itemLabel{display:none!important}html.phx-cab2 .linkInfo .qrBtn{width:42px!important;height:42px!important;border-radius:12px!important}html.phx-cab2 .linkInfo .qrBtn .icon{font-size:24px!important}html.phx-cab2 .linkInfo .inputContainer{height:42px!important}html.phx-cab2 .linkInfo .inputText{font-size:12px!important;padding:0 8px!important}html.phx-cab2 .linkInfo .formItem>.itemLabel{display:none!important}}
