@@ -144,6 +144,21 @@
     var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
   })();
 
+  /* ---------- right column: no social icon in the header corner (they are in the footer) — the balance card rises into that corner (desktop) ---------- */
+  (function () {
+    var Rc = document.querySelector('.cabRightContent'), Hr = document.querySelector('.cabHeader .cabHeadRight'), H = document.querySelector('.cabHeader .cabHeadContent'), R = document.documentElement;
+    if (!Rc || !Hr || !H) return;
+    var top = function (el) { var y = 0; while (el) { y += el.offsetTop || 0; el = el.offsetParent; } return y; };
+    var fit = function () {
+      Rc.style.removeProperty('margin-top'); R.classList.remove('phx-liftR');
+      if (window.innerWidth < 1025 || Hr.classList.contains('phx-clockR')) return;
+      var d = Math.round(top(H) - top(Rc));
+      if (d < 0 && d > -300) { Rc.style.setProperty('margin-top', d + 'px', 'important'); R.classList.add('phx-liftR'); }
+    };
+    fit(); setTimeout(fit, 700); setTimeout(fit, 2100); window.addEventListener('load', fit);
+    var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
+  })();
+
   /* ---------- small screens / phones: the side profile card is hidden there, so the header card also shows the registration date and the upline ---------- */
   (function () {
     var src = document.querySelector('.cabLeftContent .welcomePanel'), dst = document.querySelector('.cabHeadContent .welcomePanel'); if (!src || !dst || dst.querySelector('.phx-wx')) return;
@@ -1443,6 +1458,14 @@
       return el;
     };
     var others = function (o) { return Object.keys(o).map(function (k) { return '+' + (Math.round(o[k] * 1e4) / 1e4) + ' ' + k; }).join(', '); };
+    /* other currencies stay behind a small button instead of a long line under the sum */
+    var othBtn = function (txt) {
+      var w = document.createElement('div'); w.className = 'phx-oth'; w.innerHTML = '<button type="button"></button><span></span>';
+      var b = w.querySelector('button'), lb = (RU ? 'Другие валюты' : 'Other currencies');
+      b.textContent = lb + ' ▾'; w.querySelector('span').textContent = txt;
+      b.addEventListener('click', function (e) { e.stopPropagation(); var o = w.classList.toggle('open'); b.textContent = lb + (o ? ' ▴' : ' ▾'); });
+      return w;
+    };
     /* click a partner -> find and open them on the constellation */
     var focusCs = function (name) {
       if (window.__phxCsOpen && name) return window.__phxCsOpen(name);
@@ -1468,7 +1491,7 @@
         var S = eb.querySelectorAll('s');
         requestAnimationFrame(function () { requestAnimationFrame(function () { vals.forEach(function (x, i) { S[i].style.height = (x[1] ? Math.max(10, x[1] / mx * 100) : 5) + '%'; }); }); });
       })();
-      if (others(oth)) { var sp = document.createElement('span'); sp.style.cssText = 'display:block;margin-top:2px;font:11px Arial,sans-serif;color:#8f8f9a'; sp.textContent = others(oth); rh.querySelector('.rhK .t').parentNode.appendChild(sp); }
+      if (others(oth)) rh.querySelector('.rhK .t').parentNode.appendChild(othBtn(others(oth)));
       if (!X.length) { var m0 = document.createElement('div'); m0.className = 'rhM'; m0.textContent = T.none; L1.appendChild(m0); }
       X.forEach(function (x) { L1.appendChild(item(x)); });
 
@@ -1489,7 +1512,7 @@
         D.querySelector('.dh b').textContent = p.user;
         D.querySelector('.dh div span').textContent = (p.lvl ? p.lvl + ' ' + T.lv + ' · ' : '') + n + ' ' + T.pay;
         var K = D.querySelectorAll('.rpK div');
-        K[0].firstChild.textContent = T.tot; K[0].querySelector('b').textContent = money(p.usd); if (others(p.oth)) { var ot = document.createElement('small'); ot.className = 'ot'; ot.textContent = others(p.oth); K[0].appendChild(ot); }
+        K[0].firstChild.textContent = T.tot; K[0].querySelector('b').textContent = money(p.usd); if (others(p.oth)) K[0].appendChild(othBtn(others(p.oth)));
         K[1].firstChild.textContent = T.first; K[1].lastChild.textContent = lbl(L2[0].d) + '.' + String(L2[0].d.getFullYear()).slice(-2);
         K[2].firstChild.textContent = T.last; K[2].lastChild.textContent = lbl(L2[n - 1].d) + '.' + String(L2[n - 1].d.getFullYear()).slice(-2);
         var us = L2.filter(function (x) { return x.usd; });
