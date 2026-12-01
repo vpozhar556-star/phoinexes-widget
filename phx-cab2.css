@@ -1367,3 +1367,7 @@ html.phx-cab2 .teamDashboard>.phx-glass .gl,html.phx-cab2 .teamDashboard>.phx-gl
 /* right clock: the time always fits its card */
 html.phx-cab2 .cabHeader .phx-clockR .datetimeContainer{overflow:hidden!important;min-width:0!important}
 html.phx-cab2 .cabHeader .phx-clockR .time{font-size:clamp(20px,1.55vw,30px)!important;letter-spacing:.03em!important;white-space:nowrap!important;max-width:100%!important}
+/* side currency cards: solid base under the tint, so panels behind the side column no longer show through as light patches */
+html.phx-cab2 .balanceCard .inner{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025)),#15161b!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.phx-cab2 .balanceList .balanceCard.phx-bg .inner{background:linear-gradient(135deg,rgba(52,211,153,var(--gt)),rgba(52,211,153,calc(var(--gt) * .3))),#121417!important}
+html.phx-cab2 .balanceList .balanceCard.phx-bd .inner{background:linear-gradient(135deg,rgba(255,176,32,.16),rgba(255,176,32,.04)),#121417!important}
