@@ -174,6 +174,18 @@
     var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(go, 150); });
   })();
 
+  /* ---------- «Мой офис»: the flag of the chosen language fills the right half of the orange balance banner and fades into it ---------- */
+  (function () {
+    var tries = 0;
+    var put = function () {
+      var hero = document.querySelector('.phx-d2 .hero'), fl = document.querySelector('.langHead .phx-flag svg');
+      if (!hero || !fl) { if (++tries < 20) setTimeout(put, 400); return; }
+      var box = hero.querySelector('.phx-hfl'); if (!box) { box = document.createElement('div'); box.className = 'phx-hfl'; box.setAttribute('aria-hidden', 'true'); hero.insertBefore(box, hero.firstChild); }
+      var c = fl.cloneNode(true); c.setAttribute('preserveAspectRatio', 'none'); c.removeAttribute('width'); c.removeAttribute('height'); box.innerHTML = ''; box.appendChild(c);
+    };
+    put();
+  })();
+
   /* ---------- small screens / phones: the side profile card is hidden there, so the header card also shows the registration date and the upline ---------- */
   (function () {
     var src = document.querySelector('.cabLeftContent .welcomePanel'), dst = document.querySelector('.cabHeadContent .welcomePanel'); if (!src || !dst || dst.querySelector('.phx-wx')) return;
@@ -853,7 +865,7 @@
       };
       var seed = function (s) {
         if (buf[s] || seed[s]) return; seed[s] = 1;
-        fetch(API + 'klines?symbol=' + s + '&interval=5m&limit=48').then(function (r) { return r.json(); }).then(function (k) {
+        fetch(API + 'klines?symbol=' + s + '&interval=1m&limit=60').then(function (r) { return r.json(); }).then(function (k) {
           if (!Array.isArray(k) || !k.length) return; buf[s] = k.map(function (x) { return { t: +x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4] }; }); liveApply();
         }).catch(function () {});
       };
@@ -867,12 +879,12 @@
             var p = +t.lastPrice; if (!p) return; var o = LV[t.symbol];
             LV[t.symbol] = { p: p, c: +t.priceChangePercent || 0, dir: o ? (p > o.p ? 1 : p < o.p ? -1 : o.dir) : 1 };
             var b = buf[t.symbol], lc = b && b[b.length - 1];
-            if (lc) { if (Date.now() >= lc.t + 300000) { b.push({ t: lc.t + 300000, o: lc.c, h: Math.max(lc.c, p), l: Math.min(lc.c, p), c: p }); if (b.length > 48) b.shift(); } else { lc.c = p; if (p > lc.h) lc.h = p; if (p < lc.l) lc.l = p; } }
+            if (lc) { if (Date.now() >= lc.t + 60000) { b.push({ t: lc.t + 60000, o: lc.c, h: Math.max(lc.c, p), l: Math.min(lc.c, p), c: p }); if (b.length > 60) b.shift(); } else { lc.c = p; if (p > lc.h) lc.h = p; if (p < lc.l) lc.l = p; } }
           });
           liveApply();
         }).catch(function () {});
       };
-      tick(); setInterval(tick, 3000);
+      tick(); setInterval(tick, 1000);
     })();
     if (tc) {
       var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
