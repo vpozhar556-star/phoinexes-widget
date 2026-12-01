@@ -620,8 +620,8 @@
         '<div class="c k turn"><div class="hd">' + SV(I.trn) + '<span class="lb">' + T.turn + '</span></div><b class="v">' + esc2(turnV) + '</b><div class="side"><div>' + T.rank + ' ' + (rimgS ? '<img src="' + esc2(rimgS) + '" alt="">' : '') + '<b>' + esc2(rankV) + '</b></div><div>' + T.last + ' <b class="o">' + esc2(lastV) + '</b></div></div></div>' +
       '</div>' +
       '<div class="r3">' +
-        '<div class="c team"><div class="orbit"><svg viewBox="0 0 160 160"></svg><div class="ctr"><b>' + pt + '</b><span>' + T.prt + '</span></div></div>' +
-          '<div class="lg"><div class="lh"><b class="tt">' + T.orbit + '</b><span class="rk">' + (rimgS ? '<img src="' + esc2(rimgS) + '" alt="">' : '') + esc2(rankV) + '</span></div>' +
+        '<div class="c team"><div class="ocol">' + (rimgS ? '<div class="rkb"><img src="' + esc2(rimgS) + '" alt=""><b>' + esc2(rankV) + '</b></div>' : '') + '<div class="orbit"><svg viewBox="0 0 160 160"></svg><div class="ctr"><b>' + pt + '</b><span>' + T.prt + '</span></div></div></div>' +
+          '<div class="lg"><div class="lh"><b class="tt">' + T.orbit + '</b>' + (rimgS ? '' : '<span class="rk">' + esc2(rankV) + '</span>') + '</div>' +
             '<div class="st"><div class="a"><span>' + (RU ? 'Активные' : 'Active') + '</span><b>' + pa + '</b><em>' + pct(pa) + '</em><i><s style="width:' + (pt ? pa / pt * 100 : 0).toFixed(1) + '%"></s></i></div>' +
             '<div class="n"><span>' + (RU ? 'Неактивные' : 'Inactive') + '</span><b>' + pn + '</b><em>' + pct(pn) + '</em><i><s style="width:' + (pt ? pn / pt * 100 : 0).toFixed(1) + '%"></s></i></div></div>' +
             '<div class="ft2"><span>' + (RU ? 'Оборот' : 'Turnover') + ' <b>' + esc2(turnV) + '</b></span><span>' + T.last + ' <b class="o">' + esc2(lastV) + '</b></span></div>' +
