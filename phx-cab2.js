@@ -108,7 +108,8 @@
 
   /* ---------- plan pictures: the PHOINEXES eye set (plan-<name>.webp) on every plan card ---------- */
   (function () {
-    var PL = 'nova helix quantum titan genesis elysium prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
+    /* Medium plans (nova … elysium) keep their own pictures everywhere, as on «Инвестировать» */
+    var PL = 'prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
     var run = function () {
       [].forEach.call(document.querySelectorAll('.planHead .name'), function (nm) {
         var k = (nm.textContent || '').trim().toLowerCase(); if (k === 'alpha') k = 'alfa'; if (PL.indexOf(k) < 0) return;
@@ -1705,9 +1706,9 @@
     b.addEventListener('click', open);
     ul.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.partnerCard'); if (c) focus(c); });
   })();
-  /* ---------- «Мои активы»: each deposit card in the colours of its plan picture ---------- */
+  /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
   (function () {
-    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var PK = { prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
     var run = function () {
       [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
         var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
