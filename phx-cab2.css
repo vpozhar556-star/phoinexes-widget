@@ -1638,3 +1638,5 @@ html.phx-cab2 .phx-d2 .coin{position:relative}
 html.phx-cab2 .phx-d2 .coin svg.phx-cdl{cursor:crosshair}
 html.phx-cab2 .phx-ctip{position:absolute;top:4px;z-index:6;width:190px;display:none;flex-direction:column;gap:2px;padding:7px 10px;border-radius:10px;background:rgba(10,10,14,.95);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.6);font:11px/1.35 Arial,sans-serif;color:#c9c9d1;pointer-events:none}
 html.phx-cab2 .phx-ctip.on{display:flex}html.phx-cab2 .phx-ctip b{color:#fff;font-size:12px}html.phx-cab2 .phx-ctip i{font-style:normal;font-weight:700}html.phx-cab2 .phx-ctip i.u{color:#34d399}html.phx-cab2 .phx-ctip i.d{color:#ff6b5e}
+/* «Мой офис»: right column that drops over the banner on narrower computer windows — hidden (see phx-hideR in phx-cab2.js) */
+@media (min-width:1025px){html.phx-cab2.phx-hideR .cabRightContent{display:none!important}}
