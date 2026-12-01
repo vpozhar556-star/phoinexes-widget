@@ -1593,3 +1593,11 @@ html.phx-wdr #withdraw-form .stepHead .phx-wh .ic::before{content:"";position:ab
 html.phx-wdr #withdraw-form .stepHead .phx-wh .ic::after{content:"";position:absolute;inset:-4px;border-radius:50%;animation:phxRippleC 2.8s ease-out infinite;pointer-events:none}
 html.phx-wdr #withdraw-form .stepHead .phx-wh .ic img{position:relative;z-index:1;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--coin,#fd4b03) 75%,transparent))}
 @media (prefers-reduced-motion:reduce){html.phx-wdr #withdraw-form .stepHead .phx-wh .ic::before,html.phx-wdr #withdraw-form .stepHead .phx-wh .ic::after{animation:none}}
+/* phones: «Ваш оборот» / «Оборот структуры» tiles compact — icon on the left, text next to it, no empty space, nothing overlapping */
+@media (max-width:1024px){
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead){min-height:0!important;height:auto!important;padding:14px 16px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead) .cabIconItem{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;text-align:left!important;width:100%;margin:0!important;position:static!important;transform:none!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead) .cabIcon{position:static!important;flex:none!important;margin:0!important;transform:none!important;width:44px!important;height:44px!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead) :is(.cabLabel,.cabValue){text-align:left!important;margin:0!important;position:static!important}
+html.phx-cab2 .cabContent.teamDashboard>.itemPanel:not(.phx-clk):not(.phx-glass):not(.phx-lp):not(.phx-lead) .cabValue{font-size:20px!important}
+}
