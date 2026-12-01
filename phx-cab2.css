@@ -1390,3 +1390,9 @@ html.phx-cab2 img.phx-pimg{opacity:1!important;object-fit:cover!important;object
 html.phx-inv :is(.planListCard,.tarifCard) .imageContainer.phx-pimgc::after{background:linear-gradient(90deg,rgba(6,4,4,.7) 0%,rgba(6,4,4,.25) 45%,rgba(6,4,4,0) 70%)!important}
 /* coin rows: percent change without the coloured pill */
 html.phx-cab2 .phx-d2 .coin .chg{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-weight:700;font-size:13px!important}
+/* «Орбита команды»: rank emblem above the partners wheel */
+html.phx-cab2 .phx-d2 .c.team .ocol{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+html.phx-cab2 .phx-d2 .c.team .rkb{display:flex;flex-direction:column;align-items:center;gap:2px}
+html.phx-cab2 .phx-d2 .c.team .rkb img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(253,90,10,.7))}
+html.phx-cab2 .phx-d2 .c.team .rkb b{font-size:16px;font-weight:700;color:#ffb48a;letter-spacing:.02em}
+@media (max-width:700px){html.phx-cab2 .phx-d2 .c.team .rkb img{width:90px;height:90px}}
