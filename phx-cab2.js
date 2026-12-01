@@ -662,6 +662,12 @@
         '</div><div class="coin"><img alt=""><div class="nm"><b></b><span></span></div><b class="pr"></b><span class="chg"></span><svg viewBox="0 0 160 40" preserveAspectRatio="none"><path/></svg></div></div>' +
       '</div>';
     dash.insertBefore(w, dash.firstChild); dash.classList.add('phx-d2on');
+    /* «Оборот структуры» moves into «Орбита команды» (next to «Открыть команду»); the two remaining tiles share the row */
+    (function () {
+      var tn = w.querySelector('.r2 .turn'), lg = w.querySelector('.c.team .lg'), go = lg && lg.querySelector('a.go'), r2 = w.querySelector('.r2'); if (!tn || !go || !r2) return;
+      var wr = document.createElement('div'); wr.className = 'lgb'; go.parentNode.insertBefore(wr, go); wr.appendChild(go); wr.appendChild(tn);
+      tn.classList.add('in'); r2.classList.add('r2x'); lg.classList.add('lgx');
+    })();
     var cE = function (s) { return w.querySelector(s); };
     /* earned: growth curve with payback point */
     (function () {
