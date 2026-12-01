@@ -1450,3 +1450,5 @@ html.phx-dep .phx-ac .acL .bg[style*="plan-"]{background-position:93% center!imp
 html.phx-inv .planTabs>.tabsList li:nth-child(n+2):has(>a.phx-gl:not(.active)){animation:phxTabLit2 7s ease-in-out infinite!important}
 html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{animation:phxTabGlow2 7s ease-in-out infinite!important}
 html.phx-inv .planTabs>.tabsList li:nth-child(3):has(>a.phx-gl:not(.active)),html.phx-inv .planTabs>.tabsList li:nth-child(3)>a.phx-gl:not(.active)::after{animation-delay:3.5s!important}
+/* phones/tablets: «Всего заработано» — the daily bars go under the amount instead of over it */
+@media (max-width:1024px){html.phx-cab2 .phx-d2 .t-ern{padding-bottom:14px!important;min-height:0!important}html.phx-cab2 .phx-d2 .t-ern .phx-grow.phx-eb{position:relative!important;left:auto;right:auto;bottom:auto;top:auto!important;height:104px!important;margin:12px -4px 0}}
