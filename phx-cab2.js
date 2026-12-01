@@ -766,7 +766,9 @@
         path.setAttribute('d', hs.map(function (v, i) { return (i ? 'L' : 'M') + (i / (hs.length - 1) * 160).toFixed(1) + ' ' + (36 - (v - lo) / sp * 32).toFixed(1); }).join(' '));
       }
       path.setAttribute('class', dn ? 'd' : 'u');
+      if (typeof liveApply === 'function') liveApply();
     };
+    var liveApply;
     coin();
     /* two more coins under BTC (ETH, BNB): live price, 24 h change and a 2-day line (CoinGecko) */
     (function () {
@@ -788,6 +790,46 @@
         }).catch(function () {});
       };
       load(); setInterval(load, 180000);
+    })();
+    /* live mode: price + 24 h change of every coin row every 3 s (Binance public market data); the line keeps the last ~2 h and its last point moves live; paused while the tab is hidden */
+    (function () {
+      if (!cE('.coin')) return;
+      var LV = {}, buf = {}, pushed = {}, API = 'https://data-api.binance.vision/api/v3/';
+      var rows = function () { return [].slice.call(w.querySelectorAll('.coin')); };
+      var sym = function (r) { var c = (((r.querySelector('.nm b') || {}).textContent) || '').trim().toUpperCase(); return /^[A-Z]{2,6}$/.test(c) && !/^USD/.test(c) ? c + 'USDT' : ''; };
+      var fmt = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: v < 10 ? 4 : 2 }); };
+      liveApply = function () {
+        rows().forEach(function (r) {
+          var s = sym(r), m = LV[s]; if (!m) return;
+          var pe = r.querySelector('.pr'), nv = fmt(m.p); if (pe.textContent !== nv) { pe.textContent = nv; pe.classList.remove('lu', 'ld'); void pe.offsetWidth; pe.classList.add(m.dir < 0 ? 'ld' : 'lu'); }
+          var dn = m.c < 0, ce = r.querySelector('.chg'); ce.textContent = (dn ? '↘ ' : '↗ +') + m.c.toFixed(2) + '%'; ce.className = 'chg ' + (dn ? 'd' : 'u');
+          var b = buf[s], ph = r.querySelector('svg path');
+          if (b && b.length > 1) { var lo = Math.min.apply(null, b), hi = Math.max.apply(null, b), sp = hi - lo || 1;
+            ph.setAttribute('d', b.map(function (v, i) { return (i ? 'L' : 'M') + (i / (b.length - 1) * 160).toFixed(1) + ' ' + (36 - (v - lo) / sp * 32).toFixed(1); }).join(' ')); }
+          ph.setAttribute('class', dn ? 'd' : 'u');
+        });
+      };
+      var seed = function (s) {
+        if (buf[s] || seed[s]) return; seed[s] = 1;
+        fetch(API + 'klines?symbol=' + s + '&interval=3m&limit=40').then(function (r) { return r.json(); }).then(function (k) {
+          if (!Array.isArray(k) || !k.length) return; buf[s] = k.map(function (x) { return +x[4]; }); pushed[s] = Date.now(); liveApply();
+        }).catch(function () {});
+      };
+      var tick = function () {
+        if (document.hidden) return;
+        var ss = rows().map(sym).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); if (!ss.length) return;
+        ss.forEach(seed);
+        fetch(API + 'ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(ss))).then(function (r) { return r.json(); }).then(function (a) {
+          if (!Array.isArray(a)) return;
+          a.forEach(function (t) {
+            var p = +t.lastPrice; if (!p) return; var o = LV[t.symbol];
+            LV[t.symbol] = { p: p, c: +t.priceChangePercent || 0, dir: o ? (p > o.p ? 1 : p < o.p ? -1 : o.dir) : 1 };
+            var b = buf[t.symbol]; if (b) { if (Date.now() - (pushed[t.symbol] || 0) > 180000) { b.push(p); if (b.length > 40) b.shift(); pushed[t.symbol] = Date.now(); } else b[b.length - 1] = p; }
+          });
+          liveApply();
+        }).catch(function () {});
+      };
+      tick(); setInterval(tick, 3000);
     })();
     if (tc) {
       var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
