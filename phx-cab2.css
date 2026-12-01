@@ -1373,7 +1373,8 @@ html.phx-cab2 .balanceList .balanceCard.phx-bg .inner{background:linear-gradient
 html.phx-cab2 .balanceList .balanceCard.phx-bd .inner{background:linear-gradient(135deg,rgba(255,176,32,.16),rgba(255,176,32,.04)),#121417!important}
 /* the whole cabinet a bit smaller on computers (like browser zoom 85%); «Инвестировать» a little more */
 @media (min-width:1025px){html.phx-cab2 .cabWrapper{zoom:.85}html.phx-inv .cabContent .planTabs{zoom:.94}}
-/* «Орбита команды»: rank icon much bigger */
-html.phx-cab2 .phx-d2 .lg .rk{gap:8px!important;padding:2px 16px 2px 4px!important;font-size:14px!important;font-weight:700}
-html.phx-cab2 .phx-d2 .lg .rk img{width:58px!important;height:58px!important;margin:-12px 0!important;vertical-align:middle!important;object-fit:contain;filter:drop-shadow(0 0 12px rgba(253,90,10,.7))!important}
-@media (max-width:700px){html.phx-cab2 .phx-d2 .lg .rk img{width:46px!important;height:46px!important;margin:-8px 0!important}}
+/* «Орбита команды»: rank icon big, no pill background */
+html.phx-cab2 .phx-d2 .lg .rk{gap:10px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font-size:16px!important;font-weight:700}
+html.phx-cab2 .phx-d2 .lg .lh{align-items:center!important}
+html.phx-cab2 .phx-d2 .lg .rk img{width:140px!important;height:140px!important;margin:-22px 0!important;vertical-align:middle!important;object-fit:contain;filter:drop-shadow(0 0 16px rgba(253,90,10,.7))!important}
+@media (max-width:700px){html.phx-cab2 .phx-d2 .lg .rk img{width:96px!important;height:96px!important;margin:-14px 0!important}}
