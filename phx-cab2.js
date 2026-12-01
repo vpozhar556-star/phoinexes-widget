@@ -1949,4 +1949,24 @@
       var lc = lv.querySelector('.lc'); lv.insertBefore(g, lc ? lc.nextSibling : null); lv.classList.add('phx-lg2');
     });
   })();
+  /* ---------- «Мои активы»: emblem of the currency the deposit was opened in (active and closed) ---------- */
+  (function () {
+    var acs = document.querySelectorAll('.phx-ac'); if (!acs.length) return;
+    var CC = { USDT: '#26a17b', USDC: '#2775ca', BTC: '#f7931a', ETH: '#627eea', BNB: '#f3ba2f', TRX: '#eb0029', LTC: '#345d9d', XRP: '#23a6e0', SOL: '#9945ff', TON: '#0098ea', DOGE: '#c2a633', DASH: '#008ce7' };
+    /* icons the page already has: the currency cards in the right column (code -> picture) */
+    var IM = {};
+    [].forEach.call(document.querySelectorAll('.balanceCard'), function (bc) {
+      var im = bc.querySelector('.payIcon img'), nm = (((bc.querySelector('.inner > .cabValue') || bc.querySelector('.cabValue') || {}).textContent) || '').trim().toUpperCase().split(/\s+/)[0];
+      if (im && nm && !IM[nm]) IM[nm] = im.getAttribute('src');
+    });
+    [].forEach.call(acs, function (b) {
+      var bt = b.querySelector('.bt'); if (!bt || bt.querySelector('.phx-cce')) return;
+      var code = ((((bt.querySelector('small') || {}).textContent) || '').trim().toUpperCase().match(/[A-Z]{2,5}/) || [''])[0]; if (!code) return;
+      var own = b.parentNode && [].filter.call(b.parentNode.querySelectorAll('img[src*="_ps"]'), function (x) { return !b.contains(x); })[0];
+      var src = own ? own.getAttribute('src').replace('/_ps/', '/_psc/') : IM[code];
+      var e = document.createElement('span'); e.className = 'phx-cce'; e.title = code; e.style.setProperty('--cc', CC[code] || '#fd4b03');
+      if (src) { var i = document.createElement('img'); i.alt = code; i.src = src; e.appendChild(i); } else e.textContent = code.charAt(0);
+      bt.appendChild(e);
+    });
+  })();
 })();
