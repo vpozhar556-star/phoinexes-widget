@@ -840,12 +840,14 @@
     (function () {
       var c0 = cE('.coin'); if (!c0 || w.querySelector('.coin.x')) return;
       var L = [['ethereum', 'ETH', 'Ethereum'], ['binancecoin', 'BNB', 'BNB Chain']], rows = {}, after = c0;
-      L.forEach(function (x) { var r = c0.cloneNode(true); r.classList.add('x'); r.querySelector('img').removeAttribute('src'); r.querySelector('.nm b').textContent = x[1]; r.querySelector('.nm span').textContent = x[2];
+      /* coin pictures from the page itself (right-column currency cards) — CoinGecko images are only a fallback */
+      var loc = {}; [].forEach.call(document.querySelectorAll('.balanceCard'), function (bc) { var im = bc.querySelector('.payIcon img'), nm = (((bc.querySelector('.inner > .cabValue') || bc.querySelector('.cabValue') || {}).textContent) || '').trim().toUpperCase().split(/\s+/)[0]; if (im && nm && !loc[nm]) loc[nm] = im.getAttribute('src'); });
+      L.forEach(function (x) { var r = c0.cloneNode(true); r.classList.add('x'); var ri = r.querySelector('img'); ri.removeAttribute('src'); if (loc[x[1]]) ri.src = loc[x[1]]; ri.addEventListener('error', function () { ri.style.visibility = 'hidden'; }); r.querySelector('.nm b').textContent = x[1]; r.querySelector('.nm span').textContent = x[2];
         r.querySelector('.pr').textContent = '…'; r.querySelector('.chg').textContent = ''; r.querySelector('svg path').setAttribute('d', ''); after.parentNode.insertBefore(r, after.nextSibling); after = r; rows[x[0]] = r; });
       var load = function () {
         fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=' + L.map(function (x) { return x[0]; }).join(',') + '&sparkline=true&price_change_percentage=24h').then(function (r) { return r.json(); }).then(function (a) {
           (a || []).forEach(function (m) { var r = rows[m.id]; if (!r) return;
-            if (m.image) r.querySelector('img').src = m.image;
+            if (m.image && !r.querySelector('img').getAttribute('src')) r.querySelector('img').src = m.image;
             r.querySelector('.pr').textContent = '$' + Number(m.current_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             var pc = +m.price_change_percentage_24h || 0, dn = pc < 0, ce = r.querySelector('.chg'); ce.textContent = (dn ? '↘ ' : '↗ +') + pc.toFixed(2) + '%'; ce.className = 'chg ' + (dn ? 'd' : 'u');
             var hs = ((m.sparkline_in_7d || {}).price || []).slice(-48).filter(function (v, i) { return i % 2 === 0; }), ph = r.querySelector('svg path');
