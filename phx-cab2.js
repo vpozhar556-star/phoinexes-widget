@@ -1152,12 +1152,27 @@
   /* ---------- currency pickers (withdraw, top-up, invest): currencies that have funds come first ---------- */
   (function () {
     var num = function (el) { var v = parseFloat(String(el ? el.textContent : '').replace(/[^0-9.\-]/g, '')); return isFinite(v) ? v : 0; };
+    /* two groups: stablecoins ($) first, then crypto; inside each, coins with funds first (stablecoins by amount), empty ones last and dimmed */
+    var GH = RU ? ['Стейблкоины · $', 'Криптовалюты'] : ['Stablecoins · $', 'Crypto'];
+    var group = function (l, items, amt, name, dim) {
+      var hs = l.querySelectorAll(':scope > .phx-cgh');
+      if (hs.length !== 2) { [].forEach.call(hs, function (h) { h.remove(); }); GH.forEach(function (t, i) { var h = document.createElement('div'); h.className = 'phx-cgh'; h.textContent = t; h.style.order = i ? '100' : '0'; l.appendChild(h); }); }
+      var st = [];
+      items.forEach(function (c, i) {
+        var a = amt(c), isS = /USD[TC]/i.test(name(c)); c.classList.toggle('phx-zero', dim && !(a > 0));
+        if (isS) { if (a > 0) st.push([c, a]); else c.style.order = '60'; } else c.style.order = a > 0 ? String(101 + i) : String(160 + i);
+      });
+      st.sort(function (x, y) { return y[1] - x[1]; }).forEach(function (x, i) { x[0].style.order = String(1 + i); });
+    };
     var run = function () {
       [].forEach.call(document.querySelectorAll('.currenciesList'), function (l) {
-        [].forEach.call(l.children, function (c) { if (c.classList.contains('currencyBtn')) c.style.order = num(c.querySelector('.sum')) > 0 ? '-1' : ''; });
+        var it = [].filter.call(l.children, function (c) { return c.classList.contains('currencyBtn'); }); if (!it.length) return;
+        group(l, it, function (c) { return num(c.querySelector('.sum')); }, function (c) { return ((c.querySelector('.currencyLabel') || c).textContent || ''); }, it.some(function (c) { return c.querySelector('.sum'); }));
       });
       [].forEach.call(document.querySelectorAll('.phx-cur'), function (g) {
-        [].forEach.call(g.children, function (b) { if (b.hasAttribute('data-v')) b.style.order = num(b.querySelector('i')) > 0 ? '-1' : ''; else b.style.order = '99'; });
+        var it = [].filter.call(g.children, function (b) { return b.hasAttribute('data-v'); }); if (!it.length) return;
+        [].forEach.call(g.children, function (b) { if (b.classList.contains('phx-ctg')) b.style.order = '999'; });
+        group(g, it, function (b) { return num(b.querySelector('i')); }, function (b) { return ((b.querySelector('b') || {}).textContent || ''); }, true);
       });
     };
     run(); setTimeout(run, 900); setTimeout(run, 2600);
