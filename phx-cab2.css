@@ -1356,3 +1356,9 @@ html.phx-inv .calcResultLine:not(:last-child){min-width:0!important}
 html.phx-inv .calcResultLine:not(:last-child) .value{white-space:nowrap!important;overflow:hidden!important;min-width:0!important;max-width:100%!important}
 /* desktop: the left column (profile, menu, PDF) stays in view while the page scrolls, no empty strip under it */
 @media (min-width:1025px){html.phx-cab2 .cabLeftContent{position:sticky!important;top:8px!important;align-self:start!important}}
+/* right panel: long amounts stay inside the panel (the script shrinks them) */
+html.phx-cab2 .balanceInnerHead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html.phx-cab2 .balanceInnerHead .balanceItem{min-width:0!important}
+html.phx-cab2 .balanceInnerHead .cabValue{display:block!important;white-space:nowrap!important;overflow:hidden!important;max-width:100%!important}
+html.phx-cab2 .balanceCard .inner{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html.phx-cab2 .balanceCard .inner>.cabValue:not(:first-of-type){overflow:hidden!important;min-width:0!important}
