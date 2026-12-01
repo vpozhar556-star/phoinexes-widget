@@ -985,8 +985,11 @@
       var r = view.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, window.pageYOffset + r.top - 90), behavior: 'smooth' });
     }, 700);
   })();
+  if (window.__phxCsMount) window.__phxCsMount(sec);
   };
-  if (!HOME) return main();
+  /* phones / tablets: the constellation is not built until the user opens it (see the end of this file) */
+  var GATE = false; try { GATE = matchMedia('(max-width:1024px), (pointer:coarse)').matches; } catch (e) {}
+  if (!HOME && !GATE) return main();
   var go = function () {
     fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
       var d = new DOMParser().parseFromString(h, 'text/html'), m = d.getElementById('modal-structure'); if (!m) return;
@@ -997,6 +1000,55 @@
       document.body.appendChild(box); main();
     }).catch(function () {});
   };
-  /* wait until the dashboard is built (its chart panel exists) */
-  var tries = 0; (function w() { if (document.querySelector('.cabContent .chartInfo')) go(); else if (++tries < 30) setTimeout(w, 300); })();
+  var boot = function () {
+    if (!HOME) return main();
+    /* wait until the dashboard is built (its chart panel exists) */
+    var tries = 0; (function w() { if (document.querySelector('.cabContent .chartInfo')) go(); else if (++tries < 30) setTimeout(w, 300); })();
+  };
+  if (!GATE) return boot();
+  /* phones / tablets: a light poster instead of the constellation, so the page scrolls freely and nothing runs in the background;
+     opened, the constellation fills the screen; closed, it is hidden and stops drawing */
+  var RUg = /^ru/i.test(document.documentElement.lang || ''), G = RUg ? { t: 'Созвездие команды', s: 'Вся ваша структура в 3D — откройте, чтобы смотреть и вращать', b: '✦ Открыть созвездие', p: 'партнёров', x: 'Закрыть', l: 'Загрузка…' }
+    : { t: 'Team constellation', s: 'Your whole structure in 3D — open it to explore and rotate', b: '✦ Open the constellation', p: 'partners', x: 'Close', l: 'Loading…' };
+  var gst = document.createElement('style');
+  gst.textContent = '.phx-cspost{position:relative;overflow:hidden;min-height:220px;display:flex!important;align-items:center;justify-content:center;text-align:center;padding:26px 18px!important;border-radius:20px!important;background:radial-gradient(60% 70% at 50% 55%,rgba(253,90,10,.28),transparent 70%),radial-gradient(2px 2px at 22% 30%,#ffb07a,transparent 3px),radial-gradient(2px 2px at 70% 22%,#ff8a4c,transparent 3px),radial-gradient(1.5px 1.5px at 80% 70%,#ffc59a,transparent 3px),radial-gradient(1.5px 1.5px at 30% 75%,#ff9a5c,transparent 3px),radial-gradient(2px 2px at 55% 40%,#fff,transparent 3px),linear-gradient(180deg,#120a07,#07070a)!important;border:1px solid rgba(253,110,40,.35)!important}' +
+    '.phx-cspost .pp{display:flex;flex-direction:column;align-items:center;gap:8px}.phx-cspost .pp b{font-size:20px;color:#fff}.phx-cspost .pp span{font:13px/1.4 Arial,sans-serif;color:#c9c9d1;max-width:300px}.phx-cspost .pp em{font:700 12px Arial,sans-serif;font-style:normal;color:#ffb07a}' +
+    '.phx-cspost .go{margin-top:8px;height:46px;padding:0 22px;border:0;border-radius:13px;background:linear-gradient(135deg,#ff7a1f,#fd4b03);color:#fff;font:700 14px Arial,sans-serif;box-shadow:0 10px 24px -10px rgba(253,75,3,.9);cursor:pointer}' +
+    '.phx-csfs{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;padding:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));background:#050507}.phx-csfs.on{display:flex}' +
+    '.phx-csfs>.phx-cs{flex:1 1 auto;min-height:0;margin:0!important;width:100%!important;max-width:100%!important}.phx-csfs>.phx-cs .csV{flex:1 1 auto;height:auto!important;min-height:0}' +
+    '.phx-csfs>.xx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,14,.85);color:#fff;font:400 24px/1 Arial,sans-serif;cursor:pointer}' +
+    '.phx-csfs>.phx-cs .csH{padding-right:52px}.phx-csfs .ld{margin:auto;font:13px Arial,sans-serif;color:#a9a9b3}html.phx-csopen,html.phx-csopen body{overflow:hidden!important}';
+  document.head.appendChild(gst);
+  var post = document.createElement('section'); post.className = 'cabPanel phx-cs phx-cspost'; post.setAttribute('translate', 'no');
+  post.innerHTML = '<div class="pp"><b></b><em></em><span></span><button type="button" class="go"></button></div>';
+  post.querySelector('b').textContent = G.t; post.querySelector('span').textContent = G.s; post.querySelector('.go').textContent = G.b;
+  var cnt = document.querySelectorAll('#modal-structure .structureList li[data-name]').length; if (cnt) post.querySelector('em').textContent = cnt + ' ' + G.p;
+  var fs = document.createElement('div'); fs.className = 'phx-csfs'; fs.innerHTML = '<button type="button" class="xx">×</button><div class="ld"></div>';
+  fs.querySelector('.xx').setAttribute('aria-label', G.x); fs.querySelector('.ld').textContent = G.l; document.body.appendChild(fs);
+  var booted = false, pend = '', live = null;
+  var find = function (nm) { var ip = live && live.querySelector('.csTools input[type=text]'); if (!ip || !nm) return; ip.value = nm; setTimeout(function () { ip.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }, 400); };
+  var open = function () {
+    fs.classList.add('on'); document.documentElement.classList.add('phx-csopen');
+    if (!booted) { booted = true; boot(); } else window.dispatchEvent(new Event('resize'));
+  };
+  var close = function () { fs.classList.remove('on'); document.documentElement.classList.remove('phx-csopen'); };
+  fs.querySelector('.xx').addEventListener('click', close);
+  post.querySelector('.go').addEventListener('click', open);
+  window.__phxCsMount = function (sec) {
+    live = sec; var ld = fs.querySelector('.ld'); if (ld) ld.remove(); fs.appendChild(sec);
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30);
+    if (pend) { find(pend); pend = ''; }
+  };
+  /* other blocks («найти в созвездии»): open it and look the partner up */
+  window.__phxCsOpen = function (nm) { if (live) { open(); find(nm); } else { pend = nm || ''; open(); } };
+  var put = function () {
+    var content = document.querySelector('.cabContent'); if (!content) return false;
+    if (HOME) { var sl = content.querySelector('.chartInfo'); if (!sl) return false; sl.parentNode.insertBefore(post, sl); sl.style.setProperty('display', 'none', 'important'); post.classList.add('phx-cshome'); }
+    else content.insertBefore(post, content.firstChild);
+    return true;
+  };
+  var pt = 0; (function w2() { if (!put() && ++pt < 30) setTimeout(w2, 300); })();
+  /* came from «Найти в структуре»: open right away */
+  var wantF = false; try { wantF = !!sessionStorage.getItem('phxFocus') || location.hash.indexOf('#phxf=') === 0; } catch (e) {}
+  if (wantF && !HOME) setTimeout(open, 300);
 })();
