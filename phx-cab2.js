@@ -1492,7 +1492,7 @@
       ac.appendChild(bx);
       Promise.all([partLoad(), refLoad().catch(function () { return []; })]).then(function (R) {
         var p = R[0][nm], rows = R[1].filter(function (r) { return r.user === nm; }), sum = 0, n = 0, ds = [];
-        rows.forEach(function (r) { var a = String(r.amt || '').trim().split(' '), cur = a.length > 1 ? a.pop() : 'USDT'; if (/^(USDT|USD|\$)$/i.test(cur)) { sum += parseFloat(a[0]) || 0; n++; } var m = /^(\d{1,2}\.\d{1,2}\.\d{4})/.exec(r.date || ''); if (m) ds.push(m[1]); });
+        rows.forEach(function (r) { var a = String(r.amt || '').trim().split(' '), cur = a.length > 1 ? a.pop() : 'USDT'; if (/^(USDT|USD|\$)$/i.test(cur)) { sum += parseFloat(String(a[0]).replace(/,/g, '')) || 0; n++; } var m = /^(\d{1,2}\.\d{1,2}\.\d{4})/.exec(r.date || ''); if (m) ds.push(m[1]); });
         var cell = function (c, l, v) { return v === '' || v == null ? '' : '<div class="' + c + '"><span>' + esc(l) + '</span><b>' + esc(v) + '</b></div>'; };
         var html = '';
         if (p) html += cell('o', T.dep, money(p.dep)) + cell('', T.tov, money(p.tov)) + cell('', T.reg, p.reg) + cell('', T.up, p.up) + cell('', T.st, p.st);
@@ -1574,7 +1574,7 @@
     var parse = function (r) {
       var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(r.date || ''); if (!m) return null;
       var a = String(r.amt || '').trim().split(' '), cur = a.length > 1 ? a.pop() : 'USDT';
-      return { d: new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)), v: parseFloat(a[0]) || 0, cur: cur, usd: /^(USDT|USD|\$)$/i.test(cur), user: r.user || '—', lvl: r.lvl || 0 };
+      return { d: new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)), v: parseFloat(String(a[0]).replace(/,/g, '')) || 0, cur: cur, usd: /^(USDT|USD|\$)$/i.test(cur), user: r.user || '—', lvl: r.lvl || 0 };
     };
     var fmtA = function (x) { return '+' + (x.usd ? (Math.round(x.v * 100) / 100).toFixed(2) : String(Math.round(x.v * 1e4) / 1e4)) + ' ' + x.cur; };
     var dt = function (d) { return lbl(d) + '.' + String(d.getFullYear()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
@@ -3115,7 +3115,7 @@
     var use = function (rows) {
       rows.forEach(function (r) {
         var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(r.date || ''); if (!m) return;
-        var d = new Date(+m[3], +m[2] - 1, +m[1]), k = key(d), a = parseFloat(r.amt) || 0, cur = String(r.amt).split(' ').pop();
+        var d = new Date(+m[3], +m[2] - 1, +m[1]), k = key(d), a = parseFloat(String(r.amt).replace(/,/g, '')) || 0, cur = String(r.amt).split(' ').pop();
         if (!first || d < first) first = d; cnt++; nBy[k] = (nBy[k] || 0) + 1;
         if (/^(USDT|USD|\$)$/i.test(cur)) { var e = by[k] = by[k] || { sum: 0, n: 0, who: [] }; e.sum += a; e.n++; if (r.user && e.who.indexOf(r.user) < 0) e.who.push(r.user); totalU += a; }
         else { (other[k] = other[k] || []).push('+' + r.amt + (r.user ? ' ' + L.from + ' ' + r.user : '')); oTot[cur] = (oTot[cur] || 0) + a; }
