@@ -2065,7 +2065,7 @@
         '<div class="mi n"><i>⇄</i><div><b>' + (RU ? 'Проверьте сеть кошелька' : 'Check the wallet network') + '</b><span class="mn"></span></div></div>' +
         '<div class="mi a"><i>$</i><div><b>' + (RU ? 'Останется после вывода' : 'Left after the withdrawal') + '</b><span class="ma"></span></div></div>' +
         '<div class="mi s"><i>⏱</i><div><b>' + (RU ? 'Сроки и статус' : 'Timing and status') + '</b><span>' + (RU ? 'Заявка сразу появится в «Последних выводах» справа и в Истории — там виден её статус.' : 'The request shows at once in «Latest withdrawals» on the right and in History, with its status.') + '</span></div></div>' +
-        '<div class="mi k"><i>🔒</i><div><b>' + (RU ? 'Финансовый код — только ваш' : 'Your finance code is yours only') + '</b><span>' + (RU ? 'Никому его не сообщайте: поддержка никогда не спрашивает код.' : 'Never share it: support never asks for the code.') + '</span></div></div>';
+        '<div class="mi k"><i>🔒</i><div><b>' + (RU ? 'Забыли финансовый код?' : 'Forgot the finance code?') + '</b><span>' + (RU ? 'Замена кода делается через техподдержку — напишите в чат поддержки.' : 'The code is changed through tech support — write to the support chat.') + '</span></div></div>';
       p2.appendChild(mo);
       var mUpd = function () {
         var k = keyOf(lab(cur())), ps = k.split('_'), n = ps[1] || ps[0], unit = tx(f.querySelector('.phx-cur')) || ps[0];
