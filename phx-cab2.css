@@ -2015,10 +2015,12 @@ html.phx-pi :is(.phx-path,.phx-path *,.phx-pig,.phx-pig *:not(code):not(.rk b),.
 @media (max-width:1100px){html.phx-pi .phx-pig{grid-template-columns:repeat(2,minmax(0,1fr))}html.phx-pi .phx-pig .cd.rl{grid-column:1/-1}}
 @media (max-width:700px){html.phx-pi .phx-pig{grid-template-columns:1fr}html.phx-pi .phx-pig .cc .row{grid-template-columns:1fr}html.phx-pi .phx-path .st span{font-size:9px}html.phx-pi .phx-path .st:not(.me) span{opacity:.8}html.phx-pi .phx-le small{display:none}html.phx-pi .phx-le b{font-size:8px}}
 /* ===== day mode: soft orange panels instead of solid orange (02.12) ===== */
-html.phx-day .phx-soft{background:linear-gradient(135deg,#fff6ef,#ffe9dc)!important;border:1px solid rgba(253,75,3,.32)!important;box-shadow:0 8px 22px -14px rgba(253,75,3,.45)!important}
-html.phx-day .phx-soft::before,html.phx-day .phx-soft::after{opacity:.25}
-html.phx-day .phx-soft,html.phx-day .phx-soft *{color:#3b2a22!important;text-shadow:none!important}
-html.phx-day .phx-soft :is(b,strong,.value,.cabValue,.num,.sum){color:#d94100!important}
-html.phx-day .phx-soft :is(svg,[class*="icon"]){color:#fd4b03!important;stroke:currentColor}
-html.phx-day .phx-soft img{filter:none!important}
-html.phx-day .phx-soft .phx-bars i{background:rgba(253,75,3,.16)!important}
+html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft{background:linear-gradient(135deg,#fff6ef,#ffe9dc)!important;border:1px solid rgba(253,75,3,.32)!important;box-shadow:0 8px 22px -14px rgba(253,75,3,.45)!important}
+html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft::before,html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft::after{opacity:.25}
+html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft,html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft *{color:#3b2a22!important;text-shadow:none!important}
+html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft :is(b,strong,.value,.cabValue,.num,.sum){color:#d94100!important}
+html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft :is(svg,[class*="icon"]){color:#fd4b03!important;stroke:currentColor}
+html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft img{filter:brightness(0) saturate(100%) invert(38%) sepia(96%) saturate(2800%) hue-rotate(6deg) brightness(.98)!important}
+html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft .phx-bars i{background:rgba(253,75,3,.16)!important}
+html.phx-pi .phx-lv .lc .col .phx-le .v{display:block;font:700 10.5px "Nasalization Rg",sans-serif!important;font-style:normal!important;color:#34d399!important;white-space:nowrap;letter-spacing:0!important}
+html.phx-pi .phx-lv .lc.many .col .phx-le .v{font-size:8px!important}
