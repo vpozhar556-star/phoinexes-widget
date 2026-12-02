@@ -2414,3 +2414,5 @@ html.phx-cab2 .cabHeadContent .welcomePanel.phx-wxc .phx-wx{display:none!importa
 html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxt{flex:1 0 100%;order:8;display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:6px 10px;border-radius:10px;border:1px solid rgba(253,75,3,.25);background:rgba(253,75,3,.06);color:#c9c9d1;font:700 10.5px/1.2 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxt i{display:inline-flex;width:13px;height:13px;color:#ff8a4c;transition:transform .25s}.phx-wxt svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxt.on i{transform:rotate(180deg)}
+/* «Мой офис» team orbit: «1 dot ≈ N partners» under the count */
+.phx-d2 .orbit .ctr small.per{margin-top:3px;font-size:9.5px;color:#ff9a5c;letter-spacing:.02em;white-space:nowrap}
