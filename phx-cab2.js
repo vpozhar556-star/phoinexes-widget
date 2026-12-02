@@ -1756,7 +1756,7 @@
     if (!document.querySelector('#modal-structure .structureList li[data-name]')) {
       try { if (!sessionStorage.getItem('phxPart1')) fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
         var d = new DOMParser().parseFromString(h, 'text/html'), m = {};
-        [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li, i) { var x = li.dataset; if (i && x.name && !m[x.name]) m[x.name] = { up: x.upline || '', st: x.status || '', dep: +x.personal || 0, tov: +x.turnover || 0, reg: x.careerSearchDate || '' }; });
+        [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li, i) { var x = li.dataset; if (x.name && !m[x.name]) m[x.name] = { up: x.upline || '', st: x.status || '', dep: +x.personal || 0, tov: +x.turnover || 0, reg: x.careerSearchDate || '' }; });
         try { sessionStorage.setItem('phxPart1', JSON.stringify({ t: Date.now(), m: m })); } catch (e) {} today();
       }).catch(function () {}); } catch (e) {}
     }
@@ -1853,7 +1853,7 @@
     if (P) { V.p = cnt(P); draw(); }
     else fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
       var d = new DOMParser().parseFromString(h, 'text/html'), m = {};
-      [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li, i) { var x = li.dataset; if (i && x.name && !m[x.name]) m[x.name] = { up: x.upline || '', st: x.status || '', dep: +x.personal || 0, tov: +x.turnover || 0, reg: x.careerSearchDate || '' }; });
+      [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li, i) { var x = li.dataset; if (x.name && !m[x.name]) m[x.name] = { up: x.upline || '', st: x.status || '', dep: +x.personal || 0, tov: +x.turnover || 0, reg: x.careerSearchDate || '' }; });
       try { sessionStorage.setItem('phxPart1', JSON.stringify({ t: Date.now(), m: m })); } catch (e) {} V.p = cnt(m); draw();
     }).catch(function () {});
   })();
@@ -3042,7 +3042,7 @@
     setTimeout(function () {
       if (fromCache()) return draw();
       fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
-        var d = new DOMParser().parseFromString(h, 'text/html'), L = [].slice.call(d.querySelectorAll('#modal-structure .structureList li[data-name]')).slice(1);
+        var d = new DOMParser().parseFromString(h, 'text/html'), L = [].slice.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'));
         if (!L.length) return; P = { n: L.length, a: L.filter(function (li) { return /^active$/i.test(li.dataset.status || ''); }).length }; draw();
       }).catch(function () {});
     }, 2500);
