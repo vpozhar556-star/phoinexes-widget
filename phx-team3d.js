@@ -675,9 +675,9 @@
     };
     /* ================= live team feed: real pulses only, new partners, sleeping branches, today's summary, rank ring, day replay ================= */
     var T3 = RU ? { nw: 'новый', nwB: 'Новый партнёр', dep: 'пополнил депозит', dn: 'депозит уменьшился', clB: 'Депозит закрыт', today: 'Сегодня', newP: 'Новые партнёры', ref: 'Реферальные', ups: 'Пополнения', cls: 'Закрытия', acc: 'Начислено вам',
-        wake: 'Кого разбудить', wakeH: 'Неактивные с командой', wakeS: 'кому написать в первую очередь — под ними больше всего партнёров', under: 'под ним', tov: 'оборот', none: 'Спящих веток нет — все с командой активны', rp: '▶ Повтор дня', rpN: 'Сегодня событий пока нет', ev: 'событий', to: 'до', left: 'осталось', top: 'максимальный ранг', live: 'искры — события за сутки', acB: 'начисление по депозиту', quiet: 'пока тихо' }
+        wake: 'Реактивация', wakeH: 'Неактивные с командой', wakeS: 'кому написать в первую очередь — под ними больше всего партнёров', under: 'под ним', tov: 'оборот', none: 'Спящих веток нет — все с командой активны', rp: '▶ Повтор дня', rpN: 'Сегодня событий пока нет', ev: 'событий', to: 'до', left: 'осталось', top: 'максимальный ранг', live: 'искры — события за сутки', acB: 'начисление по депозиту', quiet: 'пока тихо' }
       : { nw: 'new', nwB: 'New partner', dep: 'topped up a deposit', dn: 'deposit went down', clB: 'Deposit closed', today: 'Today', newP: 'New partners', ref: 'Referral', ups: 'Top-ups', cls: 'Closed', acc: 'Accrued to you',
-        wake: 'Who to wake up', wakeH: 'Inactive with a team', wakeS: 'who to message first — the biggest teams under them', under: 'under', tov: 'turnover', none: 'No sleeping branches — everyone with a team is active', rp: '▶ Replay the day', rpN: 'No events today yet', ev: 'events', to: 'to', left: 'left', top: 'top rank', live: 'sparks = events of the last 24 h', acB: 'deposit accrual', quiet: 'quiet so far' };
+        wake: 'Reactivation', wakeH: 'Inactive with a team', wakeS: 'who to message first — the biggest teams under them', under: 'under', tov: 'turnover', none: 'No sleeping branches — everyone with a team is active', rp: '▶ Replay the day', rpN: 'No events today yet', ev: 'events', to: 'to', left: 'left', top: 'top rank', live: 'sparks = events of the last 24 h', acB: 'deposit accrual', quiet: 'quiet so far' };
     var esc3 = function (x) { return String(x == null ? '' : x).replace(/[<>&"]/g, ''); };
     function ltime(s) { var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(s || ''); return m ? new Date(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime() : 0; }
     function sodT() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
@@ -793,7 +793,7 @@
 
     /* ---- 3. sleeping branches: inactive partners with the biggest teams under them ---- */
     var tools = q('.csTools'), dimB = q('[data-a=dim]');
-    var wkB = document.createElement('button'); wkB.type = 'button'; wkB.className = 'csW'; wkB.textContent = '💤 ' + T3.wake;
+    var wkB = document.createElement('button'); wkB.type = 'button'; wkB.className = 'csW'; wkB.textContent = '⚡ ' + T3.wake;
     var rpB = document.createElement('button'); rpB.type = 'button'; rpB.className = 'csW'; rpB.textContent = T3.rp;
     tools.insertBefore(wkB, dimB); tools.insertBefore(rpB, dimB);
     var wk = document.createElement('div'); wk.className = 'csWk'; view.appendChild(wk);
