@@ -1008,7 +1008,7 @@
       });
     };
     /* each plan in the colours of its own picture (the eye set): hue, saturation */
-    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
     var tint = function () {
       panes.forEach(function (p) {
         if (p.id === 'plans-medium') return;
@@ -3108,7 +3108,7 @@
 
   /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
   (function () {
-    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [205, 80], alpha: [205, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
     var run = function () {
       [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
         var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
