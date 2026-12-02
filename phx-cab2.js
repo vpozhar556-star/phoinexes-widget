@@ -3247,7 +3247,7 @@
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
   (function () {
-    var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss9', day = false, b = null;
+    var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss10', day = false, b = null;
     try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
     var cl = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
     var hsl = function (r, g, bb) {
@@ -3292,7 +3292,7 @@
       return ch ? r : null;
     };
     var PK = { 'background-color': 'bg', 'background-image': 'bgi', color: 'tx', 'border-top-color': 'ln', 'border-right-color': 'ln', 'border-bottom-color': 'ln', 'border-left-color': 'ln', 'outline-color': 'ln', fill: 'ln', stroke: 'ln', 'box-shadow': 'sh', 'text-shadow': 'sh', 'caret-color': 'tx', '-webkit-text-fill-color': 'tx', 'column-rule-color': 'ln' };
-    var SKIP = /phx-day|phx-cs|\.cs[A-Z]|phx-dn|\.hero|phx-hfl|phx-cspost|#jivo|jdiv|phx-ctip|balanceCard/;
+    var SKIP = /phx-day|imageContainer|phx-cs|\.cs[A-Z]|phx-dn|\.hero|phx-hfl|phx-cspost|#jivo|jdiv|phx-ctip|balanceCard/;
     var pre = function (sel) {
       return sel.split(/,(?![^(]*\))/).map(function (x) {
         x = x.trim(); if (!x) return x;
