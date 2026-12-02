@@ -72,3 +72,5 @@ html.phx-fmo,html.phx-fmo body{overflow:hidden!important}
 .phx-fm .ft .tg{background:linear-gradient(135deg,#29a9eb,#1d8cc7);color:#fff!important;border:0}
 .phx-fm .ft .sp{background:rgba(253,75,3,.14);border:1px solid rgba(253,75,3,.5);color:#ffb07a}
 @media (prefers-reduced-motion:reduce){.phx-fm.on .ls .it{animation:none;opacity:1;transform:none}html.phx-nav .siteHeader.phx-hfix{animation:none}}
+/* items a bit tighter so they fit next to the PDF button; under 1440px the icons step aside */
+html.phx-nav .siteHeader .menuList a.phx-nl{padding:5px 8px!important;gap:6px}html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni{width:14px;height:14px}html.phx-nav .siteHeader .menuList a.phx-nl::after{left:9px;right:9px}html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors],html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]{padding-right:18px!important}html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors]::before,html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]::before{right:6px}@media (max-width:1440px){html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni{display:none}}
