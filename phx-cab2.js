@@ -2746,6 +2746,234 @@
     });
   })();
 
+  /* ---------- «История» extras: quick periods, totals for the whole period (all pages), comparison with the previous period, chart by day,
+     search by ID / partner, «Показать ещё» in the same list, export, copy ID. Only reads the history. ---------- */
+  (function () {
+    var tb = document.querySelector('.cabContent .historyTable'); if (!tb || location.pathname.indexOf('/transactions') !== 0 || tb.__phxHx) return; tb.__phxHx = true;
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var two = function (v) { return (v < 10 ? '0' : '') + v; };
+    var dstr = function (d) { return two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + d.getFullYear(); };
+    var pdt = function (s) { var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; };
+    var f2 = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var T = RU ? { per: 'Период', td: 'Сегодня', d7: '7 дней', d30: '30 дней', mo: 'Этот месяц', all: 'Всё', tot: 'Итоги за период', ld: 'Загружаем операции…', ldN: 'загружено', of: 'из', pages: 'стр.', inn: 'Получено', out: 'Списано', acc: 'Начисления', ref: 'Реферальные', bon: 'Бонусы', add: 'Пополнения', wd: 'Выводы', dep: 'В депозиты', n: 'Операций', vs: 'к прошлому периоду', pick: 'Выберите период — итоги посчитаются по всем страницам', sr: 'Поиск по ID или логину партнёра', srp: 'ID операции или логин…', found: 'Найдено', none: 'Ничего не найдено', exp: 'Скачать за период (Excel)', more: 'Показать ещё', cp: 'ID скопирован', cols: ['ID', 'Операция', 'Дата', 'Сумма', 'Валюта', 'Комиссия', 'Статус', 'Пользователь', 'Уровень'], lim: 'показаны первые' }
+      : { per: 'Period', td: 'Today', d7: '7 days', d30: '30 days', mo: 'This month', all: 'All', tot: 'Totals for the period', ld: 'Loading operations…', ldN: 'loaded', of: 'of', pages: 'pages', inn: 'Received', out: 'Spent', acc: 'Accruals', ref: 'Referral', bon: 'Bonuses', add: 'Top-ups', wd: 'Withdrawals', dep: 'Into deposits', n: 'Operations', vs: 'vs previous period', pick: 'Pick a period — totals are counted over all pages', sr: 'Search by ID or partner login', srp: 'Operation ID or login…', found: 'Found', none: 'Nothing found', exp: 'Download the period (Excel)', more: 'Show more', cp: 'ID copied', cols: ['ID', 'Operation', 'Date', 'Amount', 'Currency', 'Fee', 'Status', 'User', 'Level'], lim: 'showing the first' };
+    var K = [['close', /закрыт|clos/i, 1], ['add', /пополн|top.?up|add.?fund|refill/i, 1], ['wd', /вывод|withdraw/i, -1], ['acc', /начисл|accru/i, 1], ['ref', /реферал|referr/i, 1], ['bon', /бонус|bonus/i, 1], ['crs', /курс|course/i, -1], ['dep', /депозит|deposit/i, -1]];
+    var kOf = function (op) { return K.filter(function (q) { return q[1].test(op); })[0] || ['oth', null, 0]; };
+    var U = new URL(location.href), qp = U.searchParams, from = pdt(qp.get('Filter[from]')), to = pdt(qp.get('Filter[to]'));
+    var link = function (a, b) { var p = new URLSearchParams(location.search); p.set('Filter[from]', a ? dstr(a) : ''); p.set('Filter[to]', b ? dstr(b) : ''); ['Filter[type]', 'Filter[status]'].forEach(function (k) { if (!p.has(k)) p.set(k, '0'); }); p.delete('page'); return location.pathname + '?' + p.toString(); };
+    var now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var PR = [['td', T.td, t0, t0], ['d7', T.d7, new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() - 6), t0], ['d30', T.d30, new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() - 29), t0], ['mo', T.mo, new Date(t0.getFullYear(), t0.getMonth(), 1), t0], ['all', T.all, null, null]];
+
+    var box = document.createElement('div'); box.className = 'phx-hx';
+    box.innerHTML = '<div class="pr"><span></span><div class="bt"></div><button type="button" class="ex"></button></div><div class="sm"></div><div class="ch"></div><div class="sr"><input type="text" spellcheck="false" autocomplete="off"><div class="rs"></div></div>';
+    box.querySelector('.pr span').textContent = T.per; box.querySelector('.ex').textContent = '⬇ ' + T.exp; box.querySelector('.sr input').placeholder = T.sr + ' — ' + T.srp;
+    PR.forEach(function (p) { var a = document.createElement('a'); a.textContent = p[1]; a.href = link(p[2], p[3]); var on = p[0] === 'all' ? (!from && !to) : (from && to && +from === +p[2] && +to === +p[3]); if (on) a.className = 'on'; box.querySelector('.pr .bt').appendChild(a); });
+    var hp = tb.closest('.historyPanel') || tb, ts = document.querySelector('.phx-tsum');
+    (ts || hp).parentNode.insertBefore(box, ts || hp);
+
+    /* load every page of a filter (6 at a time, cap 200 pages) */
+    var parse = function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), out = [], last = 1;
+      [].forEach.call(d.querySelectorAll('.pagination a'), function (a) { var n = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (n > last) last = n; });
+      [].forEach.call(d.querySelectorAll('.historyTable .accordItem'), function (it) {
+        var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), tx), det = {};
+        [].forEach.call(it.querySelectorAll('.accordContent .item'), function (x) { det[tx(x.querySelector('.cabLabel')).replace(/[:：]\s*$/, '').toLowerCase()] = tx(x.querySelector('.cabValue')); });
+        var a = (v[3] || '').split(' '), cur = a.length > 1 ? a[a.length - 1] : '', k = kOf(v[1] || '');
+        out.push({ id: v[0] || '', op: v[1] || '', dt: v[2] || '', amt: parseFloat(String(a[0] || '').replace(/,/g, '')) || 0, cur: cur, fee: v[4] || '', st: v[5] || '', user: det.user || det['пользователь'] || '', lvl: det.level || det['уровень'] || '', k: k[0], s: k[2], node: it });
+      });
+      return { rows: out, last: last };
+    };
+    var loadAll = function (a, b, onProg) {
+      var p = new URLSearchParams(location.search); if (a !== undefined) { p.set('Filter[from]', a ? dstr(a) : ''); p.set('Filter[to]', b ? dstr(b) : ''); }
+      ['Filter[type]', 'Filter[status]'].forEach(function (k) { if (!p.has(k)) p.set(k, '0'); }); if (!p.has('Filter[from]')) p.set('Filter[from]', ''); if (!p.has('Filter[to]')) p.set('Filter[to]', '');
+      var got = {}, maxP = 1, asked = 1, cap = 200;
+      var one = function (n) { p.set('page', n); return fetch(location.pathname + '?' + p.toString(), { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(parse).then(function (x) { got[n] = x.rows; if (x.rows.length && x.last > maxP) maxP = Math.min(cap, x.last); if (onProg) onProg(Object.keys(got).length, maxP); }); };
+      var more = function () { var bt = []; while (asked < maxP && bt.length < 6) bt.push(++asked); if (!bt.length) return Promise.resolve(); return Promise.all(bt.map(function (n) { return one(n).catch(function () {}); })).then(more); };
+      return one(1).then(more).then(function () { var r = []; Object.keys(got).map(Number).sort(function (x, y) { return x - y; }).forEach(function (k) { r.push.apply(r, got[k]); }); return { rows: r, capped: maxP >= cap }; });
+    };
+    var sum = function (rows) { var o = { n: rows.length, inn: 0, out: 0, by: {} }; rows.forEach(function (r) { if (!/USD/i.test(r.cur) || /отмен|cancel/i.test(r.st) || !r.s) return; if (r.s > 0) o.inn += r.amt; else o.out += r.amt; o.by[r.k] = (o.by[r.k] || 0) + r.amt; }); return o; };
+    var ALL = null;
+
+    /* totals + comparison + chart */
+    var sm = box.querySelector('.sm'), ch = box.querySelector('.ch');
+    if (!from && !to) { sm.innerHTML = '<div class="hint"></div>'; sm.firstChild.textContent = T.pick; }
+    else {
+      sm.innerHTML = '<div class="hint"></div>'; sm.firstChild.textContent = T.ld;
+      var len = from && to ? Math.round((to - from) / 864e5) + 1 : 0, pf = len ? new Date(from.getFullYear(), from.getMonth(), from.getDate() - len) : null, pt = len ? new Date(from.getFullYear(), from.getMonth(), from.getDate() - 1) : null;
+      loadAll(undefined, undefined, function (a, b) { sm.firstChild.textContent = T.ld + ' ' + T.ldN + ' ' + a + ' ' + T.of + ' ' + b + ' ' + T.pages; }).then(function (R) {
+        ALL = R.rows; var S = sum(R.rows);
+        var cell = function (c, l, v, d) { return '<div class="' + c + '"><span>' + esc(l) + '</span><b>' + v + '</b>' + (d || '') + '</div>'; };
+        var LB = { acc: T.acc, ref: T.ref, bon: T.bon, add: T.add, wd: T.wd, dep: T.dep, close: RU ? 'Возвраты' : 'Returns', crs: RU ? 'Курсы' : 'Courses' };
+        var draw = function (P) {
+          var dl = function (a, b) { if (!P || !b) return ''; var pc = (a - b) / b * 100; return '<em class="' + (pc >= 0 ? 'up' : 'dn') + '">' + (pc >= 0 ? '▲ +' : '▼ ') + Math.round(pc) + '% <small>' + esc(T.vs) + '</small></em>'; };
+          var h = cell('n', T.n, String(S.n) + (R.capped ? ' <small>(' + esc(T.lim) + ')</small>' : '')) + cell('in', T.inn, '+' + f2(S.inn) + ' <small>USDT</small>', dl(S.inn, P && P.inn)) + (S.out ? cell('out', T.out, '−' + f2(S.out) + ' <small>USDT</small>', dl(S.out, P && P.out)) : '');
+          Object.keys(S.by).sort(function (a, b) { return S.by[b] - S.by[a]; }).forEach(function (k) { h += cell('k k-' + k, LB[k] || k, f2(S.by[k]) + ' <small>USDT</small>', dl(S.by[k], P && P.by[k])); });
+          sm.innerHTML = '<div class="hd"></div><div class="cs">' + h + '</div>'; sm.querySelector('.hd').textContent = T.tot + ' · ' + (from ? dstr(from) : '') + (to && +to !== +from ? ' — ' + dstr(to) : '');
+        };
+        draw(null);
+        if (pf) loadAll(pf, pt).then(function (Q) { draw(sum(Q.rows)); }).catch(function () {});
+        /* chart by day: in (green) and out (orange) */
+        if (len > 1) {
+          var by = {}; R.rows.forEach(function (r) { if (!/USD/i.test(r.cur) || !r.s || /отмен|cancel/i.test(r.st)) return; var d = pdt(r.dt); if (!d) return; var k = dstr(d), o = by[k] = by[k] || { i: 0, o: 0 }; if (r.s > 0) o.i += r.amt; else o.o += r.amt; });
+          var mx = 1, ds = []; for (var i = 0; i < len; i++) { var d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i), o = by[dstr(d)] || { i: 0, o: 0 }; ds.push([d, o]); mx = Math.max(mx, o.i, o.o); }
+          var step = Math.max(1, Math.ceil(len / 8));
+          ch.innerHTML = '<div class="bars">' + ds.map(function (x) { return '<i title="' + esc(dstr(x[0]) + ' · +' + f2(x[1].i) + (x[1].o ? ' / −' + f2(x[1].o) : '')) + '"><s class="a" style="height:' + (x[1].i ? Math.max(4, x[1].i / mx * 100) : 1).toFixed(1) + '%"></s><s class="b" style="height:' + (x[1].o ? Math.max(4, x[1].o / mx * 100) : 0).toFixed(1) + '%"></s></i>'; }).join('') + '</div><div class="ax">' + ds.map(function (x, i) { return '<span>' + (i % step === 0 || i === len - 1 ? esc(dstr(x[0]).slice(0, 5)) : '') + '</span>'; }).join('') + '</div>';
+        }
+      }).catch(function () { sm.innerHTML = ''; });
+    }
+
+    /* search by ID / login over the loaded period (or over the last pages when no period) */
+    var si = box.querySelector('.sr input'), rs = box.querySelector('.sr .rs'), stm;
+    var doSearch = function () {
+      var v = si.value.trim().toLowerCase().replace(/^#/, ''); if (!v) { rs.innerHTML = ''; return; }
+      var go = function (rows) {
+        var L = rows.filter(function (r) { return r.id.toLowerCase().indexOf(v) >= 0 || r.user.toLowerCase().indexOf(v) >= 0; }).slice(0, 50);
+        rs.innerHTML = '<div class="rh"></div>'; rs.firstChild.textContent = L.length ? T.found + ': ' + L.length + (L.length === 50 ? '+' : '') : T.none;
+        L.forEach(function (r) { var e = document.createElement('div'); e.className = 'rr k-' + r.k; e.innerHTML = '<b></b><span></span><span class="u"></span><em></em><small></small>'; e.querySelector('b').textContent = r.op; e.querySelector('span').textContent = r.dt; e.querySelector('.u').textContent = r.user ? r.user + (r.lvl ? ' · ' + (RU ? 'ур. ' : 'lvl ') + r.lvl : '') : ''; e.querySelector('em').textContent = (r.s > 0 ? '+' : r.s < 0 ? '−' : '') + f2(r.amt) + ' ' + r.cur; e.querySelector('small').textContent = '#' + r.id; rs.appendChild(e); });
+      };
+      if (ALL) return go(ALL);
+      rs.innerHTML = '<div class="rh"></div>'; rs.firstChild.textContent = T.ld;
+      (box.__srP = box.__srP || loadAll(undefined, undefined).then(function (R) { ALL = R.rows; return R.rows; })).then(go);
+    };
+    si.addEventListener('input', function () { clearTimeout(stm); stm = setTimeout(doSearch, 250); });
+
+    /* export the period */
+    box.querySelector('.ex').addEventListener('click', function () {
+      var b = this, run = function (rows) {
+        var qq = function (s) { s = String(s == null ? '' : s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+        var csv = '﻿' + [T.cols].concat(rows.map(function (r) { return [r.id, r.op, r.dt, (r.s < 0 ? -r.amt : r.amt).toFixed(2), r.cur, r.fee, r.st, r.user, r.lvl]; })).map(function (r) { return r.map(qq).join(';'); }).join('\r\n');
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'phoinexes-history-' + (from ? dstr(from) : 'all') + (to ? '_' + dstr(to) : '') + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        b.disabled = false; b.textContent = '⬇ ' + T.exp;
+      };
+      b.disabled = true; b.textContent = T.ld;
+      if (ALL) run(ALL); else loadAll(undefined, undefined).then(function (R) { ALL = R.rows; run(ALL); }).catch(function () { b.disabled = false; b.textContent = '⬇ ' + T.exp; });
+    });
+
+    /* «Показать ещё»: the next page joins this list */
+    var pg = document.querySelector('.cabContent .pagination');
+    if (pg) {
+      var lastP = 1; [].forEach.call(pg.querySelectorAll('a'), function (a) { var n = +(new URL(a.href, location.origin).searchParams.get('page') || 1); if (n > lastP) lastP = n; });
+      var curP = +(qp.get('page') || 1);
+      if (curP < lastP) {
+        var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'phx-hmore'; mb.textContent = T.more + ' ▾'; pg.parentNode.insertBefore(mb, pg);
+        var list = tb.querySelector('.accordItem') ? tb.querySelector('.accordItem').parentNode : tb;
+        var lastItem = function () { var a = tb.querySelectorAll('.accordItem'); return a[a.length - 1]; };
+        mb.addEventListener('click', function () {
+          if (mb.disabled) return; mb.disabled = true; mb.textContent = T.ld; curP++;
+          var p = new URLSearchParams(location.search); ['Filter[from]', 'Filter[to]'].forEach(function (k) { if (!p.has(k)) p.set(k, ''); }); ['Filter[type]', 'Filter[status]'].forEach(function (k) { if (!p.has(k)) p.set(k, '0'); }); p.set('page', curP);
+          fetch(location.pathname + '?' + p.toString(), { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+            var x = parse(h), li = lastItem(), lday = li ? (tx(li.querySelector('.it-dt .cabValue')) || '').split(' ')[0] : '';
+            x.rows.forEach(function (r) {
+              var it = document.importNode(r.node, true); it.setAttribute('data-phxadd', '1'); var line = it.querySelector('.operationLine'), dday = (r.dt || '').split(' ')[0];
+              if (line) { ['id', 'op', 'dt', 'sum', 'fee', 'st'].forEach(function (c, i) { if (line.children[i]) line.children[i].classList.add('it-' + c); }); var ic = document.createElement('span'); ic.className = 'phx-ic'; var KK = { close: '↺', add: '↓', wd: '↑', acc: '+', ref: '★', bon: '✦', crs: '▣', dep: '◆' }, KC = { close: '#6ee7b7', add: '#34d399', wd: '#ff6a3d', acc: '#22c55e', ref: '#fd6a1f', bon: '#ffb020', crs: '#ff9a5c', dep: '#fd4b03' }; ic.textContent = KK[r.k] || '•'; line.insertBefore(ic, line.firstChild); it.classList.add('phx-ti', 'k-' + r.k); it.style.setProperty('--kc', KC[r.k] || '#a9a9b3'); var s2 = line.querySelector('.it-sum .sum'); if (s2) s2.setAttribute('data-s', r.s > 0 ? '+' : r.s < 0 ? '−' : ''); var st = line.querySelector('.it-st .status'); if (st) st.classList.add(/заверш|complet/i.test(st.textContent) ? 's-ok' : /ожида|pend/i.test(st.textContent) ? 's-wait' : /процесс|process/i.test(st.textContent) ? 's-proc' : /отмен|cancel/i.test(st.textContent) ? 's-no' : 's-x'); var fe = line.querySelector('.it-fee .sum'); if (fe && !(parseFloat(fe.textContent) > 0)) line.querySelector('.it-fee').classList.add('zero'); }
+              if (dday && dday !== lday) { lday = dday; var hd = document.createElement('div'); hd.className = 'phx-dday'; var dd = pdt(dday); hd.textContent = dd ? dd.toLocaleDateString(RU ? 'ru-RU' : undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : dday; list.appendChild(hd); }
+              list.appendChild(it);
+            });
+            [].forEach.call(pg.querySelectorAll('a,span,li'), function (e) { e.classList.remove('active'); });
+            if (curP >= lastP) mb.remove(); else { mb.disabled = false; mb.textContent = T.more + ' ▾'; }
+          }).catch(function () { mb.disabled = false; mb.textContent = T.more + ' ▾'; curP--; });
+        });
+      }
+    }
+
+    /* accordion: open/close for rows added by «Показать ещё» (the site binds only the rows it rendered) */
+    tb.addEventListener('click', function (e) {
+      var idv = e.target.closest && e.target.closest('.it-id .cabValue');
+      if (idv) { e.preventDefault(); e.stopPropagation(); var v = tx(idv); try { navigator.clipboard.writeText(v); } catch (x) {} idv.classList.add('phx-cpd'); idv.setAttribute('data-cp', T.cp); setTimeout(function () { idv.classList.remove('phx-cpd'); }, 1300); return; }
+    }, true);
+    tb.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('.accordItem[data-phxadd] .accordTitle'); if (!t) return; var it = t.closest('.accordItem'), was = it.classList.contains('active');
+      setTimeout(function () { if (it.classList.contains('active') !== was) return; var c = it.querySelector('.accordContent'); it.classList.toggle('active', !was); if (c) c.style.maxHeight = !was ? c.scrollHeight + 'px' : ''; }, 60);
+    });
+  })();
+
+  /* ---------- «Платёжные данные» extras: address format check per network, groups + «заполнено N из M», copy / QR / «Вывести», one address for all
+     EVM networks (only empty open fields), changed fields marked, «leave without saving?» warning, confirmation of changes before Save, Save kept in view,
+     hint for the XRP tag. Nothing is saved by this code — only the site's own Save button saves. ---------- */
+  (function () {
+    if (location.pathname.indexOf('/payments') !== 0) return;
+    var fm = document.getElementById('payments-form'); if (!fm || fm.__phxPy) return; fm.__phxPy = true;
+    var items = [].slice.call(fm.querySelectorAll('.paymentItem')); if (!items.length) return;
+    var T = RU ? { ok: 'Формат подходит', bad: 'Не похоже на адрес этой сети — проверьте', empty: 'Не заполнено', lock: 'поле закрыто сайтом для изменения', fill: 'Заполнено', of: 'из', prob: 'с ошибкой формата', st: 'Стейблкоины · $', cr: 'Криптовалюты', cp: 'Копировать', cpd: 'Скопировано ✓', qr: 'QR', wd: 'Вывести →', evm: 'Подставить этот адрес во все пустые EVM-поля (ERC20 / BEP20)', evmD: 'Готово — проверьте и нажмите Save', ch: 'изменено', cf: 'Проверьте изменения', was: 'было', now: 'станет', no: 'Отмена', yes: 'Сохранить', leave: 'Есть несохранённые изменения', tag: 'Destination tag нужен, только если XRP-адрес — биржевой (Binance, Bybit и т. п.): биржа даёт его вместе с адресом. Для личного кошелька оставьте пустым.', net: 'сеть' }
+      : { ok: 'Format looks right', bad: 'Does not look like an address of this network — check it', empty: 'Not filled', lock: 'field locked by the site', fill: 'Filled', of: 'of', prob: 'with a format problem', st: 'Stablecoins · $', cr: 'Crypto', cp: 'Copy', cpd: 'Copied ✓', qr: 'QR', wd: 'Withdraw →', evm: 'Put this address into all empty EVM fields (ERC20 / BEP20)', evmD: 'Done — check and press Save', ch: 'changed', cf: 'Check the changes', was: 'was', now: 'will be', no: 'Cancel', yes: 'Save', leave: 'There are unsaved changes', tag: 'A destination tag is needed only if the XRP address is an exchange one (Binance, Bybit, etc.): the exchange gives it with the address. For a personal wallet leave it empty.', net: 'network' };
+    var B58 = '[1-9A-HJ-NP-Za-km-z]';
+    var RX = {
+      EVM: /^0x[0-9a-fA-F]{40}$/, TRON: new RegExp('^T' + B58 + '{33}$'), BTC: new RegExp('^(?:[13]' + B58 + '{25,34}|bc1[02-9ac-hj-np-z]{25,62})$', 'i'),
+      LTC: new RegExp('^(?:[LM3]' + B58 + '{26,33}|ltc1[02-9ac-hj-np-z]{25,62})$', 'i'), DOGE: new RegExp('^[DA9]' + B58 + '{25,34}$'), XRP: new RegExp('^r' + B58 + '{24,34}$'),
+      DASH: new RegExp('^X' + B58 + '{33}$'), SOL: new RegExp('^' + B58 + '{32,44}$'), TON: /^(?:(?:EQ|UQ|kQ|0Q)[A-Za-z0-9_-]{46}|-?\d:[0-9a-fA-F]{64})$/, TAG: /^\d{1,10}$/
+    };
+    var NETN = { EVM: 'ERC20 / BEP20', TRON: 'TRC20 (Tron)', BTC: 'Bitcoin', LTC: 'Litecoin', DOGE: 'Dogecoin', XRP: 'XRP', DASH: 'Dash', SOL: 'Solana', TON: 'TON' };
+    var famOf = function (k) { var p = k.split('_'); if (/^(ERC20|BEP20)$/.test(p[1] || '') || p[0] === 'ETH' || p[0] === 'BNB') return 'EVM'; if (p[1] === 'TRC20' || p[0] === 'TRX') return 'TRON'; return { BTC: 'BTC', LTC: 'LTC', DOGE: 'DOGE', XRP: 'XRP', DASH: 'DASH', SOL: 'SOL', TON: 'TON' }[p[0]] || ''; };
+    var D = items.map(function (pi) {
+      var im = pi.querySelector('img'), m = /\/([A-Za-z0-9_]+)\.svg/.exec(im ? im.getAttribute('src') || '' : ''), k = m ? m[1].toUpperCase() : '', inp = pi.querySelector('input[name^="InvestPaymentWallet"]');
+      var isTag = !!(inp && /\[tag\]$/.test(inp.name));
+      return { pi: pi, k: k, inp: inp, tag: isTag, fam: isTag ? 'TAG' : famOf(k), v0: inp ? inp.value : '', st: /^(USDT|USDC)/.test(k) };
+    }).filter(function (x) { return x.inp; });
+
+    /* header: filled N of M + problems; groups */
+    var hd = document.createElement('div'); hd.className = 'phx-pyh'; fm.insertBefore(hd, fm.firstChild);
+    var cont = items[0].parentNode;
+    var gh = function (t, o) { var h = document.createElement('div'); h.className = 'phx-pyg'; h.textContent = t; h.style.order = o; cont.appendChild(h); };
+    cont.classList.add('phx-pygrid'); gh(T.st, 0); gh(T.cr, 100);
+    var oS = 1, oC = 101; D.forEach(function (x) { x.pi.style.order = x.st ? oS++ : oC++; });
+
+    /* per field: status line, tools, XRP tag hint */
+    D.forEach(function (x) {
+      var ln = document.createElement('div'); ln.className = 'phx-pyv'; x.pi.appendChild(ln); x.ln = ln;
+      if (x.tag) { var hn = document.createElement('div'); hn.className = 'phx-pyt'; hn.textContent = T.tag; x.pi.appendChild(hn); return; }
+      var tl = document.createElement('div'); tl.className = 'phx-pyb';
+      tl.innerHTML = '<button type="button" class="cp"></button><button type="button" class="q"></button><a class="w" href="/withdraw/"></a>';
+      tl.querySelector('.cp').textContent = T.cp; tl.querySelector('.q').textContent = T.qr; tl.querySelector('.w').textContent = T.wd;
+      tl.querySelector('.cp').addEventListener('click', function () { var b = this; try { navigator.clipboard.writeText(x.inp.value.trim()); } catch (e) {} b.textContent = T.cpd; setTimeout(function () { b.textContent = T.cp; }, 1400); });
+      tl.querySelector('.q').addEventListener('click', function () { var o = x.pi.querySelector('.phx-pyq'); if (o) { o.remove(); return; } o = document.createElement('div'); o.className = 'phx-pyq'; var im = document.createElement('img'); im.alt = 'QR'; im.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=' + encodeURIComponent(x.inp.value.trim()); o.appendChild(im); x.pi.appendChild(o); });
+      x.pi.appendChild(tl); x.tl = tl;
+    });
+
+    /* one address for every empty open EVM field */
+    var evmB = document.createElement('button'); evmB.type = 'button'; evmB.className = 'phx-pyevm'; evmB.textContent = T.evm; hd.appendChild(evmB);
+    var evmSrc = function () { var s = ''; D.forEach(function (x) { if (!s && x.fam === 'EVM' && RX.EVM.test(x.inp.value.trim())) s = x.inp.value.trim(); }); return s; };
+    var evmTargets = function () { return D.filter(function (x) { return x.fam === 'EVM' && !x.inp.disabled && !x.inp.readOnly && !x.inp.value.trim(); }); };
+    evmB.addEventListener('click', function () { var s = evmSrc(); if (!s) return; evmTargets().forEach(function (x) { x.inp.value = s; x.inp.dispatchEvent(new Event('input', { bubbles: true })); x.inp.dispatchEvent(new Event('change', { bubbles: true })); }); evmB.textContent = '✓ ' + T.evmD; check(); });
+
+    var dirty = function () { return D.filter(function (x) { return !x.inp.disabled && x.inp.value !== x.v0; }); };
+    var check = function () {
+      var fill = 0, all = 0, bad = 0;
+      D.forEach(function (x) {
+        var v = x.inp.value.trim(), ok = !v ? null : (RX[x.fam] ? RX[x.fam].test(v) && !(x.fam === 'SOL' && /^0x/i.test(v)) : true);
+        if (!x.tag) { all++; if (v) fill++; if (v && ok === false) bad++; }
+        var t = !v ? (x.tag ? '' : '○ ' + T.empty) : ok ? '✓ ' + T.ok + (NETN[x.fam] ? ' · ' + NETN[x.fam] : '') : '⚠ ' + T.bad + (NETN[x.fam] ? ' (' + T.net + ' ' + NETN[x.fam] + ')' : '');
+        if (x.inp.disabled && v) t += ' · ' + T.lock;
+        x.ln.textContent = t; x.ln.className = 'phx-pyv ' + (!v ? 'e' : ok ? 'ok' : 'bad');
+        x.pi.classList.toggle('phx-pybad', !!v && ok === false); x.pi.classList.toggle('phx-pych', !x.inp.disabled && x.inp.value !== x.v0);
+        if (x.tl) x.tl.style.display = v ? '' : 'none';
+      });
+      hd.innerHTML = ''; var s = document.createElement('div'); s.className = 'ct'; s.innerHTML = '<b></b><span></span>' + (bad ? '<em></em>' : '');
+      s.querySelector('b').textContent = T.fill + ' ' + fill + ' ' + T.of + ' ' + all; s.querySelector('span').style.setProperty('--p', (all ? fill / all * 100 : 0) + '%'); if (bad) s.querySelector('em').textContent = '⚠ ' + bad + ' ' + T.prob;
+      hd.appendChild(s); if (evmSrc() && evmTargets().length) hd.appendChild(evmB);
+      fm.classList.toggle('phx-pydirty', dirty().length > 0);
+    };
+    fm.addEventListener('input', check); check();
+
+    /* leaving with unsaved changes */
+    window.addEventListener('beforeunload', function (e) { if (!fm.__phxOk && dirty().length) { e.preventDefault(); e.returnValue = T.leave; return T.leave; } });
+
+    /* confirmation of the changes before Save */
+    var ov = null;
+    document.addEventListener('submit', function (e) {
+      if (e.target !== fm || fm.__phxOk) return; var L = dirty(); if (!L.length) return;
+      e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      if (!ov) {
+        ov = document.createElement('div'); ov.className = 'phx-iok phx-pyok'; ov.innerHTML = '<div class="bx"><div class="hd"></div><div class="rw"></div><div class="bt"><button type="button" class="no"></button><button type="button" class="yes"></button></div></div>'; document.body.appendChild(ov);
+        ov.addEventListener('click', function (k) { if (k.target === ov || k.target.classList.contains('no')) ov.classList.remove('on'); });
+        ov.querySelector('.yes').addEventListener('click', function () { ov.classList.remove('on'); fm.__phxOk = true; var b = fm.querySelector('button[type=submit]'); try { fm.requestSubmit ? fm.requestSubmit(b || undefined) : (b ? b.click() : fm.submit()); } catch (x) { b ? b.click() : fm.submit(); } setTimeout(function () { fm.__phxOk = false; }, 8000); });
+      }
+      ov.querySelector('.hd').textContent = T.cf; ov.querySelector('.no').textContent = T.no; ov.querySelector('.yes').textContent = T.yes + ' →';
+      var rw = ov.querySelector('.rw'); rw.innerHTML = '';
+      L.forEach(function (x) { var r = document.createElement('div'); r.className = 'chg'; r.innerHTML = '<span></span><small></small><b></b>'; r.querySelector('span').textContent = x.k.replace('_', ' ') + (x.tag ? ' tag' : ''); r.querySelector('small').textContent = T.was + ': ' + (x.v0 || '—'); r.querySelector('b').textContent = T.now + ': ' + (x.inp.value || '—'); rw.appendChild(r); });
+      ov.classList.add('on');
+    }, true);
+  })();
+
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
