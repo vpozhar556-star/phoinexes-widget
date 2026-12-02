@@ -1,0 +1,74 @@
+/* PHOINEXES — public site header (test mode), see phx-nav.js */
+
+/* 1 — dark glass cells with a thin orange line under them */
+html.phx-nav .siteHeader .headerInner>.layoutItem,html.phx-nav .siteHeader .logoContainer{background:linear-gradient(180deg,rgba(18,14,14,.78),rgba(8,8,10,.82))!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 -1px 0 rgba(253,75,3,.75),inset 0 -14px 18px -16px rgba(253,75,3,.55)!important}
+html.phx-nav .siteHeader{position:relative;z-index:50}
+
+/* 2 · 3 · 4 — items: icon, hover line, active pill */
+html.phx-nav .siteHeader .menuList a.phx-nl{position:relative;display:inline-flex!important;align-items:center;gap:7px;padding:6px 12px!important;border-radius:999px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s}
+html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni{display:inline-flex;flex:none;width:15px;height:15px;color:#ff7a2f;filter:drop-shadow(0 0 6px rgba(253,75,3,.45))}
+html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni svg{width:100%;height:100%}
+html.phx-nav .siteHeader .menuList a.phx-nl::after{content:"";position:absolute;left:14px;right:14px;bottom:1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff9a5c,#fd4b03);transform:scaleX(0);transform-origin:left center;transition:transform .25s ease}
+html.phx-nav .siteHeader .menuList a.phx-nl:hover::after,html.phx-nav .siteHeader .menuList a.phx-nl:focus-visible::after{transform:scaleX(1)}
+html.phx-nav .siteHeader .menuList a.phx-nl:hover{color:#fff!important}
+html.phx-nav .siteHeader .menuList a.phx-nl.phx-on{background:rgba(253,75,3,.16);border-color:rgba(253,75,3,.55);color:#fff!important;box-shadow:0 0 18px -6px rgba(253,75,3,.7)}
+html.phx-nav .siteHeader .menuList a.phx-nl.phx-on::after{display:none}
+html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors],html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]{padding-right:22px!important}
+html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors]::before,html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]::before{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;margin-top:-4px;border-right:1.5px solid #ff8a4c;border-bottom:1.5px solid #ff8a4c;transform:rotate(45deg)}
+
+/* 5 — sign-up filled orange, log-in outlined */
+html.phx-nav .siteHeader .headerRight .themeBtn.phx-bsu{background:linear-gradient(135deg,#ff7a2f,#fd4b03)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 22px -8px rgba(253,75,3,.9)}
+html.phx-nav .siteHeader .headerRight .themeBtn.phx-bsu:hover{filter:brightness(1.1)}
+html.phx-nav .siteHeader .headerRight .themeBtn.phx-bli{background:rgba(255,255,255,.02)!important;color:#fff!important}
+html.phx-nav .siteHeader .headerRight .themeBtn.phx-bli:hover{background:rgba(253,75,3,.12)!important}
+
+/* 6 — sticky compact bar */
+.phx-hph{height:0}
+html.phx-nav .siteHeader.phx-hfix{position:fixed!important;top:0;left:0;right:0;z-index:9990;animation:phxHdIn .3s ease both}
+html.phx-nav .siteHeader.phx-hfix .headerInner{min-height:0!important}
+html.phx-nav .siteHeader.phx-hfix .headerInner>.layoutItem,html.phx-nav .siteHeader.phx-hfix .logoContainer{height:60px!important;min-height:0!important;background:linear-gradient(180deg,rgba(14,11,11,.6),rgba(8,8,10,.7))!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+html.phx-nav .siteHeader.phx-hfix .logoContainer img{max-height:34px;width:auto}
+html.phx-nav .siteHeader.phx-hfix .menuContainer{margin-top:0!important}
+@keyframes phxHdIn{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+
+/* 7 — drop-down card */
+.phx-mm{position:fixed;z-index:9995;width:420px;display:flex;gap:14px;padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(30,18,12,.96),rgba(10,10,12,.97));border:1px solid rgba(253,75,3,.45);box-shadow:0 24px 60px -20px rgba(0,0,0,.9),0 0 40px -18px rgba(253,75,3,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s linear .18s;font-family:inherit}
+.phx-mm.on{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.phx-mm::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.phx-mm .pic{flex:none;width:140px;height:140px;border-radius:13px;background:#120a07 center/cover no-repeat;border:1px solid rgba(255,255,255,.08)}
+.phx-mm .pic.none{background:radial-gradient(60% 60% at 50% 45%,rgba(253,110,40,.5),transparent 70%),linear-gradient(160deg,#1a0f0a,#08080a)}
+.phx-mm .tx{display:flex;flex-direction:column;min-width:0}
+.phx-mm b{font-size:17px;color:#fff;text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px}
+.phx-mm p{margin:0 0 12px;font:13px/1.5 Arial,sans-serif;color:#c9c9d1}
+.phx-mm .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.phx-mm .bt a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:10px;font:700 12px Arial,sans-serif;text-decoration:none!important}
+.phx-mm .bt .go{background:linear-gradient(135deg,#ff7a2f,#fd4b03);color:#fff!important}
+.phx-mm .bt .su{border:1px solid rgba(255,255,255,.18);color:#e5e5ea!important}
+.phx-mm .bt a:hover{filter:brightness(1.12)}
+
+/* 8 — full-screen phone menu */
+.phx-fm{position:fixed;inset:0;z-index:2147483100;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));background:radial-gradient(80% 50% at 50% 0%,rgba(253,75,3,.22),transparent 70%),rgba(7,7,9,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s linear .22s;overflow-y:auto;font-family:inherit}
+.phx-fm.on{opacity:1;visibility:visible;transition:opacity .22s}
+html.phx-fmo,html.phx-fmo body{overflow:hidden!important}
+.phx-fm .tp{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.phx-fm .lg img{height:34px;width:auto;display:block}
+.phx-fm .x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font:400 26px/1 Arial,sans-serif;cursor:pointer}
+.phx-fm .ls{display:flex;flex-direction:column;gap:8px}
+.phx-fm .ls .it{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);color:#fff!important;text-decoration:none!important;font-size:17px;letter-spacing:.03em;text-transform:uppercase;opacity:0;transform:translateY(8px)}
+.phx-fm.on .ls .it{animation:phxFmIn .32s ease forwards;animation-delay:var(--d,0ms)}
+@keyframes phxFmIn{to{opacity:1;transform:none}}
+.phx-fm .ls .it i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,rgba(255,122,47,.25),rgba(253,75,3,.12));border:1px solid rgba(253,75,3,.4);color:#ff8a4c}
+.phx-fm .ls .it i svg{width:20px;height:20px}
+.phx-fm .ls .it span{flex:1 1 auto;min-width:0}
+.phx-fm .ls .it em{font-style:normal;color:#ff8a4c}
+.phx-fm .ls .it.on{background:rgba(253,75,3,.16);border-color:rgba(253,75,3,.55)}
+.phx-fm .bb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.phx-fm .bb a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;font-size:15px;text-decoration:none!important}
+.phx-fm .bb .fill{background:linear-gradient(135deg,#ff7a2f,#fd4b03);color:#fff!important;box-shadow:0 10px 24px -10px rgba(253,75,3,.9)}
+.phx-fm .bb .line{border:1px solid rgba(255,255,255,.22);color:#fff!important}
+.phx-fm .ft{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:6px}
+.phx-fm .ft>*{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;font:700 14px Arial,sans-serif;text-decoration:none!important;cursor:pointer}
+.phx-fm .ft svg{width:18px;height:18px}
+.phx-fm .ft .tg{background:linear-gradient(135deg,#29a9eb,#1d8cc7);color:#fff!important;border:0}
+.phx-fm .ft .sp{background:rgba(253,75,3,.14);border:1px solid rgba(253,75,3,.5);color:#ffb07a}
+@media (prefers-reduced-motion:reduce){.phx-fm.on .ls .it{animation:none;opacity:1;transform:none}html.phx-nav .siteHeader.phx-hfix{animation:none}}
