@@ -2358,3 +2358,12 @@ html.phx-day.phx-inv .phx-pc::before{display:none!important}
 html.phx-dep .phx-ac.phx-sp .acL .bg{background-position:80% center!important;background-size:cover!important}
 html.phx-dep .phx-ac .phx-spt{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 10px;border-radius:999px;font:700 10px/1 Arial,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;background:rgba(40,26,6,.72);border:1px solid rgba(255,196,80,.55);box-shadow:0 0 14px -4px rgba(255,190,60,.7);width:max-content}
 html.phx-dep .phx-ac .phx-spt svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* «Инвестировать»: the amount types itself in like a code (the real input stays underneath, its text hidden, caret orange) */
+html.phx-cab2 input.phx-genI{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:#ff6a1f!important}
+html.phx-cab2 input.phx-genI::placeholder{-webkit-text-fill-color:rgba(255,255,255,.3)}
+.phx-gen{position:absolute;z-index:2;display:flex;align-items:center;pointer-events:none;overflow:hidden;white-space:pre;color:#fff;box-sizing:border-box}
+.phx-gen span{display:inline-block}
+.phx-gen span.g{color:#ff8a3d;text-shadow:0 0 10px rgba(253,90,10,.9),0 0 2px #fff;transform:translateY(-1px)}
+.phx-gen span.ok{animation:phxGenOk .5s ease-out}
+@keyframes phxGenOk{0%{color:#ffd2b0;text-shadow:0 0 14px rgba(253,90,10,1)}100%{color:inherit;text-shadow:none}}
+html.phx-day.phx-day .phx-gen{color:#1c1410}html.phx-day.phx-day input.phx-genI::placeholder{-webkit-text-fill-color:rgba(28,20,16,.35)}
