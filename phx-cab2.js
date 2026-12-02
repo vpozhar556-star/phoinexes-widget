@@ -2241,11 +2241,37 @@
           setTimeout(function () { f.__phxOk = false; }, 8000);
         });
       }
-      var c = curOf(fm), v = parseFloat(String((inpOf(fm) || {}).value || '').replace(',', '.')) || 0, t = termOf(fm), d = retDate(t);
-      var rows = [[RU ? 'План' : 'Plan', nameOf(fm) + ' ' + tx(fm.querySelector('.planHead .profit'))], [RU ? 'Сумма' : 'Amount', F(v, c) + ' ' + c], [RU ? 'Срок' : 'Term', t ? dW(t) : '—'], [incOf(fm) ? (RU ? 'Последнее начисление' : 'Last accrual') : (RU ? 'Капитал вернётся' : 'Capital returns'), d ? '≈ ' + dS(d) : '—'], [RU ? 'Итого по примеру' : 'Total (example)', (function (z) { return z ? (/[A-Za-z]$/.test(z) ? z : z + ' ' + c) : '—'; })(tx(fm.querySelector('[data-profitall2]')))]];
-      ov.querySelector('.hd').textContent = RU ? 'Подтвердите инвестицию' : 'Confirm the investment';
-      var rw = ov.querySelector('.rw'); rw.innerHTML = '';
-      rows.forEach(function (r) { var e = document.createElement('div'); e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = r[0]; e.querySelector('b').textContent = r[1]; rw.appendChild(e); });
+      var c = curOf(fm), v = parseFloat(String((inpOf(fm) || {}).value || '').replace(',', '.')) || 0, t = termOf(fm), d = retDate(t), inc = incOf(fm);
+      /* % a day from the plan's figures, then the example: a day, for the whole term, and the total back */
+      var pd = 0; [].some.call(fm.querySelectorAll('.planCharItem .value'), function (x) { var m = /([\d.,]+)\s*%/.exec(tx(x)); if (m) { pd = parseFloat(m[1].replace(',', '.')) || 0; return true; } return false; });
+      if (!pd) { var mh = /([\d.,]+)\s*%/.exec(tx(fm.querySelector('.planHead .profit'))); if (mh) pd = (parseFloat(mh[1].replace(',', '.')) || 0) / (/total|всего|итого/i.test(tx(fm.querySelector('.planHead .profit'))) && t ? t.n : 1); }
+      var day = v * pd / 100, all = t ? day * t.n : 0, back = inc ? all : all + v;
+      var so = selOf(fm), oo = so && so.options[so.selectedIndex], net = oo ? tx(oo).replace(c, '').replace(/[\d.,\s]+$/, '').trim() : '';
+      /* first accrual: in 24 h, Monday if that falls on a weekend (site time — London) */
+      var lon = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
+      var fa = Date.now() + 864e5, wd = new Date(fa).getUTCDay(); if (wd === 6) fa += 2 * 864e5; else if (wd === 0) fa += 864e5;
+      var fp = lon(fa), faS = fp.day + '.' + fp.month + ' ' + fp.hour + ':' + fp.minute;
+      var im = fm.querySelector('.imageContainer img, img'), src = im ? (im.currentSrc || im.src) : '';
+      var bx = ov.querySelector('.bx'); bx.classList.add('phx-ik2');
+      bx.querySelector('.hd').innerHTML = '<div class="pic"></div><div class="pt"><small></small><b></b><span></span></div>';
+      var pic = bx.querySelector('.pic'); if (src) pic.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; if (im && /plan-alfa/.test(src)) pic.classList.add('alfa');
+      bx.querySelector('.pt small').textContent = RU ? 'Подтвердите инвестицию' : 'Confirm the investment';
+      bx.querySelector('.pt b').textContent = nameOf(fm);
+      bx.querySelector('.pt span').textContent = (pd ? pd + (RU ? '% в день' : '% a day') : '') + (t ? ' · ' + dW(t) : '');
+      var rw = bx.querySelector('.rw'); rw.innerHTML = '';
+      var am = document.createElement('div'); am.className = 'am'; am.innerHTML = '<span></span><b></b><em></em>';
+      am.querySelector('span').textContent = RU ? 'Сумма инвестиции' : 'Investment amount'; am.querySelector('b').textContent = F(v, c) + ' ' + c; am.querySelector('em').textContent = net ? (RU ? 'с баланса ' : 'from ') + c + ' ' + net : '';
+      rw.appendChild(am);
+      var tl = document.createElement('div'); tl.className = 'tl3';
+      [[RU ? 'В день' : 'A day', '+' + F(day, c)], [RU ? 'За срок' : 'For the term', '+' + F(all, c)], [inc ? (RU ? 'Итого (депозит внутри)' : 'Total (deposit included)') : (RU ? 'Итого с капиталом' : 'Total with capital'), F(back, c)]].forEach(function (x, i) { var e = document.createElement('div'); if (i === 2) e.className = 'hi'; e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = x[0]; e.querySelector('b').textContent = x[1] + ' ' + c; tl.appendChild(e); });
+      rw.appendChild(tl);
+      var ln = document.createElement('div'); ln.className = 'tln';
+      ln.innerHTML = '<div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div>';
+      var L3 = [[RU ? 'Старт' : 'Start', RU ? 'сейчас' : 'now'], [RU ? 'Первое начисление' : 'First accrual', '≈ ' + faS], [inc ? (RU ? 'Последнее начисление' : 'Last accrual') : (RU ? 'Возврат капитала' : 'Capital back'), d ? '≈ ' + dS(d) : '—']];
+      [].forEach.call(ln.children, function (e, i) { e.querySelector('span').textContent = L3[i][0]; e.querySelector('b').textContent = L3[i][1]; });
+      rw.appendChild(ln);
+      var nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = RU ? 'Начисления каждые 24 часа, кроме выходных · время сайта — Лондон' : 'Accruals every 24 hours except weekends · site time is London';
+      rw.appendChild(nt);
       ov.querySelector('.no').textContent = RU ? 'Отмена' : 'Cancel'; ov.querySelector('.yes').textContent = (RU ? 'Подтвердить' : 'Confirm') + ' →';
       askFor = fm; ov.classList.add('on');
     };
@@ -3073,6 +3099,90 @@
       var k = kind(a); if (!k || a.querySelector('.phx-ni')) return;
       a.classList.add('phx-nl'); var i = document.createElement('i'); i.className = 'phx-ni'; i.innerHTML = IC[k]; a.insertBefore(i, a.firstChild);
     });
+  })();
+
+  /* ---------- «Депозит успешно открыт»: the site's modal after investing, redrawn — tick, plan picture, clean rows,
+     first accrual with a countdown (site time — London), what the deposit brings, progress, buttons ---------- */
+  (function () {
+    var done = false, tries = 0;
+    var tx2 = function (e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var f2 = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var lonParts = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
+    var lonNow = function () { var p = lonParts(Date.now()); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second); };
+    var find = function () {
+      var c = [].slice.call(document.querySelectorAll('.modal, [role=dialog], .modal__overlay, .modalContainer')).filter(function (m) { return m.querySelector('a[href*="/deposits"]') && m.getBoundingClientRect().width > 0; });
+      return c[0] || null;
+    };
+    var build = function (M) {
+      var link = M.querySelector('a[href*="/deposits"]');
+      /* rows: label / value pairs (the site's dotted lines) */
+      var R = [];
+      [].forEach.call(M.querySelectorAll('.calcResultLine, .resultItem, li, .item'), function (r) {
+        var k = r.children; if (k.length < 2) return; var l = tx2(k[0]).replace(/[:：.\s]+$/, ''), v = tx2(k[k.length - 1]); if (l && v && l.length < 40) R.push([l, v]);
+      });
+      if (R.length < 3) return false;
+      var get = function (re) { var x = R.filter(function (r) { return re.test(r[0]); })[0]; return x ? x[1] : ''; };
+      var st = get(/статус|status/i), tm = get(/время|time|дата|date/i), ps = get(/платеж|payment|систем|network|сеть/i), am = get(/сумм|amount/i), pl = get(/план|plan/i), ac = get(/начисл|accrual/i);
+      var title = tx2([].filter.call(M.querySelectorAll('*'), function (e) { return /успешно|success/i.test(e.textContent) && e.children.length < 3 && tx2(e).length < 80; }).pop()) || (RU ? 'Депозит успешно открыт' : 'The deposit has been opened');
+      var pn = (pl.split('(')[0] || '').trim(), pm = /([\d.,]+)\s*%/.exec(pl), pd = pm ? parseFloat(pm[1].replace(',', '.')) : 0;
+      var amv = parseFloat(am.replace(/,/g, '').replace(/[^\d.]/g, '')) || 0, cur = (am.match(/[A-Z]{2,6}\s*$/) || ['USDT'])[0].trim();
+      var acm = /(\d+)\s*\/\s*(\d+)/.exec(ac), aD = acm ? +acm[1] : 0, aN = acm ? +acm[2] : 0;
+      /* the plan's card on the page: picture and whether the deposit is inside the accruals */
+      var card = null; [].some.call(document.querySelectorAll('.planHead .name'), function (n) { if (tx2(n).toLowerCase() === pn.toLowerCase()) { card = n.closest('form, .planCard, .tarifCard, .planListCard'); return true; } return false; });
+      var img = card && card.querySelector('.imageContainer img, img'), src = img ? (img.currentSrc || img.src) : '';
+      var inc = false; if (card) [].forEach.call(card.querySelectorAll('.planCharItem'), function (it) { if (it.querySelector('.icon-refresh') && /includ|включ|входит/i.test(tx2(it.querySelector('.value')))) inc = true; });
+      var day = amv * pd / 100, all = day * aN, back = inc ? all : all + amv;
+      /* first accrual: open time (London) + 24 h, Monday if that is a weekend */
+      var tmm = /(\d{2})\.(\d{2})\.(\d{4})\s+(\d{1,2}):(\d{2})/.exec(tm), t0 = tmm ? Date.UTC(+tmm[3], +tmm[2] - 1, +tmm[1], +tmm[4], +tmm[5]) : lonNow();
+      var fa = t0 + 864e5, w = new Date(fa).getUTCDay(); if (w === 6) fa += 2 * 864e5; else if (w === 0) fa += 864e5;
+      var fd = new Date(fa), faS = ('0' + fd.getUTCDate()).slice(-2) + '.' + ('0' + (fd.getUTCMonth() + 1)).slice(-2) + ' ' + ('0' + fd.getUTCHours()).slice(-2) + ':' + ('0' + fd.getUTCMinutes()).slice(-2);
+
+      var box = link.closest('.modal__container, .modalContainer, .modal-content, [role=dialog]') || M;
+      [].forEach.call(box.children, function (ch) { if (!ch.matches('[data-micromodal-close], .modal__close, .close, button')) ch.classList.add('phx-sxh'); });
+      var S = document.createElement('div'); S.className = 'phx-sx';
+      S.innerHTML = '<div class="tk"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><canvas></canvas></div>' +
+        '<h3></h3><div class="pic"><div class="pt"><b></b><span></span></div><em class="st"></em></div>' +
+        '<div class="am"><span></span><b></b><small></small></div>' +
+        '<div class="tl3"><div><span></span><b></b></div><div><span></span><b></b></div><div class="hi"><span></span><b></b></div></div>' +
+        '<div class="fa"><div><span></span><b></b></div><div class="cd"><span></span><b></b></div></div>' +
+        '<div class="pg"><div class="t"><span></span><b></b></div><i><s></s></i></div>' +
+        '<div class="rw"></div><div class="bt"><a class="go"></a><button type="button" class="more"></button><button type="button" class="ref"></button></div>';
+      box.appendChild(S); box.classList.add('phx-sxb'); M.classList.add('phx-sxm');
+      var q = function (s) { return S.querySelector(s); };
+      q('h3').textContent = title.replace(/\s+/g, ' ');
+      var pic = q('.pic'); if (src) pic.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; if (/plan-alfa/.test(src)) pic.classList.add('alfa');
+      q('.pt b').textContent = pn || pl; q('.pt span').textContent = pd ? pd + (RU ? '% в день' : '% a day') : '';
+      q('.st').textContent = '● ' + (st || (RU ? 'Активный' : 'Active'));
+      q('.am span').textContent = RU ? 'Сумма депозита' : 'Deposit amount'; q('.am b').textContent = am; q('.am small').textContent = [ps, tm ? (RU ? 'открыт ' : 'opened ') + tm : ''].filter(Boolean).join(' · ');
+      var T3 = S.querySelectorAll('.tl3 > div');
+      [[RU ? 'В день' : 'A day', '+' + f2(day) + ' ' + cur], [RU ? 'За срок' : 'For the term', '+' + f2(all) + ' ' + cur], [inc ? (RU ? 'Итого (депозит внутри)' : 'Total (deposit inside)') : (RU ? 'Итого с капиталом' : 'Total with capital'), f2(back) + ' ' + cur]].forEach(function (x, i) { T3[i].querySelector('span').textContent = x[0]; T3[i].querySelector('b').textContent = x[1]; });
+      if (!pd) q('.tl3').style.display = 'none';
+      q('.fa > div:first-child span').textContent = RU ? 'Первое начисление' : 'First accrual'; q('.fa > div:first-child b').textContent = '≈ ' + faS + (RU ? ' (Лондон)' : ' (London)');
+      q('.fa .cd span').textContent = RU ? 'Осталось' : 'In';
+      var cdB = q('.fa .cd b'), tick = function () { var l = Math.max(0, fa - lonNow()), h = Math.floor(l / 36e5), m = Math.floor(l % 36e5 / 6e4), s = Math.floor(l % 6e4 / 1e3); cdB.textContent = (h < 10 ? '0' : '') + h + ':' + ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2); };
+      tick(); var iv = setInterval(function () { if (!document.body.contains(S)) return clearInterval(iv); tick(); }, 1000);
+      q('.pg .t span').textContent = RU ? 'Начисления' : 'Accruals'; q('.pg .t b').textContent = aN ? aD + ' / ' + aN : ac;
+      requestAnimationFrame(function () { q('.pg s').style.width = aN ? Math.max(2, aD / aN * 100) + '%' : '2%'; });
+      q('.rw').textContent = RU ? 'Начисления каждые 24 часа, кроме выходных. Все депозиты — в «Мои активы».' : 'Accruals every 24 hours except weekends. All deposits are in «My assets».';
+      var go = q('.go'); go.href = link.href; go.textContent = (tx2(link) || (RU ? 'К списку депозитов' : 'To the list of deposits')) + ' →';
+      var closeIt = function () { var x = M.querySelector('[data-micromodal-close]'); if (x) x.click(); else M.classList.remove('is-open'); };
+      q('.more').textContent = RU ? 'Открыть ещё' : 'Open another'; q('.more').addEventListener('click', function () { closeIt(); if (!/\/invest\//.test(location.pathname)) location.href = '/invest/'; });
+      var rb = q('.ref'); rb.textContent = RU ? '🔗 Скопировать реф. ссылку' : '🔗 Copy referral link';
+      var refL = ''; try { refL = (JSON.parse(sessionStorage.getItem('phxRefLink1') || 'null') || {}).l || ''; } catch (e) {}
+      var getRef = function (cb) { if (refL) return cb(refL); fetch('/account/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) { refL = tx2(new DOMParser().parseFromString(h, 'text/html').querySelector('#refLink')); cb(refL); }).catch(function () { cb(''); }); };
+      rb.addEventListener('click', function () { getRef(function (L) { if (!L) return; var ok = function () { rb.textContent = RU ? '✓ Ссылка скопирована' : '✓ Link copied'; rb.classList.add('ok'); }; try { navigator.clipboard.writeText(L).then(ok, function () { prompt('', L); }); } catch (e) { prompt('', L); } }); });
+      /* sparks in the plan's colour around the tick, once */
+      try {
+        var cv = q('.tk canvas'), cx = cv.getContext('2d'), W = cv.width = 220, H = cv.height = 220, P = [], col = /plan-alfa/.test(src) ? [52, 211, 153] : [255, 122, 47];
+        for (var i = 0; i < 60; i++) { var a = Math.random() * 6.283, sp = 1.5 + Math.random() * 3.5; P.push({ x: W / 2, y: H / 2, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, l: 0, m: 40 + Math.random() * 30, r: 1 + Math.random() * 2 }); }
+        var fr = function () { cx.clearRect(0, 0, W, H); var alive = 0; P.forEach(function (p) { if (p.l++ > p.m) return; alive++; p.x += p.vx; p.y += p.vy; p.vx *= .96; p.vy = p.vy * .96 + .05; cx.fillStyle = 'rgba(' + col + ',' + (1 - p.l / p.m).toFixed(2) + ')'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill(); }); if (alive) requestAnimationFrame(fr); };
+        if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) setTimeout(fr, 350);
+      } catch (e) {}
+      return true;
+    };
+    var run = function () { if (done) return; var M = find(); if (M && build(M)) { done = true; return; } if (++tries < 40) setTimeout(run, 300); };
+    window.__phxSxTest = function (M) { done = false; return build(M); };
+    run();
   })();
 
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
