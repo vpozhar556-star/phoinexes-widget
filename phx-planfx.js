@@ -1,12 +1,12 @@
-/* PHOINEXES — main page plan slider (test mode): every plan card gets its own live effect in the style of its picture,
-   only inside the eye (the iris around the pupil), never over the whole card.
-   One small canvas sits on the active card only; it runs only while the slider is on screen; colours and the eye's place are read from the picture. */
+/* PHOINEXES — live effect in the eye of every plan picture (test mode): main page plan slider, «Инвестировать», «Мои активы» and wherever a PHOINEXES eye picture is shown.
+   Each picture gets its own small canvas; the effect stays inside the eye opening (under the lids) and starts at the pupil.
+   Only pictures on screen are animated (at most 3 at a time, 1 on phones); colours come from the picture itself. */
 (function () {
   'use strict';
-  var SL = document.querySelector('.planSlider');
-  if (!SL || SL.__phxFx) return; SL.__phxFx = true;
+  if (window.__phxFx) return; window.__phxFx = true;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var MOB = !!(window.matchMedia && (matchMedia('(max-width: 900px)').matches || matchMedia('(pointer: coarse)').matches));
+  var MAXN = MOB ? 1 : 3, DPR = Math.min(window.devicePixelRatio || 1, MOB ? 1.25 : 1.5), cache = {}, t0 = performance.now();
   /* which effect for which plan */
   var KIND = {
     firebird: 'embers', pyrogenesis: 'embers', wildfire: 'wild', prometheus: 'flame',
@@ -20,18 +20,12 @@
      as shares of the picture's width / height — measured on the pictures themselves */
   var EYE0 = [0.792, 0.418], R_PUP = 0.095, R_IRIS = 0.44;
   var LID = [[0.722, 0.57], [0.733, 0.45], [0.75, 0.37], [0.775, 0.30], [0.81, 0.265], [0.85, 0.24], [0.885, 0.235], [0.9, 0.27], [0.902, 0.36], [0.895, 0.47], [0.877, 0.565], [0.848, 0.64], [0.81, 0.69], [0.772, 0.685], [0.742, 0.645]];
-  var POLY = [];
 
-  var cv = document.createElement('canvas'); cv.className = 'phx-pfx'; cv.setAttribute('aria-hidden', 'true');
+  var N = function (n) { return MOB ? Math.round(n * .55) : n; };
   var st = document.createElement('style');
-  st.textContent = '.planSlider .planCard .imageContainer canvas.phx-pfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen}';
+  st.textContent = 'canvas.phx-pfx{position:absolute;pointer-events:none;z-index:1;mix-blend-mode:screen}';
   document.head.appendChild(st);
-  var cx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, MOB ? 1.25 : 1.5);
-  var kind = 'twinkle', col = COL.twinkle, P = [], t0 = performance.now(), raf = 0, onScreen = true, card = null, cache = {};
-  var EX = 0, EY = 0, RP = 0, RI = 0, eyeRel = null, img = null, BLUR = 'filter' in cx;
 
-  /* the site scrambles the title for a moment when a slide changes: read the original text it keeps on the text node */
-  var nameOf = function (c) { var n = c && c.querySelector('.planHead .name'); if (!n) return ''; var tn = n.firstChild; return String((tn && tn.__phx) || n.textContent).trim().toLowerCase(); };
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; };
   var lighten = function (c, k) { return [Math.round(c[0] + (255 - c[0]) * k), Math.round(c[1] + (255 - c[1]) * k), Math.round(c[2] + (255 - c[2]) * k)]; };
@@ -62,53 +56,58 @@
     im.src = src;
   };
 
-  /* picture point → card point (the picture is drawn with object-fit: cover and an object-position) */
-  var geom = function () {
-    if (!img || !W) return;
-    var nw = img.naturalWidth, nh = img.naturalHeight;
-    if (!nw || !eyeRel) { RI = 0; POLY = []; return; }
-    var op = (getComputedStyle(img).objectPosition || '50% 50%').split(' '), px = (parseFloat(op[0]) || 50) / 100, py = (parseFloat(op[1]) || 50) / 100;
-    var fit = getComputedStyle(img).objectFit, s = fit === 'contain' ? Math.min(W / nw, H / nh) : Math.max(W / nw, H / nh), dw = nw * s, dh = nh * s;
-    var ox = (W - dw) * px, oy = (H - dh) * py;
-    EX = ox + eyeRel[0] * dw; EY = oy + eyeRel[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
-    POLY = LID.map(function (q) { return [ox + q[0] * dw, oy + q[1] * dh]; });
-  };
+  var RE = /phoinexes-widget\/plan-([a-z]+)\.webp/i;
+  var srcOf = function (el) { if (el.tagName === 'IMG') return el.currentSrc || el.src || ''; var m = /url\(["']?([^"')]+)/.exec(getComputedStyle(el).backgroundImage || ''); return m ? m[1] : ''; };
 
-  var N = function (n) { return MOB ? Math.round(n * .55) : n; };
-  /* particles live in polar coordinates around the pupil */
-  var spawn = function (fresh) {
-    var p = { a: rnd(0, 6.2832), d: rnd(RP * 1.05, RI * .95), va: rnd(.002, .007) * (Math.random() < .5 ? -1 : 1), vd: 0, life: 0, max: rnd(90, 200), r: rnd(.8, 2.2) };
-    switch (kind) {
-      case 'embers': case 'flame': p.vd = rnd(.12, .45); p.d = rnd(RP * 1.05, RI * .6); p.va *= .6; p.r = rnd(1, 2.6); break;
-      case 'wild': p.vd = rnd(.2, .7); p.va = rnd(.008, .018); p.d = rnd(RP, RI * .5); break;
-      case 'rise': p.x = rnd(-RI * .75, RI * .75); p.y = fresh ? rnd(-RI * .7, RI * .6) : rnd(RI * .15, RI * .65); p.vy = -rnd(.7, 1.9); p.vx = rnd(-.35, .35); p.max = rnd(55, 130); p.r = rnd(1.2, 3.2); break;
-      case 'rain': p.x = rnd(-RI, RI); p.y = fresh ? rnd(-RI, RI) : -RI - rnd(0, 20); p.vy = rnd(1, 2.4); p.len = rnd(6, 16); p.max = 9999; p.r = rnd(.9, 1.6); break;
-      case 'mist': p.r = rnd(RI * .18, RI * .34); p.va = rnd(.002, .005); p.max = rnd(300, 520); break;
-      case 'rings': p.r = rnd(.6, 1.4); p.va = rnd(.004, .01); break;
-      case 'sun': p.vd = rnd(-.15, .15); p.va = rnd(.003, .008); break;
-      default: p.va *= .4;
-    }
-    if (fresh) p.life = rnd(0, p.max);
-    return p;
-  };
-  var reset = function () {
-    var n = { embers: 46, flame: 52, wild: 56, rain: 40, rise: 80, mist: 14, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
-    P = []; for (var i = 0; i < N(n); i++) P.push(spawn(true));
-  };
-  var size = function () {
-    if (!card) return; var b = cv.parentNode && cv.parentNode.getBoundingClientRect(); if (!b || !b.width) return;
-    W = Math.round(b.width); H = Math.round(b.height); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cx.setTransform(DPR, 0, 0, DPR, 0, 0); geom();
-  };
+  /* one effect on one picture element (an <img> with object-fit, or a block with a background picture) */
+  var Fx = function (el, name) {
+    var cv = document.createElement('canvas'); cv.className = 'phx-pfx'; cv.setAttribute('aria-hidden', 'true');
+    var cx = cv.getContext('2d'), BLUR = 'filter' in cx, W = 0, H = 0, P = [], EX = 0, EY = 0, RP = 0, RI = 0, POLY = [], arcsT = 0, arcsNow = [];
+    var kind = KIND[name] || 'twinkle', col = name === 'alfa' ? [52, 211, 153] : COL[kind];
+    var parent = el.parentNode; if (!parent) return null;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+    parent.insertBefore(cv, el.nextSibling);
 
-  var bolt = function (x1, y1, x2, y2, c, a) {
-    cx.strokeStyle = rgba(c, a); cx.lineWidth = 1.2; cx.shadowColor = rgba(c, a); cx.shadowBlur = 10; cx.beginPath(); cx.moveTo(x1, y1);
-    var seg = 6, j = RI * .06; for (var i = 1; i < seg; i++) { var k = i / seg; cx.lineTo(x1 + (x2 - x1) * k + rnd(-j, j), y1 + (y2 - y1) * k + rnd(-j, j)); }
-    cx.lineTo(x2, y2); cx.stroke(); cx.shadowBlur = 0;
-  };
-  var arcsT = 0, arcsNow = [];
-
-  var frame = function (now) {
-    raf = 0; if (!onScreen || document.hidden || !card || !W || !RI || !POLY.length) { if (W) cx.clearRect(0, 0, W, H); return; }
+    var spawn = function (fresh) {
+      var p = { a: rnd(0, 6.2832), d: rnd(RP * 1.05, RI * .95), va: rnd(.002, .007) * (Math.random() < .5 ? -1 : 1), vd: 0, life: 0, max: rnd(90, 200), r: rnd(.8, 2.2) };
+      switch (kind) {
+        case 'embers': case 'flame': p.vd = rnd(.12, .45); p.d = rnd(RP * 1.05, RI * .6); p.va *= .6; p.r = rnd(1, 2.6); break;
+        case 'wild': p.vd = rnd(.2, .7); p.va = rnd(.008, .018); p.d = rnd(RP, RI * .5); break;
+        case 'rise': p.x = rnd(-RI * .75, RI * .75); p.y = fresh ? rnd(-RI * .7, RI * .6) : rnd(RI * .15, RI * .65); p.vy = -rnd(.7, 1.9); p.vx = rnd(-.35, .35); p.max = rnd(55, 130); p.r = rnd(1.2, 3.2); break;
+        case 'rain': p.x = rnd(-RI, RI); p.y = fresh ? rnd(-RI, RI) : -RI - rnd(0, 20); p.vy = rnd(1, 2.4); p.len = rnd(6, 16); p.max = 9999; p.r = rnd(.9, 1.6); break;
+        case 'mist': p.r = rnd(RI * .18, RI * .34); p.va = rnd(.002, .005); p.max = rnd(300, 520); break;
+        case 'rings': p.r = rnd(.6, 1.4); p.va = rnd(.004, .01); break;
+        case 'sun': p.vd = rnd(-.15, .15); p.va = rnd(.003, .008); break;
+        default: p.va *= .4;
+      }
+      if (fresh) p.life = rnd(0, p.max);
+      return p;
+    };
+    var reset = function () {
+      var n = { embers: 46, flame: 52, wild: 56, rain: 40, rise: 80, mist: 14, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
+      P = []; for (var i = 0; i < N(n); i++) P.push(spawn(true));
+    };
+    var bolt = function (x1, y1, x2, y2, c, a) {
+      cx.strokeStyle = rgba(c, a); cx.lineWidth = 1.2; cx.shadowColor = rgba(c, a); cx.shadowBlur = 10; cx.beginPath(); cx.moveTo(x1, y1);
+      var seg = 6, j = RI * .06; for (var i = 1; i < seg; i++) { var k = i / seg; cx.lineTo(x1 + (x2 - x1) * k + rnd(-j, j), y1 + (y2 - y1) * k + rnd(-j, j)); }
+      cx.lineTo(x2, y2); cx.stroke(); cx.shadowBlur = 0;
+    };
+    var arcsT = 0, arcsNow = [];
+    var NW = 1600, NH = 420;
+    var size = function () {
+      var r = el.getBoundingClientRect(), pr = parent.getBoundingClientRect(); if (!r.width || !r.height) { W = 0; return; }
+      cv.style.left = (r.left - pr.left - parent.clientLeft) + 'px'; cv.style.top = (r.top - pr.top - parent.clientTop) + 'px'; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+      W = Math.round(r.width); H = Math.round(r.height); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      /* where the picture's eye lands on screen: cover-fit with the element's own position */
+      var cs = getComputedStyle(el), pos = (el.tagName === 'IMG' ? cs.objectPosition : cs.backgroundPosition) || '50% 50%', fit = el.tagName === 'IMG' ? cs.objectFit : cs.backgroundSize;
+      var pp = pos.split(/\s+/), px = /%$/.test(pp[0]) ? parseFloat(pp[0]) / 100 : .5, py = /%$/.test(pp[1] || '') ? parseFloat(pp[1]) / 100 : .5;
+      var s = fit === 'contain' ? Math.min(W / NW, H / NH) : Math.max(W / NW, H / NH), dw = NW * s, dh = NH * s, ox = (W - dw) * px, oy = (H - dh) * py;
+      EX = ox + EYE0[0] * dw; EY = oy + EYE0[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
+      POLY = LID.map(function (q) { return [ox + q[0] * dw, oy + q[1] * dh]; });
+      reset();
+    };
+    var draw = function (now) {
+      if (!W || !RI) return;
     var t = (now - t0) / 1000, c2 = lighten(col, .5), TAU = 6.2832;
     cx.clearRect(0, 0, W, H);
     cx.globalCompositeOperation = 'source-over';
@@ -194,33 +193,39 @@
     var pk = cx.createRadialGradient(EX, EY, 0, EX, EY, RP * 1.05); pk.addColorStop(0, 'rgba(0,0,0,.75)'); pk.addColorStop(.8, 'rgba(0,0,0,.45)'); pk.addColorStop(1, 'rgba(0,0,0,0)');
     cx.fillStyle = pk; cx.beginPath(); cx.arc(EX, EY, RP * 1.05, 0, TAU); cx.fill();
     cx.globalCompositeOperation = 'source-over';
-    raf = requestAnimationFrame(frame);
+    };
+    var clear = function () { if (W) cx.clearRect(0, 0, W, H); };
+    var src = srcOf(el); if (src && name !== 'alfa') read(src, kind, true, function (o) { col = o.col; });
+    size();
+    return { el: el, cv: cv, size: size, draw: draw, clear: clear, vis: 0, on: false };
   };
-  var kick = function () { if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(frame); };
 
-  /* put the canvas on the card that is showing now */
-  var attach = function (c) {
-    if (!c) return; var box = c.querySelector('.imageContainer'); if (!box) return;
-    card = c; box.appendChild(cv);
-    var nm = nameOf(c); if (!KIND[nm] && (c.__phxRt || 0) < 2) { c.__phxRt = (c.__phxRt || 0) + 1; setTimeout(function () { if (card === c) attach(c); }, 900); }
-    kind = KIND[nm] || 'twinkle'; col = COL[kind];
-    img = box.querySelector('img'); var eyeSet = !!(img && img.classList.contains('phx-pimg'));
-    eyeRel = eyeSet ? EYE0.slice() : null; size(); reset(); kick();
-    if (img && (img.currentSrc || img.src)) read(img.currentSrc || img.src, kind, eyeSet, function (o) { if (card !== c) return; col = o.col; eyeRel = o.eye; geom(); reset(); });
+  /* find every PHOINEXES eye picture on the page (again when the page changes) */
+  var all = [], io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { var f = e.target.__phxFxI; if (f) f.vis = e.isIntersecting ? e.intersectionRatio : 0; }); pick(); }, { threshold: [0, .25, .5, .75, 1] }) : null;
+  var scan = function () {
+    var els = [].slice.call(document.querySelectorAll('img.phx-pimg, img[src*="phoinexes-widget/plan-"], .bg, .imageContainer, [style*="plan-"]'));
+    els.forEach(function (el) {
+      if (el.__phxFxI || el.__phxFxNo) return;
+      var m = RE.exec(srcOf(el)); if (!m) { if (el.tagName === 'IMG') el.__phxFxNo = 1; return; }
+      var r = el.getBoundingClientRect(); if (r.width < 160 || r.height < 90) return;
+      var f = Fx(el, m[1].toLowerCase()); if (!f) return; el.__phxFxI = f; all.push(f); if (io) io.observe(el); else f.vis = 1;
+    });
+    pick();
   };
-  var activeCard = function () {
-    var sw = SL.swiper; if (sw && sw.slides) { var s = sw.slides[sw.activeIndex]; return s && (s.classList.contains('planCard') ? s : s.querySelector('.planCard')); }
-    return SL.querySelector('.swiper-slide-active .planCard, .swiper-slide-active.planCard') || SL.querySelector('.planCard');
+  /* the slider on the main page: only the slide that is showing */
+  var shown = function (f) { var s = f.el.closest && f.el.closest('.swiper-slide'); return !s || s.classList.contains('swiper-slide-active'); };
+  var pick = function () {
+    var cand = all.filter(function (f) { return f.vis > 0 && document.body.contains(f.el) && shown(f); }).sort(function (a, b) { return b.vis - a.vis; }).slice(0, MAXN);
+    all.forEach(function (f) { var on = cand.indexOf(f) >= 0; if (f.on && !on) f.clear(); if (on && !f.on) f.size(); f.on = on; });
+    kick();
   };
-  var hook = function () {
-    var sw = SL.swiper; if (!sw || !sw.on) return false;
-    sw.on('slideChange', function () { setTimeout(function () { attach(activeCard()); }, 60); });
-    /* a picture swapped to the PHOINEXES set after load: read it again */
-    SL.addEventListener('load', function (e) { if (card && e.target && card.contains(e.target)) attach(card); }, true);
-    attach(activeCard()); return true;
-  };
-  var tries = 0; (function w() { if (!hook() && ++tries < 40) setTimeout(w, 250); })();
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) kick(); }).observe(SL);
+  var raf = 0, frame = function (now) { raf = 0; if (document.hidden) return; var any = false; all.forEach(function (f) { if (f.on) { any = true; f.draw(now); } }); if (any) raf = requestAnimationFrame(frame); };
+  var kick = function () { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
   document.addEventListener('visibilitychange', kick);
-  window.addEventListener('resize', function () { size(); reset(); });
+  var rT = 0; window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(function () { all.forEach(function (f) { f.size(); }); }, 150); });
+  /* slides changing, filters on «Мои активы», pictures swapped to the PHOINEXES set after load */
+  document.addEventListener('click', function () { setTimeout(function () { scan(); pick(); }, 350); }, true);
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG' && RE.test(e.target.src || '')) { e.target.__phxFxNo = 0; setTimeout(scan, 50); } }, true);
+  var sl = document.querySelector('.planSlider'); (function hk(n) { var sw = sl && sl.swiper; if (sw && sw.on) sw.on('slideChange', function () { setTimeout(pick, 80); }); else if (sl && n < 40) setTimeout(function () { hk(n + 1); }, 250); })(0);
+  scan(); setTimeout(scan, 1200); setTimeout(scan, 3000); setTimeout(scan, 6000);
 })();
