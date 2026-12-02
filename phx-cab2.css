@@ -1716,3 +1716,66 @@ html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{
 /* «Ближайшее начисление»: the next deposit takes over after the countdown — its name flashes in */
 html.phx-cab2 .phx-d2 .acc .hd .phx-dpn.phx-dpnew{animation:phxDpNew .9s ease-out}
 @keyframes phxDpNew{0%{opacity:0;transform:translateY(-6px)}60%{opacity:1;text-shadow:0 0 14px rgba(253,75,3,.8)}100%{transform:none;text-shadow:none}}
+/* ===== «Мой офис» extras (02.12) ===== */
+/* 1 · next rank card in place of the duplicate «Ваш баланс» */
+html.phx-nrOn .cabRightContent .balanceHead,html.phx-nrOn .cabRightContent .balanceInnerHead{display:none!important}
+.phx-nr{margin:0 0 10px;padding:14px 14px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(24,24,31,.9),rgba(13,13,18,.9));border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 34px rgba(0,0,0,.35);font-family:Arial,sans-serif;position:relative;overflow:hidden}
+.phx-nr::before{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fd4b03,transparent);box-shadow:0 0 14px rgba(253,75,3,.8)}
+.phx-nr .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.phx-nr .h span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f8f9a}
+.phx-nr .h a{font-size:11px;font-weight:700;color:#ff8a4c!important;text-decoration:none;white-space:nowrap}.phx-nr .h a:hover{color:#fff!important}
+.phx-nr .sk{height:96px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(255,255,255,.07),rgba(255,255,255,.03));background-size:200% 100%;animation:phxNxSk 1.4s linear infinite}
+.phx-nr .rk{display:flex;align-items:center;gap:6px;margin-bottom:10px;min-width:0}
+.phx-nr .rk .a{display:flex;align-items:center;gap:5px;min-width:0}.phx-nr .rk img{width:30px;height:30px;object-fit:contain;flex:none}
+.phx-nr .rk .a b{font-size:12px;color:#c9c9d1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phx-nr .rk .nx b{color:#fff}
+.phx-nr .rk .nx img{filter:drop-shadow(0 0 8px rgba(253,110,30,.55))}
+.phx-nr .rk .ar{font-style:normal;color:#fd4b03;font-weight:700}
+.phx-nr .rk em{margin-left:auto;font-style:normal;font-weight:700;font-size:15px;color:#ff8a4c}
+.phx-nr .pb{margin-top:8px}.phx-nr .pb .t{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:#9a9aa4}
+.phx-nr .pb .t b{color:#fff;font-size:11px;white-space:nowrap}.phx-nr .pb.ok .t b{color:#34d399}
+.phx-nr .pb i{display:block;height:6px;margin-top:5px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.phx-nr .pb s{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#fd4b03,#ffb07a);box-shadow:0 0 8px rgba(253,75,3,.6);transition:width 1s}
+.phx-nr .pb.ok s{background:linear-gradient(90deg,#10b981,#6ee7b7);box-shadow:0 0 8px rgba(52,211,153,.5)}
+.phx-nr .pb small{display:block;margin-top:3px;font-size:10px;color:#8f8f9a}
+.phx-nr .mx{font-size:13px;font-weight:700;color:#ffb020}
+/* 2 · empty wallets folded */
+html.phx-cab2 .balanceList:not(.phx-wopen) .balanceCard.phx-wz{display:none!important}
+html.phx-cab2 .balanceList .phx-wmore{display:block;width:100%;margin:2px 0 8px;padding:10px;border-radius:12px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.02);color:#ff8a4c;font:700 12px Arial,sans-serif;cursor:pointer;order:999}
+html.phx-cab2 .balanceList .phx-wmore:hover{border-color:rgba(253,75,3,.6);color:#fff}
+/* 3 · bottom row: payouts card wider, constellation teaser as a full bright card */
+@media (min-width:1101px){.phx-hrow>.phx-rh{flex:0 0 440px!important;max-width:440px!important}}
+.phx-hrow>.phx-cs.phx-cspost{border:1px solid rgba(253,110,40,.5)!important;box-shadow:inset 0 0 80px rgba(253,90,10,.12),0 12px 34px rgba(0,0,0,.35)}
+.phx-hrow>.phx-cs.phx-cspost::after{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,transparent 31%,rgba(253,110,40,.22) 31.3%,transparent 31.8%,transparent 45%,rgba(253,110,40,.16) 45.3%,transparent 45.8%,transparent 60%,rgba(253,110,40,.1) 60.3%,transparent 60.8%);animation:phxOrb 60s linear infinite}
+@keyframes phxOrb{to{transform:rotate(360deg)}}
+.phx-hrow>.phx-cs.phx-cspost>.pp{padding:28px 34px}.phx-hrow>.phx-cs.phx-cspost .pp b{font-size:24px}
+/* 5 · earnings bars: dates under the bars + tooltip */
+html.phx-cab2 .phx-d2 .t-ern .phx-grow.phx-eb{height:100px}
+html.phx-cab2 .phx-eb .eb{bottom:20px!important}
+html.phx-cab2 .phx-eb .ebx{position:absolute;left:14px;right:14px;bottom:2px;height:14px;pointer-events:none}
+html.phx-cab2 .phx-eb .ebx span{position:absolute;transform:translateX(-50%);font:10px/14px Arial,sans-serif;color:#7d7d88;white-space:nowrap}
+html.phx-cab2 .phx-eb .ebx span:last-child{transform:translateX(-80%);color:#34d399}
+html.phx-cab2 .phx-eb .ebt{position:absolute;top:-6px;z-index:5;transform:translate(-50%,-100%);padding:5px 9px;border-radius:8px;background:rgba(8,8,12,.95);border:1px solid rgba(52,211,153,.5);font:700 11px Arial,sans-serif;color:#fff;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+html.phx-cab2 .phx-eb .ebt.on{opacity:1}
+/* 6 · «Доход»: comparison with the previous period */
+.phx-d2 .inc .tl .phx-cmp{display:block;margin-top:6px;font:700 11px/1.3 Arial,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phx-d2 .inc .tl .phx-cmp i{font-style:normal;font-weight:400;color:#8f8f9a}.phx-d2 .inc .tl .phx-cmp b{display:inline;font-size:11px;margin:0}
+.phx-d2 .inc .tl .phx-cmp.up{color:#34d399}.phx-d2 .inc .tl .phx-cmp.dn{color:#f87171}.phx-d2 .inc .tl .phx-cmp.nt{color:#8f8f9a;font-weight:400}.phx-d2 .inc .tl .phx-cmp.nt b{color:#c9c9d1}
+/* 7 · share buttons next to the referral link */
+html.phx-cab2 .linkInfo .phx-shr{display:flex;gap:8px;flex:none;align-self:flex-end}
+html.phx-cab2 .linkInfo .phx-shr a{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);transition:transform .2s,background .2s,border-color .2s}
+html.phx-cab2 .linkInfo .phx-shr svg{width:22px;height:22px}
+html.phx-cab2 .linkInfo .phx-shr .tg svg{fill:#29b6f6}html.phx-cab2 .linkInfo .phx-shr .wa svg{fill:#25d366}
+html.phx-cab2 .linkInfo .phx-shr .tg:hover{background:rgba(41,182,246,.14);border-color:rgba(41,182,246,.6);transform:translateY(-2px)}
+html.phx-cab2 .linkInfo .phx-shr .wa:hover{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.6);transform:translateY(-2px)}
+@media (max-width:700px){html.phx-cab2 .linkInfo .phx-shr{align-self:stretch}html.phx-cab2 .linkInfo .phx-shr a{flex:1 1 0;height:42px}}
+/* 9 · «Сегодня» in the left column (desktop only) */
+.phx-td{margin:14px 0 0;padding:14px;border-radius:18px;background:linear-gradient(180deg,rgba(24,24,31,.86),rgba(13,13,18,.86));border:1px solid rgba(255,255,255,.07);font-family:Arial,sans-serif}
+.phx-td .h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}.phx-td .h span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f8f9a}.phx-td .h small{font-size:11px;color:#ff8a4c}
+.phx-td .r{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05)}
+.phx-td .ic{width:28px;height:28px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05)}
+.phx-td .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.phx-td .r.p .ic{color:#ff8a4c}.phx-td .r.p .ic svg{fill:currentColor;stroke:none}.phx-td .r.r .ic{color:#34d399}.phx-td .r.a .ic{color:#ffd04a}.phx-td .r.b .ic{color:#a78bfa}
+.phx-td .l{flex:1 1 auto;font-size:12px;color:#b9b9c4;min-width:0}.phx-td b{font-size:14px;color:#fff;white-space:nowrap}
+.phx-td .r.p b{color:#ff8a4c}.phx-td .r.r b{color:#34d399}.phx-td .r.a b{color:#ffd04a}
+@media (max-width:1024px){.phx-td{display:none!important}}
