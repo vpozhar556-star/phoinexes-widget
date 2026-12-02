@@ -56,13 +56,15 @@
     im.src = src;
   };
 
+  /* the PHOINEXES mark (white on transparent) for the «sharingan» */
+  var MARK = new Image(); MARK.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAMuElEQVR42u2ceexcVRXHP2fm92uhbGUpLRQEtEgAoWwVCGiILI2AGBFFohiKgEEWiSQsiiGpyhKRKFgkQaKCscgWBQFRYoPsyI4IBWQpIPsOXfjNzNc/3rlweLyZ35vfLL/BepOX2d68d+9559yzfL/3GgPUJA2ZWU3SZOBW4OOAgEqfu9IAngfuA64GLjGzZ72PFTNrMGCCM0lD/n4NSdcra3UNRntW0smSVkxCHDjB+edPSnpwQITX8D7Uwnf3SNokCtHGSXAVoGJmNf+8GvAd4ARgAlAHqv3oipurwncWDoVzasCKwDPAp83sMUkV66e2+VymNIdIWhs4CDgc2DDMP5Uezm1p/qp2oED3ATsCy6xP2mZmVg/fbemC+yqwtn9dd8FZlzUsaVCRwF4GHgMeAf4N/Ad4DngNWAoMA6sA09yhbQdsA6wOnGZmJ1oPBVfNadvqwOeArwGfCSZac8FVemCe+fE9AdwG3AD8A3jUzF5pc1zr+4M/EtjNeiS4hpnJP88EDga+BKwTTq11aEZlWh2410ORa4C7zWxJk6nFguDzLf3WCAqxGTC12x61Gj7vJumKnBer+dHosfdsSLrcH16+nxP9GJZUcQGOOXKwbmldmuMk7QKcBOzaZ23LtzeAR4FbgAXAzSkYHkUDR9PC974wq1kXs4e1gFOBQ4LHU5/CkTLtNTfn24E7gQeARWb2Rgdjn2RdEt6uwHnARgMmuBS2WJP+PA8sAh4HnvTPLwGvA2+55QCsAEwC1gDWBT4CzABmWBeEdxhwrneyBgwxmC0GzdatB2wdCu9Y4IwQnFb4cLWiTCRmI/k58QMZi43VYUg6ELhgnBzEwLR2XXjFzBqStvDJeNivUWE5bZU2c1kkTQAu9ImV5Vl47Q6+6lH4EcDMYLrLdbN2tA9Y1RPvNVs8AHUzSP9f0cCq57aHAlNalJwUPFjj/wJ8T/vqkiYBR7XAKJLmLfa4cKRJSrTcaWDSvs97BF6kffLKh3nVZQSYuDxo4VDJdAivgalF2WgI+C5wPXDFOKFpg6WBkszjvjWAnZvEfEl4t5jZqcDR7p3ry4MjGSoh4DqwNbBagfkmp7EYmOPl+72bVIPLlN6bgTsfWgGmzm/eBPBJWMNcM1soaSUycGi07CRfJWklqEYLTIMeVbEVaoTWKocuWzlZp8nAqmRgzJkhTlxplLkyIWKVXFnpBbKa3bJQOppOBupUegg8xbY0ZFh5YUWrfLeaM9TGU2kWtjxpZiOShoHfNjF1cjXCp8iqxH8D7vJrvFGA5k0FtgD2AfYLGES3oc90vWuBS4Av+n2nk2HB1YJq993uLFuXrfx1juMNIwF7SO9/7+dcHHCPfEssg2sk7StplWbFimY4haQpkuZKWtriPp20uh9zUs4vaUNJ20va0/u9l6RZkqa1g+ki6aMusHoAhJIAfyzphwUCzgv6r/mymKShFgKzBFTl6B/bSrq/B0JshLHNbQOBLHeSpPl+8XfCDSXphRZcljTAV/1pVhwNszGifsMJY5Z0Sw81UZJulPTZRCjK9WWqW+XtVlYLydD5O9yhNAtnyCFxQ8ASYC8zWxDROzqHElYHbgI27cGcGLk5j5BROZ4l4+3MALZyJ5fRyXIVl1amvKWkx3Pq3ih4gkkrnpG0U2l1bw+8R9Jmkt7uEdZcH4UhVpNUJ9C1bJROJ/PZv8V8F294saTp3RZegYM7skemHMc0Eo73PayKhx1l6nfp/K1HCQUeB/Yxsy+b2TPdMNtmZuYPZp6HFNUm4VY30t2hcLwvoK8Aa5UVoFekZxacnwLN54BdzOxK957WI+HhFSLz1x+MZzFhvZIdToKYWiDAlPocYmaLJE0ws3oiGPUy7fKp50rgYdeORr8FuGmH+XPyWH80s6vcS77Tj877A6o603V+zhr6JsCZZUwtOJllBQWHOnCyn9PvKnS631Uhz+6rADcnwzlG88SVkPjHKnQFuNbM7nXec53+818A7gee7jceUyGj2G5ZosCahPtQQe3ubBd+32t3Zib39EuBe1rQ03pakd6thCdOnbopMNirwELgusSXY3zh2fvGS4B7e4xXL2EqNwJvBmcy3wU3CCD7w+MRxoz4PLhdq6whmMqLSeOAd4CLxsP7NbGOp/tNN4la94024raz3Wxu9VL+eK8fU1i20HcBVr0DB0haB2g0WwvmtLaKmS2Ic98AwZdLx8OEk9tfBTjetbCMQA4BLh1v882FXjE66IsjMUkj7hAaPqfN9BqYDdyyztFJn5uRkcfHBVgXGSJ1dhktHMsaix6s9DQvrO7Oe6jguIQxhHLQHpK+6VXf4RYBbKMPxYKWObnf/xQylIyw7q5R0uk8TwbLjnkaqjTxyj+TNMvhyqEBNNlh79uJwFZmdrP/tG5JDUy/LyJbOzdmra00YadPBC6XtKFr4tAACm9/174fhZ83bjPsecpz6K4JMGrhesCfJa0zCEJMa9SC8OYDDwLXhLBrs7LFYX9dSLbApuvsrDQfbgIskDQjzYnj4Tjcy8r7cIxnPwacFdboTXK0rJ249F7glY4oyU3AoTyu+5yk2W0Byl1arB3Ao0mSzg9I4JOSVgoI3Q5NUMJmILokbSRp905Aqcootp80caqb89xUrvfBVXspOPf0NUmfIlt1eTBZQdfIGGFvk61VAdiD5jyefFHEgGfM7HEyIlNHnS3z1CKl4y5Je+Yhxk63Agk0jrjmeANJ54R7L/PXuwMtJGHWt5XUpBG/3u/8fwe1gGlHbTj4XVb1Y+eukbR7EV4bOS8tjkrkx+SusbGkMyS9FvpWC/ffOXlkv9YWbYDr6Rr7+TWO6VSAu4UONsaA2N/undikQw2c5qD9pZIWFww4DfCsQE5K898vSgqhEeb0yf7fUzsRYFq+dTxwmtcGhynPH4lkxxGPqW724PRBMj5J2gEj8WcmACv7vJp2wtge2BaY3OT6Cfl7AJjlOXuaz6aTwQyTSnjTxNc518wO97FfBOw/1qW6Fsg6F5LtqNGOECMFt+jmb/Pe4uXEXFjRKz+TWxA544NJKdYSYHszeyBu3CPpbLIdNMoIIF1rWw9hIGM1zBwzQSly8CRdlaOwjWWrpJE256NW5zeCCX8hmG4lkIuW5pzcaHPfVWHs6zo5SWMlJ+UrGxMl/SHnrbqx/1T+aJS4dhTeEcFBxY3Krm8jhksPaYcw3n07JSYVUdhM0ryCQfSzRY06KsfGSiyx77Ux+DwdeYK//qoTB/I+AQbhJUEeFUx5pMd7vRQNdpmkr+eEl15n57SqjCYv9swjhVAruzdWJ2NruYGOq/ttBUFoL1othEePSNqxifC2csrwaATI/AM5zv8/0V+/0gVeYaMMgXFI0rGSXsx1qt4lYnctd61fBtZs3my3DFpTbyNovikE7tUxzJ9Nr1+WH42k6ZJOzwlSwYvWS5pTPXjf2G7w/Wcii78SBrxLuHetjYD/dUkfyz2InUJfOmnvlMI2cvnpNEnfzpl2EUc6T4st6uwSSVdK2qtAcHFpwzFB4PWSmp3O37cgc1nQJVrw4nwOW20mzPzmYv7dNpKOk3S1l5fKJPJPuNCOkDQjXzDNCW6Gn6s2NSY5v5Pi2Pz9Pt2Y+/z1JZO0iZktLMBaq3EVZdjOzgKpMf5nRWB9r2SvTbZJ4UTPbF52AOcp4GlnUsW5tgLUQ3F0CvAtsm1BV21zjVzKpOaZ2ZF+/UaAKv5JtiCyk/XMKS19CEmPSrpP0pn+dKa1qtEFTU2T8nC7dUFfRrVCgUZvLOkU3zVXY9CUpHm/CWYbA++fdsl0U/g0H0k/z/34qqS/u8PY1wc1oWQ6OOzCmRiOCa2gAF/BNMf3GlxS0Em1OeedH3HrYLqzOw2aC5ZzHGC+C9EdoQJdLahgPEVGHfuXAzGP+ncvAm+W4QW6B1wL2MDBn629EjPTCwxj3WuwEdDE083shFBpTyvu1yPb8m5KF7YiSPdbBHwilbMuAA70+WOo5C5ndS9Vve6vb/ixLDfnrOrVlzV9ACuXrMKUaakCUweONrNz0hakobRVJdvHYccuba+c5tjDzOy8pOprS3q6iYo3CkKTeocebKTNqk0rk33Sd82MgXc03Yu7aLppjv3Lu/cIue8sDzrTiWWC4lhtqTWJ/2ptBNpqE1a4zCl5eeGl9/O6JLx6EN6dktaMdYO4eG+W56H5/LQxAEfU+hclHVqw+DAWQ07NKcNY7xnve7WTmT64n37oxGRJP5H0sgav1SX92p3C+7KoUGWpSDqr0ypLri1UtlPnB1JcK9of0N9vRLZPwWxnKEwapy1IFAjk3zez6+K64YJBnQwc7w5tqIN7vuxl/z8Bl5nZW+lhRVbafwGQasUR5B3d7AAAAABJRU5ErkJggg==';
   var RE = /phoinexes-widget\/plan-([a-z]+)\.webp/i;
   var srcOf = function (el) { if (el.tagName === 'IMG') return el.currentSrc || el.src || ''; var m = /url\(["']?([^"')]+)/.exec(getComputedStyle(el).backgroundImage || ''); return m ? m[1] : ''; };
 
   /* one effect on one picture element (an <img> with object-fit, or a block with a background picture) */
   var Fx = function (el, name) {
     var cv = document.createElement('canvas'); cv.className = 'phx-pfx'; cv.setAttribute('aria-hidden', 'true');
-    var cx = cv.getContext('2d'), BLUR = 'filter' in cx, W = 0, H = 0, P = [], EX = 0, EY = 0, RP = 0, RI = 0, POLY = [], arcsT = 0, arcsNow = [];
+    var tint = null, tintC = '', cx = cv.getContext('2d'), BLUR = 'filter' in cx, W = 0, H = 0, P = [], EX = 0, EY = 0, RP = 0, RI = 0, POLY = [], arcsT = 0, arcsNow = [];
     var kind = KIND[name] || 'twinkle', col = name === 'alfa' ? [52, 211, 153] : COL[kind];
     var parent = el.parentNode; if (!parent) return null;
     if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
@@ -95,11 +97,13 @@
     var arcsT = 0, arcsNow = [];
     var NW = 1600, NH = 420;
     var size = function () {
-      var r = el.getBoundingClientRect(), pr = parent.getBoundingClientRect(); if (!r.width || !r.height) { W = 0; return; }
-      cv.style.left = (r.left - pr.left - parent.clientLeft) + 'px'; cv.style.top = (r.top - pr.top - parent.clientTop) + 'px'; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
-      W = Math.round(r.width); H = Math.round(r.height); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      /* where the picture's eye lands on screen: cover-fit with the element's own position */
-      var cs = getComputedStyle(el), pos = (el.tagName === 'IMG' ? cs.objectPosition : cs.backgroundPosition) || '50% 50%', fit = el.tagName === 'IMG' ? cs.objectFit : cs.backgroundSize;
+      /* layout sizes (the cabinet is zoomed, so screen rectangles would not match); the canvas copies the picture's own transform */
+      var cs = getComputedStyle(el); W = el.offsetWidth; H = el.offsetHeight; if (!W || !H) { W = 0; return; }
+      cv.style.left = el.offsetLeft + 'px'; cv.style.top = el.offsetTop + 'px'; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      cv.style.transform = cs.transform === 'none' ? '' : cs.transform; cv.style.transformOrigin = cs.transformOrigin;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      /* where the picture's eye lands: cover-fit with the element's own position */
+      var pos = (el.tagName === 'IMG' ? cs.objectPosition : cs.backgroundPosition) || '50% 50%', fit = el.tagName === 'IMG' ? cs.objectFit : cs.backgroundSize;
       var pp = pos.split(/\s+/), px = /%$/.test(pp[0]) ? parseFloat(pp[0]) / 100 : .5, py = /%$/.test(pp[1] || '') ? parseFloat(pp[1]) / 100 : .5;
       var s = fit === 'contain' ? Math.min(W / NW, H / NH) : Math.max(W / NW, H / NH), dw = NW * s, dh = NH * s, ox = (W - dw) * px, oy = (H - dh) * py;
       EX = ox + EYE0[0] * dw; EY = oy + EYE0[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
@@ -139,10 +143,18 @@
       /* «Enigma»: three slow glowing spiral arms turning round the pupil, plus a breathing violet halo */
       var halo = cx.createRadialGradient(EX, EY, RP, EX, EY, RI * .9); halo.addColorStop(0, rgba(c2, .32 + .14 * Math.sin(t * 1.3))); halo.addColorStop(1, rgba(col, 0));
       cx.fillStyle = halo; cx.beginPath(); cx.arc(EX, EY, RI * .9, 0, TAU); cx.fill();
-      for (var arm = 0; arm < 3; arm++) for (var q = 0; q < 26; q++) {
-        var u = q / 26, ang = t * .5 + arm * TAU / 3 + u * 4.2, dd = RP * 1.1 + u * (RI - RP * 1.1), sz = 1 + u * 2.2;
-        cx.fillStyle = rgba(q % 4 ? c2 : [255, 255, 255], (1 - u) * .85); cx.beginPath(); cx.arc(EX + Math.cos(ang) * dd, EY + Math.sin(ang) * dd, sz, 0, TAU); cx.fill();
+    }
+    /* «sharingan»: three PHOINEXES marks turning round the pupil on a thin ring — strong on Enigma, soft on the others */
+    var shS = name === 'enigma' ? 1 : .5;
+    if (MARK.complete && MARK.naturalWidth) {
+      if (!tint || tintC !== c2.join()) { tintC = c2.join(); tint = document.createElement('canvas'); tint.width = tint.height = 80; var tg = tint.getContext('2d'); tg.drawImage(MARK, 0, 0, 80, 80); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = rgba(c2, 1); tg.fillRect(0, 0, 80, 80); }
+      var shR = RP + (RI - RP) * .42, shZ = (RI - RP) * (name === 'enigma' ? .34 : .26), shA = t * (name === 'enigma' ? .7 : .35);
+      cx.strokeStyle = rgba(c2, .32 * shS); cx.lineWidth = 1.2; cx.beginPath(); cx.arc(EX, EY, shR, 0, TAU); cx.stroke();
+      for (var sk = 0; sk < 3; sk++) {
+        var sa = shA + sk * TAU / 3; cx.save(); cx.translate(EX + Math.cos(sa) * shR, EY + Math.sin(sa) * shR); cx.rotate(sa + Math.PI / 2);
+        cx.globalAlpha = .9 * shS; cx.shadowColor = rgba(c2, .9); cx.shadowBlur = MOB ? 0 : 10; cx.drawImage(tint, -shZ / 2, -shZ / 2, shZ, shZ); cx.restore();
       }
+      cx.globalAlpha = 1; cx.shadowBlur = 0;
     }
     if (kind === 'arcs') {
       if (now - arcsT > rnd(450, 1300)) { arcsT = now; arcsNow = []; var k2 = 1 + (Math.random() * 2 | 0); for (var j = 0; j < k2; j++) { var a1 = rnd(0, TAU), a2 = a1 + rnd(-.6, .6); arcsNow.push([EX + Math.cos(a1) * RP * 1.05, EY + Math.sin(a1) * RP * 1.05, EX + Math.cos(a2) * RI * .92, EY + Math.sin(a2) * RI * .92, now]); } }
