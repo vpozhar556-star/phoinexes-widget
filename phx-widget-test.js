@@ -940,6 +940,13 @@ window.__phxTestFile = true;
       document.addEventListener('click', function (e) { if (!pl.contains(e.target) && e.target !== b) { pl.classList.remove('on'); b.classList.remove('on'); } });
     })();
 
+    /* Sign-up page (test mode): one clean card, live checks, financial code helpers, side panel (phx-signup.js / .css) */
+    (function(){
+      if (!/^\/signup\/?$/.test(location.pathname) || !document.querySelector('form.regForm')) return;
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-signup.css?v=' + Date.now(); document.head.appendChild(lk);
+      var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-signup.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
+    })();
+
     /* "Ask your Question" floating Telegram tab: not used, hidden on every page */
     (function(){ var s = document.createElement('style'); s.textContent = '.fixedSocials{display:none!important}html body .imageCount,html body .planHead .count{display:none!important}'; document.head.appendChild(s); })();
 
