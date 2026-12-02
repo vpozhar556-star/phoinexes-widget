@@ -74,3 +74,28 @@ html.phx-fmo,html.phx-fmo body{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.phx-fm.on .ls .it{animation:none;opacity:1;transform:none}html.phx-nav .siteHeader.phx-hfix{animation:none}}
 /* items a bit tighter so they fit next to the PDF button; under 1440px the icons step aside */
 html.phx-nav .siteHeader .menuList a.phx-nl{padding:5px 8px!important;gap:6px}html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni{width:14px;height:14px}html.phx-nav .siteHeader .menuList a.phx-nl::after{left:9px;right:9px}html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors],html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]{padding-right:18px!important}html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors]::before,html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]::before{right:6px}@media (max-width:1440px){html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni{display:none}}
+
+/* «Партнёрам»: rank tabs, status card and the level grid in the cabinet's style */
+html.phx-prg .programTabs .tabsList{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+html.phx-prg .programTabs .tabsList li{margin:0!important;min-width:0}
+html.phx-prg .programTabs .tabsList li .decor{display:none!important}
+html.phx-prg .programTabs .tabsList{grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%!important}html.phx-prg .programTabs .tabsList li{width:auto!important;max-width:none!important;justify-self:stretch!important;flex:none!important}html.phx-prg .programTabs .tabsList a{width:100%!important;max-width:none!important}
+html.phx-prg .programTabs .tabsList a{display:flex!important;align-items:center;justify-content:center;gap:10px;height:56px!important;padding:0 14px!important;border-radius:16px!important;border:1px solid rgba(255,255,255,.1)!important;background:linear-gradient(160deg,rgba(30,30,36,.92),rgba(14,14,18,.92))!important;clip-path:none!important;color:#d9d9e0!important;font-size:15px!important;transition:background .25s,border-color .25s,box-shadow .25s,transform .2s}
+html.phx-prg .programTabs .tabsList a::before,html.phx-prg .programTabs .tabsList a::after{display:none!important}
+html.phx-prg .programTabs .tabsList a .ri{width:34px;height:34px;object-fit:contain;flex:none;filter:drop-shadow(0 0 8px rgba(253,90,10,.45))}
+html.phx-prg .programTabs .tabsList a:hover{border-color:rgba(253,75,3,.55)!important;transform:translateY(-2px)}
+html.phx-prg .programTabs .tabsList a.active{color:#fff!important;border-color:transparent!important;background:linear-gradient(135deg,#ff8a3d,#fd4b03)!important;box-shadow:0 10px 28px -10px rgba(253,75,3,.85)}
+html.phx-prg .programTabs .tabsList a.active .ri{filter:drop-shadow(0 0 10px rgba(255,255,255,.55))}
+html.phx-prg .programTabs .statusPanel{border-radius:22px!important;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,rgba(253,75,3,.22),rgba(253,75,3,0) 60%),linear-gradient(170deg,#1c1612,#0e0e12)!important;border:1px solid rgba(253,75,3,.28)!important;box-shadow:0 24px 60px -30px rgba(253,75,3,.6)}
+html.phx-prg .programTabs .statusPanel .rankIcon img{width:130px!important;height:130px!important;object-fit:contain;filter:drop-shadow(0 0 24px rgba(253,90,10,.65));animation:phxRkF 5s ease-in-out infinite}
+@keyframes phxRkF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+html.phx-prg .programTabs .levelList{gap:8px!important}
+html.phx-prg .programTabs .levelCard{--k:.3;position:relative;border-radius:14px!important;border:1px solid rgba(253,75,3,calc(.1 + .5 * var(--k)))!important;background:radial-gradient(90% 90% at 50% 110%,rgba(253,75,3,calc(.05 + .35 * var(--k))),rgba(253,75,3,0) 70%),linear-gradient(160deg,#18181d,#0d0d11)!important;transition:transform .2s,box-shadow .25s,border-color .25s;overflow:hidden}
+html.phx-prg .programTabs .levelCard:hover{transform:translateY(-3px);box-shadow:0 12px 26px -12px rgba(253,75,3,.8);border-color:rgba(253,75,3,.8)!important}
+html.phx-prg .programTabs .levelCard .level{border-radius:999px!important;background:rgba(255,255,255,.06)!important;color:#a9a9b3!important;font-size:11px!important}
+html.phx-prg .programTabs .levelCard .percent{color:hsl(24,100%,calc(62% + 20% * var(--k)))!important;text-shadow:0 0 calc(18px * var(--k)) rgba(253,90,10,.6)}
+html.phx-prg .programTabs .levelCard.phx-l1{border-color:#fd4b03!important;background:linear-gradient(150deg,rgba(253,75,3,.38),rgba(253,75,3,.08) 70%),#120c09!important}
+html.phx-prg .programTabs .levelCard.phx-l1 .percent{color:#fff!important;text-shadow:0 0 18px rgba(253,90,10,.9)}
+@media (max-width:1100px){html.phx-prg .programTabs .tabsList{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:600px){html.phx-prg .programTabs .tabsList{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.phx-prg .programTabs .tabsList a{height:48px!important;font-size:13px!important}html.phx-prg .programTabs .tabsList a .ri{width:26px;height:26px}html.phx-prg .programTabs .statusPanel .rankIcon img{width:96px!important;height:96px!important}}
+@media (prefers-reduced-motion:reduce){html.phx-prg .programTabs .statusPanel .rankIcon img{animation:none}}
