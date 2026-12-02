@@ -1880,3 +1880,9 @@ html.phx-inv .phx-mine.none{background:rgba(255,255,255,.03);border-color:rgba(2
 @media (max-width:700px){html.phx-inv .phx-pbar button{flex-basis:130px}html.phx-inv .phx-ret em{margin-left:0;flex-basis:100%}}
 html.phx-inv .phx-iusd:empty{display:none}
 html.phx-inv .phx-pbar{scrollbar-width:none}html.phx-inv .phx-pbar::-webkit-scrollbar{display:none}
+/* ===== site fonts for the 02.12 additions (invest / withdraw) ===== */
+html.phx-inv :is(.phx-pbar,.phx-pbar *,.phx-ipct button,.phx-ihint,.phx-ihint *,.phx-ret,.phx-ret *,.phx-iusd,.phx-mine,.phx-mine *,.phx-cur .phx-ctg),.phx-iok :is(.bx,.bx *),html.phx-wdr :is(.phx-pct button,.phx-hint,.phx-usd2,.phx-dst,.phx-dst span,.phx-dst em,.phx-dst a,.phx-memo,.phx-memo *,.phx-thist,.phx-thist *){font-family:"Nasalization Rg",sans-serif!important}
+html.phx-inv .phx-pbar b{font-family:Befrak,"Nasalization Rg",sans-serif!important;font-weight:400!important;font-size:17px!important;letter-spacing:.05em}
+html.phx-inv .phx-pbar span{font-size:12px!important;font-weight:700!important}
+html.phx-inv .phx-pbar em{font-size:11px!important;font-weight:400!important}
+.phx-iok .hd{font-size:19px!important}
