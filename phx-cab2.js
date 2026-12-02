@@ -2290,6 +2290,179 @@
     }).catch(function () {});
   })();
 
+  /* ---------- «Мои активы» extras: summary tiles, capital returns by month, cards / list view, filter by plan, payback per deposit,
+     «Повторить в этом плане», weekends marked on the earnings chart, report for Excel. Only reads the page; nothing is changed on the account. ---------- */
+  (function () {
+    if (location.pathname.indexOf('/deposits/') !== 0) return;
+    var tabs = document.querySelector('.cabContent .assetsTabs'); if (!tabs || tabs.__phxDx || !tabs.querySelector('.assetsCard')) return; tabs.__phxDx = true;
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var nm = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
+    var pd = function (v) { var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(v || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)) : null; };
+    var F = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var two = function (v) { return (v < 10 ? '0' : '') + v; };
+    var MON = RU ? ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'] : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var W = function (n) { if (!RU) return n === 1 ? 'deposit' : 'deposits'; var a = n % 100, k = n % 10; return (a > 10 && a < 20) ? 'депозитов' : k === 1 ? 'депозит' : (k > 1 && k < 5) ? 'депозита' : 'депозитов'; };
+    var T = RU ? { inw: 'В работе', got: 'Уже получено', will: 'Будет получено', nx: 'Следующее начисление', cal: 'Возврат капитала по месяцам', cards: 'Карточки', list: 'Список', all: 'Все', rep: 'Скачать отчёт', pb: 'Окупилось', pbo: 'Вложенное уже вернулось', of: 'вложенного', rp: 'Повторить в этом плане', we: 'вых.', wet: 'выходной', in: 'через', dd: 'дн.', none: 'Нет активных депозитов', cols: ['План', 'Статус', 'Сумма', 'Валюта', 'Открыт', 'Закрытие', 'Получено', 'Будет получено', 'Окупаемость %'], on: 'Активен', off: 'Завершён' }
+      : { inw: 'Invested', got: 'Received', will: 'To be received', nx: 'Next accrual', cal: 'Capital returns by month', cards: 'Cards', list: 'List', all: 'All', rep: 'Download report', pb: 'Paid back', pbo: 'The deposit has already paid itself back', of: 'of the deposit', rp: 'Repeat in this plan', we: 'off', wet: 'weekend', in: 'in', dd: 'd', none: 'No active deposits', cols: ['Plan', 'Status', 'Amount', 'Currency', 'Opened', 'Closes', 'Received', 'To be received', 'Payback %'], on: 'Active', off: 'Closed' };
+
+    /* read every deposit once */
+    var D = [];
+    [].forEach.call(tabs.querySelectorAll('.tabContent'), function (p) {
+      var on = /active$/.test(p.id) && !/not-active/.test(p.id);
+      [].forEach.call(p.querySelectorAll('.assetsCard'), function (c) {
+        var its = c.querySelectorAll('.charsList .planCharItem'), hi = c.querySelectorAll('.headInfo .planCharItem'), v = function (el) { return tx(el && el.querySelector('.value')); };
+        var dep = v(hi[1]), cur = (dep.split(' ').pop() || '').toUpperCase(), tm = c.querySelector('.timer[data-end]');
+        var x = { c: c, p: p, on: on, name: tx(c.querySelector('.planHead .name')), pr: tx(c.querySelector('.planHead .profit')).replace(/^\(|\)$/g, ''), amt: nm(dep), cur: cur, op: v(its[0]), cl: v(its[1]), got: nm(v(its[2])), will: nm(v(its[3])) };
+        x.end = pd(x.cl); x.nx = tm ? Date.parse(tm.getAttribute('data-end') || '') : 0; x.off = tm ? Date.parse(tm.getAttribute('data-now') || '') - Date.now() : 0;
+        x.pbp = x.amt ? x.got / x.amt * 100 : 0; D.push(x);
+      });
+    });
+    var ACT = D.filter(function (x) { return x.on; });
+    var sumBy = function (L, f) { var m = {}; L.forEach(function (x) { m[x.cur] = (m[x.cur] || 0) + f(x); }); return Object.keys(m).map(function (k) { return F(m[k]) + ' ' + k; }).join(' + ') || '0.00'; };
+
+    /* 1 · summary tiles */
+    var dh = tabs.querySelector('.phx-dh'), srt = tabs.querySelector('.phx-srt');
+    var sm = document.createElement('div'); sm.className = 'phx-dsum';
+    sm.innerHTML = '<div class="t a"><span></span><b></b><em></em></div><div class="t g"><span></span><b></b><em></em></div><div class="t w"><span></span><b></b><em></em></div><div class="t n"><span></span><b></b><em></em></div>';
+    var ts = sm.querySelectorAll('.t');
+    ts[0].querySelector('span').textContent = T.inw; ts[0].querySelector('b').textContent = sumBy(ACT, function (x) { return x.amt; }); ts[0].querySelector('em').textContent = ACT.length + ' ' + W(ACT.length);
+    ts[1].querySelector('span').textContent = T.got; ts[1].querySelector('b').textContent = '+' + sumBy(ACT, function (x) { return x.got; });
+    ts[2].querySelector('span').textContent = T.will; ts[2].querySelector('b').textContent = sumBy(ACT, function (x) { return x.will; });
+    var tAmt = 0, tGot = 0; ACT.forEach(function (x) { tAmt += x.amt; tGot += x.got; });
+    ts[1].querySelector('em').textContent = tAmt ? Math.round(tGot / tAmt * 100) + '% ' + T.of : '';
+    ts[2].querySelector('em').textContent = RU ? 'по данным депозитов' : 'per deposit data';
+    ts[3].querySelector('span').textContent = T.nx;
+    var nxTick = function () {
+      var now = Date.now(), best = null;
+      ACT.forEach(function (x) { if (x.nx && x.nx - x.off > now && (!best || x.nx - x.off < best.nx - best.off)) best = x; });
+      var b = ts[3].querySelector('b'), e = ts[3].querySelector('em');
+      if (!best) { b.textContent = '—'; e.textContent = ACT.length ? '' : T.none; return; }
+      var l = Math.floor((best.nx - best.off - now) / 1000), s = two(Math.floor(l / 3600)) + ':' + two(Math.floor(l % 3600 / 60)) + ':' + two(l % 60);
+      if (b.textContent !== s) b.textContent = s; var en = best.name + ' · ' + F(best.amt) + ' ' + best.cur; if (e.textContent !== en) e.textContent = en;
+    };
+    nxTick(); setInterval(nxTick, 1000);
+
+    /* 2 · capital returns by month */
+    var cal = document.createElement('div'); cal.className = 'phx-dcal';
+    var bm = {}; ACT.forEach(function (x) { if (!x.end) return; var k = x.end.getFullYear() * 100 + x.end.getMonth(); var o = bm[k] = bm[k] || { s: {}, n: {}, c: 0 }; o.s[x.cur] = (o.s[x.cur] || 0) + x.amt; o.n[x.name] = (o.n[x.name] || 0) + 1; o.c++; });
+    var ks = Object.keys(bm).map(Number).sort(function (a, b) { return a - b; });
+    if (ks.length) {
+      var mxv = 0; ks.forEach(function (k) { var v = 0; Object.keys(bm[k].s).forEach(function (c) { v += bm[k].s[c]; }); bm[k].v = v; if (v > mxv) mxv = v; });
+      cal.innerHTML = '<div class="ch"></div><div class="cl"></div>'; cal.querySelector('.ch').textContent = T.cal;
+      ks.forEach(function (k, i) {
+        var o = bm[k], e = document.createElement('div'); e.className = 'cm' + (i === 0 ? ' first' : '');
+        e.innerHTML = '<span class="mn"></span><b></b><i><s></s></i><em></em>';
+        e.querySelector('.mn').textContent = MON[k % 100] + ' ' + Math.floor(k / 100);
+        e.querySelector('b').textContent = Object.keys(o.s).map(function (c) { return F(o.s[c]) + ' ' + c; }).join(' + ');
+        e.querySelector('s').style.width = Math.max(6, o.v / mxv * 100) + '%';
+        e.querySelector('em').textContent = Object.keys(o.n).map(function (n) { return n + (o.n[n] > 1 ? ' ×' + o.n[n] : ''); }).join(', ');
+        cal.querySelector('.cl').appendChild(e);
+      });
+    }
+    var wrap = document.createElement('div'); wrap.className = 'phx-dtop'; wrap.appendChild(sm); if (ks.length) wrap.appendChild(cal);
+    (srt || dh).parentNode.insertBefore(wrap, srt || dh.nextSibling);
+
+    /* 5 · payback + 6 · repeat button on each card; list rows for 3 */
+    var repHref = function (x) { return '/invest/#phxplan=' + encodeURIComponent(x.name) + '&amt=' + x.amt; };
+    D.forEach(function (x) {
+      var ac = x.c.querySelector('.phx-ac'), ar = ac && ac.querySelector('.acR'), ft = ar && ar.querySelector('.ft');
+      if (ar && x.amt) {
+        var pb = document.createElement('div'); pb.className = 'phx-pb' + (x.pbp >= 100 ? ' full' : '');
+        pb.innerHTML = '<div class="pl"><span></span><b></b></div><div class="bar"><i></i></div>';
+        pb.querySelector('span').textContent = x.pbp >= 100 ? '✓ ' + T.pbo : T.pb + ' ' + T.of;
+        pb.querySelector('b').textContent = Math.round(x.pbp) + '%';
+        ar.insertBefore(pb, ft || null);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { pb.querySelector('.bar i').style.width = Math.min(100, x.pbp) + '%'; }); });
+      }
+      var wn = ac && ac.querySelector('.warn a');
+      if (wn) { wn.href = repHref(x); wn.textContent = T.rp + ' →'; }
+      else if (!x.on && ft) { var ra = document.createElement('a'); ra.className = 'phx-rep'; ra.href = repHref(x); ra.textContent = '↻ ' + T.rp; ft.appendChild(ra); }
+      /* compact row for the list view */
+      var rw = document.createElement('div'); rw.className = 'phx-drow' + (x.on ? '' : ' off');
+      rw.innerHTML = '<div class="pn"><b></b><span></span></div><div class="c"><small></small><b></b></div><div class="c g"><small></small><b></b></div><div class="c pb"><small></small><b></b></div><div class="c nx"><small></small><b></b></div><div class="c en"><small></small><b></b></div><i class="ar">▾</i>';
+      var cs = rw.querySelectorAll('.c');
+      rw.querySelector('.pn b').textContent = x.name; rw.querySelector('.pn span').textContent = x.pr;
+      cs[0].querySelector('small').textContent = RU ? 'Сумма' : 'Amount'; cs[0].querySelector('b').textContent = F(x.amt) + ' ' + x.cur;
+      cs[1].querySelector('small').textContent = T.got; cs[1].querySelector('b').textContent = '+' + F(x.got);
+      cs[2].querySelector('small').textContent = T.pb; cs[2].querySelector('b').textContent = Math.round(x.pbp) + '%';
+      cs[3].querySelector('small').textContent = T.nx; cs[3].querySelector('b').textContent = x.on ? '—' : (RU ? 'завершён' : 'closed');
+      cs[4].querySelector('small').textContent = RU ? 'Закрытие' : 'Closes';
+      var dl = x.end ? Math.ceil((x.end - Date.now()) / 864e5) : null; cs[4].querySelector('b').textContent = (x.cl.split(' ')[0] || '—') + (x.on && dl !== null && dl >= 0 ? ' · ' + T.in + ' ' + dl + ' ' + T.dd : '');
+      if (x.on && dl !== null && dl <= 7) rw.classList.add('soon');
+      rw.addEventListener('click', function () { x.c.classList.toggle('phx-dopen'); });
+      x.row = rw; x.nxEl = cs[3].querySelector('b'); x.c.insertBefore(rw, x.c.firstChild);
+    });
+    var rowTick = function () { if (!document.documentElement.classList.contains('phx-dlist')) return; var now = Date.now(); D.forEach(function (x) { if (!x.on || !x.nx) return; var l = Math.max(0, Math.floor((x.nx - x.off - now) / 1000)), s = two(Math.floor(l / 3600)) + ':' + two(Math.floor(l % 3600 / 60)) + ':' + two(l % 60); if (x.nxEl.textContent !== s) x.nxEl.textContent = s; }); };
+    setInterval(rowTick, 1000);
+
+    /* toolbar: 4 · filter by plan, 3 · cards / list, 8 · report */
+    var tb = document.createElement('div'); tb.className = 'phx-dtool';
+    tb.innerHTML = '<div class="fl"></div><div class="vw"><button type="button" data-v="c"></button><button type="button" data-v="l"></button></div><button type="button" class="rep"></button>';
+    var vb = tb.querySelectorAll('.vw button'); vb[0].textContent = '▦ ' + T.cards; vb[1].textContent = '☰ ' + T.list;
+    tb.querySelector('.rep').textContent = '⬇ ' + T.rep;
+    if (srt) srt.parentNode.insertBefore(tb, srt.nextSibling);
+    var setView = function (v) { document.documentElement.classList.toggle('phx-dlist', v === 'l'); [].forEach.call(vb, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); try { localStorage.setItem('phxDepView', v); } catch (e) {} rowTick(); };
+    [].forEach.call(vb, function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-v')); }); });
+    var v0 = 'c'; try { v0 = localStorage.getItem('phxDepView') || 'c'; } catch (e) {} setView(v0);
+    var flt = '', fl = tb.querySelector('.fl');
+    var visPane = function () { return [].filter.call(tabs.querySelectorAll('.tabContent'), function (p) { return p.offsetParent !== null; })[0]; };
+    var drawF = function () {
+      var pn = visPane(), L = D.filter(function (x) { return !pn || x.p === pn; }), cnt = {};
+      L.forEach(function (x) { cnt[x.name] = (cnt[x.name] || 0) + 1; });
+      if (flt && !cnt[flt]) flt = '';
+      var names = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
+      fl.innerHTML = ''; fl.style.display = names.length > 1 ? '' : 'none';
+      [['', T.all, L.length]].concat(names.map(function (n) { return [n, n, cnt[n]]; })).forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = flt === o[0] ? 'on' : ''; b.innerHTML = '<span></span><em></em>';
+        b.querySelector('span').textContent = o[1]; b.querySelector('em').textContent = o[2];
+        b.addEventListener('click', function () { flt = o[0]; drawF(); }); fl.appendChild(b);
+      });
+      D.forEach(function (x) { x.c.classList.toggle('phx-fh', !!flt && x.name !== flt); });
+    };
+    drawF();
+    [].forEach.call(tabs.querySelectorAll('.tabsList a'), function (a) { a.addEventListener('click', function () { setTimeout(drawF, 60); }); });
+    tb.querySelector('.rep').addEventListener('click', function () {
+      var q = function (s) { s = String(s == null ? '' : s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+      var rows = [T.cols].concat(D.map(function (x) { return [x.name + (x.pr ? ' (' + x.pr + ')' : ''), x.on ? T.on : T.off, x.amt.toFixed(2), x.cur, x.op, x.cl, x.got.toFixed(2), x.will.toFixed(2), Math.round(x.pbp)]; }));
+      var csv = '﻿' + rows.map(function (r) { return r.map(q).join(';'); }).join('\r\n');
+      var a = document.createElement('a'), d = new Date(); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'phoinexes-deposits-' + d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    });
+
+    /* 7 · weekends on the earnings chart */
+    var eb = tabs.querySelector('.ern .eb');
+    if (eb) {
+      var mark = function () {
+        var bars = eb.children, n = bars.length, t = new Date(); if (!n) return;
+        for (var i = 0; i < n; i++) {
+          var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (n - 1 - i)), b = bars[i], we = (d.getDay() === 0 || d.getDay() === 6) && !/[1-9]/.test(String(b.title.split('·')[1] || ''));
+          if (we !== b.classList.contains('phx-we')) b.classList.toggle('phx-we', we);
+          if (we && !/·\s*$/.test(b.title) && b.title.indexOf(T.wet) < 0) b.title = b.title + ' · ' + T.wet;
+          if (we) b.setAttribute('data-we', T.we); else b.removeAttribute('data-we');
+        }
+      };
+      mark(); new MutationObserver(function () { mark(); }).observe(eb, { childList: true, attributes: true, subtree: true, attributeFilter: ['class'] });
+    }
+  })();
+
+  /* ---------- «Инвестировать»: link from «Повторить в этом плане» (#phxplan=NAME&amt=SUM) opens that plan with the sum filled in ---------- */
+  (function () {
+    if (location.pathname.indexOf('/invest/') !== 0) return;
+    var m = /phxplan=([^&]+)(?:&amt=([\d.]+))?/.exec(location.hash || ''); if (!m) return;
+    var want = decodeURIComponent(m[1]).trim().toLowerCase(), amt = m[2];
+    setTimeout(function () {
+      var fm = [].filter.call(document.querySelectorAll('form.planListCard, form.tarifCard'), function (f) { return ((f.querySelector('.planHead .name') || {}).textContent || '').trim().toLowerCase() === want; })[0];
+      if (!fm) return;
+      var pane = fm.closest('.tabContent'), ta = pane && document.querySelector('.planTabs .tabsList a[href="#' + pane.id + '"]'); if (ta && !ta.classList.contains('active')) ta.click();
+      setTimeout(function () {
+        var i = fm.querySelector('input[name="DepositForm[amount]"]');
+        if (i && amt) { var mx = parseFloat(i.getAttribute('max')) || 0, v = parseFloat(amt); if (mx && v > mx) v = mx; i.value = String(v); ['input', 'change', 'keyup'].forEach(function (e) { i.dispatchEvent(new Event(e, { bubbles: true })); }); }
+        window.scrollTo({ top: fm.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); fm.classList.add('phx-pflash'); setTimeout(function () { fm.classList.remove('phx-pflash'); }, 1800);
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      }, 400);
+    }, 900);
+  })();
+
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
