@@ -2416,3 +2416,5 @@ html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxt i{display:inline-flex;width
 html.phx-cab2 .cabHeadContent .welcomePanel .phx-wxt.on i{transform:rotate(180deg)}
 /* «Мой офис» team orbit: «1 dot ≈ N partners» under the count */
 .phx-d2 .orbit .ctr small.per{margin-top:3px;font-size:9.5px;color:#ff9a5c;letter-spacing:.02em;white-space:nowrap}
+/* day mode on phones: the balance banner calmer — the chip picture paler, a soft pearl wash over it so the orange is easy on the eyes */
+@media (max-width:767px){html.phx-day.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero::before{opacity:.5!important;filter:saturate(.55) brightness(1.12)!important}html.phx-day.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero::after{background:linear-gradient(180deg,rgba(255,250,246,.86) 0%,rgba(255,248,242,.7) 60%,rgba(255,244,236,.55) 100%)!important}html.phx-day.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero{background:linear-gradient(160deg,#fffaf6 0%,#fff1e8 100%)!important}html.phx-day.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .phx-hfl{display:none!important}}
