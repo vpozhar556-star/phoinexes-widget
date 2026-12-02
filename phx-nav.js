@@ -1,0 +1,159 @@
+/* PHOINEXES — public site header (test mode): glass bar, active pill, hover line, icons, buttons,
+   sticky compact bar on scroll, «Инвесторам» / «Партнёрам» drop-down cards, full-screen phone menu */
+(function () {
+  'use strict';
+  var H = document.querySelector('header.siteHeader');
+  if (!H || document.documentElement.classList.contains('phx-nav')) return;
+  document.documentElement.classList.add('phx-nav');
+  var RU = /^ru/i.test(document.documentElement.lang || '') || /\bru\b/i.test(((H.querySelector('.langHead') || {}).textContent || '').trim());
+  var T = RU ? {
+    inv: 'Планы с ежедневными начислениями, калькулятор дохода и вывод в USDT и криптовалюте.', invB: 'Смотреть планы',
+    par: 'Доход с депозитов вашей структуры, ранги и бонусы за рост команды.', parB: 'Подробнее',
+    tg: 'Telegram-канал', sup: 'Поддержка', menu: 'Меню', close: 'Закрыть'
+  } : {
+    inv: 'Plans with daily accruals, an income calculator and withdrawals in USDT and crypto.', invB: 'See the plans',
+    par: 'Income from your structure’s deposits, ranks and bonuses as your team grows.', parB: 'Learn more',
+    tg: 'Telegram channel', sup: 'Support', menu: 'Menu', close: 'Close'
+  };
+  /* pictures for the drop-down cards (made in Higgsfield, with the PHOINEXES logo) */
+  var IMG = { inv: window.__phxNavImgInv || '', par: window.__phxNavImgPar || '' };
+
+  var SV = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  var IC = {
+    about: SV('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+    industry: SV('<path d="M4 19h16M7 16v-5M12 16V6M17 16v-3"/>'),
+    investors: SV('<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>'),
+    partners: SV('<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M18 14c1.8.6 3 2.4 3 5"/>'),
+    game: SV('<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4M15.5 12.5h.01M18 14.5h.01"/>'),
+    faq: SV('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.4V14M12 17h.01"/>'),
+    contacts: SV('<path d="M4 5h16v11H9l-5 4z"/>'),
+    home: SV('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),
+    tg: SV('<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l9-7"/>'),
+    sup: SV('<path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19c0 1.5-2 2-5 2"/>')
+  };
+  var kind = function (a) {
+    var h = a.getAttribute('href') || '';
+    if (/t\.me\//i.test(h)) return 'game';
+    var p = ''; try { p = new URL(h, location.href).pathname; } catch (e) { p = h; }
+    if (/^\/about/.test(p)) return 'about';
+    if (/^\/industry|^\/methodolog/.test(p)) return 'industry';
+    if (/^\/investors/.test(p)) return 'investors';
+    if (/^\/partners/.test(p)) return 'partners';
+    if (/^\/faq/.test(p)) return 'faq';
+    if (/^\/contacts/.test(p)) return 'contacts';
+    if (p === '/') return 'home';
+    return '';
+  };
+  var links = function () { return [].slice.call(H.querySelectorAll('.menuList li:not(.phx-la) > a')); };
+
+  /* 2 · 4 — icons and the active item */
+  var here = location.pathname.replace(/\/+$/, '/') || '/';
+  var deco = function () {
+    links().forEach(function (a) {
+      var k = kind(a); if (!k) return;
+      a.classList.add('phx-nl'); a.setAttribute('data-k', k);
+      if (!a.querySelector('.phx-ni')) { var i = document.createElement('i'); i.className = 'phx-ni'; i.innerHTML = IC[k] || ''; a.insertBefore(i, a.firstChild); }
+      var p = ''; try { p = new URL(a.href, location.href).pathname; } catch (e) {}
+      a.classList.toggle('phx-on', !!p && p !== '/' && here.indexOf(p) === 0);
+    });
+  };
+  deco();
+
+  /* 5 — sign-up filled, log-in outlined */
+  [].forEach.call(H.querySelectorAll('.headerRight .themeBtn'), function (b) {
+    var h = b.getAttribute('href') || '';
+    if (/signup/.test(h)) b.classList.add('phx-bsu'); else if (/login/.test(h)) b.classList.add('phx-bli');
+  });
+
+  /* 6 — sticky compact bar: after the header scrolls away it comes back fixed on top, lower and blurred */
+  var ph = document.createElement('div'); ph.className = 'phx-hph'; H.parentNode.insertBefore(ph, H);
+  var fixed = false, hh = 0, tick = false;
+  var onScroll = function () {
+    tick = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (!fixed) hh = H.offsetHeight || hh;
+    var want = y > hh + 40;
+    if (want === fixed) return;
+    fixed = want; ph.style.height = fixed ? hh + 'px' : '0px';
+    H.classList.toggle('phx-hfix', fixed);
+    if (!fixed) mmHide(true);
+  };
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* 7 — drop-down cards under «Инвесторам» / «Партнёрам» (computers only) */
+  var FINE = !!(window.matchMedia && matchMedia('(pointer:fine)').matches);
+  var mm = document.createElement('div'); mm.className = 'phx-mm'; mm.setAttribute('role', 'menu');
+  mm.innerHTML = '<div class="pic"></div><div class="tx"><b></b><p></p><div class="bt"><a class="go"></a><a class="su"></a></div></div>';
+  document.body.appendChild(mm);
+  var mmT = 0, mmFor = null;
+  var mmHide = function (now) { clearTimeout(mmT); var f = function () { mm.classList.remove('on'); mmFor = null; }; if (now) f(); else mmT = setTimeout(f, 180); };
+  var su = H.querySelector('.headerRight .phx-bsu');
+  var mmShow = function (a) {
+    clearTimeout(mmT);
+    var k = a.getAttribute('data-k'), inv = k === 'investors';
+    if (mmFor !== a) {
+      mmFor = a;
+      var pic = mm.querySelector('.pic'), src = inv ? IMG.inv : IMG.par;
+      pic.style.backgroundImage = src ? 'url("' + src + '")' : ''; pic.classList.toggle('none', !src); pic.setAttribute('data-k', k);
+      mm.querySelector('b').textContent = (a.textContent || '').trim();
+      mm.querySelector('p').textContent = inv ? T.inv : T.par;
+      var go = mm.querySelector('.go'); go.href = a.href; go.textContent = (inv ? T.invB : T.parB) + ' →';
+      var s = mm.querySelector('.su'); if (su) { s.href = su.href; s.textContent = (su.textContent || '').trim(); s.style.display = ''; } else s.style.display = 'none';
+    }
+    var r = a.getBoundingClientRect(), w = 420;
+    mm.style.left = Math.round(Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2))) + 'px';
+    mm.style.top = Math.round(r.bottom + 14) + 'px';
+    mm.classList.add('on');
+  };
+  if (FINE) {
+    links().forEach(function (a) {
+      var k = a.getAttribute('data-k'); if (k !== 'investors' && k !== 'partners') return;
+      a.addEventListener('mouseenter', function () { if (innerWidth > 1100) mmShow(a); });
+      a.addEventListener('mouseleave', function () { mmHide(); });
+      a.addEventListener('focus', function () { if (innerWidth > 1100) mmShow(a); });
+    });
+    mm.addEventListener('mouseenter', function () { clearTimeout(mmT); });
+    mm.addEventListener('mouseleave', function () { mmHide(); });
+    window.addEventListener('scroll', function () { if (mmFor) mmHide(true); }, { passive: true });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mmHide(true); });
+  }
+
+  /* 8 — phones: the burger opens a full-screen menu with big items, the buttons, Telegram and support */
+  var burger = H.querySelector('.burger');
+  if (burger) {
+    var fm = document.createElement('div'); fm.className = 'phx-fm'; fm.setAttribute('aria-hidden', 'true');
+    var logo = H.querySelector('.logoLink img');
+    fm.innerHTML = '<div class="tp"><a class="lg" href="/"></a><button type="button" class="x"></button></div><nav class="ls"></nav><div class="bb"></div><div class="ft"><a class="tg" target="_blank" rel="noopener"></a><button type="button" class="sp"></button></div>';
+    if (logo) { var li = logo.cloneNode(); fm.querySelector('.lg').appendChild(li); }
+    fm.querySelector('.x').setAttribute('aria-label', T.close); fm.querySelector('.x').innerHTML = '&times;';
+    var ls = fm.querySelector('.ls');
+    links().forEach(function (a, n) {
+      var k = a.getAttribute('data-k') || kind(a), c = document.createElement('a');
+      c.href = a.href; if (a.target) { c.target = a.target; c.rel = 'noopener'; }
+      c.className = 'it' + (a.classList.contains('phx-on') ? ' on' : ''); c.style.setProperty('--d', (n * 40) + 'ms');
+      c.innerHTML = '<i>' + (IC[k] || IC.home) + '</i><span></span><em>→</em>';
+      c.querySelector('span').textContent = (a.textContent || '').trim();
+      ls.appendChild(c);
+    });
+    var bb = fm.querySelector('.bb');
+    [].forEach.call(H.querySelectorAll('.headerRight .themeBtn'), function (b) {
+      var c = document.createElement('a'); c.href = b.href; c.className = b.classList.contains('phx-bsu') ? 'fill' : 'line'; c.textContent = (b.textContent || '').trim(); bb.appendChild(c);
+    });
+    var tgA = fm.querySelector('.tg'); tgA.href = 'https://t.me/phoinexesofficial'; tgA.innerHTML = IC.tg + '<span></span>'; tgA.querySelector('span').textContent = T.tg;
+    var sp = fm.querySelector('.sp'); sp.innerHTML = IC.sup + '<span></span>'; sp.querySelector('span').textContent = T.sup;
+    sp.addEventListener('click', function () { close(); if (window.jivo_api) window.jivo_api.open(); else window.open('https://t.me/phoinexessupportreserve', '_blank'); });
+    document.body.appendChild(fm);
+    var open = function () { fm.classList.add('on'); fm.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('phx-fmo'); };
+    var close = function () { fm.classList.remove('on'); fm.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('phx-fmo'); };
+    fm.querySelector('.x').addEventListener('click', close);
+    [].forEach.call(fm.querySelectorAll('.ls a,.bb a'), function (a) { a.addEventListener('click', function () { setTimeout(close, 50); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fm.classList.contains('on')) close(); });
+    burger.addEventListener('click', function (e) {
+      if (innerWidth > 1100) return;
+      e.preventDefault(); e.stopImmediatePropagation(); open();
+    }, true);
+  }
+  /* the site adds menu items later (e.g. while the PULSE panel is open): decorate them too */
+  try { new MutationObserver(function () { deco(); }).observe(H.querySelector('.menuList') || H, { childList: true, subtree: false }); } catch (e) {}
+})();
