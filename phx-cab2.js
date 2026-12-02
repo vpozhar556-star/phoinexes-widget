@@ -729,7 +729,7 @@
           /* dates under the bars + a tooltip with the day and the sum */
           axE.innerHTML = [0, 8, 16, D - 1].map(function (i) { return '<span style="left:' + ((i + .5) / D * 100).toFixed(2) + '%">' + (i === D - 1 ? (RU ? 'сегодня' : 'today') : lbl(vals[i][0])) + '</span>'; }).join('');
           [].forEach.call(eb.children, function (b) {
-            b.addEventListener('mouseenter', function () { tipE.textContent = b.getAttribute('data-t'); tipE.classList.add('on'); var gr = g.getBoundingClientRect(), br = b.getBoundingClientRect(), z = gr.width / (g.offsetWidth || gr.width) || 1; tipE.style.left = ((br.left + br.width / 2 - gr.left) / z) + 'px'; });
+            b.addEventListener('mouseenter', function () { var tt = (b.getAttribute('data-t') || '').split(' · '); tipE.innerHTML = '<span></span><b></b>'; tipE.firstChild.textContent = tt[0] || ''; tipE.lastChild.textContent = tt[1] || ''; tipE.classList.add('on'); var gr = g.getBoundingClientRect(), br = b.getBoundingClientRect(), z = gr.width / (g.offsetWidth || gr.width) || 1; tipE.style.left = ((br.left + br.width / 2 - gr.left) / z) + 'px'; });
             b.addEventListener('mouseleave', function () { tipE.classList.remove('on'); });
           });
           requestAnimationFrame(function () { requestAnimationFrame(function () { vals.forEach(function (x, i) { S[i].style.height = (x[1] ? Math.max(10, x[1] / mx * 100) : 5) + '%'; }); }); });
