@@ -10,12 +10,12 @@
   /* which effect for which plan */
   var KIND = {
     firebird: 'embers', pyrogenesis: 'embers', wildfire: 'wild', prometheus: 'flame',
-    alfa: 'rain', alpha: 'rain', enigma: 'mist', pulsar: 'rings', prime: 'twinkle', supreme: 'crown',
+    alfa: 'rise', alpha: 'rise', enigma: 'mist', pulsar: 'rings', prime: 'twinkle', supreme: 'crown',
     triumph: 'glint', solaris: 'sun', titanus: 'arcs',
     nova: 'twinkle', helix: 'rain', quantum: 'rings', titan: 'arcs', genesis: 'embers', elysium: 'crown'
   };
   /* fallback colours when the picture cannot be read */
-  var COL = { embers: [255, 120, 30], wild: [255, 70, 20], flame: [255, 140, 40], rain: [52, 211, 153], mist: [168, 85, 247], rings: [80, 180, 255], twinkle: [255, 210, 120], crown: [255, 200, 90], glint: [255, 200, 90], sun: [255, 170, 60], arcs: [150, 200, 255] };
+  var COL = { embers: [255, 120, 30], wild: [255, 70, 20], flame: [255, 140, 40], rain: [52, 211, 153], rise: [52, 211, 153], mist: [168, 85, 247], rings: [80, 180, 255], twinkle: [255, 210, 120], crown: [255, 200, 90], glint: [255, 200, 90], sun: [255, 170, 60], arcs: [150, 200, 255] };
   /* the PHOINEXES eye pictures share one layout: the pupil's centre, its size and the eye opening (between the lids),
      as shares of the picture's width / height — measured on the pictures themselves */
   var EYE0 = [0.792, 0.418], R_PUP = 0.095, R_IRIS = 0.44;
@@ -81,6 +81,7 @@
     switch (kind) {
       case 'embers': case 'flame': p.vd = rnd(.12, .45); p.d = rnd(RP * 1.05, RI * .6); p.va *= .6; p.r = rnd(1, 2.6); break;
       case 'wild': p.vd = rnd(.2, .7); p.va = rnd(.008, .018); p.d = rnd(RP, RI * .5); break;
+      case 'rise': p.x = rnd(-RI * .75, RI * .75); p.y = fresh ? rnd(-RI * .7, RI * .6) : rnd(RI * .15, RI * .65); p.vy = -rnd(.7, 1.9); p.vx = rnd(-.35, .35); p.max = rnd(55, 130); p.r = rnd(1.2, 3.2); break;
       case 'rain': p.x = rnd(-RI, RI); p.y = fresh ? rnd(-RI, RI) : -RI - rnd(0, 20); p.vy = rnd(1, 2.4); p.len = rnd(6, 16); p.max = 9999; p.r = rnd(.9, 1.6); break;
       case 'mist': p.r = rnd(RI * .18, RI * .34); p.va = rnd(.002, .005); p.max = rnd(300, 520); break;
       case 'rings': p.r = rnd(.6, 1.4); p.va = rnd(.004, .01); break;
@@ -91,7 +92,7 @@
     return p;
   };
   var reset = function () {
-    var n = { embers: 46, flame: 52, wild: 56, rain: 40, mist: 14, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
+    var n = { embers: 46, flame: 52, wild: 56, rain: 40, rise: 80, mist: 14, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
     P = []; for (var i = 0; i < N(n); i++) P.push(spawn(true));
   };
   var size = function () {
@@ -152,6 +153,15 @@
     for (var n = 0; n < P.length; n++) {
       var p = P[n]; p.life++;
       var lf = p.life / p.max, fade = lf < .15 ? lf / .15 : lf > .75 ? (1 - lf) / .25 : 1;
+      if (kind === 'rise') {
+        /* flame tongues: rise up, flicker and wobble at random, vanish under the lid */
+        p.vx += rnd(-.22, .22); p.vx *= .92; p.x += p.vx + Math.sin(t * 7 + n * 2.3) * .5; p.y += p.vy; p.vy *= 1.004;
+        if (p.life > p.max || p.y < -RI * 1.1) { P[n] = spawn(false); continue; }
+        var fx = EX + p.x, fy = EY + p.y, fk = (.55 + .45 * Math.sin(t * 14 + n * 3.1)) * fade, rr2 = p.r * (1.2 - lf * .7);
+        var fg = cx.createRadialGradient(fx, fy, 0, fx, fy, rr2 * 3.2); fg.addColorStop(0, rgba([255, 255, 255], .9 * fk)); fg.addColorStop(.3, rgba(c2, .8 * fk)); fg.addColorStop(1, rgba(col, 0));
+        cx.fillStyle = fg; cx.beginPath(); cx.ellipse(fx, fy, rr2 * 2, rr2 * 3.4, p.vx * .3, 0, TAU); cx.fill();
+        continue;
+      }
       if (kind === 'rain') {
         p.y += p.vy; if (p.y > RI + 10) { P[n] = spawn(false); continue; }
         var x = EX + p.x, y = EY + p.y, gr = cx.createLinearGradient(x, y - p.len, x, y); gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(1, rgba(c2, .8));
