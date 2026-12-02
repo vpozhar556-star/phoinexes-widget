@@ -2127,6 +2127,8 @@
       return d;
     };
     var dS = function (d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); };
+    /* plans where the deposit is paid out inside the accruals (no capital at the end) */
+    var incOf = function (fm) { var it = fm.querySelector('.planCharItem .icon-refresh'), v = it && it.closest('.planCharItem'); return !!v && /includ|включ|входит|enthalt|inclu|dahil|termasuk|包含|含ま/i.test(tx(v.querySelector('.value'))); };
     var dW = function (t) { if (!t) return ''; if (RU) { var n = t.n % 100, k = t.n % 10, w = (n > 10 && n < 20) ? 'дней' : k === 1 ? 'день' : (k > 1 && k < 5) ? 'дня' : 'дней'; return t.n + ' ' + (t.w ? (k === 1 && !(n > 10 && n < 20) ? 'рабочий ' : 'рабочих ') : '') + w; } return t.n + (t.w ? ' working' : '') + ' days'; };
 
     /* coin prices for ≈ $ */
@@ -2201,7 +2203,7 @@
       if (t && btnP) btnP.parentNode.insertBefore(rt, btnP);
       var ret = function () {
         if (!t) return; var d = retDate(t);
-        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b></span><i>→</i><span>' + (RU ? 'капитал вернётся' : 'capital returns') + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>';
+        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b></span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>';
         if (rt.__h !== h) { rt.__h = h; rt.innerHTML = h; }
       };
 
@@ -2233,7 +2235,7 @@
         });
       }
       var c = curOf(fm), v = parseFloat(String((inpOf(fm) || {}).value || '').replace(',', '.')) || 0, t = termOf(fm), d = retDate(t);
-      var rows = [[RU ? 'План' : 'Plan', nameOf(fm) + ' ' + tx(fm.querySelector('.planHead .profit'))], [RU ? 'Сумма' : 'Amount', F(v, c) + ' ' + c], [RU ? 'Срок' : 'Term', t ? dW(t) : '—'], [RU ? 'Капитал вернётся' : 'Capital returns', d ? '≈ ' + dS(d) : '—'], [RU ? 'Итого по примеру' : 'Total (example)', (function (z) { return z ? (/[A-Za-z]$/.test(z) ? z : z + ' ' + c) : '—'; })(tx(fm.querySelector('[data-profitall2]')))]];
+      var rows = [[RU ? 'План' : 'Plan', nameOf(fm) + ' ' + tx(fm.querySelector('.planHead .profit'))], [RU ? 'Сумма' : 'Amount', F(v, c) + ' ' + c], [RU ? 'Срок' : 'Term', t ? dW(t) : '—'], [incOf(fm) ? (RU ? 'Последнее начисление' : 'Last accrual') : (RU ? 'Капитал вернётся' : 'Capital returns'), d ? '≈ ' + dS(d) : '—'], [RU ? 'Итого по примеру' : 'Total (example)', (function (z) { return z ? (/[A-Za-z]$/.test(z) ? z : z + ' ' + c) : '—'; })(tx(fm.querySelector('[data-profitall2]')))]];
       ov.querySelector('.hd').textContent = RU ? 'Подтвердите инвестицию' : 'Confirm the investment';
       var rw = ov.querySelector('.rw'); rw.innerHTML = '';
       rows.forEach(function (r) { var e = document.createElement('div'); e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = r[0]; e.querySelector('b').textContent = r[1]; rw.appendChild(e); });
@@ -2342,9 +2344,12 @@
     };
     nxTick(); setInterval(nxTick, 1000);
 
-    /* 2 · capital returns by month */
+    /* 2 · capital returns by month — only plans that give the deposit back at the end (plans with the deposit inside the accruals are left out) */
     var cal = document.createElement('div'); cal.className = 'phx-dcal';
-    var bm = {}; ACT.forEach(function (x) { if (!x.end) return; var k = x.end.getFullYear() * 100 + x.end.getMonth(); var o = bm[k] = bm[k] || { s: {}, n: {}, c: 0 }; o.s[x.cur] = (o.s[x.cur] || 0) + x.amt; o.n[x.name] = (o.n[x.name] || 0) + 1; o.c++; });
+    var wrap = document.createElement('div'); wrap.className = 'phx-dtop'; wrap.appendChild(sm);
+    (srt || dh).parentNode.insertBefore(wrap, srt || dh.nextSibling);
+    var buildCal = function (INC) {
+    var bm = {}; ACT.forEach(function (x) { if (!x.end || INC[x.name.toLowerCase()] !== false) return; var k = x.end.getFullYear() * 100 + x.end.getMonth(); var o = bm[k] = bm[k] || { s: {}, n: {}, c: 0 }; o.s[x.cur] = (o.s[x.cur] || 0) + x.amt; o.n[x.name] = (o.n[x.name] || 0) + 1; o.c++; });
     var ks = Object.keys(bm).map(Number).sort(function (a, b) { return a - b; });
     if (ks.length) {
       var mxv = 0; ks.forEach(function (k) { var v = 0; Object.keys(bm[k].s).forEach(function (c) { v += bm[k].s[c]; }); bm[k].v = v; if (v > mxv) mxv = v; });
@@ -2358,9 +2363,14 @@
         e.querySelector('em').textContent = Object.keys(o.n).map(function (n) { return n + (o.n[n] > 1 ? ' ×' + o.n[n] : ''); }).join(', ');
         cal.querySelector('.cl').appendChild(e);
       });
+      wrap.appendChild(cal);
     }
-    var wrap = document.createElement('div'); wrap.className = 'phx-dtop'; wrap.appendChild(sm); if (ks.length) wrap.appendChild(cal);
-    (srt || dh).parentNode.insertBefore(wrap, srt || dh.nextSibling);
+    };
+    fetch('/invest/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), INC = {};
+      [].forEach.call(d.querySelectorAll('form.planListCard, form.tarifCard'), function (f) { var n = tx(f.querySelector('.planHead .name')).toLowerCase(), it = f.querySelector('.planCharItem .icon-refresh'), v = it && it.closest('.planCharItem'); if (n && v) INC[n] = /includ|включ|входит|enthalt|inclu|dahil|termasuk|包含|含ま/i.test(tx(v.querySelector('.value'))); });
+      buildCal(INC);
+    }).catch(function () {});
 
     /* 5 · payback + 6 · repeat button on each card; list rows for 3 */
     var repHref = function (x) { return '/invest/#phxplan=' + encodeURIComponent(x.name) + '&amt=' + x.amt; };
