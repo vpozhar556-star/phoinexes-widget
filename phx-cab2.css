@@ -2367,3 +2367,6 @@ html.phx-cab2 input.phx-genI::placeholder{-webkit-text-fill-color:rgba(255,255,2
 .phx-gen span.ok{animation:phxGenOk .5s ease-out}
 @keyframes phxGenOk{0%{color:#ffd2b0;text-shadow:0 0 14px rgba(253,90,10,1)}100%{color:inherit;text-shadow:none}}
 html.phx-day.phx-day .phx-gen{color:#1c1410}html.phx-day.phx-day input.phx-genI::placeholder{-webkit-text-fill-color:rgba(28,20,16,.35)}
+/* PDF presentation in the right column, under the currencies */
+html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr{padding:14px 0 10px!important;margin:0}
+html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr .bx,html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr .bx:not(.op){padding:16px 12px;border-radius:14px}
