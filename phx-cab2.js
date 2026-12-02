@@ -2566,9 +2566,9 @@
       [].forEach.call(tabs.querySelectorAll('.phx-lv'), function (w) {
         var many = !!w.querySelector('.lc.many');
         [].forEach.call(w.querySelectorAll('.lc .col'), function (c, i) {
-          var L = i + 1, e = c.querySelector('.phx-le'); if (!e) { e = document.createElement('div'); e.className = 'phx-le'; e.innerHTML = '<b></b><small></small>'; c.appendChild(e); }
+          var L = i + 1, e = c.querySelector('.phx-le'); if (!e) { e = document.createElement('div'); e.className = 'phx-le'; e.innerHTML = '<em class="v"></em><small></small>'; c.appendChild(e); }
           var ev = ER[L] || 0, pv = CNT[L] || 0;
-          e.querySelector('b').textContent = ev ? (many ? '$' + (ev >= 1000 ? Math.round(ev / 100) / 10 + 'k' : Math.round(ev)) : usd(ev)) : '—';
+          e.querySelector('.v').textContent = ev ? '$' + (ev >= 1000 ? Math.round(ev / 100) / 10 + 'k' : Math.round(ev)) : '—';
           e.querySelector('small').textContent = pv ? pv + (many ? '' : ' ' + T.ppl) : '';
           c.title = (RU ? 'Уровень ' : 'Level ') + L + ' · ' + usd(ev) + (pv ? ' · ' + pv + ' ' + T.ppl : '');
         });
