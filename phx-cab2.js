@@ -828,13 +828,17 @@
       var sb = document.createElement('div'); sb.className = 'phx-soonb'; sb.textContent = RU ? 'Скоро начисление' : 'Accrual soon'; box.appendChild(sb);
       tick(); setInterval(tick, 1000);
     })();
-    /* team orbit: one dot per partner on two rings, active partners glow orange */
+    /* team orbit: up to 96 dots on three rings; with a big team each dot stands for several partners, and the share of lit (orange) dots = the share of active partners */
     (function () {
-      var sv = cE('.orbit svg'), tot = Math.min(pt, 60), outer = Math.min(tot, 34), inner = tot - outer, act = Math.min(pa, tot), h = '<circle class="tr" cx="80" cy="80" r="70"/><circle class="tr" cx="80" cy="80" r="56"/><g class="rg">', k = 0, ons = {};
+      var sv = cE('.orbit svg'), CAP = 96, per = pt > CAP ? Math.ceil(pt / CAP) : 1, tot = Math.max(0, Math.min(CAP, Math.ceil(pt / per)));
+      var act = pt ? Math.min(tot, Math.round(tot * pa / pt)) : 0, big = tot > 60;
+      var R = big ? [[Math.min(tot, 40), 73, 120], [Math.min(Math.max(tot - 40, 0), 32), 62, 126], [Math.max(tot - 72, 0), 51, 132]] : [[Math.min(tot, 34), 70, 120], [Math.max(tot - 34, 0), 56, 128]];
+      var h = R.map(function (x) { return x[0] ? '<circle class="tr" cx="80" cy="80" r="' + x[1] + '"/>' : ''; }).join('') + '<g class="rg">', k = 0, ons = {};
       for (var j0 = 0; j0 < act; j0++) ons[Math.floor(j0 * tot / act)] = 1; /* active partners spread evenly around the orbit */
-      var ring = function (n, r, a0) { for (var i = 0; i < n; i++, k++) { var an = (a0 + i * 360 / n) * Math.PI / 180, on = !!ons[k]; h += '<circle class="' + (on ? 'on' : '') + '" cx="' + (80 + r * Math.cos(an)).toFixed(1) + '" cy="' + (80 + r * Math.sin(an)).toFixed(1) + '" r="' + (on ? 4.6 : 2.6) + '"/>'; } };
-      ring(outer, 70, 120); ring(inner, 56, 128);
+      var r0 = big ? 3.4 : 4.6, r1 = big ? 2 : 2.6;
+      R.forEach(function (x) { for (var i = 0; i < x[0]; i++, k++) { var an = (x[2] + i * 360 / x[0]) * Math.PI / 180, on = !!ons[k]; h += '<circle class="' + (on ? 'on' : '') + '" cx="' + (80 + x[1] * Math.cos(an)).toFixed(1) + '" cy="' + (80 + x[1] * Math.sin(an)).toFixed(1) + '" r="' + (on ? r0 : r1) + '"/>'; } });
       sv.innerHTML = h + '</g>';
+      if (per > 1) { var ct = cE('.orbit .ctr'); if (ct && !ct.querySelector('.per')) { var pe = document.createElement('small'); pe.className = 'per'; pe.textContent = (RU ? '1 точка ≈ ' : '1 dot ≈ ') + per + (RU ? ' партн.' : ' partners'); ct.appendChild(pe); } }
     })();
     var iv2 = inc.map(function (s) { return parseFloat(String(s).replace(/[^\d.]/g, '')) || 0; }), mx = Math.max.apply(null, iv2.concat([0]));
     [].forEach.call(w.querySelectorAll('.inc .tl .phx-ib i'), function (e, i) { grow(e, mx ? Math.max(3, iv2[i] / mx * 100) : 0); });
