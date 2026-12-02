@@ -3035,6 +3035,16 @@
     if (location.pathname.indexOf('/payments') !== 0) return;
     var fm = document.getElementById('payments-form'); if (!fm || fm.__phxPy) return; fm.__phxPy = true;
     var items = [].slice.call(fm.querySelectorAll('.paymentItem')); if (!items.length) return;
+    /* wallets are locked by the site: say plainly that a change goes through technical support, with a button straight to the support chat */
+    (function () {
+      var sp = document.createElement('div'); sp.className = 'phx-pysup';
+      sp.innerHTML = '<i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><div><b></b><span></span></div><button type="button"></button>';
+      sp.querySelector('b').textContent = RU ? 'Смена кошелька — через техническую поддержку' : 'Changing a wallet — via technical support';
+      sp.querySelector('span').textContent = RU ? 'Адреса закреплены для вашей безопасности. Чтобы сменить кошелёк, обратитесь в техническую поддержку — мы поможем обновить адрес.' : 'Addresses are locked for your safety. To change a wallet, please contact technical support — we will help you update the address.';
+      var bt = sp.querySelector('button'); bt.textContent = RU ? 'Написать в поддержку' : 'Contact support';
+      bt.addEventListener('click', function () { if (window.jivo_api && jivo_api.open) { try { jivo_api.open(); return; } catch (e) {} } window.open('https://t.me/phoinexessupportreserve', '_blank', 'noopener'); });
+      fm.parentNode.insertBefore(sp, fm);
+    })();
     var T = RU ? { ok: 'Формат подходит', bad: 'Не похоже на адрес этой сети — проверьте', empty: 'Не заполнено', lock: 'поле закрыто сайтом для изменения', fill: 'Заполнено', of: 'из', prob: 'с ошибкой формата', st: 'Стейблкоины · $', cr: 'Криптовалюты', cp: 'Копировать', cpd: 'Скопировано ✓', qr: 'QR', wd: 'Вывести →', evm: 'Подставить этот адрес во все пустые EVM-поля (ERC20 / BEP20)', evmD: 'Готово — проверьте и нажмите Save', ch: 'изменено', cf: 'Проверьте изменения', was: 'было', now: 'станет', no: 'Отмена', yes: 'Сохранить', leave: 'Есть несохранённые изменения', tag: 'Destination tag нужен, только если XRP-адрес — биржевой (Binance, Bybit и т. п.): биржа даёт его вместе с адресом. Для личного кошелька оставьте пустым.', net: 'сеть' }
       : { ok: 'Format looks right', bad: 'Does not look like an address of this network — check it', empty: 'Not filled', lock: 'field locked by the site', fill: 'Filled', of: 'of', prob: 'with a format problem', st: 'Stablecoins · $', cr: 'Crypto', cp: 'Copy', cpd: 'Copied ✓', qr: 'QR', wd: 'Withdraw →', evm: 'Put this address into all empty EVM fields (ERC20 / BEP20)', evmD: 'Done — check and press Save', ch: 'changed', cf: 'Check the changes', was: 'was', now: 'will be', no: 'Cancel', yes: 'Save', leave: 'There are unsaved changes', tag: 'A destination tag is needed only if the XRP address is an exchange one (Binance, Bybit, etc.): the exchange gives it with the address. For a personal wallet leave it empty.', net: 'network' };
     var B58 = '[1-9A-HJ-NP-Za-km-z]';
