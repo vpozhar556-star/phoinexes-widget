@@ -1893,8 +1893,11 @@
   /* ---------- left column: «Сегодня» sits above the PDF presentation; profile details (date, upline, chips) fold under a button ---------- */
   (function () {
     var mv = function () {
-      var td = document.querySelector('.cabLeftContent .phx-td'), pd = document.querySelector('.cabLeftContent .phx-pdfc');
-      if (td && pd && td.nextElementSibling !== pd) pd.parentNode.insertBefore(td, pd);
+      /* the PDF presentation goes to the right column, under the currencies (computers); «Сегодня» stays under the menu */
+      var pd = document.querySelector('.cabLeftContent .phx-pdfc'), rc = document.querySelector('.cabRightContent');
+      if (pd && rc && innerWidth > 1024) { rc.appendChild(pd); pd.classList.add('phx-pdfr'); }
+      var td = document.querySelector('.cabLeftContent .phx-td'), pl = document.querySelector('.cabLeftContent .phx-pdfc');
+      if (td && pl && td.nextElementSibling !== pl) pl.parentNode.insertBefore(td, pl);
     };
     [200, 900, 2500, 5000].forEach(function (t) { setTimeout(mv, t); });
     var wp = document.querySelector('.cabLeftContent .welcomePanel'); if (!wp || wp.querySelector('.phx-wpt')) return;
