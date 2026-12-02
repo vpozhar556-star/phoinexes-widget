@@ -1915,10 +1915,10 @@
     var mv = function () {
       /* the PDF presentation goes to the right column, under the currencies (computers); «Сегодня» stays under the menu */
       var pd = document.querySelector('.phx-pdfc'), rc = document.querySelector('.cabRightContent'), wm = rc && rc.querySelector('.phx-wmore');
-      if (pd && rc && innerWidth > 1024) { pd.classList.add('phx-pdfr'); if (wm) { if (wm.nextElementSibling !== pd) wm.parentNode.insertBefore(pd, wm.nextSibling); } else if (pd.parentNode !== rc) rc.appendChild(pd); }
-      /* phones / narrow screens: the presentation goes to the very bottom of the page */
+      if (pd && rc && (innerWidth > 1024 || innerWidth <= 767)) { pd.classList.add('phx-pdfr'); if (wm) { if (wm.nextElementSibling !== pd) wm.parentNode.insertBefore(pd, wm.nextSibling); } else if (pd.parentNode !== rc) rc.appendChild(pd); }
+      /* tablets: the presentation goes to the very bottom of the content; phones: the currencies move to the bottom of the page and it sits under them */
       var cc = document.querySelector('.cabContent');
-      if (pd && cc && innerWidth <= 1024 && pd.parentNode !== cc) { pd.classList.remove('phx-pdfr'); pd.style.setProperty('order', '99'); cc.appendChild(pd); }
+      if (pd && cc && innerWidth <= 1024 && innerWidth > 767 && pd.parentNode !== cc) { pd.classList.remove('phx-pdfr'); pd.style.setProperty('order', '99'); cc.appendChild(pd); }
       var td = document.querySelector('.cabLeftContent .phx-td'), pl = document.querySelector('.cabLeftContent .phx-pdfc');
       if (td && pl && td.nextElementSibling !== pl) pl.parentNode.insertBefore(td, pl);
     };
