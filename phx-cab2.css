@@ -2330,3 +2330,14 @@ html.phx-dep .phx-ac.phx-pk:not(.off) .st::before{background:hsl(var(--ph) var(-
 @keyframes phxDepPulseP{0%{box-shadow:0 0 0 0 hsl(var(--ph) var(--ps) 60% / .75)}70%{box-shadow:0 0 0 7px hsl(var(--ph) var(--ps) 60% / 0)}100%{box-shadow:0 0 0 0 hsl(var(--ph) var(--ps) 60% / 0)}}
 html.phx-dep .phx-ac.phx-pk:not(.off) .phx-cce{background:radial-gradient(circle at 35% 30%,hsl(var(--ph) var(--ps) 34% / .95),hsl(var(--ph) var(--ps) 10% / .95))!important;box-shadow:0 0 0 2px hsl(var(--ph) var(--ps) 60% / .75),0 0 26px hsl(var(--ph) var(--ps) 55% / .6)!important}
 @media (prefers-reduced-motion:reduce){html.phx-dep .phx-ac.phx-pk .st::before{animation:none!important}}
+/* «Команда подробно»: every card folds under a clear button in its header (phones start folded) */
+.phx-tm .cd .h{flex-wrap:wrap}.phx-tm .cd .h>b{cursor:pointer}
+.phx-tm .cd .h .tg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 12px;border-radius:999px;border:1px solid rgba(253,75,3,.4);background:rgba(253,75,3,.1);color:#ffb07a;font:700 11px/1 Arial,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.phx-tm .cd .h .tg:hover{background:rgba(253,75,3,.2);border-color:rgba(253,75,3,.7);color:#fff}
+.phx-tm .cd .h .tg i{display:inline-flex;width:13px;height:13px;transition:transform .25s}.phx-tm .cd .h .tg svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.phx-tm .cd:not(.cl) .h .tg i{transform:rotate(180deg)}
+.phx-tm .cd.cl>:not(.h),.phx-tm .cd.cl .h>:not(b):not(.tg){display:none!important}
+.phx-tm .cd.cl{padding-bottom:14px!important;min-height:0!important}.phx-tm .cd.cl .h{margin-bottom:0!important}
+.phx-tm .cd:not(.cl)>:not(.h){animation:phxWpIn .3s ease both}
+.phx-tm .g2:has(.cd.cl){align-items:start}
+html.phx-day.phx-day .phx-tm .cd .h .tg{color:#a3400c;background:rgba(253,75,3,.08);border-color:rgba(253,75,3,.35)}
