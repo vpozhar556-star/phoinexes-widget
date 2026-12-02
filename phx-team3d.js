@@ -101,7 +101,7 @@
   if (BIG) { var dmax = window.innerWidth < 700 ? 500 : 1400, dl = N.filter(function (n) { return !keep[n.id]; }), dstep = Math.max(1, dl.length / dmax);
     for (var di = 0; di < dl.length; di += dstep) { var dn = dl[Math.floor(di)]; (dn.act ? dustA : dustI).push(dn); } }
   /* 2D map (default): a flat radial tree that does not rotate — drag moves it, wheel / buttons zoom; 3D is one click away */
-  /* everyone starts in 2D; 3D only on a computer (phones/tablets always stay 2D) */
+  /* everyone starts in 2D; 3D is one tap away on computers and phones alike */
   var MOB = false; try { MOB = matchMedia('(max-width:1024px), (pointer:coarse)').matches; } catch (e) {}
   var flat = true;
   (function () {
@@ -204,7 +204,7 @@
   sec.innerHTML = '<div class="csH"><div class="csT"><b></b><span></span></div><div class="csTools">' +
     '<input type="text" aria-label="" placeholder="">' +
     '<label class="csChk"><input type="checkbox" checked><span></span></label>' +
-    '<button type="button" class="csB csDim" data-a="dim">3D</button><button type="button" class="csB" data-a="zout">−</button><button type="button" class="csB" data-a="zin">+</button><button type="button" class="csB" data-a="reset">⟲</button></div></div>' +
+    '<button type="button" class="csB csDim" data-a="dim">3D</button><button type="button" class="csB" data-a="zout">−</button><button type="button" class="csB" data-a="zin">+</button><button type="button" class="csB" data-a="reset">⟲</button><button type="button" class="csB" data-a="fs">⛶</button></div></div>' +
     '<div class="csV"><canvas></canvas><div class="csChip" aria-hidden="true"><div class="pn"><div class="fl"></div><s class="h" style="top:2px"></s><s class="h" style="bottom:2px"></s><s class="v" style="left:2px"></s><s class="v" style="right:2px"></s>' +
     '<div class="core"><b>AI</b><em>PHOINEXES<br>PULSE</em></div></div><span>PHOINEXES</span></div>' +
     '<div class="csSrv"><div class="rk"><i></i><i></i><i></i></div><b>SERVER</b><span class="cc"></span><span class="pg">…</span><div class="sd"></div></div>' +
@@ -963,11 +963,12 @@
   q('[data-a=zin]').addEventListener('click', function () { tz = Math.min(5, tz * 1.25); kick(); });
   q('[data-a=zout]').addEventListener('click', function () { tz = Math.max(.5, tz / 1.25); kick(); });
   q('[data-a=reset]').addEventListener('click', function () { try { localStorage.removeItem(V3); } catch (e) {} view.classList.remove('zm'); rx = 0; ry = 0; tz = 1; tc = home.slice(); sel = null; team = null; TS = null; card.classList.remove('on'); kick(); });
-  q('[data-a=dim]').textContent = flat ? '3D' : '2D'; if (MOB) q('[data-a=dim]').style.display = 'none';
-  var hintUpd = function () { var l = q('.csLg'); if (l && l.lastChild) l.lastChild.textContent = flat ? (RU ? 'Тяните — двигать карту · колесо или два пальца — масштаб · нажмите на звезду' : 'Drag to move · wheel or two fingers to zoom · tap a star') : (RU ? 'Тяните — вращать в любую сторону · Shift или правая кнопка — двигать · колесо — масштаб · вид запоминается' : 'Drag to rotate freely · Shift or right button to move · wheel to zoom · the view is remembered'); };
+  q('[data-a=dim]').textContent = flat ? '3D' : '2D';
+  q('[data-a=fs]').title = RU ? 'Во весь экран' : 'Full screen'; q('[data-a=fs]').addEventListener('click', function () { if (window.__phxCsFull) window.__phxCsFull(); });
+  var hintUpd = function () { var l = q('.csLg'); if (l && l.lastChild) l.lastChild.textContent = flat ? (RU ? 'Тяните — двигать карту · колесо или два пальца — масштаб · нажмите на звезду' : 'Drag to move · wheel or two fingers to zoom · tap a star') : MOB ? (RU ? 'Один палец — вращать · два пальца — масштаб · нажмите на звезду' : 'One finger to rotate · two fingers to zoom · tap a star') : (RU ? 'Тяните — вращать в любую сторону · Shift или правая кнопка — двигать · колесо — масштаб · вид запоминается' : 'Drag to rotate freely · Shift or right button to move · wheel to zoom · the view is remembered'); };
   hintUpd();
   q('[data-a=dim]').addEventListener('click', function (e) {
-    if (MOB) return; flat = !flat;
+    flat = !flat;
     e.currentTarget.textContent = flat ? '3D' : '2D'; setDim(); hintUpd(); rx = 0; ry = 0; tz = 1; sel = null; card.classList.remove('on'); fitted = false; fit(); cam = home.slice(); tc = home.slice(); if (!flat) load3d(); kick();
   });
   q('input[type=text]').addEventListener('keydown', function (e) {
@@ -1051,7 +1052,6 @@
   var RUg = /^ru/i.test(document.documentElement.lang || ''), G = RUg ? { t: 'Созвездие команды', s: 'Вся ваша структура в 3D и 2D', b: '✦ Войти в созвездие', p: 'партнёров', x: 'Закрыть', l: 'Загрузка…' }
     : { t: 'Team constellation', s: 'Your whole structure in 3D and 2D', b: '✦ Enter the constellation', p: 'partners', x: 'Close', l: 'Loading…' };
   /* phones / tablets: there is no 3D mode there — the poster says so */
-  if (MOBG) G.s = RUg ? 'Вся ваша структура в 2D · 3D-режим — на компьютере' : 'Your whole structure in 2D · 3D mode is on a computer';
   var gst = document.createElement('style');
   gst.textContent = '.phx-cspost::before{content:"";position:absolute;inset:-30px;z-index:0;background:radial-gradient(3px 3px at 48% 40%,#ff9a5c,transparent 5px),radial-gradient(3px 3px at 52% 46%,#ffb07a,transparent 5px),radial-gradient(3px 3px at 45% 52%,#ff8a4c,transparent 5px),radial-gradient(4px 4px at 55% 35%,#ff7a2f,transparent 6px),radial-gradient(3px 3px at 60% 50%,#ffc59a,transparent 5px),radial-gradient(3px 3px at 40% 30%,#ff8a4c,transparent 5px),radial-gradient(3px 3px at 65% 28%,#ff9a5c,transparent 5px),radial-gradient(3px 3px at 35% 60%,#9a9aa4,transparent 5px),radial-gradient(3px 3px at 70% 62%,#9a9aa4,transparent 5px),radial-gradient(30% 35% at 52% 42%,rgba(253,110,40,.35),transparent 70%);filter:blur(5px);opacity:.9}' +
     '.phx-cspost>.pp{position:relative;z-index:1;padding:22px 26px;border-radius:18px;background:rgba(8,8,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08)}' +
@@ -1077,7 +1077,26 @@
     fs.classList.add('on'); document.documentElement.classList.add('phx-csopen');
     if (!booted) { booted = true; boot(); } else window.dispatchEvent(new Event('resize'));
   };
-  var close = function () { fs.classList.remove('on'); document.documentElement.classList.remove('phx-csopen'); };
+  /* full screen: phones get the browser's own full screen over the open constellation, computers move it into the full-screen layer and back */
+  var ph = null, nfs = function () { return document.fullscreenElement || document.webkitFullscreenElement; };
+  var exitN = function () { try { if (nfs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} };
+  var reqN = function () { try { var r = fs.requestFullscreen || fs.webkitRequestFullscreen; if (r) { var p = r.call(fs); if (p && p.catch) p.catch(function () {}); } } catch (e) {} };
+  var rsz = function (ms) { setTimeout(function () { window.dispatchEvent(new Event('resize')); }, ms || 60); };
+  var close = function () {
+    exitN(); fs.classList.remove('on'); document.documentElement.classList.remove('phx-csopen');
+    if (!MOBG && live && ph && live.parentNode === fs) { ph.parentNode.replaceChild(live, ph); ph = null; }
+    rsz();
+  };
+  window.__phxCsFull = function () {
+    if (!live) return;
+    if (MOBG) { if (nfs()) exitN(); else reqN(); rsz(250); return; }
+    if (live.parentNode === fs) { close(); return; }
+    var ld = fs.querySelector('.ld'); if (ld) ld.remove();
+    ph = document.createElement('div'); live.parentNode.replaceChild(ph, live); fs.appendChild(live);
+    fs.classList.add('on'); document.documentElement.classList.add('phx-csopen'); reqN(); rsz();
+  };
+  document.addEventListener('fullscreenchange', function () { rsz(150); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fs.classList.contains('on') && !MOBG) close(); });
   fs.querySelector('.xx').addEventListener('click', close);
   post.querySelector('.go').addEventListener('click', open);
   window.__phxCsMount = function (sec) {
