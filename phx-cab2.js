@@ -1371,13 +1371,16 @@
   })();
   /* ---------- rank icons: the PHOINEXES crystal set (phx-ranks.json) instead of the stock rank-N.svg, on every page ---------- */
   (function () {
-    var sel = 'img[src*="/img/rank-"]'; if (!document.querySelector(sel)) return;
-    var swap = function (r) { [].forEach.call(document.querySelectorAll(sel), function (im) { var m = /rank-(\d)\.svg/.exec(im.getAttribute('src') || ''); if (m && r[+m[1] - 1]) { im.src = r[+m[1] - 1]; im.classList.add('phx-rk'); } }); };
+    var sel = 'img[src*="/img/rank-"]', RK = null;
+    var swap = function (r) { r = r || RK; if (!r) return; [].forEach.call(document.querySelectorAll(sel), function (im) { var m = /rank-(\d)\.svg/.exec(im.getAttribute('src') || ''); if (m && r[+m[1] - 1]) { im.src = r[+m[1] - 1]; im.classList.add('phx-rk'); } }); };
+    /* the next-rank card is drawn later (after its fetch) and calls this again */
+    window.__phxRkSwap = function () { swap(); };
     var c = null; try { c = JSON.parse(localStorage.getItem('phxRk1') || 'null'); } catch (e) {}
-    if (c && c.r) { swap(c.r); setTimeout(function () { swap(c.r); }, 600); return; }
+    if (c && c.r) { RK = c.r; swap(); setTimeout(swap, 600); return; }
+    if (!document.querySelector(sel) && !document.querySelector('.cabRightContent .balanceHead')) return;
     fetch('https://vpozhar556-star.github.io/phoinexes-widget/phx-ranks.json').then(function (r) { return r.json(); }).then(function (j) {
       try { localStorage.setItem('phxRk1', JSON.stringify(j)); } catch (e) {}
-      swap(j.r); setTimeout(function () { swap(j.r); }, 600);
+      RK = j.r; swap(); setTimeout(swap, 600);
     }).catch(function () {});
   })();
 
@@ -1783,7 +1786,7 @@
       var show = function (D) {
         if (!D || !D.cur) { card.remove(); R0.classList.remove('phx-nrOn'); return; }
         var h = '<div class="rk"><span class="a">' + (D.cur.ic ? '<img src="' + ex(D.cur.ic) + '" alt="">' : '') + '<b>' + ex(D.cur.n) + '</b></span>';
-        if (!D.nx) { card.querySelector('.sk').outerHTML = h + '</div><div class="mx">' + (RU ? '★ Вы на высшем ранге' : '★ You are at the top rank') + '</div>'; return; }
+        if (!D.nx) { card.querySelector('.sk').outerHTML = h + '</div><div class="mx">' + (RU ? '★ Вы на высшем ранге' : '★ You are at the top rank') + '</div>'; if (window.__phxRkSwap) window.__phxRkSwap(); return; }
         var pc = D.nx.items.length ? Math.min.apply(null, D.nx.items.map(function (x) { return x.n ? Math.min(100, x.v / x.n * 100) : 100; })) : 0;
         h += '<i class="ar">→</i><span class="a nx">' + (D.nx.ic ? '<img src="' + ex(D.nx.ic) + '" alt="">' : '') + '<b>' + ex(D.nx.n) + '</b></span><em>' + Math.floor(pc) + '%</em></div>';
         D.nx.items.forEach(function (x, i) {
@@ -1792,6 +1795,7 @@
             (ok ? '' : '<small>' + (RU ? 'Осталось ' : 'Left ') + usd(x.n - x.v) + '</small>') + '</div>';
         });
         card.querySelector('.sk').outerHTML = h;
+        if (window.__phxRkSwap) window.__phxRkSwap();
       };
       var CK = 'phxRankNx1';
       try { var c = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (c && c.t > Date.now() - 10 * 60e3) return show(c.d); } catch (e) {}
@@ -1815,6 +1819,24 @@
       }).catch(function () { show(null); });
     })();
 
+  })();
+
+  /* ---------- left column: «Сегодня» sits above the PDF presentation; profile details (date, upline, chips) fold under a button ---------- */
+  (function () {
+    var mv = function () {
+      var td = document.querySelector('.cabLeftContent .phx-td'), pd = document.querySelector('.cabLeftContent .phx-pdfc');
+      if (td && pd && td.nextElementSibling !== pd) pd.parentNode.insertBefore(td, pd);
+    };
+    [200, 900, 2500, 5000].forEach(function (t) { setTimeout(mv, t); });
+    var wp = document.querySelector('.cabLeftContent .welcomePanel'); if (!wp || wp.querySelector('.phx-wpt')) return;
+    var it = wp.querySelectorAll('.welcomeItem'); if (it.length < 2) return;
+    var open = false; try { open = localStorage.getItem('phxWpOpen') === '1'; } catch (e) {}
+    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'phx-wpt';
+    bt.innerHTML = '<span>' + (RU ? 'Данные профиля' : 'Profile details') + '</span><i><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i>';
+    it[0].parentNode.insertBefore(bt, it[0].nextSibling);
+    var set = function (v) { open = v; wp.classList.toggle('phx-wpo', v); wp.classList.add('phx-wpc'); bt.setAttribute('aria-expanded', v ? 'true' : 'false'); try { localStorage.setItem('phxWpOpen', v ? '1' : '0'); } catch (e) {} };
+    set(open);
+    bt.addEventListener('click', function () { set(!open); });
   })();
 
   /* ---------- «Сегодня» in the left column on every other cabinet page (on «Мой офис» it is filled from the earnings chart) ---------- */
@@ -3189,7 +3211,7 @@
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
   (function () {
-    var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss8', day = false, b = null;
+    var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss9', day = false, b = null;
     try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
     var cl = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
     var hsl = function (r, g, bb) {
@@ -3234,7 +3256,7 @@
       return ch ? r : null;
     };
     var PK = { 'background-color': 'bg', 'background-image': 'bgi', color: 'tx', 'border-top-color': 'ln', 'border-right-color': 'ln', 'border-bottom-color': 'ln', 'border-left-color': 'ln', 'outline-color': 'ln', fill: 'ln', stroke: 'ln', 'box-shadow': 'sh', 'text-shadow': 'sh', 'caret-color': 'tx', '-webkit-text-fill-color': 'tx', 'column-rule-color': 'ln' };
-    var SKIP = /phx-cs|\.cs[A-Z]|phx-dn|\.hero|phx-hfl|phx-cspost|#jivo|jdiv|phx-ctip|balanceCard/;
+    var SKIP = /phx-day|phx-cs|\.cs[A-Z]|phx-dn|\.hero|phx-hfl|phx-cspost|#jivo|jdiv|phx-ctip|balanceCard/;
     var pre = function (sel) {
       return sel.split(/,(?![^(]*\))/).map(function (x) {
         x = x.trim(); if (!x) return x;
