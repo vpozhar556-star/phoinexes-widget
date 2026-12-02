@@ -2173,7 +2173,7 @@
       if (ac && !cf.querySelector('.phx-ipct')) {
         var pw = document.createElement('div'); pw.className = 'phx-ipct';
         [['min', RU ? 'Мин' : 'Min'], [25, '25%'], [50, '50%'], ['max', RU ? 'Макс' : 'Max']].forEach(function (p) {
-          var b = document.createElement('button'); b.type = 'button'; b.textContent = p[1];
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = p[1]; if (p[0] === 'max') cf.__phxMx = b;
           b.addEventListener('click', function () {
             var L = lim(fm), bal = balOf(fm), c = curOf(fm), d = stable(c) ? 100 : 1e6, v;
             if (p[0] === 'min') v = L.mn; else if (p[0] === 'max') v = L.mx ? Math.min(L.mx, bal) : bal; else v = bal * p[0] / 100;
@@ -2190,11 +2190,13 @@
       var okNow = true, last = '';
       var chk = function () {
         var v = parseFloat(String(inp.value).replace(',', '.')) || 0, L = lim(fm), bal = balOf(fm), c = curOf(fm), st = '', cls = '', ok = false;
+        /* «Макс» shows what it will put: the plan's maximum when the balance is bigger */
+        if (cf.__phxMx) { var mxv = L.mx && bal > L.mx ? L.mx : bal, capd = !!(L.mx && bal > L.mx); cf.__phxMx.textContent = (RU ? 'Макс' : 'Max') + (mxv > 0 ? ' · ' + F(mxv, c) : ''); cf.__phxMx.title = capd ? (RU ? 'Максимум этого плана' : 'This plan\'s maximum') : (RU ? 'Весь баланс' : 'The whole balance'); }
         if (!inp.value || v <= 0) { st = RU ? 'Введите сумму' : 'Enter an amount'; cls = 'bad'; }
         else if (L.mn && v < L.mn - 1e-9) { st = (RU ? 'Меньше минимума плана: ' : 'Below the plan minimum: ') + F(L.mn, c) + ' ' + c; cls = 'bad'; }
         else if (L.mx && v > L.mx + 1e-9) { st = (RU ? 'Больше максимума плана: ' : 'Above the plan maximum: ') + F(L.mx, c) + ' ' + c; cls = 'bad'; }
         else if (v > bal + 1e-9) { st = (RU ? 'Не хватает на балансе ' : 'Not enough on the balance: ') + F(v - bal, c) + ' ' + c + ' · '; cls = 'bad'; }
-        else { st = '✓ ' + (RU ? 'Сумма подходит' : 'The amount fits'); cls = 'ok'; ok = true; }
+        else { st = '✓ ' + (RU ? 'Сумма подходит' : 'The amount fits') + (L.mx && Math.abs(v - L.mx) < 1e-9 && bal > L.mx ? (RU ? ' · это максимум плана ' : ' · this is the plan maximum ') + F(L.mx, c) + ' ' + c : ''); cls = 'ok'; ok = true; }
         var sig = st + cls; if (sig !== last) {
           last = sig; hint.className = 'phx-ihint ' + cls; hint.textContent = st;
           if (cls === 'bad' && v > bal + 1e-9 && !(L.mx && v > L.mx + 1e-9) && !(L.mn && v < L.mn - 1e-9)) { var a = document.createElement('a'); a.href = '/wallets/'; a.textContent = (RU ? 'Пополнить' : 'Top up') + ' →'; hint.appendChild(a); }
