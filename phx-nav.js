@@ -178,3 +178,61 @@
   if (c && c.r) put(c.r);
   else fetch('https://vpozhar556-star.github.io/phoinexes-widget/phx-ranks.json').then(function (x) { return x.json(); }).then(function (j) { try { localStorage.setItem('phxRk1', JSON.stringify(j)); } catch (e) {} put(j.r); }).catch(function () {});
 })();
+
+/* «Инвесторам» / main page plan tabs (public, test mode): Pulse + and Pulse Pro leaf through one plan at a time like Medium —
+   picture, plan facts, an amount box with the plan's own min / max and the profit worked out from the plan's daily % and term */
+(function () {
+  'use strict';
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var L = RU ? { am: 'Сумма:', mm: 'Мин. - Макс. сумма:', bad: 'Сумма вне лимитов плана', d: 'Ежедневная прибыль:', d5: 'Прибыль за 5 дней:', t: 'Общая прибыль:', tc: 'Общая прибыль + Инвестиционный капитал:', tp: 'Всего к получению (депозит включён в начисления):', term: 'Срок работы:', acc: 'Начисления:', accV: 'Каждые 24 часа', ret: 'Возврат капитала:', inv: 'Инвестировать' }
+    : { am: 'Amount:', mm: 'Min. - Max. amount:', bad: 'Amount is outside the plan limits', d: 'Daily profit:', d5: '5 days profit:', t: 'Total profit:', tc: 'Total Profit + Investment Capital:', tp: 'Total payout (the deposit is part of the accruals):', term: 'Term of work:', acc: 'Accruals:', accV: 'Every 24 hours', ret: 'Capital is returned:', inv: 'Invest' };
+  var tx = function (e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var num = function (s) { return parseFloat(String(s || '').replace(/,/g, '.').replace(/[^\d.]/g, '')) || 0; };
+  var f2 = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var go = function () {
+    [].forEach.call(document.querySelectorAll('#plans-pulse .tarifsList, #plans-pulsepro .tarifsList'), function (list) {
+      if (list.__phxPs) return;
+      var cards = [].slice.call(list.querySelectorAll('.tarifCard')); if (!cards.length) return; list.__phxPs = 1;
+      var P = cards.map(function (c) {
+        var it = c.querySelectorAll('.planCharItem'), v = function (i) { return it[i] ? [].map.call(it[i].querySelectorAll('.value'), tx) : []; }, a = c.querySelector('.cardResult a[href]');
+        return { c: c, n: tx(c.querySelector('.planHead .name')), pr: tx(c.querySelector('.planHead .profit')), d: num(v(0)[0]), term: v(1)[0] || '', days: num(v(1)[0]), mn: num(v(2)[0]), mx: num(v(2)[1]), ret: v(3)[0] || '', href: a ? a.getAttribute('href') : '/account/' };
+      });
+      var w = document.createElement('div'); w.className = 'phx-ps';
+      w.innerHTML = '<button type="button" class="ar l" aria-label="‹"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+        '<div class="sl"><div class="im"><img alt=""></div>' +
+        '<div class="in"><div class="nm"><b></b><span></span></div>' +
+        '<div class="rw"><i class="themeIcon icon-calendar"></i><div><span>' + L.term + '</span><b class="v1"></b></div></div>' +
+        '<div class="rw"><i class="themeIcon icon-dollar"></i><div><span>' + L.acc + '</span><b>' + L.accV + '</b></div></div>' +
+        '<div class="rw"><i class="themeIcon icon-refresh"></i><div><span>' + L.ret + '</span><b class="v3"></b></div></div>' +
+        '<div class="amt"><label>' + L.am + '</label><div class="ip"><input type="text" inputmode="decimal" autocomplete="off"><span>USDT</span></div><small></small></div></div>' +
+        '<div class="rs"><div><span>' + L.d + '</span><b class="r1"></b></div><div><span>' + L.d5 + '</span><b class="r2"></b></div><div><span>' + L.t + '</span><b class="r3"></b></div><div><span class="l4"></span><b class="r4"></b></div>' +
+        '<a class="go"></a></div></div>' +
+        '<button type="button" class="ar r" aria-label="›"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="dots"></div>';
+      var q = function (s) { return w.querySelector(s); }, cur = 0, inp = q('.ip input');
+      P.forEach(function (_, i) { var b = document.createElement('button'); b.type = 'button'; b.addEventListener('click', function () { show(i); }); q('.dots').appendChild(b); });
+      var calc = function () {
+        var p = P[cur], a = num(inp.value), ok = a >= p.mn && (!p.mx || a <= p.mx), dl = a * p.d / 100, tot = dl * p.days, back = /конц|end/i.test(p.ret);
+        q('.r1').textContent = f2(dl) + ' USDT'; q('.r2').textContent = f2(dl * 5) + ' USDT'; q('.r3').textContent = f2(tot) + ' USDT';
+        q('.l4').textContent = back ? L.tc : L.tp; q('.r4').textContent = f2(back ? tot + a : tot) + ' USDT';
+        q('.amt small').innerHTML = ok ? L.mm + ' <b>' + f2(p.mn) + ' USDT - ' + f2(p.mx) + ' USDT</b>' : '<em>' + L.bad + ': ' + f2(p.mn) + ' - ' + f2(p.mx) + ' USDT</em>';
+        w.classList.toggle('bad', !ok);
+      };
+      var show = function (i) {
+        cur = (i + P.length) % P.length; var p = P[cur], im = p.c.querySelector('.imageContainer img');
+        q('.im img').src = im ? (im.currentSrc || im.src) : ''; q('.im img').alt = p.n;
+        q('.nm b').textContent = p.n; q('.nm span').textContent = p.pr; q('.v1').textContent = p.term; q('.v3').textContent = p.ret;
+        var go2 = q('.go'); go2.href = p.href; go2.textContent = L.inv;
+        inp.value = String(p.mn); calc();
+        [].forEach.call(q('.dots').children, function (d, k) { d.classList.toggle('on', k === cur); });
+        var sl = q('.sl'); sl.classList.remove('fx'); void sl.offsetWidth; sl.classList.add('fx');
+      };
+      q('.ar.l').addEventListener('click', function () { show(cur - 1); }); q('.ar.r').addEventListener('click', function () { show(cur + 1); });
+      inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^\d.,]/g, ''); calc(); });
+      var x0 = null; w.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      w.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50 && !(e.target && e.target.tagName === 'INPUT')) show(cur + (dx < 0 ? 1 : -1)); });
+      list.parentNode.insertBefore(w, list); list.classList.add('phx-psH');
+      show(0); setTimeout(function () { show(cur); }, 1800); /* the plan pictures are swapped for the eye pictures a moment later */
+    });
+  };
+  go(); setTimeout(go, 1200);
+})();
