@@ -1897,7 +1897,10 @@
     /* hand-tuned touches on top of the palette */
     var EXTRA = 'html.phx-day{background:#f3f1ee}html.phx-day body{background-color:#f3f1ee;background-image:none}' +
       'html.phx-day .phx-dn{border-color:rgba(60,40,25,.18);background:#fff;color:#fd4b03;box-shadow:0 2px 8px rgba(60,40,25,.1)}' +
-      'html.phx-day ::selection{background:#fd4b03;color:#fff}html.phx-day .phx-d2 .hero{color:#fff}';
+      'html.phx-day ::selection{background:#fd4b03;color:#fff}html.phx-day .phx-d2 .hero{color:#fff}' +
+      /* the tinted wallet cards and the SUPPORT button stay dark tiles — their text stays light */
+      'html.phx-day .balanceCard .cabValue{color:#fff!important}html.phx-day .balanceCard .cabLabel{color:rgba(255,255,255,.62)!important}' +
+      'html.phx-day #phx-support-btn,html.phx-day #phx-support-btn *{color:#fff!important}';
     var tag = null;
     var apply = function (css) {
       if (!tag) { tag = document.createElement('style'); tag.id = 'phx-daycss'; }
