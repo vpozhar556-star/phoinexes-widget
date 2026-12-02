@@ -1812,3 +1812,6 @@ html.phx-wal .qrItem img{cursor:zoom-in}
 .phx-s3 .phx-live a{margin-left:auto;padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#ff7a1f,#fd4b03);color:#fff!important;font-weight:700;text-decoration:none}
 .phx-s3.phx-got{animation:phxGot 1.2s ease}
 @keyframes phxGot{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px #34d399,0 0 30px rgba(52,211,153,.6)}}
+/* step 3 live line: a row under the step text (an older rule stacks the children of step 3 in a column) */
+.phx-s3 .phx-live{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex:1 1 100%!important;text-align:left!important;margin-left:88px!important}.phx-s3 .phx-live>span{display:inline!important}
+@media (max-width:700px){.phx-s3 .phx-live{margin-left:0!important;flex-wrap:wrap}}
