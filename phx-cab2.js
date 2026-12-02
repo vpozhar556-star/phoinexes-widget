@@ -2233,7 +2233,7 @@
         });
       }
       var c = curOf(fm), v = parseFloat(String((inpOf(fm) || {}).value || '').replace(',', '.')) || 0, t = termOf(fm), d = retDate(t);
-      var rows = [[RU ? 'План' : 'Plan', nameOf(fm) + ' ' + tx(fm.querySelector('.planHead .profit'))], [RU ? 'Сумма' : 'Amount', F(v, c) + ' ' + c], [RU ? 'Срок' : 'Term', t ? dW(t) : '—'], [RU ? 'Капитал вернётся' : 'Capital returns', d ? '≈ ' + dS(d) : '—'], [RU ? 'Итого по примеру' : 'Total (example)', tx(fm.querySelector('[data-profitall2]')) ? tx(fm.querySelector('[data-profitall2]')) + ' ' + c : '—']];
+      var rows = [[RU ? 'План' : 'Plan', nameOf(fm) + ' ' + tx(fm.querySelector('.planHead .profit'))], [RU ? 'Сумма' : 'Amount', F(v, c) + ' ' + c], [RU ? 'Срок' : 'Term', t ? dW(t) : '—'], [RU ? 'Капитал вернётся' : 'Capital returns', d ? '≈ ' + dS(d) : '—'], [RU ? 'Итого по примеру' : 'Total (example)', (function (z) { return z ? (/[A-Za-z]$/.test(z) ? z : z + ' ' + c) : '—'; })(tx(fm.querySelector('[data-profitall2]')))]];
       ov.querySelector('.hd').textContent = RU ? 'Подтвердите инвестицию' : 'Confirm the investment';
       var rw = ov.querySelector('.rw'); rw.innerHTML = '';
       rows.forEach(function (r) { var e = document.createElement('div'); e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = r[0]; e.querySelector('b').textContent = r[1]; rw.appendChild(e); });
