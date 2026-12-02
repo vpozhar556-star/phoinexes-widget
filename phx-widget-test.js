@@ -940,6 +940,13 @@ window.__phxTestFile = true;
       document.addEventListener('click', function (e) { if (!pl.contains(e.target) && e.target !== b) { pl.classList.remove('on'); b.classList.remove('on'); } });
     })();
 
+    /* Public pages (test mode): new header — glass bar, icons, active pill, sticky bar, drop-down cards, phone menu (phx-nav.js / .css) */
+    (function(){
+      if (!document.querySelector('header.siteHeader')) return;
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-nav.css?v=' + Date.now(); document.head.appendChild(lk);
+      var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-nav.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
+    })();
+
     /* Sign-up page (test mode): one clean card, live checks, financial code helpers, side panel (phx-signup.js / .css) */
     (function(){
       if (!/^\/signup\/?$/.test(location.pathname) || !document.querySelector('form.regForm')) return;
