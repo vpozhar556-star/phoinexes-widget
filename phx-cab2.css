@@ -2308,3 +2308,19 @@ html.phx-cab2 .cabLeftContent::-webkit-scrollbar{width:0!important;height:0!impo
 .phx-sx .bt .more{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff}
 .phx-sx .bt .ref{border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.08);color:#6ee7b7}.phx-sx .bt .ref.ok{background:rgba(52,211,153,.2)}
 @media (max-width:520px){.phx-sxm{align-items:flex-end!important}.phx-sxb{width:100vw!important;max-width:100vw!important;border-radius:22px 22px 0 0!important;max-height:94vh;overflow-y:auto!important;margin:0!important}.phx-sx .am b{font-size:28px}.phx-sx .tl3 b{font-size:12px}}
+
+/* day mode: settings gear readable on the light card */
+html.phx-day.phx-day.phx-cab2 .cabLeftContent .welcomePanel .settingsLink{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a2810' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/20px 20px no-repeat,rgba(255,255,255,.05)!important}
+html.phx-day.phx-day.phx-cab2 .cabLeftContent .welcomePanel .settingsLink{background-color:#fff!important;border-color:rgba(90,40,16,.18)!important;box-shadow:0 2px 8px rgba(60,40,25,.08)}
+/* profile details (date, upline, chips) fold under a button */
+html.phx-cab2 .cabLeftContent .welcomePanel>.phx-wpt{grid-column:1/-1!important;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:10px 0 0;padding:7px 10px 7px 12px;border-radius:10px;border:1px solid rgba(253,75,3,.22);background:rgba(253,75,3,.06);color:#c9c9d1;font:600 11px/1.2 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+html.phx-cab2 .cabLeftContent .welcomePanel>.phx-wpt:hover{background:rgba(253,75,3,.12);border-color:rgba(253,75,3,.45);color:#fff}
+.phx-wpt i{display:inline-flex;width:14px;height:14px;color:#ff8a4c;transition:transform .25s}.phx-wpt svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.welcomePanel.phx-wpo>.phx-wpt i{transform:rotate(180deg)}
+html.phx-cab2 .cabLeftContent .welcomePanel.phx-wpc:not(.phx-wpo)>.welcomeItem~.welcomeItem,html.phx-cab2 .cabLeftContent .welcomePanel.phx-wpc:not(.phx-wpo)>.phx-wpx{display:none!important}
+html.phx-cab2 .cabLeftContent .welcomePanel.phx-wpo>.welcomeItem~.welcomeItem,html.phx-cab2 .cabLeftContent .welcomePanel.phx-wpo>.phx-wpx{animation:phxWpIn .3s ease both}
+@keyframes phxWpIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+html.phx-day.phx-day.phx-cab2 .cabLeftContent .welcomePanel>.phx-wpt{color:#5a2810;background:rgba(253,75,3,.06);border-color:rgba(253,75,3,.25)}
+html.phx-day.phx-day.phx-cab2 .cabLeftContent .welcomePanel>.phx-wpt:hover{color:#2a1206;background:rgba(253,75,3,.12)}
+/* «Сегодня» above the PDF block */
+html.phx-cab2 .cabMenuContainer>.phx-td{margin:14px 0 14px}
