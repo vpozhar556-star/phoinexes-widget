@@ -164,7 +164,7 @@
   '.phx-cs .csN .lb{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:2px;white-space:nowrap;text-align:left;font:600 11px/1.25 Arial,sans-serif;color:#b9b9c4;text-shadow:0 1px 3px #000;pointer-events:none;display:none}' +
   '.phx-cs .csN .lb small{display:block;font-weight:500;font-size:10px}' +
   '.phx-cs .csN.sh .lb,.phx-cs .csN:hover .lb{display:block}' +
-  '.phx-cs .csN.lf .lb{left:auto;right:100%;margin:0 2px 0 0;text-align:right}.phx-cs .csN:hover{z-index:2000!important}' +
+  '.phx-cs .csN.lf .lb{left:auto;right:100%;margin:0 2px 0 0;text-align:right}.phx-cs .csN.sh:not(.sel) .lb{padding:2px 7px;border-radius:7px;background:rgba(6,6,10,.74);border:1px solid rgba(255,255,255,.07);box-shadow:0 4px 12px rgba(0,0,0,.45)}.phx-cs .csN:hover{z-index:2000!important}' +
   '.phx-cs .csN.sel i{background:radial-gradient(circle at 35% 32%,#e0f2fe 0,#7dd3fc 28%,#0ea5e9 62%,#0369a1 100%)!important;box-shadow:0 0 0 3px rgba(186,230,253,.95),0 0 22px rgba(56,189,248,.95),0 0 46px rgba(56,189,248,.45)!important}' +
   '.phx-cs .csV.csFoc .csBub,.phx-cs .csV.csFoc .csFeed,.phx-cs .csV.csFoc .csLogo,.phx-cs .csV.csFoc .csSrv,.phx-cs .csV.csFoc .csChip{opacity:.15!important;transition:opacity .3s}.phx-cs .csN.sel{z-index:100000!important}.phx-cs .csN.sel i{transform:scale(1.7);transition:transform .3s}' +
   '.phx-cs .csN.sel .lb{display:block!important;margin-left:14px;padding:6px 10px;border-radius:10px;background:rgba(6,10,16,.98);border:1px solid rgba(56,189,248,.75);box-shadow:0 8px 24px rgba(0,0,0,.6);color:#fff;font-size:12px;text-shadow:none}' +
@@ -416,7 +416,7 @@
     vs.forEach(function (n) { var p = P[n.id], r;
       if (n === root) { var rs = Math.max(.4, Math.min(1.6, p.f * zoom * Math.min(1, base * 1.3))); r = 35 * rs; obs.push([p.X - r, p.Y - r, p.X + r, p.Y + r, n]);
         var rw = (root.rlw = root.rlw || root.el.lastChild.offsetWidth || 90) / 2 + 2; rootLb = [p.X - rw, p.Y + 35 + 8, p.X + rw, p.Y + 35 + 26]; }
-      else { r = (n.sz || 10) * Math.max(.45, Math.min(2.2, p.f * zoom * Math.sqrt(base * 1.4))) / 2 + 3; obs.push([p.X - r, p.Y - r, p.X + r, p.Y + r, n]); } });
+      else { r = (n.sz || 10) * Math.max(.45, Math.min(2.2, p.f * zoom * Math.sqrt(base * 1.4))) / 2 * 1.45 + 6; obs.push([p.X - r, p.Y - r, p.X + r, p.Y + r, n]); } }); /* the glow round a star counts too */
     obs.push([c.X - 75 * ck, c.Y - 72 * ck, c.X + 75 * ck, c.Y + 80 * ck, null]);
     if (P.__srv) obs.push([P.__srv.X - 45 * ck, P.__srv.Y - 36 * ck, P.__srv.X + 45 * ck, P.__srv.Y + 40 * ck, null]);
     var rlOk = rootLb && !obs.some(function (o) { return o[4] !== root && hit(rootLb, o); });
