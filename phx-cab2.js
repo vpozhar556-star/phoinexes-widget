@@ -3048,6 +3048,31 @@
     }, 2500);
   })();
 
+  /* ---------- top menu of the cabinet styled like the site's new header: icons, hover line and pill, «Методология» and «Game & Earn» added ---------- */
+  (function () {
+    var ul = document.querySelector('.cabHeadMenu .menuList'); if (!ul || ul.classList.contains('phx-cnav')) return;
+    ul.classList.add('phx-cnav');
+    var SV = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+    var IC = {
+      home: SV('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), about: SV('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+      industry: SV('<path d="M4 19h16M7 16v-5M12 16V6M17 16v-3"/>'), investors: SV('<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>'),
+      partners: SV('<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M18 14c1.8.6 3 2.4 3 5"/>'),
+      game: SV('<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4M15.5 12.5h.01M18 14.5h.01"/>'),
+      faq: SV('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.4V14M12 17h.01"/>'), contacts: SV('<path d="M4 5h16v11H9l-5 4z"/>')
+    };
+    var kind = function (a) { var h = a.getAttribute('href') || ''; if (/t\.me\//i.test(h)) return 'game'; var p = ''; try { p = new URL(h, location.href).pathname; } catch (e) {}
+      return p === '/' ? 'home' : /^\/about/.test(p) ? 'about' : /^\/industry/.test(p) ? 'industry' : /^\/investors/.test(p) ? 'investors' : /^\/partners/.test(p) ? 'partners' : /^\/faq/.test(p) ? 'faq' : /^\/contacts/.test(p) ? 'contacts' : ''; };
+    var li = function (href, text, blank) { var l = document.createElement('li'), a = document.createElement('a'); a.href = href; a.textContent = text; if (blank) { a.target = '_blank'; a.rel = 'noopener'; } l.appendChild(a); return l; };
+    var find = function (k) { return [].filter.call(ul.querySelectorAll('a'), function (a) { return kind(a) === k; })[0]; };
+    var ab = find('about'), pa = find('partners');
+    if (!find('industry') && ab) ab.parentNode.parentNode.insertBefore(li('/industry/', RU ? 'Методология' : 'Industry'), ab.parentNode.nextSibling);
+    if (!find('game') && pa) pa.parentNode.parentNode.insertBefore(li('https://t.me/PHOINEXES_TaP_BOT', 'Game & Earn', true), pa.parentNode.nextSibling);
+    [].forEach.call(ul.querySelectorAll('a'), function (a) {
+      var k = kind(a); if (!k || a.querySelector('.phx-ni')) return;
+      a.classList.add('phx-nl'); var i = document.createElement('i'); i.className = 'phx-ni'; i.innerHTML = IC[k]; a.insertBefore(i, a.firstChild);
+    });
+  })();
+
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
