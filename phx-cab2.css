@@ -1886,3 +1886,4 @@ html.phx-inv .phx-pbar b{font-family:Befrak,"Nasalization Rg",sans-serif!importa
 html.phx-inv .phx-pbar span{font-size:12px!important;font-weight:700!important}
 html.phx-inv .phx-pbar em{font-size:11px!important;font-weight:400!important}
 .phx-iok .hd{font-size:19px!important}
+@media (max-width:700px){html.phx-inv .phx-pbar{position:static!important;top:auto!important}}
