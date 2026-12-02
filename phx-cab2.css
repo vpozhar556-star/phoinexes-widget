@@ -2370,3 +2370,22 @@ html.phx-day.phx-day .phx-gen{color:#1c1410}html.phx-day.phx-day input.phx-genI:
 /* PDF presentation in the right column, under the currencies */
 html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr{padding:14px 0 10px!important;margin:0}
 html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr .bx,html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr .bx:not(.op){padding:16px 12px;border-radius:14px}
+/* «Платёжные данные»: wallet change only via technical support */
+.phx-pysup{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(253,75,3,.14),rgba(253,75,3,.03) 70%);border:1px solid rgba(253,75,3,.4)}
+.phx-pysup>i{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(253,75,3,.16);color:#ff8a4c}
+.phx-pysup>i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phx-pysup>div{flex:1 1 auto;min-width:0}.phx-pysup b{display:block;color:#fff;font-size:15px;margin-bottom:3px}.phx-pysup span{display:block;color:#b9b9c4;font-size:13px;line-height:1.45}
+.phx-pysup button{flex:none;height:40px;padding:0 18px;border:0;border-radius:12px;cursor:pointer;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff8a3d,#fd4b03);box-shadow:0 8px 22px -10px rgba(253,75,3,.9);transition:transform .2s}
+.phx-pysup button:hover{transform:translateY(-1px)}
+@media (max-width:700px){.phx-pysup{flex-wrap:wrap}.phx-pysup button{width:100%}}
+html.phx-day.phx-day .phx-pysup b{color:#2a1206}html.phx-day.phx-day .phx-pysup span{color:#5a4a40}
+/* «Команда подробно»: each card in its own colour so they stand apart (accent bar, tinted glass, coloured title and button) */
+.phx-tm .cd{--ac:253,75,3;position:relative;overflow:hidden;border:1px solid rgba(var(--ac),.35)!important;background:linear-gradient(135deg,rgba(var(--ac),.14),rgba(var(--ac),.03) 55%,rgba(14,14,18,.9))!important;box-shadow:0 14px 34px -22px rgba(var(--ac),.9)!important}
+.phx-tm .cd::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,rgb(var(--ac)),rgba(var(--ac),.25))}
+.phx-tm .cd.tp{--ac:255,176,32}.phx-tm .cd.bn{--ac:52,211,153}.phx-tm .cd.lv{--ac:96,165,250}.phx-tm .cd.nw{--ac:244,114,182}
+.phx-tm .cd .h>b{color:rgb(var(--ac))!important;padding-left:30px;position:relative}
+.phx-tm .cd .h>b::before{position:absolute;left:0;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(var(--ac),.18);box-shadow:inset 0 0 0 1px rgba(var(--ac),.45)}
+.phx-tm .cd.tp .h>b::before{content:"🏆"}.phx-tm .cd.bn .h>b::before{content:"🌿"}.phx-tm .cd.lv .h>b::before{content:"📊"}.phx-tm .cd.nw .h>b::before{content:"✨"}
+.phx-tm .cd .h .tg{color:rgb(var(--ac))!important;border-color:rgba(var(--ac),.55)!important;background:rgba(var(--ac),.12)!important}
+.phx-tm .cd .h .tg:hover{background:rgba(var(--ac),.24)!important;color:#fff!important}
+html.phx-day.phx-day .phx-tm .cd{background:linear-gradient(135deg,rgba(var(--ac),.14),rgba(var(--ac),.03) 60%,#fff)!important}
