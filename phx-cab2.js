@@ -1827,6 +1827,44 @@
 
   })();
 
+  /* ---------- «Инвестировать»: the amount «types itself in» like a code — each new digit flickers through random digits, then locks in with a glow ---------- */
+  (function () {
+    var ins = document.querySelectorAll('form.tarifCard input[name*="[amount]"]'); if (!ins.length) return;
+    var SEP = (1.1).toLocaleString().charAt(1) || '.', RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    [].forEach.call(ins, function (inp) {
+      if (inp.__phxGen) return; inp.__phxGen = 1;
+      var par = inp.parentNode; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+      var ov = document.createElement('div'); ov.className = 'phx-gen'; ov.setAttribute('aria-hidden', 'true'); par.appendChild(ov);
+      var fit = function () {
+        var cs = getComputedStyle(inp);
+        ov.style.left = inp.offsetLeft + 'px'; ov.style.top = inp.offsetTop + 'px'; ov.style.width = inp.offsetWidth + 'px'; ov.style.height = inp.offsetHeight + 'px';
+        ov.style.padding = '0 ' + cs.paddingRight + ' 0 ' + (parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth)) + 'px';
+        ov.style.font = cs.font; ov.style.letterSpacing = cs.letterSpacing; ov.style.justifyContent = cs.textAlign === 'center' ? 'center' : cs.textAlign === 'right' ? 'flex-end' : 'flex-start';
+      };
+      inp.classList.add('phx-genI');
+      var prev = '';
+      var draw = function (typed) {
+        var v = String(inp.value || '').replace('.', SEP), p = 0; if (v === prev) return;
+        while (p < v.length && p < prev.length && v[p] === prev[p]) p++;
+        var add = typed ? Math.max(0, v.length - prev.length) : 0;
+        ov.textContent = '';
+        for (var i = 0; i < v.length; i++) {
+          var s = document.createElement('span'); s.textContent = v[i]; ov.appendChild(s);
+          if (!RM && i >= p && i < p + add && /\d/.test(v[i])) (function (s, ch) {
+            s.className = 'g'; var k = 0, t = setInterval(function () { if (++k > 7) { clearInterval(t); s.textContent = ch; s.className = 'ok'; return; } s.textContent = String(Math.random() * 10 | 0); }, 38);
+          })(s, v[i]);
+        }
+        prev = v;
+      };
+      fit(); draw(false);
+      inp.addEventListener('input', function () { draw(true); });
+      inp.addEventListener('change', function () { draw(false); });
+      /* Min / 25% / Max buttons set the value from code: catch those too */
+      setInterval(function () { if (document.contains(inp)) draw(false); }, 400);
+      window.addEventListener('resize', fit); setTimeout(fit, 800);
+    });
+  })();
+
   /* ---------- «Мой офис» · team card: content sits at the top, a quote of the day fills the free space below (a new one each day) ---------- */
   (function () {
     var tm = document.querySelector('.phx-d2 .c.team'); if (!tm || tm.querySelector('.phx-tq')) return;
