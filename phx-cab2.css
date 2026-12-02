@@ -2354,3 +2354,7 @@ html.phx-day.phx-day .phx-d2 .c.team .phx-tq p{color:#2a1206}html.phx-day.phx-da
 @media (max-width:700px){.phx-d2 .c.team .phx-tq p{font-size:14px}.phx-d2 .c.team .phx-tq>i{font-size:42px}}
 /* day mode · «Инвестировать»: no dark fade over the plan cards; the plan picture keeps its night look (skipped by the day palette) */
 html.phx-day.phx-inv .phx-pc::before{display:none!important}
+/* «Мои активы»: special plans — locked golden eye picture and a gold «Спец-план» tag */
+html.phx-dep .phx-ac.phx-sp .acL .bg{background-position:80% center!important;background-size:cover!important}
+html.phx-dep .phx-ac .phx-spt{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 10px;border-radius:999px;font:700 10px/1 Arial,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;background:rgba(40,26,6,.72);border:1px solid rgba(255,196,80,.55);box-shadow:0 0 14px -4px rgba(255,190,60,.7);width:max-content}
+html.phx-dep .phx-ac .phx-spt svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
