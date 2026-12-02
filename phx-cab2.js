@@ -1671,8 +1671,8 @@
         var HL = D.querySelector('.rpH'); L2.slice().reverse().forEach(function (x) { HL.appendChild(item(x)); });
       };
       var draw = function () {
-        B.textContent = ''; btns = [];
-        (open ? arr : arr.slice(0, 8)).forEach(function (p, i) {
+        B.textContent = ''; btns = []; var RPK = innerWidth > 1100 ? 12 : 8; /* computers: as many rows as the detail panel is tall */
+        (open ? arr : arr.slice(0, RPK)).forEach(function (p, i) {
           var b = document.createElement('button'); b.type = 'button'; b.className = 'rpR'; b._p = p; b.style.setProperty('--lc', lc(p.lvl));
           b.innerHTML = '<span class="no">' + (i + 1) + '</span><span class="nm"></span><span class="br"><s></s></span><span class="am"><b></b></span>';
           b.querySelector('.nm').textContent = p.user; if (p.lvl) { var li = document.createElement('i'); li.textContent = p.lvl + ' ' + T.lv; b.querySelector('.nm').appendChild(li); }
@@ -1682,7 +1682,7 @@
           var w = Math.max(p.usd > 0 ? 4 : 0, p.usd / max * 100);
           requestAnimationFrame(function () { requestAnimationFrame(function () { b.querySelector('.br s').style.width = w + '%'; }); });
         });
-        if (arr.length > 8) {
+        if (arr.length > RPK) {
           /* when the full list is open, «Свернуть» is at the top too and the bottom one follows the screen */
           var mk = function (top) { var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'rpMore' + (top ? ' top' : (open ? ' stk' : '')); mb.textContent = open ? T.less + ' ▴' : T.all + ' · ' + arr.length + ' ▾'; mb.addEventListener('click', function () { open = !open; draw(); if (!open) rp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); return mb; };
           if (open) B.insertBefore(mk(true), B.firstChild); B.appendChild(mk(false));
