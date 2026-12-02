@@ -1700,49 +1700,6 @@
     var usd = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     var usd2 = function (v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
 
-    /* 1 · next rank (in place of «Ваш баланс», which the banner already shows) */
-    (function () {
-      var bh = document.querySelector('.cabRightContent .balanceHead'); if (!bh) return;
-      var pl = [].filter.call(document.querySelectorAll('.cabMenuList a[href], .cabMenu a[href]'), function (a) { return /партн[её]рск|affiliate|program/i.test(a.textContent) && !/\/partner\/?$/.test(a.getAttribute('href') || ''); })[0];
-      if (!pl) return;
-      var url = pl.href, card = document.createElement('div'); card.className = 'phx-nr';
-      card.innerHTML = '<div class="h"><span>' + (RU ? 'До следующего ранга' : 'To the next rank') + '</span><a href="' + ex(url) + '">' + (RU ? 'Подробнее' : 'Details') + ' →</a></div><div class="sk"></div>';
-      bh.parentNode.insertBefore(card, bh); R0.classList.add('phx-nrOn');
-      var show = function (D) {
-        if (!D || !D.cur) { card.remove(); R0.classList.remove('phx-nrOn'); return; }
-        var h = '<div class="rk"><span class="a">' + (D.cur.ic ? '<img src="' + ex(D.cur.ic) + '" alt="">' : '') + '<b>' + ex(D.cur.n) + '</b></span>';
-        if (!D.nx) { card.querySelector('.sk').outerHTML = h + '</div><div class="mx">' + (RU ? '★ Вы на высшем ранге' : '★ You are at the top rank') + '</div>'; return; }
-        var pc = D.nx.items.length ? Math.min.apply(null, D.nx.items.map(function (x) { return x.n ? Math.min(100, x.v / x.n * 100) : 100; })) : 0;
-        h += '<i class="ar">→</i><span class="a nx">' + (D.nx.ic ? '<img src="' + ex(D.nx.ic) + '" alt="">' : '') + '<b>' + ex(D.nx.n) + '</b></span><em>' + Math.floor(pc) + '%</em></div>';
-        D.nx.items.forEach(function (x, i) {
-          var p = x.n ? Math.min(100, x.v / x.n * 100) : 100, ok = p >= 100;
-          h += '<div class="pb' + (ok ? ' ok' : '') + '"><div class="t"><span>' + ex(x.l || (i ? (RU ? 'Оборот структуры' : 'Structure turnover') : (RU ? 'Личный депозит' : 'Personal deposit'))) + '</span><b>' + (ok ? '✓' : usd(x.v) + ' / ' + usd(x.n)) + '</b></div><i><s style="width:' + p.toFixed(1) + '%"></s></i>' +
-            (ok ? '' : '<small>' + (RU ? 'Осталось ' : 'Left ') + usd(x.n - x.v) + '</small>') + '</div>';
-        });
-        card.querySelector('.sk').outerHTML = h;
-      };
-      var CK = 'phxRankNx1';
-      try { var c = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (c && c.t > Date.now() - 10 * 60e3) return show(c.d); } catch (e) {}
-      fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
-        var d = new DOMParser().parseFromString(t, 'text/html'), tb = d.querySelector('.programTabs'); if (!tb) return show(null);
-        var ls = [].slice.call(tb.querySelectorAll('.tabsList a')), cur = -1; ls.forEach(function (a, i) { if (cur < 0 && a.classList.contains('active')) cur = i; });
-        if (cur < 0) return show(null);
-        var pane = function (a) { try { return tb.querySelector(a.getAttribute('href')); } catch (e) { return null; } };
-        var ic = function (p) { var im = p && p.querySelector('.rankIcon img'); return im ? new URL(im.getAttribute('src'), location.href).href : ''; };
-        var D = { cur: { n: tx(ls[cur]), ic: ic(pane(ls[cur])) } };
-        if (ls[cur + 1]) {
-          var np = pane(ls[cur + 1]);
-          D.nx = { n: tx(ls[cur + 1]), ic: ic(np), items: [].map.call(np ? np.querySelectorAll('.rankPlate') : [], function (p) {
-            var ti = p.querySelector('.turnoverInfo'), va = ti && ti.querySelector('.value');
-            var l = ti ? tx(ti).replace(tx(va), '').replace(/[:：]\s*$/, '').replace(/\$?[\d,.\s]+$/, '').trim() : '';
-            return { l: l.length > 34 ? '' : l, v: nm(va && va.textContent), n: nm((p.querySelector('.conditionInfo .infoItem .value') || {}).textContent) };
-          }).filter(function (x) { return x.n > 0; }) };
-        }
-        try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), d: D })); } catch (e) {}
-        show(D);
-      }).catch(function () { show(null); });
-    })();
-
     /* 6 · «Доход»: compared with the period before (deposit accruals) */
     var cmp = function () {
       var E = window.__phxEarn, A = E && E.byT && E.byT.DEPOSIT_ACCRUAL; if (!A) return;
@@ -1801,6 +1758,194 @@
         try { sessionStorage.setItem('phxPart1', JSON.stringify({ t: Date.now(), m: m })); } catch (e) {} today();
       }).catch(function () {}); } catch (e) {}
     }
+  })();
+
+  /* ---------- «До следующего ранга» in place of the duplicate «Ваш баланс» (right column) — on «Мой офис» and «Пополнение» ---------- */
+  (function () {
+    if (!document.querySelector('.phx-d2') && location.pathname.indexOf('/wallets/') !== 0) return;
+    var R0 = document.documentElement, ex = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var nm = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var usd = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+    /* 1 · next rank (in place of «Ваш баланс», which the banner already shows) */
+    (function () {
+      var bh = document.querySelector('.cabRightContent .balanceHead'); if (!bh) return;
+      var pl = [].filter.call(document.querySelectorAll('.cabMenuList a[href], .cabMenu a[href]'), function (a) { return /партн[её]рск|affiliate|program/i.test(a.textContent) && !/\/partner\/?$/.test(a.getAttribute('href') || ''); })[0];
+      if (!pl) return;
+      var url = pl.href, card = document.createElement('div'); card.className = 'phx-nr';
+      card.innerHTML = '<div class="h"><span>' + (RU ? 'До следующего ранга' : 'To the next rank') + '</span><a href="' + ex(url) + '">' + (RU ? 'Подробнее' : 'Details') + ' →</a></div><div class="sk"></div>';
+      bh.parentNode.insertBefore(card, bh); R0.classList.add('phx-nrOn');
+      var show = function (D) {
+        if (!D || !D.cur) { card.remove(); R0.classList.remove('phx-nrOn'); return; }
+        var h = '<div class="rk"><span class="a">' + (D.cur.ic ? '<img src="' + ex(D.cur.ic) + '" alt="">' : '') + '<b>' + ex(D.cur.n) + '</b></span>';
+        if (!D.nx) { card.querySelector('.sk').outerHTML = h + '</div><div class="mx">' + (RU ? '★ Вы на высшем ранге' : '★ You are at the top rank') + '</div>'; return; }
+        var pc = D.nx.items.length ? Math.min.apply(null, D.nx.items.map(function (x) { return x.n ? Math.min(100, x.v / x.n * 100) : 100; })) : 0;
+        h += '<i class="ar">→</i><span class="a nx">' + (D.nx.ic ? '<img src="' + ex(D.nx.ic) + '" alt="">' : '') + '<b>' + ex(D.nx.n) + '</b></span><em>' + Math.floor(pc) + '%</em></div>';
+        D.nx.items.forEach(function (x, i) {
+          var p = x.n ? Math.min(100, x.v / x.n * 100) : 100, ok = p >= 100;
+          h += '<div class="pb' + (ok ? ' ok' : '') + '"><div class="t"><span>' + ex(x.l || (i ? (RU ? 'Оборот структуры' : 'Structure turnover') : (RU ? 'Личный депозит' : 'Personal deposit'))) + '</span><b>' + (ok ? '✓' : usd(x.v) + ' / ' + usd(x.n)) + '</b></div><i><s style="width:' + p.toFixed(1) + '%"></s></i>' +
+            (ok ? '' : '<small>' + (RU ? 'Осталось ' : 'Left ') + usd(x.n - x.v) + '</small>') + '</div>';
+        });
+        card.querySelector('.sk').outerHTML = h;
+      };
+      var CK = 'phxRankNx1';
+      try { var c = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (c && c.t > Date.now() - 10 * 60e3) return show(c.d); } catch (e) {}
+      fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+        var d = new DOMParser().parseFromString(t, 'text/html'), tb = d.querySelector('.programTabs'); if (!tb) return show(null);
+        var ls = [].slice.call(tb.querySelectorAll('.tabsList a')), cur = -1; ls.forEach(function (a, i) { if (cur < 0 && a.classList.contains('active')) cur = i; });
+        if (cur < 0) return show(null);
+        var pane = function (a) { try { return tb.querySelector(a.getAttribute('href')); } catch (e) { return null; } };
+        var ic = function (p) { var im = p && p.querySelector('.rankIcon img'); return im ? new URL(im.getAttribute('src'), location.href).href : ''; };
+        var D = { cur: { n: tx(ls[cur]), ic: ic(pane(ls[cur])) } };
+        if (ls[cur + 1]) {
+          var np = pane(ls[cur + 1]);
+          D.nx = { n: tx(ls[cur + 1]), ic: ic(np), items: [].map.call(np ? np.querySelectorAll('.rankPlate') : [], function (p) {
+            var ti = p.querySelector('.turnoverInfo'), va = ti && ti.querySelector('.value');
+            var l = ti ? tx(ti).replace(tx(va), '').replace(/[:：]\s*$/, '').replace(/\$?[\d,.\s]+$/, '').trim() : '';
+            return { l: l.length > 34 ? '' : l, v: nm(va && va.textContent), n: nm((p.querySelector('.conditionInfo .infoItem .value') || {}).textContent) };
+          }).filter(function (x) { return x.n > 0; }) };
+        }
+        try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), d: D })); } catch (e) {}
+        show(D);
+      }).catch(function () { show(null); });
+    })();
+
+  })();
+
+  /* ---------- «Сегодня» in the left column on every other cabinet page (on «Мой офис» it is filled from the earnings chart) ---------- */
+  (function () {
+    if (document.querySelector('.phx-d2')) return;
+    var lc = document.querySelector('.cabLeftContent'); if (!lc || lc.querySelector('.phx-td')) return;
+    var box = document.createElement('div'); box.className = 'phx-td'; lc.appendChild(box);
+    var now = new Date(), td = ('0' + now.getDate()).slice(-2) + '.' + ('0' + (now.getMonth() + 1)).slice(-2) + '.' + now.getFullYear(), k = key(now);
+    var u2 = function (v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+    var V = { p: null, r: null, a: null, b: 0 };
+    var draw = function () {
+      var row = function (ic, l, v, cls) { return '<div class="r ' + cls + '"><span class="ic">' + ic + '</span><span class="l">' + l + '</span><b>' + v + '</b></div>'; };
+      var mv = function (x) { return x == null ? '…' : (x ? '+' + u2(x) : '$0'); };
+      box.innerHTML = '<div class="h"><span>' + (RU ? 'Сегодня' : 'Today') + '</span><small>' + td.slice(0, 5) + '</small></div>' +
+        row('<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.9-7 8-7s7.4 2.6 8 7z"/></svg>', RU ? 'Новые партнёры' : 'New partners', V.p == null ? '…' : (V.p ? '+' + V.p : '0'), 'p') +
+        row('<svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.2-5 3.2 2.2 2.8 5 3.3 5 1.4 5 3.4-2.2 3.2-5 3.2-5-1.1-5-3"/></svg>', RU ? 'Реферальные' : 'Referral', mv(V.r), 'r') +
+        row('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.5h4a2 2 0 0 1 0 4h-3a2 2 0 0 0 0 4h4"/></svg>', RU ? 'Начислено вам' : 'Accrued to you', mv(V.a), 'a') +
+        (V.b ? row('<svg viewBox="0 0 24 24"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7c-2-4-6-4-6-1.5S10 7 12 7c2 0 6 0 6-1.5S14 3 12 7z"/></svg>', RU ? 'Бонусы' : 'Bonuses', '+' + u2(V.b), 'b') : '');
+    };
+    draw();
+    /* today's money: from the earnings cache of «Мой офис» when it is fresh, else page 1 of each history type (today's lines are always there) */
+    var E = null; try { var cc = JSON.parse(sessionStorage.getItem('phxEarnD2') || 'null'); if (cc && cc.t > Date.now() - 10 * 60e3 && cc.byT) E = cc.byT; } catch (e) {}
+    if (E) { V.r = (E.REFERRAL || {})[k] || 0; V.a = (E.DEPOSIT_ACCRUAL || {})[k] || 0; V.b = (E.BONUS || {})[k] || 0; draw(); }
+    else ['REFERRAL', 'DEPOSIT_ACCRUAL', 'BONUS'].forEach(function (t) {
+      fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=' + t + '&Filter%5Bstatus%5D=COMPLETED&page=1', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html'), s = 0;
+        [].forEach.call(d.querySelectorAll('.historyTable .accordItem'), function (it) {
+          var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); }), a = (v[3] || '').split(' ');
+          if ((v[2] || '').indexOf(td) === 0 && /^(USDT|USD)$/i.test(a[a.length - 1] || '')) s += parseFloat((a[0] || '').replace(/,/g, '')) || 0;
+        });
+        if (t === 'REFERRAL') V.r = s; else if (t === 'DEPOSIT_ACCRUAL') V.a = s; else V.b = s; draw();
+      }).catch(function () {});
+    });
+    var cnt = function (m) { var n = 0; Object.keys(m).forEach(function (u) { if (String(m[u].reg || '').indexOf(td) === 0) n++; }); return n; };
+    var P = null; try { var pc = JSON.parse(sessionStorage.getItem('phxPart1') || 'null'); if (pc && pc.m && pc.t > Date.now() - 10 * 60e3) P = pc.m; } catch (e) {}
+    if (P) { V.p = cnt(P); draw(); }
+    else fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), m = {};
+      [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li, i) { var x = li.dataset; if (i && x.name && !m[x.name]) m[x.name] = { up: x.upline || '', st: x.status || '', dep: +x.personal || 0, tov: +x.turnover || 0, reg: x.careerSearchDate || '' }; });
+      try { sessionStorage.setItem('phxPart1', JSON.stringify({ t: Date.now(), m: m })); } catch (e) {} V.p = cnt(m); draw();
+    }).catch(function () {});
+  })();
+
+  /* ---------- «Пополнение» extras: empty coins folded, ≈ $ value of coins, crediting time per network, big QR, last top-ups, live «waiting for the transfer» ---------- */
+  (function () {
+    if (location.pathname.indexOf('/wallets/') !== 0) return;
+    var f = document.querySelector('.cabContent.transactionForm'); if (!f || f.__phxW2) return; f.__phxW2 = true;
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var nm = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
+    var list = f.querySelector('.currenciesList');
+
+    /* 4 · coins with nothing on them fold behind «Другие валюты (N)»; the chosen coin and USDT BEP20 always stay */
+    var fold = function () {
+      if (!list) return;
+      var bt = list.querySelector('.phx-zbtn'), zs = [].filter.call(list.querySelectorAll('.currencyBtn'), function (b) {
+        var l = b.querySelector('.currencyLabel'), im = b.querySelector('img'), ck = l && f.querySelector('#' + CSS.escape(l.getAttribute('for') || 'x'));
+        var z = !(nm((b.querySelector('.sum') || {}).textContent) > 0) && !(ck && ck.checked) && !/USDT_BEP20/i.test(im ? im.getAttribute('src') || '' : '');
+        b.classList.toggle('phx-zf', z); return z;
+      });
+      if (!zs.length) { if (bt) bt.remove(); return; }
+      if (!bt) { bt = document.createElement('button'); bt.type = 'button'; bt.className = 'phx-zbtn'; bt.addEventListener('click', function () { list.classList.toggle('phx-zopen'); fold(); }); list.appendChild(bt); }
+      var o = list.classList.contains('phx-zopen'); bt.textContent = (o ? (RU ? 'Скрыть пустые' : 'Hide empty') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + zs.length + ')') + (o ? ' ▴' : ' ▾');
+      list.appendChild(bt);
+    };
+    setTimeout(fold, 350); f.addEventListener('change', function () { setTimeout(fold, 80); });
+
+    /* 3 · ≈ $ value under each coin that has something on it */
+    var SY = { BNB: 'BNBUSDT', BTC: 'BTCUSDT', ETH: 'ETHUSDT', TRX: 'TRXUSDT', LTC: 'LTCUSDT', XRP: 'XRPUSDT', DASH: 'DASHUSDT', SOL: 'SOLUSDT', TON: 'TONUSDT', DOGE: 'DOGEUSDT' };
+    [].forEach.call(f.querySelectorAll('.currencyLabel'), function (l) {
+      var c = tx(l.querySelector('.name')).toUpperCase(), s = l.querySelector('.sum'), a = nm(s && s.textContent); if (!SY[c] || !(a > 0) || l.querySelector('.phx-usd')) return;
+      fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=' + SY[c]).then(function (r) { return r.json(); }).then(function (j) {
+        var p = parseFloat(j && j.price); if (!(p > 0)) return; var v = a * p, e = document.createElement('em'); e.className = 'phx-usd';
+        e.textContent = '≈ $' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)); s.parentNode.insertBefore(e, s.nextSibling);
+      }).catch(function () {});
+    });
+
+    /* 5 · usual crediting time for the network, under the network warning */
+    var ETA = { BEP20: '1–3', TRC20: '1–3', ERC20: '2–5', BNB: '1–3', TRX: '1–3', ETH: '2–5', BTC: '10–60', LTC: '5–15', DOGE: '5–15', DASH: '5–15', SOL: '<1', TON: '<1', XRP: '<1' };
+    [].forEach.call(f.querySelectorAll('.tabContent'), function (tc) {
+      var w = tc.querySelector('.phx-net'); if (!w || w.querySelector('.phx-eta')) return;
+      var sp = tc.querySelectorAll('.purseHead > span'), c = tx(sp[0]).toUpperCase(), n = (tx(sp[1]).toUpperCase().match(/ERC20|TRC20|BEP20/) || [c])[0], t = ETA[n] || ETA[c]; if (!t) return;
+      var e = document.createElement('em'); e.className = 'phx-eta';
+      e.textContent = '⏱ ' + (t === '<1' ? (RU ? 'Зачисление обычно меньше чем за минуту' : 'Usually credited in under a minute') : (RU ? 'Зачисление обычно через ' + t + ' мин' : 'Usually credited in ' + t + ' min'));
+      w.appendChild(e);
+    });
+
+    /* 6 · QR opens big (to scan from another phone) */
+    f.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest('.qrItem img'); if (!im) return; e.preventDefault(); e.stopPropagation();
+      var tc = im.closest('.tabContent'), adr = tx(tc && tc.querySelector('.inputContainer .inputText')), sp = tc ? tc.querySelectorAll('.purseHead > span') : [];
+      var o = document.createElement('div'); o.className = 'phx-qrz';
+      o.innerHTML = '<div class="b"><b></b><img alt="QR"><code></code><button type="button">' + (RU ? 'Закрыть' : 'Close') + '</button></div>';
+      o.querySelector('b').textContent = tx(sp[0]) + (sp[1] && !sp[1].classList.contains('phx-dup') ? ' · ' + tx(sp[1]) : ''); o.querySelector('img').src = im.src; o.querySelector('code').textContent = adr;
+      var cl = function () { o.remove(); document.removeEventListener('keydown', ky); }, ky = function (k) { if (k.key === 'Escape') cl(); };
+      o.addEventListener('click', function (k) { if (k.target === o || k.target.tagName === 'BUTTON') cl(); }); document.addEventListener('keydown', ky);
+      document.body.appendChild(o);
+    }, true);
+
+    /* 1 · last top-ups under the steps */
+    var pp = f.querySelector('.paymentPanel'), hw = document.createElement('div'); hw.className = 'phx-wh';
+    hw.innerHTML = '<div class="hh"><b>' + (RU ? 'Последние пополнения' : 'Latest top-ups') + '</b><a href="/transactions/?Filter%5Btype%5D=ADDFUNDS">' + (RU ? 'Вся история' : 'All history') + ' →</a></div><div class="hl"><div class="hm">' + (RU ? 'Загружаем…' : 'Loading…') + '</div></div>';
+    if (pp) pp.appendChild(hw);
+    var hist = function () {
+      fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=ADDFUNDS&Filter%5Bstatus%5D=0&page=1', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html'), rows = [];
+        [].slice.call(d.querySelectorAll('.historyTable .accordItem'), 0, 5).forEach(function (it) {
+          var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
+          var st = v[5] || '', k = /complet|выполн|заверш|успеш/i.test(st) ? 'ok' : /cancel|отмен/i.test(st) ? 'no' : 'wt';
+          rows.push('<div class="hr ' + k + '"><span class="dt"></span><b></b><i></i></div>'); rows.push([v[2] || '', v[3] || '', st]);
+        });
+        var hl = hw.querySelector('.hl'); if (!rows.length) { hl.innerHTML = '<div class="hm">' + (RU ? 'Пополнений пока нет' : 'No top-ups yet') + '</div>'; return; }
+        hl.innerHTML = rows.filter(function (x) { return typeof x === 'string'; }).join('');
+        var data = rows.filter(function (x) { return typeof x !== 'string'; });
+        [].forEach.call(hl.querySelectorAll('.hr'), function (r, i) { r.querySelector('.dt').textContent = data[i][0]; r.querySelector('b').textContent = '+' + data[i][1]; r.querySelector('i').textContent = data[i][2]; });
+      }).catch(function () { hw.querySelector('.hl').innerHTML = '<div class="hm">—</div>'; });
+    };
+    hist();
+
+    /* 2 · live status in step 3: the page checks the balance every 30 s and shows the money the moment it lands */
+    var s3 = f.querySelector('.phx-s3'), base = {}, sums = function (doc) { var m = {}; [].forEach.call(doc.querySelectorAll('label.currencyLabel[for]'), function (l) { m[l.getAttribute('for')] = { v: nm((l.querySelector('.sum') || {}).textContent), t: tx(l.querySelector('.sum')), c: tx(l.querySelector('.name')) }; }); return m; };
+    base = sums(document);
+    if (s3 && !s3.querySelector('.phx-live')) { var lv = document.createElement('div'); lv.className = 'phx-live'; lv.innerHTML = '<i></i><span>' + (RU ? 'Ожидаем поступление… проверяем каждые 30 сек' : 'Waiting for your transfer… checking every 30 s') + '</span>'; s3.appendChild(lv); }
+    var poll = function () {
+      if (document.hidden || !s3 || s3.classList.contains('phx-lock')) return;
+      fetch('/wallets/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var m = sums(new DOMParser().parseFromString(h, 'text/html')), got = null;
+        Object.keys(m).forEach(function (id) { if (base[id] && m[id].v > base[id].v + 1e-9 && !got) got = { id: id, d: m[id].v - base[id].v, c: m[id].c, t: m[id].t }; });
+        if (!got) return;
+        base = m;
+        var l = f.querySelector('label.currencyLabel[for="' + got.id + '"] .sum'); if (l) l.textContent = got.t;
+        var lv2 = s3.querySelector('.phx-live'); s3.classList.add('phx-got');
+        lv2.innerHTML = '<i></i><span><b>✓ ' + (RU ? 'Зачислено' : 'Credited') + ' +' + (Math.round(got.d * 1e6) / 1e6) + ' ' + got.c + '</b></span><a href="/invest/">' + (RU ? 'Инвестировать' : 'Invest') + ' →</a>';
+        hist(); try { var ck = f.querySelector('input[name=currency]:checked'); if (ck) ck.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+      }).catch(function () {});
+    };
+    setInterval(poll, 30000);
   })();
 
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
