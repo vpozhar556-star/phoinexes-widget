@@ -2389,3 +2389,11 @@ html.phx-day.phx-day .phx-pysup b{color:#2a1206}html.phx-day.phx-day .phx-pysup 
 .phx-tm .cd .h .tg{color:rgb(var(--ac))!important;border-color:rgba(var(--ac),.55)!important;background:rgba(var(--ac),.12)!important}
 .phx-tm .cd .h .tg:hover{background:rgba(var(--ac),.24)!important;color:#fff!important}
 html.phx-day.phx-day .phx-tm .cd{background:linear-gradient(135deg,rgba(var(--ac),.14),rgba(var(--ac),.03) 60%,#fff)!important}
+/* «Команда подробно»: one button opens / closes all four cards together */
+.phx-tm .th{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.phx-tm .th>b{margin-right:auto}
+.phx-tm .th .tga{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 16px;border-radius:999px;border:0;cursor:pointer;font:700 12px/1 Arial,sans-serif;color:#fff;background:linear-gradient(135deg,#ff8a3d,#fd4b03);box-shadow:0 8px 22px -10px rgba(253,75,3,.9);transition:transform .2s,box-shadow .2s}
+.phx-tm .th .tga:hover{transform:translateY(-1px);box-shadow:0 10px 26px -8px rgba(253,75,3,1)}
+.phx-tm .th .tga i{display:inline-flex;width:14px;height:14px;transition:transform .25s}.phx-tm .th .tga svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.phx-tm:not(.phx-tmcl) .th .tga i{transform:rotate(180deg)}
+.phx-tm.phx-tmcl .g2{display:none!important}
+.phx-tm:not(.phx-tmcl) .g2{animation:phxWpIn .35s ease both}
