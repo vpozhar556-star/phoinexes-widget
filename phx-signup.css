@@ -55,3 +55,34 @@ html.phx-su form.regForm button[type=submit].phx-off2{opacity:.55;filter:graysca
 .phx-sua .ln .lg{border:1px solid rgba(255,255,255,.16);color:#e5e5ea!important}
 @media (max-width:1000px){.phx-suw{grid-template-columns:1fr}.phx-sua{position:static}}
 @media (max-width:700px){.phx-suc{padding:18px 14px}.phx-suh .tt{font-size:26px}html.phx-su form.regForm>.formContent,html.phx-su form.regForm .checkRow{grid-template-columns:1fr}}
+/* fixes after the first look: the site's grey side panels, the 2nd block's wide rows, the financial code and the agreement in place */
+html.phx-su form.regForm::before,html.phx-su form.regForm::after{display:none!important}
+html.phx-su body{background:radial-gradient(60% 50% at 20% 0%,rgba(253,75,3,.12),transparent 60%),#0f0a08!important}
+html.phx-su form.regForm>.formContent>.phx-sus,html.phx-su form.regForm>.formContent>.checkRow,html.phx-su form.regForm>.formContent>.btnRow{grid-column:1/-1!important}
+html.phx-su form.regForm>.formContent>.field-signupform-referral{grid-column:1/-1}
+html.phx-su form.regForm .checkRow{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+html.phx-su form.regForm .checkRow .checkOffsetItem{position:static!important;transform:none!important;left:auto!important;top:auto!important;width:auto!important;margin:0!important;padding:16px!important;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+html.phx-su form.regForm .checkRow .checkOffsetItem .checkInput{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;text-align:left!important}
+html.phx-su form.regForm .checkRow .checkOffsetItem .checkLabel{margin:0!important;text-align:left!important}
+html.phx-su form.regForm .codeInput{display:flex!important;gap:8px!important;flex-wrap:nowrap}
+html.phx-su form.regForm .codeInput .inputContainer.md{flex:0 0 46px!important;width:46px!important;height:54px!important;margin:0!important}
+html.phx-su form.regForm .codeInput .inputContainer.md input{width:100%!important;height:100%!important;text-align:center;font-size:20px!important;border-radius:10px!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;padding:0!important}
+html.phx-su form.regForm .codeInput .inputContainer.md input:focus{border-color:#fd4b03!important}
+html.phx-su form.regForm .codeItem .formNote p{font-size:12px!important;line-height:1.45!important;color:#c9c9d1!important}
+html.phx-su form.regForm>.formContent>.btnRow{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px!important}
+html.phx-su form.regForm>.formContent>.btnRow .phx-sum{flex-basis:100%}
+@media (max-width:700px){html.phx-su form.regForm .codeInput .inputContainer.md{flex-basis:40px!important;width:40px!important}}
+html.phx-su form.regForm .checkOffsetItem .checkLabel{position:relative!important;padding:0 0 0 64px!important;min-height:50px;display:flex!important;align-items:center;justify-content:flex-start!important;text-align:left!important}
+html.phx-su form.regForm .checkOffsetItem .checkLabel p{margin:0!important;text-align:left!important}
+html.phx-su form.regForm .codeInput{justify-content:flex-start!important}
+html.phx-su form.regForm .checkOffsetItem .checkLabel::before,html.phx-su form.regForm .checkOffsetItem .checkLabel::after{left:0!important;top:50%!important;transform:translateY(-50%)!important}
+.phx-suq{position:relative;margin:4px 0 14px;padding:16px 16px 14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(253,75,3,.18),rgba(0,0,0,.25));border:1px solid rgba(253,75,3,.35);overflow:hidden}
+.phx-suq::before{content:"\201C";position:absolute;right:10px;top:-14px;font-size:90px;line-height:1;color:rgba(253,75,3,.22);font-family:Georgia,serif;pointer-events:none}
+.phx-suq .qh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.phx-suq .qh span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ff9f66}
+.phx-suq .qh button{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.phx-suq .qh button:hover{border-color:#fd4b03}
+.phx-suq p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#fff;font-style:italic}
+.phx-suq b{display:block;font-size:12px;color:#ffb27f;text-align:right}
+.phx-suq.on p,.phx-suq.on b{animation:phxQin .45s ease both}
+@keyframes phxQin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
