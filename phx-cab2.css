@@ -2212,3 +2212,16 @@ html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .bt a{background:rgba(255,25
 html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .bt a.b1{background:linear-gradient(135deg,#ff7a2f,#fd4b03)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .w1{fill:rgba(253,75,3,.06)!important}html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .w2{fill:rgba(253,75,3,.1)!important}
 html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .phx-hfl{display:none!important}
+/* welcome panel: chips (days with us, team, active) and «До следующего ранга» inside it on computers */
+html.phx-cab2 .cabLeftContent .welcomePanel>.phx-wpx,html.phx-cab2 .cabLeftContent .welcomePanel>.phx-nr{grid-column:1/-1!important}
+.phx-wpx{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.phx-wpx:empty{display:none}
+.phx-wpx .c{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(253,75,3,.1);border:1px solid rgba(253,75,3,.3);font-size:11px;line-height:1.2;color:#d9d9e0;white-space:nowrap}
+.phx-wpx .c b{color:#fff;font-weight:700}
+.phx-wpx .c.c-a{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.35)}.phx-wpx .c.c-a i{color:#34d399}
+.phx-wpx .c i{display:inline-flex;width:12px;height:12px;color:#ff8a4c;flex:none}
+.phx-wpx .c svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.phx-cab2 .cabLeftContent .welcomePanel>.phx-nr{margin:12px 0 0!important;padding:12px 0 0!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left}
+html.phx-day.phx-day .phx-wpx .c{color:#5a2810;background:rgba(253,75,3,.08)}html.phx-day.phx-day .phx-wpx .c b{color:#2a1206}
+html.phx-day.phx-day .phx-wpx .c.c-a{background:rgba(16,185,129,.08)}
+html.phx-day.phx-day.phx-cab2 .cabLeftContent .welcomePanel>.phx-nr{border-top-color:rgba(253,75,3,.18)!important}
+html.phx-day.phx-day .welcomePanel>.phx-nr .rk .nx b,html.phx-day.phx-day .welcomePanel>.phx-nr .pb .t b{color:#2a1206!important}
