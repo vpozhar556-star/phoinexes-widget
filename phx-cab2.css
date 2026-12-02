@@ -2368,8 +2368,8 @@ html.phx-cab2 input.phx-genI::placeholder{-webkit-text-fill-color:rgba(255,255,2
 @keyframes phxGenOk{0%{color:#ffd2b0;text-shadow:0 0 14px rgba(253,90,10,1)}100%{color:inherit;text-shadow:none}}
 html.phx-day.phx-day .phx-gen{color:#1c1410}html.phx-day.phx-day input.phx-genI::placeholder{-webkit-text-fill-color:rgba(28,20,16,.35)}
 /* PDF presentation in the right column, under the currencies */
-html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr{padding:14px 0 10px!important;margin:0}
-html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr .bx,html.phx-cab2 .cabRightContent>.phx-pdfc.phx-pdfr .bx:not(.op){padding:16px 12px;border-radius:14px}
+html.phx-cab2 .cabRightContent .phx-pdfc.phx-pdfr{padding:14px 0 10px!important;margin:0;width:100%}
+html.phx-cab2 .cabRightContent .phx-pdfc.phx-pdfr .bx,html.phx-cab2 .cabRightContent .phx-pdfc.phx-pdfr .bx:not(.op){padding:16px 12px;border-radius:14px}
 /* «Платёжные данные»: wallet change only via technical support */
 .phx-pysup{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(253,75,3,.14),rgba(253,75,3,.03) 70%);border:1px solid rgba(253,75,3,.4)}
 .phx-pysup>i{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(253,75,3,.16);color:#ff8a4c}
