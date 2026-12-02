@@ -106,7 +106,13 @@
       /* public header: Telegram button in its own blue (its icon is white) */
       'html.phx-day header.siteHeader .phx-tgb{background:#229ED9!important;border-color:#229ED9!important}' +
       /* page banners (hero): their dark fades sit on a dark base, as at night */
-      'html.phx-day section.hero .layoutItem{background-color:#0d0d10}';
+      'html.phx-day.phx-day section.hero.phx-dz .layoutItem{background-color:#0d0d10!important}' +
+      /* page title banners without a picture: a light banner of their own, dark title */
+      'html.phx-day.phx-day section.hero.phx-dz .layoutItem.phx-hday{background:#f3f1ee url(https://vpozhar556-star.github.io/phoinexes-widget/phx-hero-pub-day.webp) 70% center/cover no-repeat!important}' +
+      'html.phx-day section.hero .phx-hday .heroTitle,html.phx-day section.hero .phx-hday h1{color:#1c1410!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important}' +
+      'html.phx-day section.hero .phx-hday::before{opacity:.25}' +
+      /* the dark tiles next to them (graffiti, empty stubs) turn warm light with soft orange lines */
+      'html.phx-day.phx-day section.hero.phx-dz :is(.stubItem,.backItem,.leftGraffiti){background-color:#ece6e1!important}';
     /* the header logo: its white wordmark turns dark in day mode (the orange mark stays) */
     var LG = null;
     var logo = function (v) {
@@ -151,6 +157,7 @@
     /* dark-picture zones: the hero, the plan slider and any block whose background is a photo */
     var mark = function () {
       [].forEach.call(document.querySelectorAll('section.hero, .planSlider, .sliderItem'), function (e) { e.classList.add('phx-dz'); });
+      if (!document.querySelector('.homeWrapper')) [].forEach.call(document.querySelectorAll('section.hero .layoutItem.contentItem'), function (e) { if (!e.classList.contains('phx-hday') && !/url\(/.test(getComputedStyle(e).backgroundImage) && !e.querySelector('img,video')) e.classList.add('phx-hday'); });
       [].forEach.call(document.querySelectorAll('.pageWrapper section, .pageWrapper section div, .pageWrapper section a'), function (e) {
         if (e.classList.contains('phx-dz') || e.offsetHeight < 120 || e.offsetWidth < 160) return;
         var bi = getComputedStyle(e).backgroundImage; if (/url\(/.test(bi) && !/\.svg|data:image\/svg/i.test(bi)) e.classList.add('phx-dz');
