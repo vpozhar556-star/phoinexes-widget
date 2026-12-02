@@ -18,7 +18,7 @@
   document.head.appendChild(st2);
   (function () {
     var R = document.documentElement, K = 'phxTheme', V = 'phxDayPub2', day = false, b = null;
-    try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
+    /* day / night stays only in the cabinet: the public pages are always night (the switch is not shown here) */
     var cl = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
     var hsl = function (r, g, bb) {
       r /= 255; g /= 255; bb /= 255; var mx = Math.max(r, g, bb), mn = Math.min(r, g, bb), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
@@ -185,7 +185,6 @@
       });
     };
     if (day) { mark(); setTimeout(mark, 1500); setTimeout(mark, 4000); set(true); }
-    mount(); setTimeout(mount, 1200);
     pics(); setTimeout(pics, 1500);
     /* styles added later by other parts (team page, widgets): rebuild once things settle */
     if (day) setTimeout(function () { if (day) ensure(); }, 3500);
