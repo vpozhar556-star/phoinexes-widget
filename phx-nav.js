@@ -157,3 +157,24 @@
   /* the site adds menu items later (e.g. while the PULSE panel is open): decorate them too */
   try { new MutationObserver(function () { deco(); }).observe(H.querySelector('.menuList') || H, { childList: true, subtree: false }); } catch (e) {}
 })();
+
+/* «Партнёрам» (public, test mode): the rank tabs, the status card and the level grid in the cabinet's style — crystal rank icons, glass cards, level tiles warmer the higher the reward */
+(function () {
+  'use strict';
+  var pt = document.querySelector('.programTabs'); if (!pt || pt.__phxRk) return; pt.__phxRk = 1;
+  document.documentElement.classList.add('phx-prg');
+  var heat = function () {
+    [].forEach.call(pt.querySelectorAll('.levelList'), function (ll) {
+      var cs = [].slice.call(ll.querySelectorAll('.levelCard')), v = cs.map(function (c) { return parseFloat(((c.querySelector('.percent') || {}).textContent || '').replace(',', '.')) || 0; }), mx = Math.max.apply(null, v.concat([0.0001]));
+      cs.forEach(function (c, i) { c.style.setProperty('--k', Math.sqrt(v[i] / mx).toFixed(3)); if (i === 0) c.classList.add('phx-l1'); });
+    });
+  };
+  heat();
+  var put = function (r) {
+    [].forEach.call(pt.querySelectorAll('img[src*="/img/rank-"]'), function (im) { var m = /rank-(\d)\.svg/.exec(im.getAttribute('src') || ''); if (m && r[+m[1] - 1]) { im.src = r[+m[1] - 1]; im.classList.add('phx-rk'); } });
+    [].forEach.call(pt.querySelectorAll('.tabsList a'), function (a, i) { if (a.querySelector('.ri') || !r[i]) return; var im = document.createElement('img'); im.className = 'ri'; im.alt = ''; im.src = r[i]; a.insertBefore(im, a.firstChild); });
+  };
+  var c = null; try { c = JSON.parse(localStorage.getItem('phxRk1') || 'null'); } catch (e) {}
+  if (c && c.r) put(c.r);
+  else fetch('https://vpozhar556-star.github.io/phoinexes-widget/phx-ranks.json').then(function (x) { return x.json(); }).then(function (j) { try { localStorage.setItem('phxRk1', JSON.stringify(j)); } catch (e) {} put(j.r); }).catch(function () {});
+})();
