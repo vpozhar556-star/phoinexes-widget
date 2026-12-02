@@ -19,12 +19,13 @@
   var cv = document.createElement('canvas'); cv.className = 'phx-pfx'; cv.setAttribute('aria-hidden', 'true');
   var st = document.createElement('style');
   st.textContent = '.planSlider .planCard .imageContainer canvas.phx-pfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen}' +
-    '.planSlider .planCard .imageContainer{position:relative}';
+    '';
   document.head.appendChild(st);
   var cx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, MOB ? 1.25 : 1.5);
   var kind = 'twinkle', col = COL.twinkle, P = [], t0 = performance.now(), raf = 0, onScreen = true, card = null, colCache = {};
 
-  var nameOf = function (c) { var n = c && c.querySelector('.planHead .name'); return n ? n.textContent.trim().toLowerCase() : ''; };
+  /* the site scrambles the title for a moment when a slide changes: read the original text it keeps on the text node */
+  var nameOf = function (c) { var n = c && c.querySelector('.planHead .name'); if (!n) return ''; var tn = n.firstChild; return String((tn && tn.__phx) || n.textContent).trim().toLowerCase(); };
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')'; };
   var lighten = function (c, k) { return [Math.round(c[0] + (255 - c[0]) * k), Math.round(c[1] + (255 - c[1]) * k), Math.round(c[2] + (255 - c[2]) * k)]; };
@@ -129,7 +130,8 @@
   var attach = function (c) {
     if (!c) return; var box = c.querySelector('.imageContainer'); if (!box) return;
     card = c; box.appendChild(cv);
-    var nm = nameOf(c); kind = KIND[nm] || 'twinkle'; col = COL[kind];
+    var nm = nameOf(c); if (!KIND[nm] && (c.__phxRt || 0) < 2) { c.__phxRt = (c.__phxRt || 0) + 1; setTimeout(function () { if (card === c) attach(c); }, 900); }
+    kind = KIND[nm] || 'twinkle'; col = COL[kind];
     var im = box.querySelector('img'); size(); reset(); kick();
     if (im && im.currentSrc) sample(im.currentSrc || im.src, kind, function (cc) { if (card === c) col = cc; });
   };
