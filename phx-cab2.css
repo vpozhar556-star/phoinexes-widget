@@ -2324,3 +2324,9 @@ html.phx-day.phx-day.phx-cab2 .cabLeftContent .welcomePanel>.phx-wpt{color:#5a28
 html.phx-day.phx-day.phx-cab2 .cabLeftContent .welcomePanel>.phx-wpt:hover{color:#2a1206;background:rgba(253,75,3,.12)}
 /* «Сегодня» above the PDF block */
 html.phx-cab2 .cabMenuContainer>.phx-td{margin:14px 0 14px}
+/* «Мои активы»: status pill and coin badge in each plan's own colour */
+html.phx-dep .phx-ac.phx-pk:not(.off) .st{color:hsl(var(--ph) var(--ps) 78%)!important;background:hsl(var(--ph) var(--ps) 14% / .62)!important;border-color:hsl(var(--ph) var(--ps) 58% / .6)!important;box-shadow:0 0 14px -4px hsl(var(--ph) var(--ps) 55% / .7)}
+html.phx-dep .phx-ac.phx-pk:not(.off) .st::before{background:hsl(var(--ph) var(--ps) 62%)!important;animation:phxDepPulseP 2.4s ease-out infinite!important}
+@keyframes phxDepPulseP{0%{box-shadow:0 0 0 0 hsl(var(--ph) var(--ps) 60% / .75)}70%{box-shadow:0 0 0 7px hsl(var(--ph) var(--ps) 60% / 0)}100%{box-shadow:0 0 0 0 hsl(var(--ph) var(--ps) 60% / 0)}}
+html.phx-dep .phx-ac.phx-pk:not(.off) .phx-cce{background:radial-gradient(circle at 35% 30%,hsl(var(--ph) var(--ps) 34% / .95),hsl(var(--ph) var(--ps) 10% / .95))!important;box-shadow:0 0 0 2px hsl(var(--ph) var(--ps) 60% / .75),0 0 26px hsl(var(--ph) var(--ps) 55% / .6)!important}
+@media (prefers-reduced-motion:reduce){html.phx-dep .phx-ac.phx-pk .st::before{animation:none!important}}
