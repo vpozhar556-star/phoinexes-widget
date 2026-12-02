@@ -16,7 +16,7 @@
     tg: 'Telegram channel', sup: 'Support', menu: 'Menu', close: 'Close'
   };
   /* pictures for the drop-down cards (made in Higgsfield, with the PHOINEXES logo) */
-  var IMG = { inv: window.__phxNavImgInv || '', par: window.__phxNavImgPar || '' };
+  var IMG = { inv: 'https://vpozhar556-star.github.io/phoinexes-widget/phx-nav-inv.webp?v=1', par: 'https://vpozhar556-star.github.io/phoinexes-widget/phx-nav-par.webp?v=1' };
 
   var SV = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   var IC = {
