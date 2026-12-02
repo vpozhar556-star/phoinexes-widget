@@ -110,9 +110,7 @@
       /* page title banners without a picture: a light banner of their own, dark title */
       'html.phx-day.phx-day section.hero.phx-dz .layoutItem.phx-hday{background:#f3f1ee url(https://vpozhar556-star.github.io/phoinexes-widget/phx-hero-pub-day.webp) 70% center/cover no-repeat!important}' +
       'html.phx-day section.hero .phx-hday .heroTitle,html.phx-day section.hero .phx-hday h1{color:#1c1410!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important}' +
-      'html.phx-day section.hero .phx-hday::before{opacity:.25}' +
-      /* the dark tiles next to them (graffiti, empty stubs) turn warm light with soft orange lines */
-      'html.phx-day.phx-day section.hero.phx-dz :is(.stubItem,.backItem,.leftGraffiti){background-color:#ece6e1!important}';
+      'html.phx-day section.hero .phx-hday::before{opacity:.25}';
     /* the header logo: its white wordmark turns dark in day mode (the orange mark stays) */
     var LG = null;
     var logo = function (v) {
