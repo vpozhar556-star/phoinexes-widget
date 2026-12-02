@@ -2096,6 +2096,200 @@
     }).catch(function () { hw.querySelector('.hl').innerHTML = '<div class="hm">—</div>'; });
   })();
 
+  /* ---------- «Инвестировать» extras: empty currencies folded, Мин/25/50/Макс, live check of the amount (Invest works only for a valid amount),
+     plan bar on top, capital return date, ≈ $ for coins, confirmation before investing, what is already in each plan. The calculation stays the site's own. ---------- */
+  (function () {
+    if (location.pathname.indexOf('/invest/') !== 0) return;
+    var root = document.querySelector('.planTabs'); if (!root || root.__phxInv2) return; root.__phxInv2 = true;
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var nm = function (s) { var v = parseFloat(String(s || '').replace(/[^0-9.\-]/g, '')); return isFinite(v) ? v : 0; };
+    var forms = [].slice.call(document.querySelectorAll('form.planListCard, form.tarifCard'));
+    var stable = function (c) { return /^(USDT|USDC|USD)$/i.test(c || ''); };
+    var selOf = function (fm) { return fm.querySelector('.paymentSelect select'); };
+    var curOf = function (fm) { var s = selOf(fm), o = s && s.options[s.selectedIndex]; return o ? (o.getAttribute('data-currency') || tx(o)).trim() : 'USDT'; };
+    var balOf = function (fm) { var s = selOf(fm), o = s && s.options[s.selectedIndex]; return o ? nm(o.getAttribute('data-sum')) : 0; };
+    var inpOf = function (fm) { return fm.querySelector('input[name="DepositForm[amount]"]'); };
+    var lim = function (fm) { var i = inpOf(fm); return { mn: nm(i && i.getAttribute('min')), mx: nm(i && i.getAttribute('max')) }; };
+    var F = function (v, c) { var two = stable(c); return v.toLocaleString('en-US', { minimumFractionDigits: two ? 2 : 0, maximumFractionDigits: two ? 2 : 6 }); };
+    var nameOf = function (fm) { return tx(fm.querySelector('.planHead .name')); };
+    var setAmt = function (fm, v) { var i = inpOf(fm); if (!i) return; i.value = v; ['input', 'change', 'keyup'].forEach(function (e) { i.dispatchEvent(new Event(e, { bubbles: true })); }); };
+
+    /* term → capital return date (working days skip Sat/Sun) */
+    var termOf = function (fm) {
+      var vs = [].map.call(fm.querySelectorAll('.planCharItem .value'), tx), t = null;
+      vs.some(function (v) { var m = /(\d+)\s*(\D{0,30})/.exec(v); if (m && /day|дн|дне|день|tag|día|dia|jour|gün|giorn|hari|ngày|วัน|天|日/i.test(m[2])) { t = { n: +m[1], w: /work|рабоч|arbeit|lab|ouvr|iş|lavor|kerja|làm|工作|営業/i.test(m[2]) }; return true; } return false; });
+      return t;
+    };
+    var retDate = function (t) {
+      var d = new Date(); if (!t) return null;
+      if (!t.w) { d.setDate(d.getDate() + t.n); return d; }
+      var k = 0; while (k < t.n) { d.setDate(d.getDate() + 1); var w = d.getDay(); if (w !== 0 && w !== 6) k++; }
+      return d;
+    };
+    var dS = function (d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); };
+    var dW = function (t) { if (!t) return ''; if (RU) { var n = t.n % 100, k = t.n % 10, w = (n > 10 && n < 20) ? 'дней' : k === 1 ? 'день' : (k > 1 && k < 5) ? 'дня' : 'дней'; return t.n + ' ' + (t.w ? (k === 1 && !(n > 10 && n < 20) ? 'рабочий ' : 'рабочих ') : '') + w; } return t.n + (t.w ? ' working' : '') + ' days'; };
+
+    /* coin prices for ≈ $ */
+    var PX = {}, price = function (c, cb) {
+      if (stable(c)) return cb(1); if (PX[c] != null) return cb(PX[c]);
+      fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=' + c + 'USDT').then(function (r) { return r.json(); }).then(function (j) { PX[c] = parseFloat(j && j.price) || 0; cb(PX[c]); }).catch(function () { PX[c] = 0; cb(0); });
+    };
+
+    forms.forEach(function (fm) {
+      var cf = fm.querySelector('.cardForm'), inp = inpOf(fm), sel = selOf(fm), sb = fm.querySelector('button[type=submit]'); if (!cf || !inp) return;
+
+      /* 1 · currencies: open on the wallet with money; empty ones folded behind «Другие валюты (N)» */
+      var g = cf.querySelector('.phx-cur'), tg = g && g.querySelector('.phx-ctg');
+      if (sel && g && !(balOf(fm) > 0)) {
+        var best = null, bv = 0;
+        [].forEach.call(sel.options, function (o) { var v = nm(o.getAttribute('data-sum')), c = (o.getAttribute('data-currency') || '').trim(), w = stable(c) ? v * 1e6 : v; if (v > 0 && w > bv) { bv = w; best = o; } });
+        if (best) { var bb = g.querySelector('button[data-v="' + best.value + '"]'); if (bb) bb.click(); }
+      }
+      if (g && tg) {
+        g.classList.add('phx-fz');
+        var mob = window.matchMedia('(max-width:700px)');
+        var tgS = function () {
+          var bs = [].filter.call(g.children, function (b) { return b.tagName === 'BUTTON' && b !== tg; });
+          var hid = mob.matches ? bs.filter(function (b) { return !b.classList.contains('on'); }).length : bs.filter(function (b) { return b.classList.contains('phx-zero') && !b.classList.contains('on'); }).length;
+          var o = g.classList.contains('open');
+          tg.style.display = hid ? '' : 'none';
+          tg.textContent = o ? (RU ? 'Скрыть пустые ▴' : 'Hide empty ▴') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + hid + ') ▾';
+          var hs = g.querySelectorAll(':scope > .phx-cgh'), cr = bs.some(function (b) { var od = +b.style.order || 0; return od > 100 && od < 160; });
+          if (hs[1]) hs[1].classList.toggle('phx-hz', !o && !cr && !bs.some(function (b) { return b.classList.contains('on') && (+b.style.order || 0) > 100; }));
+        };
+        g.addEventListener('click', function () { setTimeout(tgS, 0); }); sel && sel.addEventListener('change', function () { setTimeout(tgS, 0); });
+        tgS(); setTimeout(tgS, 1000); setTimeout(tgS, 2800);
+      }
+
+      /* 2 · Мин / 25 % / 50 % / Макс */
+      var ac = cf.querySelector('.amountContainer');
+      if (ac && !cf.querySelector('.phx-ipct')) {
+        var pw = document.createElement('div'); pw.className = 'phx-ipct';
+        [['min', RU ? 'Мин' : 'Min'], [25, '25%'], [50, '50%'], ['max', RU ? 'Макс' : 'Max']].forEach(function (p) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = p[1];
+          b.addEventListener('click', function () {
+            var L = lim(fm), bal = balOf(fm), c = curOf(fm), d = stable(c) ? 100 : 1e6, v;
+            if (p[0] === 'min') v = L.mn; else if (p[0] === 'max') v = L.mx ? Math.min(L.mx, bal) : bal; else v = bal * p[0] / 100;
+            if (p[0] !== 'min' && L.mn && v < L.mn) v = L.mn; if (L.mx && v > L.mx) v = L.mx;
+            v = Math.floor(v * d) / d; setAmt(fm, String(v)); chk();
+          });
+          pw.appendChild(b);
+        });
+        ac.parentNode.insertBefore(pw, ac.nextSibling);
+      }
+
+      /* 3 · live check; Invest works only for a valid amount */
+      var hint = document.createElement('div'); hint.className = 'phx-ihint'; var pwE = cf.querySelector('.phx-ipct'); (pwE || ac).parentNode.insertBefore(hint, (pwE || ac).nextSibling);
+      var okNow = true, last = '';
+      var chk = function () {
+        var v = parseFloat(String(inp.value).replace(',', '.')) || 0, L = lim(fm), bal = balOf(fm), c = curOf(fm), st = '', cls = '', ok = false;
+        if (!inp.value || v <= 0) { st = RU ? 'Введите сумму' : 'Enter an amount'; cls = 'bad'; }
+        else if (L.mn && v < L.mn - 1e-9) { st = (RU ? 'Меньше минимума плана: ' : 'Below the plan minimum: ') + F(L.mn, c) + ' ' + c; cls = 'bad'; }
+        else if (L.mx && v > L.mx + 1e-9) { st = (RU ? 'Больше максимума плана: ' : 'Above the plan maximum: ') + F(L.mx, c) + ' ' + c; cls = 'bad'; }
+        else if (v > bal + 1e-9) { st = (RU ? 'Не хватает на балансе ' : 'Not enough on the balance: ') + F(v - bal, c) + ' ' + c + ' · '; cls = 'bad'; }
+        else { st = '✓ ' + (RU ? 'Сумма подходит' : 'The amount fits'); cls = 'ok'; ok = true; }
+        var sig = st + cls; if (sig !== last) {
+          last = sig; hint.className = 'phx-ihint ' + cls; hint.textContent = st;
+          if (cls === 'bad' && v > bal + 1e-9 && !(L.mx && v > L.mx + 1e-9) && !(L.mn && v < L.mn - 1e-9)) { var a = document.createElement('a'); a.href = '/wallets/'; a.textContent = (RU ? 'Пополнить' : 'Top up') + ' →'; hint.appendChild(a); }
+        }
+        okNow = ok; if (sb) { sb.classList.toggle('phx-off2', !ok); sb.setAttribute('aria-disabled', ok ? 'false' : 'true'); }
+        ret(); usd();
+      };
+
+      /* 5 · capital return date */
+      var t = termOf(fm), btnP = sb && sb.closest('.btnParent'), rt = document.createElement('div'); rt.className = 'phx-ret';
+      if (t && btnP) btnP.parentNode.insertBefore(rt, btnP);
+      var ret = function () {
+        if (!t) return; var d = retDate(t);
+        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b></span><i>→</i><span>' + (RU ? 'капитал вернётся' : 'capital returns') + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>';
+        if (rt.__h !== h) { rt.__h = h; rt.innerHTML = h; }
+      };
+
+      /* 6 · ≈ $ for coins under the total */
+      var tot = fm.querySelector('[data-profitall2]'), tl = tot && tot.closest('.calcResultLine'), ue = document.createElement('div'); ue.className = 'phx-iusd'; if (tl) tl.appendChild(ue);
+      var usd = function () {
+        var c = curOf(fm); if (stable(c) || !tot) { ue.textContent = ''; return; }
+        var v = nm(tot.textContent); price(c, function (p) { ue.textContent = p > 0 && v > 0 ? '≈ $' + (v * p >= 100 ? Math.round(v * p).toLocaleString('en-US') : (v * p).toFixed(2)) : ''; });
+      };
+
+      ['input', 'change', 'keyup'].forEach(function (e) { inp.addEventListener(e, chk); }); sel && sel.addEventListener('change', function () { setTimeout(chk, 80); });
+      setInterval(chk, 900); setTimeout(chk, 300);
+      fm.__phxChk = function () { chk(); return okNow; };
+    });
+
+    /* 7 · confirmation before investing (document-level capture: runs before the site's own submit code) */
+    var ov = null, askFor = null;
+    var ask = function (fm) {
+      if (!ov) {
+        ov = document.createElement('div'); ov.className = 'phx-iok';
+        ov.innerHTML = '<div class="bx"><div class="hd"></div><div class="rw"></div><div class="bt"><button type="button" class="no"></button><button type="button" class="yes"></button></div></div>';
+        document.body.appendChild(ov);
+        ov.addEventListener('click', function (e) { if (e.target === ov || e.target.classList.contains('no')) { ov.classList.remove('on'); askFor = null; } });
+        ov.querySelector('.yes').addEventListener('click', function () {
+          var f = askFor; ov.classList.remove('on'); askFor = null; if (!f) return;
+          f.__phxOk = true; var b = f.querySelector('button[type=submit]');
+          try { f.requestSubmit ? f.requestSubmit(b || undefined) : (b ? b.click() : f.submit()); } catch (e) { b ? b.click() : f.submit(); }
+          setTimeout(function () { f.__phxOk = false; }, 8000);
+        });
+      }
+      var c = curOf(fm), v = parseFloat(String((inpOf(fm) || {}).value || '').replace(',', '.')) || 0, t = termOf(fm), d = retDate(t);
+      var rows = [[RU ? 'План' : 'Plan', nameOf(fm) + ' ' + tx(fm.querySelector('.planHead .profit'))], [RU ? 'Сумма' : 'Amount', F(v, c) + ' ' + c], [RU ? 'Срок' : 'Term', t ? dW(t) : '—'], [RU ? 'Капитал вернётся' : 'Capital returns', d ? '≈ ' + dS(d) : '—'], [RU ? 'Итого по примеру' : 'Total (example)', tx(fm.querySelector('[data-profitall2]')) ? tx(fm.querySelector('[data-profitall2]')) + ' ' + c : '—']];
+      ov.querySelector('.hd').textContent = RU ? 'Подтвердите инвестицию' : 'Confirm the investment';
+      var rw = ov.querySelector('.rw'); rw.innerHTML = '';
+      rows.forEach(function (r) { var e = document.createElement('div'); e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = r[0]; e.querySelector('b').textContent = r[1]; rw.appendChild(e); });
+      ov.querySelector('.no').textContent = RU ? 'Отмена' : 'Cancel'; ov.querySelector('.yes').textContent = (RU ? 'Подтвердить' : 'Confirm') + ' →';
+      askFor = fm; ov.classList.add('on');
+    };
+    window.__phxInvAsk = function (i) { var fm = forms[i || 0]; if (fm) ask(fm); };
+    document.addEventListener('submit', function (e) {
+      var fm = e.target; if (forms.indexOf(fm) < 0 || fm.__phxOk) return;
+      e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      if (fm.__phxChk && !fm.__phxChk()) { var i = inpOf(fm); i && i.focus(); return; }
+      ask(fm);
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && ov.classList.contains('on')) { ov.classList.remove('on'); askFor = null; } });
+
+    /* 4 · plan bar on top of each tab: name, % a day, enough money or how much is missing; click scrolls to the plan */
+    [].forEach.call(root.querySelectorAll('.tabsContent > .tabContent'), function (pane) {
+      var fs = forms.filter(function (f) { return pane.contains(f); }); if (fs.length < 2 || pane.querySelector('.phx-pbar')) return;
+      var bar = document.createElement('div'); bar.className = 'phx-pbar';
+      fs.forEach(function (fm) {
+        var a = document.createElement('button'); a.type = 'button'; a.innerHTML = '<b></b><span></span><em></em>';
+        a.querySelector('b').textContent = nameOf(fm); a.querySelector('span').textContent = tx(fm.querySelector('.planHead .profit')).replace(/^\(|\)$/g, '');
+        a.addEventListener('click', function () { var y = fm.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: y, behavior: 'smooth' }); fm.classList.add('phx-pflash'); setTimeout(function () { fm.classList.remove('phx-pflash'); }, 1600); });
+        fm.__phxChip = a; bar.appendChild(a);
+      });
+      pane.insertBefore(bar, pane.firstChild);
+    });
+    var chips = function () {
+      forms.forEach(function (fm) {
+        var a = fm.__phxChip; if (!a) return; var L = lim(fm), bal = balOf(fm), c = curOf(fm), em = a.querySelector('em'), s, k;
+        if (!L.mn || bal >= L.mn) { s = '✓ ' + (RU ? 'доступен' : 'available'); k = 'ok'; } else { s = (RU ? 'не хватает ' : 'short by ') + F(L.mn - bal, c) + ' ' + c; k = 'no'; }
+        if (em.textContent !== s) em.textContent = s; a.classList.toggle('ok', k === 'ok'); a.classList.toggle('no', k === 'no');
+      });
+    };
+    chips(); setInterval(chips, 2000);
+
+    /* 8 · what is already working in each plan (open deposits) */
+    fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), m = {};
+      [].forEach.call(d.querySelectorAll('#assets-active .assetsCard'), function (c) {
+        var n = tx(c.querySelector('.planHead .name')).toLowerCase(), hi = c.querySelectorAll('.headInfo .planCharItem'), dv = tx(hi[1] && hi[1].querySelector('.value')), cur = (dv.split(' ').pop() || '').toUpperCase();
+        if (!n) return; var x = m[n] = m[n] || { n: 0, s: {} }; x.n++; x.s[cur] = (x.s[cur] || 0) + nm(dv);
+      });
+      forms.forEach(function (fm) {
+        var x = m[nameOf(fm).toLowerCase()], cf = fm.querySelector('.cardForm'); if (!cf || cf.querySelector('.phx-mine')) return;
+        var e = document.createElement('a'); e.className = 'phx-mine' + (x ? '' : ' none'); e.href = '/deposits/';
+        if (x) {
+          var w = RU ? (function (n) { var a = n % 100, k = n % 10; return (a > 10 && a < 20) ? 'депозитов' : k === 1 ? 'депозит' : (k > 1 && k < 5) ? 'депозита' : 'депозитов'; })(x.n) : (x.n === 1 ? 'deposit' : 'deposits');
+          e.innerHTML = '<i></i><span></span><b></b>'; e.querySelector('span').textContent = (RU ? 'Уже в этом плане: ' : 'Already in this plan: ') + x.n + ' ' + w;
+          e.querySelector('b').textContent = Object.keys(x.s).map(function (k) { return F(x.s[k], k) + ' ' + k; }).join(' + ') + ' →';
+        } else { e.innerHTML = '<i></i><span></span>'; e.querySelector('span').textContent = RU ? 'В этом плане у вас пока нет депозитов' : 'No deposits in this plan yet'; }
+        cf.insertBefore(e, cf.firstChild);
+      });
+    }).catch(function () {});
+  })();
+
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
