@@ -2397,3 +2397,10 @@ html.phx-day.phx-day .phx-tm .cd{background:linear-gradient(135deg,rgba(var(--ac
 .phx-tm:not(.phx-tmcl) .th .tga i{transform:rotate(180deg)}
 .phx-tm.phx-tmcl .g2{display:none!important}
 .phx-tm:not(.phx-tmcl) .g2{animation:phxWpIn .35s ease both}
+/* «Последние 10 в структуре»: 2 rows shown, the rest under a button */
+.structureLatest.phx-l2:not(.phx-l2o) .phx-l10 .rw:nth-child(n+3){display:none!important}
+.structureLatest.phx-l2o .phx-l10 .rw:nth-child(n+3){animation:phxWpIn .3s ease both}
+.phx-l2b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:38px;margin:8px 0 4px;border-radius:12px;border:1px dashed rgba(253,75,3,.45);background:rgba(253,75,3,.06);color:#ff9a5c;font:700 12px/1 Arial,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.phx-l2b:hover{background:rgba(253,75,3,.14);border-color:rgba(253,75,3,.8);color:#fff}
+.phx-l2b i{display:inline-flex;width:14px;height:14px;transition:transform .25s}.phx-l2b svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.structureLatest.phx-l2o .phx-l2b i{transform:rotate(180deg)}
