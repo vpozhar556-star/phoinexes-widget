@@ -1821,6 +1821,31 @@
 
   })();
 
+  /* ---------- «Мой офис» · team card: content sits at the top, a quote of the day fills the free space below (a new one each day) ---------- */
+  (function () {
+    var tm = document.querySelector('.phx-d2 .c.team'); if (!tm || tm.querySelector('.phx-tq')) return;
+    var Q = [
+      ['Warren Buffett', 'Price is what you pay. Value is what you get.', 'Цена — это то, что вы платите. Ценность — то, что вы получаете.'],
+      ['Robert Kiyosaki', 'The rich don’t work for money. They make money work for them.', 'Богатые не работают ради денег. Они заставляют деньги работать на себя.'],
+      ['Henry Ford', 'Coming together is a beginning, staying together is progress, working together is success.', 'Собраться вместе — это начало, держаться вместе — прогресс, работать вместе — успех.'],
+      ['Jim Rohn', 'Your income seldom exceeds your personal development.', 'Ваш доход редко превышает уровень вашего личного развития.'],
+      ['Albert Einstein', 'Compound interest is the eighth wonder of the world.', 'Сложный процент — восьмое чудо света.'],
+      ['Helen Keller', 'Alone we can do so little; together we can do so much.', 'В одиночку мы можем так мало, вместе — так много.'],
+      ['John C. Maxwell', 'A leader is one who knows the way, goes the way, and shows the way.', 'Лидер — тот, кто знает путь, идёт по нему и показывает его другим.'],
+      ['Warren Buffett', 'The best investment you can make is in yourself.', 'Лучшая инвестиция — в самого себя.'],
+      ['Zig Ziglar', 'You don’t have to be great to start, but you have to start to be great.', 'Не нужно быть великим, чтобы начать, но нужно начать, чтобы стать великим.'],
+      ['Steve Jobs', 'Great things in business are never done by one person; they are done by a team.', 'Великие дела в бизнесе не делаются в одиночку — их делает команда.'],
+      ['Robert Kiyosaki', 'Don’t work for money; make it work for you.', 'Не работайте ради денег — заставьте их работать на вас.'],
+      ['Benjamin Franklin', 'Well done is better than well said.', 'Хорошо сделанное лучше хорошо сказанного.']
+    ];
+    var x = Q[Math.floor(Date.now() / 864e5) % Q.length];
+    var b = document.createElement('div'); b.className = 'phx-tq';
+    b.innerHTML = '<i>“</i><div class="tx"><span class="lb"></span><p></p><b></b></div>';
+    b.querySelector('.lb').textContent = RU ? 'Цитата дня' : 'Quote of the day';
+    b.querySelector('p').textContent = RU ? x[2] : x[1]; b.querySelector('b').textContent = '— ' + x[0];
+    tm.appendChild(b); tm.classList.add('phx-tqOn');
+  })();
+
   /* ---------- left column: «Сегодня» sits above the PDF presentation; profile details (date, upline, chips) fold under a button ---------- */
   (function () {
     var mv = function () {
