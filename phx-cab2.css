@@ -2169,3 +2169,4 @@ form.phx-pydirty button[type=submit]{box-shadow:0 10px 30px rgba(253,75,3,.55)!i
 :is(.phx-pyh,.phx-pyh *,.phx-pyv,.phx-pyb,.phx-pyb *,.phx-pyt,.phx-pyg){font-family:"Nasalization Rg",sans-serif}
 @media (max-width:800px){.formItem.phx-pygrid{grid-template-columns:1fr}}
 img[src*="plan-alfa.webp"]{filter:hue-rotate(-52deg) saturate(1.15)}
+.cabContent .leadersResults>.textTitle{display:none!important}
