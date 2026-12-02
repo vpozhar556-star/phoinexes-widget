@@ -2622,6 +2622,130 @@
     [400, 1500, 3500].forEach(function (t) { setTimeout(scan, t); });
   })();
 
+  /* ---------- «Моя команда» extras: search, top-10, strong branches, partners by level, new sign-ups by day, last 10 additions, team export,
+     «Total 100 lines volume» moved into the 24-hour results panel. Only reads the structure that is already on the page. ---------- */
+  (function () {
+    if (location.pathname.indexOf('/partner/') !== 0) return;
+    var cc = document.querySelector('.cabContent.teamDashboard'); if (!cc || cc.__phxTm) return; cc.__phxTm = true;
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var usd = function (v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+    var me = tx(document.querySelector('.welcomePanel .name, .cabValue.lg.name'));
+    var T = RU ? { h: 'Команда подробно', srch: 'Найти партнёра по логину', ph: 'Логин партнёра…', lv: 'Уровень', up: 'Спонсор', dep: 'Личный депозит', to: 'Оборот структуры', reg: 'Регистрация', st: 'Статус', br: 'Принёс вам', nf: 'Не найдено', top: 'Топ-10 партнёров', tD: 'Депозит', tT: 'Оборот', tB: 'Принёс вам', brn: 'Сильные ветки', brnS: 'партнёры 1-го уровня по обороту их структуры', byL: 'Партнёры по уровням', act: 'активные', ina: 'неактивные', nw: 'Новые регистрации', wk: 'за 7 дней', mo: 'за 30 дней', last: 'Последние 10 в структуре', exp: 'Скачать команду (Excel)', all: 'Показать всех', less: 'Свернуть', ppl: 'чел.', on: 'Активен', off: 'Неактивен', cols: ['Логин', 'Уровень', 'Спонсор', 'Статус', 'Личный депозит', 'Оборот структуры', 'Регистрация', 'Принёс вам $'] }
+      : { h: 'Team in detail', srch: 'Find a partner by login', ph: 'Partner login…', lv: 'Level', up: 'Sponsor', dep: 'Personal deposit', to: 'Structure turnover', reg: 'Registered', st: 'Status', br: 'Brought you', nf: 'Not found', top: 'Top 10 partners', tD: 'Deposit', tT: 'Turnover', tB: 'Brought you', brn: 'Strong branches', brnS: 'level-1 partners by the turnover of their structure', byL: 'Partners by level', act: 'active', ina: 'inactive', nw: 'New sign-ups', wk: 'in 7 days', mo: 'in 30 days', last: 'Last 10 in the structure', exp: 'Download team (Excel)', all: 'Show all', less: 'Collapse', ppl: 'ppl', on: 'Active', off: 'Inactive', cols: ['Login', 'Level', 'Sponsor', 'Status', 'Personal deposit', 'Structure turnover', 'Registered', 'Brought you $'] };
+    var pdt = function (s) { s = String(s || ''); var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(s); if (m) return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)); m = /^(\d{4})-(\d{2})-(\d{2})(?:\D+(\d{1,2}):(\d{2}))?/.exec(s); return m ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : null; };
+    var P = [], seen = {};
+    [].forEach.call(document.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) {
+      var x = li.dataset; if (!x.name || seen[x.name] || x.name === me) return; seen[x.name] = 1;
+      P.push({ n: x.name, l: parseInt(String(x.careerSearchLevel || '').replace(/\D/g, ''), 10) || 0, up: x.upline || '', on: /^active$/i.test(x.status || ''), st: x.status || '', dep: +x.personal || 0, to: +x.turnover || 0, rs: x.careerSearchDate || '', d: pdt(x.careerSearchDate), br: 0 });
+    });
+    if (!P.length) return;
+    var byN = {}; P.forEach(function (p) { byN[p.n.toLowerCase()] = p; });
+
+    var sec = document.createElement('div'); sec.className = 'cabPanel phx-tm';
+    sec.innerHTML = '<div class="th"><b></b><button type="button" class="ex"></button></div>' +
+      '<div class="sr"><label></label><div class="sb"><input type="text" autocomplete="off" spellcheck="false"><div class="sg"></div></div><div class="sc"></div></div>' +
+      '<div class="g2"><div class="cd tp"><div class="h"><b></b><div class="sw"></div></div><div class="ls"></div></div><div class="cd bn"><div class="h"><b></b><small></small></div><div class="ls"></div><button type="button" class="mr"></button></div></div>' +
+      '<div class="g2"><div class="cd lv"><div class="h"><b></b><div class="lg"><span class="a"></span><span class="i"></span></div></div><div class="bars"></div></div><div class="cd nw"><div class="h"><b></b><div class="sw"></div></div><div class="kp"></div><div class="ch"></div><div class="ax"></div></div></div>';
+    var q = function (s) { return sec.querySelector(s); };
+    q('.th b').textContent = T.h; q('.ex').textContent = '⬇ ' + T.exp; q('.sr label').textContent = T.srch; q('.sr input').placeholder = T.ph;
+    q('.tp .h b').textContent = T.top; q('.bn .h b').textContent = T.brn; q('.bn .h small').textContent = T.brnS; q('.lv .h b').textContent = T.byL;
+    q('.lv .lg .a').textContent = T.act; q('.lv .lg .i').textContent = T.ina; q('.nw .h b').textContent = T.nw;
+    var anchor = document.querySelector('.cabContent .rankInfo') || document.querySelector('.cabContent .structureLatest');
+    if (anchor) { sec.style.order = getComputedStyle(anchor).order; anchor.parentNode.insertBefore(sec, anchor.nextSibling); } else cc.appendChild(sec);
+
+    /* 1 · search */
+    var inp = q('.sr input'), sg = q('.sg'), sc = q('.sc');
+    var card = function (p) {
+      sg.innerHTML = ''; inp.value = p.n;
+      var cell = function (l, v, k) { return '<div class="' + (k || '') + '"><span>' + esc(l) + '</span><b>' + esc(v) + '</b></div>'; };
+      sc.innerHTML = '<div class="nm"><b></b><em class="' + (p.on ? 'on' : 'off') + '"></em></div><div class="gr">' + cell(T.lv, String(p.l || '—')) + cell(T.up, p.up || '—', 'upc') + cell(T.dep, usd(p.dep), 'o') + cell(T.to, usd(p.to)) + cell(T.reg, p.rs ? p.rs.split(' ')[0] : '—') + cell(T.br, usd(p.br), 'g') + '</div>';
+      sc.querySelector('.nm b').textContent = p.n; sc.querySelector('.nm em').textContent = p.on ? T.on : T.off;
+      var u = byN[(p.up || '').toLowerCase()], uc = sc.querySelector('.upc'); if (u && uc) { uc.classList.add('lnk'); uc.addEventListener('click', function () { card(u); }); }
+    };
+    inp.addEventListener('input', function () {
+      var v = inp.value.trim().toLowerCase(); sg.innerHTML = ''; if (!v) { sc.innerHTML = ''; return; }
+      var L = P.filter(function (p) { return p.n.toLowerCase().indexOf(v) >= 0; }).sort(function (a, b) { return (a.n.toLowerCase().indexOf(v) - b.n.toLowerCase().indexOf(v)) || a.n.length - b.n.length; }).slice(0, 8);
+      if (!L.length) { sg.innerHTML = '<div class="nf"></div>'; sg.firstChild.textContent = T.nf; return; }
+      L.forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<b></b><span></span>'; b.querySelector('b').textContent = p.n; b.querySelector('span').textContent = T.lv + ' ' + p.l + ' · ' + usd(p.dep); b.addEventListener('click', function () { card(p); }); sg.appendChild(b); });
+    });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = sg.querySelector('button'); if (b) b.click(); } });
+
+    /* 2 · top-10 */
+    var tk = 'dep', drawTop = function () {
+      var f = tk === 'dep' ? function (p) { return p.dep; } : tk === 'to' ? function (p) { return p.to; } : function (p) { return p.br; };
+      var L = P.slice().sort(function (a, b) { return f(b) - f(a); }).slice(0, 10).filter(function (p) { return f(p) > 0; }), mx = L.length ? f(L[0]) : 1, ls = q('.tp .ls'); ls.innerHTML = '';
+      L.forEach(function (p, i) { var r = document.createElement('div'); r.className = 'rw'; r.innerHTML = '<i></i><b></b><small></small><em></em><s><u></u></s>'; r.querySelector('i').textContent = i + 1; r.querySelector('b').textContent = p.n; r.querySelector('small').textContent = T.lv + ' ' + p.l; r.querySelector('em').textContent = usd(f(p)); r.querySelector('u').style.width = Math.max(3, f(p) / mx * 100) + '%'; r.addEventListener('click', function () { card(p); inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); ls.appendChild(r); });
+      if (!L.length) ls.innerHTML = '<div class="em">—</div>';
+      [].forEach.call(q('.tp .sw').children, function (b) { b.classList.toggle('on', b.getAttribute('data-k') === tk); });
+    };
+    [['dep', T.tD], ['to', T.tT], ['br', T.tB]].forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-k', o[0]); b.textContent = o[1]; b.addEventListener('click', function () { tk = o[0]; drawTop(); }); q('.tp .sw').appendChild(b); });
+    drawTop();
+
+    /* 3 · strong branches: level-1 partners by structure turnover */
+    var L1 = P.filter(function (p) { return p.l === 1; }).sort(function (a, b) { return (b.to + b.dep) - (a.to + a.dep); }), bOpen = false;
+    var drawBr = function () {
+      var ls = q('.bn .ls'), mx = L1.length ? Math.max(1, L1[0].to + L1[0].dep) : 1; ls.innerHTML = '';
+      (bOpen ? L1 : L1.slice(0, 8)).forEach(function (p) { var r = document.createElement('div'); r.className = 'rw' + (p.on ? '' : ' off'); r.innerHTML = '<b></b><small></small><em></em><s><u></u></s>'; r.querySelector('b').textContent = p.n; r.querySelector('small').textContent = T.dep + ' ' + usd(p.dep); r.querySelector('em').textContent = usd(p.to); r.querySelector('u').style.width = Math.max(2, (p.to + p.dep) / mx * 100) + '%'; r.addEventListener('click', function () { card(p); inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); ls.appendChild(r); });
+      var mb = q('.bn .mr'); mb.style.display = L1.length > 8 ? '' : 'none'; mb.textContent = bOpen ? T.less + ' ▴' : T.all + ' (' + L1.length + ') ▾';
+    };
+    q('.bn .mr').addEventListener('click', function () { bOpen = !bOpen; drawBr(); }); drawBr();
+
+    /* 4 · partners by level, active / inactive */
+    (function () {
+      var m = {}, mxL = 0, mx = 1; P.forEach(function (p) { if (!p.l) return; var o = m[p.l] = m[p.l] || { a: 0, i: 0 }; if (p.on) o.a++; else o.i++; if (p.l > mxL) mxL = p.l; });
+      for (var k in m) mx = Math.max(mx, m[k].a + m[k].i);
+      var h = ''; for (var l = 1; l <= mxL; l++) { var o = m[l] || { a: 0, i: 0 }, t = o.a + o.i; h += '<div class="lr" title="' + esc(T.lv + ' ' + l + ' · ' + T.act + ' ' + o.a + ' · ' + T.ina + ' ' + o.i) + '"><span>' + l + '</span><div class="tr"><i class="a" style="width:' + (o.a / mx * 100).toFixed(1) + '%"></i><i class="i" style="width:' + (o.i / mx * 100).toFixed(1) + '%"></i></div><b>' + t + '</b><em>' + (t ? Math.round(o.a / t * 100) : 0) + '%</em></div>'; }
+      q('.lv .bars').innerHTML = h;
+    })();
+
+    /* 6 · new sign-ups by day */
+    var rng = 30, drawNw = function () {
+      var now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), by = {}, w = 0, mo = 0;
+      P.forEach(function (p) { if (!p.d) return; var dd = new Date(p.d.getFullYear(), p.d.getMonth(), p.d.getDate()), k = Math.round((d0 - dd) / 864e5); if (k >= 0 && k < 30) { by[k] = (by[k] || 0) + 1; mo++; if (k < 7) w++; } });
+      q('.nw .kp').innerHTML = '<div><b>+' + w + '</b><span>' + esc(T.wk) + '</span></div><div><b>+' + mo + '</b><span>' + esc(T.mo) + '</span></div>';
+      var mx = 1; for (var i = 0; i < rng; i++) mx = Math.max(mx, by[i] || 0);
+      var h = '', ax = ''; for (var j = rng - 1; j >= 0; j--) { var dd2 = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() - j), v = by[j] || 0; h += '<i title="' + esc(lbl(dd2) + ' · +' + v) + '"><s style="height:' + (v ? Math.max(10, v / mx * 100) : 3).toFixed(1) + '%"></s>' + (v && rng <= 7 ? '<em>' + v + '</em>' : '') + '</i>'; ax += '<span>' + ((j % (rng > 7 ? 7 : 1) === 0) ? esc(lbl(dd2)) : '') + '</span>'; }
+      q('.nw .ch').innerHTML = h; q('.nw .ax').innerHTML = ax;
+      [].forEach.call(q('.nw .sw').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-n') === rng); });
+    };
+    [7, 30].forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-n', n); b.textContent = n + (RU ? ' дн' : ' d'); b.addEventListener('click', function () { rng = n; drawNw(); }); q('.nw .sw').appendChild(b); });
+    drawNw();
+
+    /* 7 · last 10 additions instead of the single row */
+    var sl = document.querySelector('.cabContent .structureLatest');
+    if (sl && !sl.querySelector('.phx-l10')) {
+      var L10 = P.filter(function (p) { return p.d; }).sort(function (a, b) { return b.d - a.d; }).slice(0, 10);
+      if (L10.length) {
+        var box = document.createElement('div'); box.className = 'phx-l10';
+        L10.forEach(function (p) { var r = document.createElement('div'); r.className = 'rw' + (p.on ? '' : ' off'); r.innerHTML = '<i></i><b></b><span class="lv"></span><span class="up"></span><span class="dp"></span><span class="dt"></span>'; r.querySelector('b').textContent = p.n; r.querySelector('.lv').textContent = T.lv + ' ' + p.l; r.querySelector('.up').textContent = p.up ? T.up + ': ' + p.up : ''; r.querySelector('.dp').textContent = usd(p.dep); r.querySelector('.dt').textContent = p.rs; r.addEventListener('click', function () { card(p); inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); box.appendChild(r); });
+        var h2 = sl.querySelector('.textTitle'); if (h2) h2.textContent = T.last;
+        var scr = sl.querySelector('.structureLatestScroll'); if (scr) { scr.parentNode.insertBefore(box, scr); sl.classList.add('phx-l10on'); } else sl.appendChild(box);
+      }
+    }
+
+    /* 9 · «Total 100 lines volume» joins the 24-hour results panel */
+    (function () {
+      var lr = [].slice.call(document.querySelectorAll('.cabContent .leadersResults')); if (lr.length < 2) return;
+      var a = lr[0].querySelector('.items'), b = lr[1].querySelector('.items'); if (!a || !b || lr[1].querySelector('.textTitle')) return;
+      [].slice.call(b.children).forEach(function (it) { it.classList.add('phx-vol'); a.appendChild(it); }); lr[1].classList.add('phx-hid2'); lr[0].classList.add('phx-lr3');
+    })();
+
+    /* brought you: referral income per partner (fills top-10 «Принёс вам» and the search card) */
+    refLoad().then(function (rows) {
+      rows.forEach(function (r) { var p = byN[String(r.user || '').toLowerCase()]; if (!p) return; var a = String(r.amt || '').trim().split(' '), c = a.length > 1 ? a.pop() : 'USDT'; if (/^(USDT|USD|USDC|\$)$/i.test(c)) p.br += parseFloat(String(a[0]).replace(/,/g, '')) || 0; });
+      drawTop();
+    }).catch(function () {});
+
+    /* 8 · export */
+    q('.ex').addEventListener('click', function () {
+      var qq = function (s) { s = String(s == null ? '' : s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+      var rows = [T.cols].concat(P.slice().sort(function (a, b) { return a.l - b.l || b.dep - a.dep; }).map(function (p) { return [p.n, p.l, p.up, p.on ? T.on : T.off, p.dep, p.to, p.rs, Math.round(p.br * 100) / 100]; }));
+      var csv = '﻿' + rows.map(function (r) { return r.map(qq).join(';'); }).join('\r\n'), d = new Date(), a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'phoinexes-team-' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.csv';
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    });
+  })();
+
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
