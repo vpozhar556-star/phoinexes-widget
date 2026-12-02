@@ -1894,12 +1894,12 @@
   (function () {
     var mv = function () {
       /* the PDF presentation goes to the right column, under the currencies (computers); «Сегодня» stays under the menu */
-      var pd = document.querySelector('.cabLeftContent .phx-pdfc'), rc = document.querySelector('.cabRightContent');
-      if (pd && rc && innerWidth > 1024) { rc.appendChild(pd); pd.classList.add('phx-pdfr'); }
+      var pd = document.querySelector('.phx-pdfc'), rc = document.querySelector('.cabRightContent'), wm = rc && rc.querySelector('.phx-wmore');
+      if (pd && rc && innerWidth > 1024) { pd.classList.add('phx-pdfr'); if (wm) { if (wm.nextElementSibling !== pd) wm.parentNode.insertBefore(pd, wm.nextSibling); } else if (pd.parentNode !== rc) rc.appendChild(pd); }
       var td = document.querySelector('.cabLeftContent .phx-td'), pl = document.querySelector('.cabLeftContent .phx-pdfc');
       if (td && pl && td.nextElementSibling !== pl) pl.parentNode.insertBefore(td, pl);
     };
-    [200, 900, 2500, 5000].forEach(function (t) { setTimeout(mv, t); });
+    [200, 900, 2500, 5000, 8000].forEach(function (t) { setTimeout(mv, t); });
     var wp = document.querySelector('.cabLeftContent .welcomePanel'); if (!wp || wp.querySelector('.phx-wpt')) return;
     var it = wp.querySelectorAll('.welcomeItem'); if (it.length < 2) return;
     var open = false; try { open = localStorage.getItem('phxWpOpen') === '1'; } catch (e) {}
