@@ -14,6 +14,16 @@
     triumph: 'glint', solaris: 'sun', titanus: 'arcs',
     nova: 'twinkle', helix: 'rain', quantum: 'rings', titan: 'arcs', genesis: 'embers', elysium: 'crown'
   };
+  /* the PHOINEXES marks in the eye: how many (Pulse + → 2, Pulse Pro → 3), size, see-through level and each plan's own motion */
+  var STY = {
+    prometheus: { n: 2, sp: .45, z: .26, a: .38, m: 'flick' }, supreme: { n: 2, sp: .22, z: .28, a: .36, m: 'regal' },
+    solaris: { n: 2, sp: .35, z: .27, a: .38, m: 'pulse' }, firebird: { n: 2, sp: .6, z: .25, a: .36, m: 'trail' },
+    wildfire: { n: 3, sp: 1.1, z: .22, a: .36, m: 'flick', rev: 1 }, alfa: { n: 3, sp: .4, z: .24, a: .38, m: 'bob' },
+    enigma: { n: 3, sp: .7, z: .3, a: .5, m: 'ghost' }, pulsar: { n: 3, sp: .5, z: .24, a: .38, m: 'pulse', rev: 1 },
+    prime: { n: 3, sp: .3, z: .23, a: .4, m: 'twinkle' }, triumph: { n: 3, sp: .26, z: .25, a: .38, m: 'regal', rev: 1 },
+    titanus: { n: 3, sp: .55, z: .24, a: .38, m: 'volt' }, pyrogenesis: { n: 2, sp: .5, z: .25, a: .36, m: 'trail', rev: 1 },
+    _: { n: 1, sp: .3, z: .24, a: .32, m: '' }
+  };
   /* fallback colours when the picture cannot be read */
   var COL = { embers: [255, 120, 30], wild: [255, 70, 20], flame: [255, 140, 40], rain: [52, 211, 153], rise: [52, 211, 153], mist: [168, 85, 247], rings: [80, 180, 255], twinkle: [255, 210, 120], crown: [255, 200, 90], glint: [255, 200, 90], sun: [255, 170, 60], arcs: [150, 200, 255] };
   /* the PHOINEXES eye pictures share one layout: the pupil's centre, its size and the eye opening (between the lids),
@@ -144,17 +154,30 @@
       var halo = cx.createRadialGradient(EX, EY, RP, EX, EY, RI * .9); halo.addColorStop(0, rgba(c2, .32 + .14 * Math.sin(t * 1.3))); halo.addColorStop(1, rgba(col, 0));
       cx.fillStyle = halo; cx.beginPath(); cx.arc(EX, EY, RI * .9, 0, TAU); cx.fill();
     }
-    /* «sharingan»: three PHOINEXES marks turning round the pupil on a thin ring — strong on Enigma, soft on the others */
-    var shS = name === 'enigma' ? 1 : .5;
+    /* «sharingan»: PHOINEXES marks turning round the pupil, half see-through so they read as part of the eye.
+       Pulse + plans carry 2 marks, Pulse Pro plans 3; each plan moves its marks in its own way (STY) */
     if (MARK.complete && MARK.naturalWidth) {
       if (!tint || tintC !== c2.join()) { tintC = c2.join(); tint = document.createElement('canvas'); tint.width = tint.height = 80; var tg = tint.getContext('2d'); tg.drawImage(MARK, 0, 0, 80, 80); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = rgba(c2, 1); tg.fillRect(0, 0, 80, 80); }
-      var shR = RP + (RI - RP) * .42, shZ = (RI - RP) * (name === 'enigma' ? .34 : .26), shA = t * (name === 'enigma' ? .7 : .35);
-      cx.strokeStyle = rgba(c2, .32 * shS); cx.lineWidth = 1.2; cx.beginPath(); cx.arc(EX, EY, shR, 0, TAU); cx.stroke();
-      for (var sk = 0; sk < 3; sk++) {
-        var sa = shA + sk * TAU / 3; cx.save(); cx.translate(EX + Math.cos(sa) * shR, EY + Math.sin(sa) * shR); cx.rotate(sa + Math.PI / 2);
-        cx.globalAlpha = .9 * shS; cx.shadowColor = rgba(c2, .9); cx.shadowBlur = MOB ? 0 : 10; cx.drawImage(tint, -shZ / 2, -shZ / 2, shZ, shZ); cx.restore();
+      var S = STY[name] || STY._, shR = RP + (RI - RP) * .42, shZ = (RI - RP) * S.z, shA = t * S.sp * (S.rev ? -1 : 1), m = S.m;
+      cx.strokeStyle = rgba(c2, .14 * S.a / .4); cx.lineWidth = 1; cx.beginPath(); cx.arc(EX, EY, shR, 0, TAU); cx.stroke();
+      var mk = function (x, y, rot, z, al) { cx.save(); cx.translate(x, y); cx.rotate(rot); cx.globalAlpha = Math.max(0, Math.min(1, al)); cx.drawImage(tint, -z / 2, -z / 2, z, z); cx.restore(); };
+      cx.shadowColor = rgba(c2, .6); cx.shadowBlur = MOB ? 0 : 6;
+      var pts = [];
+      for (var sk = 0; sk < S.n; sk++) {
+        var sa = shA + sk * TAU / S.n, rr = shR, z = shZ, al = S.a, rot = sa + Math.PI / 2;
+        if (m === 'flick') { al *= .65 + .35 * Math.sin(t * 11 + sk * 3) * Math.sin(t * 7.3 + sk); z *= 1 + .07 * Math.sin(t * 9 + sk * 2); }
+        else if (m === 'regal') { rot = 0; al *= .75 + .6 * Math.pow(Math.max(0, Math.sin(t * 1.3 - sk * TAU / S.n)), 10); }
+        else if (m === 'pulse') { var pu = Math.sin(t * 2.4); rr *= 1 + .1 * pu; z *= 1 + .12 * pu; al *= .8 + .2 * pu; }
+        else if (m === 'bob') { rr *= 1 + .16 * Math.sin(t * 1.8 + sk * 2.1); rot = sa + Math.PI / 2 + .25 * Math.sin(t * 2 + sk); }
+        else if (m === 'ghost') { al *= .35 + .65 * (.5 + .5 * Math.sin(t * 1.15 + sk * 2.1)); rot = sa + Math.PI / 2 + t * .9; }
+        else if (m === 'twinkle') { al *= .25 + .75 * Math.pow(.5 + .5 * Math.sin(t * 2.6 + sk * 2.3), 3); rot = 0; }
+        else if (m === 'volt') { rr += rnd(-1, 1) * RI * .012; sa += rnd(-1, 1) * .015; }
+        var x = EX + Math.cos(sa) * rr, y = EY + Math.sin(sa) * rr; pts.push([x, y]);
+        if (m === 'trail') for (var q = 4; q > 0; q--) { var ta = sa - q * .13 * (S.rev ? -1 : 1); mk(EX + Math.cos(ta) * rr, EY + Math.sin(ta) * rr, ta + Math.PI / 2, z * (1 - q * .1), al * (1 - q / 5) * .45); }
+        mk(x, y, rot, z, al);
       }
       cx.globalAlpha = 1; cx.shadowBlur = 0;
+      if (m === 'volt' && Math.random() < .06 && pts.length > 1) { var u = pts[Math.random() * pts.length | 0], v = pts[Math.random() * pts.length | 0]; if (u !== v) bolt(u[0], u[1], v[0], v[1], c2, .35); }
     }
     if (kind === 'arcs') {
       if (now - arcsT > rnd(450, 1300)) { arcsT = now; arcsNow = []; var k2 = 1 + (Math.random() * 2 | 0); for (var j = 0; j < k2; j++) { var a1 = rnd(0, TAU), a2 = a1 + rnd(-.6, .6); arcsNow.push([EX + Math.cos(a1) * RP * 1.05, EY + Math.sin(a1) * RP * 1.05, EX + Math.cos(a2) * RI * .92, EY + Math.sin(a2) * RI * .92, now]); } }
