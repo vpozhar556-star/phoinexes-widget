@@ -2973,6 +2973,49 @@
     }, true);
   })();
 
+  /* ---------- «История»: «Новые в структуре» — who registered last in your structure (for the chosen period, or the last 30 days) ---------- */
+  (function () {
+    if (location.pathname.indexOf('/transactions') !== 0) return;
+    var bar = document.querySelector('.phx-tch'); if (!bar || bar.querySelector('.phx-nwb')) return;
+    var tx = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+    var pdt = function (s) { s = String(s || ''); var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(s); if (m) return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)); m = /^(\d{4})-(\d{2})-(\d{2})(?:\D+(\d{1,2}):(\d{2}))?/.exec(s); return m ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : null; };
+    var qp = new URLSearchParams(location.search), f0 = pdt(qp.get('Filter[from]')), t0 = pdt(qp.get('Filter[to]'));
+    var now = new Date(), from = f0 || new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29), to = t0 ? new Date(t0.getFullYear(), t0.getMonth(), t0.getDate(), 23, 59, 59) : now;
+    var T = RU ? { b: 'Новые в структуре', h: 'Последние регистрации в вашей структуре', p30: 'за 30 дней', lv: 'ур.', sp: 'спонсор', none: 'За этот период новых партнёров нет', ld: 'Загружаем структуру…', act: 'активен', ina: 'неактивен', all: 'Показать всех', less: 'Свернуть' }
+      : { b: 'New in structure', h: 'Latest sign-ups in your structure', p30: 'in 30 days', lv: 'lvl', sp: 'sponsor', none: 'No new partners in this period', ld: 'Loading the structure…', act: 'active', ina: 'inactive', all: 'Show all', less: 'Collapse' };
+    var b = document.createElement('a'); b.href = '#'; b.className = 'phx-nwb'; b.style.setProperty('--kc', '#34d399'); b.innerHTML = '<span></span><em></em>'; b.querySelector('span').textContent = T.b; bar.appendChild(b);
+    var pn = document.createElement('div'); pn.className = 'phx-nwp'; pn.style.display = 'none'; bar.parentNode.insertBefore(pn, bar.nextSibling);
+    var two = function (v) { return (v < 10 ? '0' : '') + v; }, ds = function (d) { return two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + d.getFullYear(); };
+    var L = null, open = false, many = false;
+    var load = function () {
+      try { var c = JSON.parse(sessionStorage.getItem('phxTeamL1') || 'null'); if (c && c.t > Date.now() - 10 * 60e3) return Promise.resolve(c.p); } catch (e) {}
+      return fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html'), me = tx((d.querySelector('.welcomePanel .name, .cabValue.lg.name') || {}).textContent), seen = {}, P = [];
+        [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) { var x = li.dataset; if (!x.name || seen[x.name] || x.name === me) return; seen[x.name] = 1; P.push({ n: x.name, l: parseInt(String(x.careerSearchLevel || '').replace(/\D/g, ''), 10) || 0, up: x.upline || '', on: /^active$/i.test(x.status || ''), dep: +x.personal || 0, rs: x.careerSearchDate || '' }); });
+        try { sessionStorage.setItem('phxTeamL1', JSON.stringify({ t: Date.now(), p: P })); } catch (e) {} return P;
+      });
+    };
+    var draw = function () {
+      var M = L.map(function (p) { return { p: p, d: pdt(p.rs) }; }).filter(function (x) { return x.d && x.d >= from && x.d <= to; }).sort(function (a, c) { return c.d - a.d; });
+      b.querySelector('em').textContent = M.length; var rng = f0 ? ds(from) + (t0 && +t0 !== +f0 ? ' — ' + ds(t0) : '') : T.p30;
+      var h = '<div class="hd"><b></b><span></span></div>';
+      if (!M.length) h += '<div class="em"></div>';
+      pn.innerHTML = h; pn.querySelector('.hd b').textContent = T.h; pn.querySelector('.hd span').textContent = rng + ' · ' + M.length;
+      if (!M.length) { pn.querySelector('.em').textContent = T.none; return; }
+      var ls = document.createElement('div'); ls.className = 'ls';
+      (many ? M : M.slice(0, 15)).forEach(function (x) { var p = x.p, r = document.createElement('div'); r.className = 'rw' + (p.on ? '' : ' off'); r.innerHTML = '<i></i><b></b><span class="lv"></span><span class="up"></span><span class="dp"></span><span class="dt"></span>'; r.querySelector('b').textContent = p.n; r.querySelector('.lv').textContent = T.lv + ' ' + p.l; r.querySelector('.up').textContent = p.up ? T.sp + ': ' + p.up : ''; r.querySelector('.dp').textContent = '$' + p.dep.toLocaleString('en-US'); r.querySelector('.dt').textContent = p.rs; r.title = p.on ? T.act : T.ina; ls.appendChild(r); });
+      pn.appendChild(ls);
+      if (M.length > 15) { var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'mr'; mb.textContent = many ? T.less + ' ▴' : T.all + ' (' + M.length + ') ▾'; mb.addEventListener('click', function () { many = !many; draw(); }); pn.appendChild(mb); }
+    };
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); open = !open; b.classList.toggle('on', open); pn.style.display = open ? '' : 'none'; if (!open) return;
+      if (L) return draw(); pn.innerHTML = '<div class="em"></div>'; pn.firstChild.textContent = T.ld;
+      load().then(function (P) { L = P; draw(); }).catch(function () { pn.innerHTML = ''; });
+    });
+    /* the count on the chip without opening it */
+    load().then(function (P) { L = P; var n = 0; P.forEach(function (p) { var d = pdt(p.rs); if (d && d >= from && d <= to) n++; }); b.querySelector('em').textContent = n; }).catch(function () {});
+  })();
+
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
