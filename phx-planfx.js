@@ -91,7 +91,7 @@
     return p;
   };
   var reset = function () {
-    var n = { embers: 46, flame: 52, wild: 56, rain: 40, mist: 8, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
+    var n = { embers: 46, flame: 52, wild: 56, rain: 40, mist: 14, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
     P = []; for (var i = 0; i < N(n); i++) P.push(spawn(true));
   };
   var size = function () {
@@ -135,6 +135,15 @@
         cx.fillStyle = gg; cx.beginPath(); cx.arc(gx, gy, gs * 2.2, 0, TAU); cx.fill();
       }
     }
+    if (kind === 'mist') {
+      /* «Enigma»: three slow glowing spiral arms turning round the pupil, plus a breathing violet halo */
+      var halo = cx.createRadialGradient(EX, EY, RP, EX, EY, RI * .9); halo.addColorStop(0, rgba(c2, .32 + .14 * Math.sin(t * 1.3))); halo.addColorStop(1, rgba(col, 0));
+      cx.fillStyle = halo; cx.beginPath(); cx.arc(EX, EY, RI * .9, 0, TAU); cx.fill();
+      for (var arm = 0; arm < 3; arm++) for (var q = 0; q < 26; q++) {
+        var u = q / 26, ang = t * .5 + arm * TAU / 3 + u * 4.2, dd = RP * 1.1 + u * (RI - RP * 1.1), sz = 1 + u * 2.2;
+        cx.fillStyle = rgba(q % 4 ? c2 : [255, 255, 255], (1 - u) * .85); cx.beginPath(); cx.arc(EX + Math.cos(ang) * dd, EY + Math.sin(ang) * dd, sz, 0, TAU); cx.fill();
+      }
+    }
     if (kind === 'arcs') {
       if (now - arcsT > rnd(450, 1300)) { arcsT = now; arcsNow = []; var k2 = 1 + (Math.random() * 2 | 0); for (var j = 0; j < k2; j++) { var a1 = rnd(0, TAU), a2 = a1 + rnd(-.6, .6); arcsNow.push([EX + Math.cos(a1) * RP * 1.05, EY + Math.sin(a1) * RP * 1.05, EX + Math.cos(a2) * RI * .92, EY + Math.sin(a2) * RI * .92, now]); } }
       arcsNow.forEach(function (b) { var age = (now - b[4]) / 240; if (age < 1) bolt(b[0], b[1], b[2], b[3], c2, (1 - age) * .9); });
@@ -153,7 +162,7 @@
       if (p.life > p.max || p.d > RI * 1.02 || p.d < RP * .9) { P[n] = spawn(false); continue; }
       var px2 = EX + Math.cos(p.a) * p.d, py2 = EY + Math.sin(p.a) * p.d;
       if (kind === 'mist') {
-        var gm = cx.createRadialGradient(px2, py2, 0, px2, py2, p.r); gm.addColorStop(0, rgba(col, .22 * fade)); gm.addColorStop(1, rgba(col, 0));
+        var gm = cx.createRadialGradient(px2, py2, 0, px2, py2, p.r); gm.addColorStop(0, rgba(c2, .5 * fade)); gm.addColorStop(.45, rgba(col, .28 * fade)); gm.addColorStop(1, rgba(col, 0));
         cx.fillStyle = gm; cx.beginPath(); cx.arc(px2, py2, p.r, 0, TAU); cx.fill();
       } else if (kind === 'twinkle' || kind === 'crown' || kind === 'glint') {
         var tw = (.5 + .5 * Math.sin(t * 4 + n * 1.7)) * fade, s = p.r * (1 + tw * 1.4);
