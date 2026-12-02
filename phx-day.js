@@ -7,7 +7,7 @@
   st.textContent = ".phx-dn{position:relative;flex:none;align-self:center;display:inline-block;vertical-align:middle;width:60px;height:30px;margin:0 14px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#17171c,#0c0c10);box-shadow:inset 0 1px 4px rgba(0,0,0,.65);cursor:pointer;transition:border-color .25s,background .3s}\n.phx-dn:hover{border-color:rgba(253,75,3,.7)}\n.phx-dn::before{content:\"\";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#ff9a55,#fd4b03);box-shadow:0 0 10px rgba(253,75,3,.55),inset 0 1px 1px rgba(255,255,255,.35);transition:transform .38s cubic-bezier(.3,1.35,.5,1),background .3s}\n.phx-dn.on::before{transform:translateX(30px);background:linear-gradient(145deg,#ffd27a,#ff9a1b);box-shadow:0 0 12px rgba(255,170,40,.6),inset 0 1px 1px rgba(255,255,255,.5)}\n.phx-dn svg{position:absolute;top:7px;z-index:1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .3s;pointer-events:none}\n.phx-dn .moon{left:6px;fill:currentColor;stroke:none;color:#fff}.phx-dn .sun{right:6px;color:#6f6f78}\n.phx-dn.on .moon{color:#a39a93}.phx-dn.on .sun{color:#fff}\n.phx-dn.fx{position:fixed;left:16px;bottom:70px;z-index:9990}\n@media (max-width:700px){.phx-dn{width:54px;height:28px;margin:0 8px}.phx-dn::before{width:22px;height:22px}.phx-dn.on::before{transform:translateX(26px)}.phx-dn svg{top:6px;width:15px;height:15px}.phx-dn .moon{left:5px}.phx-dn .sun{right:5px}}";
   document.head.appendChild(st);
   (function () {
-    var R = document.documentElement, K = 'phxTheme', V = 'phxDayPub1', day = false, b = null;
+    var R = document.documentElement, K = 'phxTheme', V = 'phxDayPub2', day = false, b = null;
     try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
     var cl = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
     var hsl = function (r, g, bb) {
@@ -58,7 +58,9 @@
         x = x.trim(); if (!x) return x;
         var m = x.match(/^(html|:root)((?:[.#:\[][^\s>+~]*)?)(.*)$/i);
         if (m) return m[1] + m[2] + ':where(.phx-day)' + m[3];
-        return ':where(html.phx-day) ' + x;
+        /* blocks drawn on a dark picture (marked .phx-dz) keep their night colours */
+        var pe = /(::?(?:before|after|placeholder|selection|marker|first-line|first-letter|-webkit-[\w-]+|-moz-[\w-]+)(?:\([^)]*\))?)$/i.exec(x), bs = pe ? x.slice(0, -pe[1].length) : x;
+        return ':where(html.phx-day) ' + bs + ':not(:where(.phx-dz,.phx-dz *))' + (pe ? pe[1] : '');
       }).join(',');
     };
     var one = function (st) {
@@ -115,21 +117,29 @@
     /* the orange banner keeps exactly its night look: its own background is fixed in place before the page turns light */
     var freeze = function () { if (R.classList.contains('phx-day')) return; [].forEach.call(document.querySelectorAll('.phx-d2 .hero'), function (el) { if (el.dataset.phxFz) return; var cs = getComputedStyle(el); el.style.setProperty('background-color', cs.backgroundColor, 'important'); el.style.setProperty('background-image', cs.backgroundImage, 'important'); el.dataset.phxFz = '1'; }); };
     var set = function (v) {
-      if (v) freeze();
+      if (v) { freeze(); mark(); }
       day = v; R.classList.toggle('phx-day', v); if (v) ensure(); else if (tag && tag.parentNode) tag.parentNode.removeChild(tag);
       try { localStorage.setItem(K, v ? 'day' : 'night'); } catch (e) {}
       if (b) { b.classList.toggle('on', v); b.title = v ? (RU ? 'Ночной режим' : 'Night mode') : (RU ? 'Дневной режим' : 'Day mode'); }
     };
     var mount = function () {
       if (document.querySelector('.phx-dn')) return;
-      var lp = document.querySelector('header.siteHeader .phx-lpill'), lh = lp ? (lp.closest('.langHead') || lp) : null;
+      var lh = document.querySelector('header.siteHeader .headerRight .langContainer'); if (lh && !lh.offsetWidth) lh = null;
       b = document.createElement('button'); b.type = 'button'; b.className = 'phx-dn' + (lh ? '' : ' fx');
       b.innerHTML = '<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
       b.addEventListener('click', function () { set(!day); });
       if (lh) lh.parentNode.insertBefore(b, lh); else document.body.appendChild(b);
       set(day);
     };
-    if (day) set(true);
+    /* dark-picture zones: the hero, the plan slider and any block whose background is a photo */
+    var mark = function () {
+      [].forEach.call(document.querySelectorAll('section.hero, .planSlider, .sliderItem'), function (e) { e.classList.add('phx-dz'); });
+      [].forEach.call(document.querySelectorAll('.pageWrapper section, .pageWrapper section div, .pageWrapper section a'), function (e) {
+        if (e.classList.contains('phx-dz') || e.offsetHeight < 120 || e.offsetWidth < 160) return;
+        var bi = getComputedStyle(e).backgroundImage; if (/url\(/.test(bi) && !/\.svg|data:image\/svg/i.test(bi)) e.classList.add('phx-dz');
+      });
+    };
+    if (day) { mark(); setTimeout(mark, 1500); setTimeout(mark, 4000); set(true); }
     mount(); setTimeout(mount, 1200);
     /* styles added later by other parts (team page, widgets): rebuild once things settle */
     if (day) setTimeout(function () { if (day) ensure(); }, 3500);
