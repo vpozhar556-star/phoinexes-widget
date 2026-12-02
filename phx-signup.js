@@ -66,6 +66,16 @@
   qb.querySelector('.qh span').textContent = RU ? 'Цитата дня — перед большим шагом' : 'Quote of the day — before a big step';
   var qput = function () { var q = QQ[qi]; qb.querySelector('p').textContent = '«' + (RU ? q[2] : q[1]) + '»'; qb.querySelector('b').textContent = '— ' + q[0]; qb.classList.remove('on'); void qb.offsetWidth; qb.classList.add('on'); };
   qput(); side.insertBefore(qb, side.querySelector('.ln'));
+  /* support contact */
+  var sTg = (document.querySelector('.fixedSocials2 a[href*="t.me"]') || {}).href || 'https://t.me/phoinexessupportreserve';
+  var sp = document.createElement('div'); sp.className = 'phx-suh2';
+  sp.innerHTML = '<b></b><span></span><div class="bt"><button type="button" class="ch"></button><a class="tq" target="_blank" rel="noopener"></a></div>';
+  sp.querySelector('b').textContent = RU ? 'Нужна помощь с регистрацией?' : 'Need help signing up?';
+  sp.querySelector('span').textContent = RU ? 'Поддержка ответит в чате на сайте или в Telegram' : 'Support will answer in the site chat or on Telegram';
+  sp.querySelector('.ch').textContent = RU ? '💬 Чат поддержки' : '💬 Support chat';
+  sp.querySelector('.ch').addEventListener('click', function () { if (window.jivo_api) jivo_api.open(); else window.open(sTg, '_blank'); });
+  sp.querySelector('.tq').href = sTg; sp.querySelector('.tq').textContent = '✈ @' + sTg.replace(/\/+$/, '').split('/').pop();
+  side.insertBefore(sp, side.querySelector('.ln'));
   var wrap = document.createElement('div'); wrap.className = 'phx-suw'; card.parentNode.insertBefore(wrap, card); wrap.appendChild(card); wrap.appendChild(side);
 
   /* a hint line under every field */
