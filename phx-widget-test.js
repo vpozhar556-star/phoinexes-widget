@@ -963,6 +963,12 @@ window.__phxTestFile = true;
       run(); setTimeout(run, 1200); setTimeout(run, 3000);
     })();
 
+    /* Main page plan slider (test mode): a live effect per plan in the style of its picture (phx-planfx.js) */
+    (function(){
+      if (!document.querySelector('.planSlider')) return;
+      var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-planfx.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
+    })();
+
     /* Sign-up page (test mode): one clean card, live checks, financial code helpers, side panel (phx-signup.js / .css) */
     (function(){
       if (!/^\/signup\/?$/.test(location.pathname) || !document.querySelector('form.regForm')) return;
