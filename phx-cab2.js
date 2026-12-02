@@ -209,6 +209,11 @@
     it.forEach(function (x) { var c = x.cloneNode(true); c.className = 'phx-wxi'; box.appendChild(c); });
     dst.appendChild(box); dst.classList.add('phx-hasx');
     /* the header card is absolutely positioned under the bar: grow the header so the taller card does not cover the page */
+    /* the date and the upline stay folded by default — a small «Данные профиля» button opens them */
+    var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'phx-wxt';
+    var wxLab = function () { var o = !dst.classList.contains('phx-wxc'); tg.innerHTML = '<span>' + (RU ? 'Данные профиля' : 'Profile details') + '</span><i><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i>'; tg.classList.toggle('on', o); };
+    dst.classList.add('phx-wxc'); wxLab(); dst.insertBefore(tg, box);
+    tg.addEventListener('click', function () { dst.classList.toggle('phx-wxc'); wxLab(); setTimeout(fix, 30); });
     var H = dst.closest('.cabHeader');
     var fix = function () { if (!H) return; H.style.removeProperty('padding-bottom'); if (getComputedStyle(dst).display === 'none') return;
       var ex = Math.ceil(dst.getBoundingClientRect().bottom - H.getBoundingClientRect().bottom); if (ex > 0) H.style.setProperty('padding-bottom', ((parseFloat(getComputedStyle(H).paddingBottom) || 0) + ex + 8) + 'px', 'important'); };
