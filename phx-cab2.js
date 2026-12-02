@@ -298,8 +298,15 @@
     var info = cards.map(function (c, i) { var v = c.querySelectorAll('.inner > .cabValue'); return { c: c, i: i, dep: num(v[1]), wd: num(v[2]) }; });
     var full = info.filter(function (x) { return x.dep > 0 || x.wd > 0; }).sort(function (a, b) { return b.dep - a.dep || b.wd - a.wd || a.i - b.i; });
     var empty = info.filter(function (x) { return !(x.dep > 0 || x.wd > 0); });
-    /* always open: funded wallets on top, then the rest in the site's order */
+    /* funded wallets on top; the empty ones (nothing deposited, nothing withdrawn) fold behind «Другие валюты (N)» */
     full.concat(empty).forEach(function (x) { list.appendChild(x.c); });
+    if (full.length && empty.length) {
+      empty.forEach(function (x) { x.c.classList.add('phx-wz'); });
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'phx-wmore';
+      var lb = function () { var o = list.classList.contains('phx-wopen'); mb.textContent = (o ? (RU ? 'Скрыть пустые' : 'Hide empty') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + empty.length + ')') + (o ? ' ▴' : ' ▾'); };
+      mb.addEventListener('click', function () { list.classList.toggle('phx-wopen'); lb(); });
+      lb(); list.appendChild(mb);
+    }
   })();
 
   /* ---------- shared bar chart ---------- */
@@ -708,16 +715,27 @@
       g.innerHTML = '<div class="eb"></div><i class="pb"><b>' + Math.round(pc) + '%</b></i><em>' + T.pay + '</em>';
       cE('.t-ern').appendChild(g);
       (function () {
-        var D = 24, now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - D + 1), by = {};
+        var D = 24, now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - D + 1), by = {}, byT = {};
+        /* 60 days are read (the chart shows the last 24): the «Доход» tiles compare with the period before, «Сегодня» uses today */
+        var dF = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 59);
+        var tipE = document.createElement('div'); tipE.className = 'ebt'; g.appendChild(tipE);
+        var axE = document.createElement('div'); axE.className = 'ebx'; g.insertBefore(axE, g.querySelector('.pb'));
+        var pub = function () { window.__phxEarn = { by: by, byT: byT }; try { window.dispatchEvent(new CustomEvent('phxearn')); } catch (e) {} };
         var draw = function () {
           var eb = g.querySelector('.eb'), mx = 0, vals = [];
           for (var i = 0; i < D; i++) { var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i), v = by[key(d)] || 0; vals.push([d, v]); if (v > mx) mx = v; }
-          eb.innerHTML = vals.map(function (x) { return '<i title="' + lbl(x[0]) + ' · ' + money(x[1]) + '"' + (x[1] && x[1] === mx ? ' class="hi"' : '') + '><s></s></i>'; }).join('');
+          eb.innerHTML = vals.map(function (x) { return '<i data-t="' + lbl(x[0]) + ' · ' + money(x[1]) + '"' + (x[1] && x[1] === mx ? ' class="hi"' : '') + '><s></s></i>'; }).join('');
           var S = eb.querySelectorAll('s');
+          /* dates under the bars + a tooltip with the day and the sum */
+          axE.innerHTML = [0, 8, 16, D - 1].map(function (i) { return '<span style="left:' + ((i + .5) / D * 100).toFixed(2) + '%">' + (i === D - 1 ? (RU ? 'сегодня' : 'today') : lbl(vals[i][0])) + '</span>'; }).join('');
+          [].forEach.call(eb.children, function (b) {
+            b.addEventListener('mouseenter', function () { tipE.textContent = b.getAttribute('data-t'); tipE.classList.add('on'); var gr = g.getBoundingClientRect(), br = b.getBoundingClientRect(), z = gr.width / (g.offsetWidth || gr.width) || 1; tipE.style.left = ((br.left + br.width / 2 - gr.left) / z) + 'px'; });
+            b.addEventListener('mouseleave', function () { tipE.classList.remove('on'); });
+          });
           requestAnimationFrame(function () { requestAnimationFrame(function () { vals.forEach(function (x, i) { S[i].style.height = (x[1] ? Math.max(10, x[1] / mx * 100) : 5) + '%'; }); }); });
         };
-        var CK = 'phxEarnD';
-        try { var cc = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (cc && cc.t > Date.now() - 10 * 60e3) { by = cc.by; draw(); return; } } catch (e) {}
+        var CK = 'phxEarnD2';
+        try { var cc = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (cc && cc.t > Date.now() - 10 * 60e3) { by = cc.by; byT = cc.byT || {}; draw(); pub(); return; } } catch (e) {}
         draw();
         var get = function (t, p) {
           return fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=' + t + '&Filter%5Bstatus%5D=COMPLETED&page=' + p, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
@@ -726,16 +744,16 @@
             [].forEach.call(dd.querySelectorAll('.historyTable .accordItem'), function (it) {
               var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
               var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(v[2] || ''), a = (v[3] || '').split(' '); if (!m) return; n++;
-              var dt = new Date(+m[3], +m[2] - 1, +m[1]); if (dt < d0) { old = true; return; }
+              var dt = new Date(+m[3], +m[2] - 1, +m[1]); if (dt < dF) { old = true; return; }
               if (!/^(USDT|USD)$/i.test(a[a.length - 1] || '')) return;
-              var k = key(dt); by[k] = (by[k] || 0) + (parseFloat(a[0].replace(/,/g, '')) || 0);
+              var k = key(dt), av = parseFloat(a[0].replace(/,/g, '')) || 0; by[k] = (by[k] || 0) + av; var bt = byT[t] = byT[t] || {}; bt[k] = (bt[k] || 0) + av;
             });
-            if (n && !old && p < last && p < 40) return get(t, p + 1);
+            if (n && !old && p < last && p < 60) return get(t, p + 1);
           });
         };
         Promise.all(['DEPOSIT_ACCRUAL', 'REFERRAL', 'BONUS'].map(function (t) { return get(t, 1).catch(function () {}); })).then(function () {
-          try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), by: by })); } catch (e) {}
-          draw();
+          try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), by: by, byT: byT })); } catch (e) {}
+          draw(); pub();
         });
       })();
     })();
@@ -1672,6 +1690,118 @@
       draw(); detail(sel);
     }).catch(function () { rh.querySelector('.rhL').innerHTML = '<div class="rhM">' + esc(T.err) + '</div>'; rp.querySelector('.rpB').innerHTML = '<div class="rhM">' + esc(T.err) + '</div>'; });
   })();
+  /* ---------- «Мой офис» extras: next-rank progress in place of the duplicate balance (right column), comparison with the previous period on the «Доход» tiles,
+     Telegram / WhatsApp share next to the referral link, «Сегодня» in the empty left column ---------- */
+  (function () {
+    var D2 = document.querySelector('.phx-d2'); if (!D2) return;
+    var R0 = document.documentElement, ex = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var nm = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var usd = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+    var usd2 = function (v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+
+    /* 1 · next rank (in place of «Ваш баланс», which the banner already shows) */
+    (function () {
+      var bh = document.querySelector('.cabRightContent .balanceHead'); if (!bh) return;
+      var pl = [].filter.call(document.querySelectorAll('.cabMenuList a[href], .cabMenu a[href]'), function (a) { return /партн[её]рск|affiliate|program/i.test(a.textContent) && !/\/partner\/?$/.test(a.getAttribute('href') || ''); })[0];
+      if (!pl) return;
+      var url = pl.href, card = document.createElement('div'); card.className = 'phx-nr';
+      card.innerHTML = '<div class="h"><span>' + (RU ? 'До следующего ранга' : 'To the next rank') + '</span><a href="' + ex(url) + '">' + (RU ? 'Подробнее' : 'Details') + ' →</a></div><div class="sk"></div>';
+      bh.parentNode.insertBefore(card, bh); R0.classList.add('phx-nrOn');
+      var show = function (D) {
+        if (!D || !D.cur) { card.remove(); R0.classList.remove('phx-nrOn'); return; }
+        var h = '<div class="rk"><span class="a">' + (D.cur.ic ? '<img src="' + ex(D.cur.ic) + '" alt="">' : '') + '<b>' + ex(D.cur.n) + '</b></span>';
+        if (!D.nx) { card.querySelector('.sk').outerHTML = h + '</div><div class="mx">' + (RU ? '★ Вы на высшем ранге' : '★ You are at the top rank') + '</div>'; return; }
+        var pc = D.nx.items.length ? Math.min.apply(null, D.nx.items.map(function (x) { return x.n ? Math.min(100, x.v / x.n * 100) : 100; })) : 0;
+        h += '<i class="ar">→</i><span class="a nx">' + (D.nx.ic ? '<img src="' + ex(D.nx.ic) + '" alt="">' : '') + '<b>' + ex(D.nx.n) + '</b></span><em>' + Math.floor(pc) + '%</em></div>';
+        D.nx.items.forEach(function (x, i) {
+          var p = x.n ? Math.min(100, x.v / x.n * 100) : 100, ok = p >= 100;
+          h += '<div class="pb' + (ok ? ' ok' : '') + '"><div class="t"><span>' + ex(x.l || (i ? (RU ? 'Оборот структуры' : 'Structure turnover') : (RU ? 'Личный депозит' : 'Personal deposit'))) + '</span><b>' + (ok ? '✓' : usd(x.v) + ' / ' + usd(x.n)) + '</b></div><i><s style="width:' + p.toFixed(1) + '%"></s></i>' +
+            (ok ? '' : '<small>' + (RU ? 'Осталось ' : 'Left ') + usd(x.n - x.v) + '</small>') + '</div>';
+        });
+        card.querySelector('.sk').outerHTML = h;
+      };
+      var CK = 'phxRankNx1';
+      try { var c = JSON.parse(sessionStorage.getItem(CK) || 'null'); if (c && c.t > Date.now() - 10 * 60e3) return show(c.d); } catch (e) {}
+      fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+        var d = new DOMParser().parseFromString(t, 'text/html'), tb = d.querySelector('.programTabs'); if (!tb) return show(null);
+        var ls = [].slice.call(tb.querySelectorAll('.tabsList a')), cur = -1; ls.forEach(function (a, i) { if (cur < 0 && a.classList.contains('active')) cur = i; });
+        if (cur < 0) return show(null);
+        var pane = function (a) { try { return tb.querySelector(a.getAttribute('href')); } catch (e) { return null; } };
+        var ic = function (p) { var im = p && p.querySelector('.rankIcon img'); return im ? new URL(im.getAttribute('src'), location.href).href : ''; };
+        var D = { cur: { n: tx(ls[cur]), ic: ic(pane(ls[cur])) } };
+        if (ls[cur + 1]) {
+          var np = pane(ls[cur + 1]);
+          D.nx = { n: tx(ls[cur + 1]), ic: ic(np), items: [].map.call(np ? np.querySelectorAll('.rankPlate') : [], function (p) {
+            var ti = p.querySelector('.turnoverInfo'), va = ti && ti.querySelector('.value');
+            var l = ti ? tx(ti).replace(tx(va), '').replace(/[:：]\s*$/, '').replace(/\$?[\d,.\s]+$/, '').trim() : '';
+            return { l: l.length > 34 ? '' : l, v: nm(va && va.textContent), n: nm((p.querySelector('.conditionInfo .infoItem .value') || {}).textContent) };
+          }).filter(function (x) { return x.n > 0; }) };
+        }
+        try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), d: D })); } catch (e) {}
+        show(D);
+      }).catch(function () { show(null); });
+    })();
+
+    /* 6 · «Доход»: compared with the period before (deposit accruals) */
+    var cmp = function () {
+      var E = window.__phxEarn, A = E && E.byT && E.byT.DEPOSIT_ACCRUAL; if (!A) return;
+      var tl = D2.querySelectorAll('.c.inc .tl > div'); if (tl.length < 3) return;
+      var now = new Date(), day = function (k) { var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - k); return A[key(d)] || 0; };
+      var sum = function (a, b) { var s = 0; for (var k = a; k < b; k++) s += day(k); return s; };
+      var put = function (el, html, cls) { var o = el.querySelector('.phx-cmp'); if (o) o.remove(); var e = document.createElement('em'); e.className = 'phx-cmp ' + cls; e.innerHTML = html; el.appendChild(e); };
+      var y = day(1); if (y > 0) put(tl[0], (RU ? 'вчера ' : 'yesterday ') + '<b>' + usd2(y) + '</b>', 'nt');
+      [[7, 1], [30, 2]].forEach(function (p) {
+        var c = sum(0, p[0]), pr = sum(p[0], p[0] * 2); if (!(pr > 0)) return;
+        var ch = (c - pr) / pr * 100, up = ch >= 0;
+        put(tl[p[1]], (up ? '▲ +' : '▼ ') + (Math.abs(ch) < 10 ? ch.toFixed(1) : Math.round(ch)) + '% <i>' + (RU ? 'к прошлым ' + p[0] + ' дн.' : 'vs previous ' + p[0] + ' d') + '</i>', up ? 'up' : 'dn');
+      });
+    };
+    window.addEventListener('phxearn', function () { cmp(); today(); }); setTimeout(cmp, 50);
+
+    /* 7 · share the referral link to Telegram / WhatsApp */
+    (function () {
+      var go = function () {
+        var li = document.querySelector('.cabContent .linkInfo'); if (!li || li.querySelector('.phx-shr')) return !!li;
+        var inp = li.querySelector('input'), link = (inp ? (inp.value || inp.getAttribute('value') || '') : tx(li.querySelector('.inputText'))).trim(); if (!/^https?:\/\//.test(link)) { var m0 = /https?:\/\/\S+/.exec(tx(li)); link = m0 ? m0[0] : ''; } if (!link) return false;
+        var msg = RU ? 'Присоединяйся к PHOINEXES по моей ссылке:' : 'Join PHOINEXES with my link:';
+        var w = document.createElement('div'); w.className = 'phx-shr';
+        w.innerHTML = '<a class="tg" target="_blank" rel="noopener" title="Telegram" href="https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(msg) + '"><svg viewBox="0 0 24 24"><path d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.2zM8.4 13.6l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.8-4.6z"/></svg></a>' +
+          '<a class="wa" target="_blank" rel="noopener" title="WhatsApp" href="https://wa.me/?text=' + encodeURIComponent(msg + ' ' + link) + '"><svg viewBox="0 0 24 24"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.6 4.2 3.6 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.4z"/></svg></a>';
+        var fi = li.querySelector('.formItem'); if (fi && fi.parentNode === li) li.insertBefore(w, fi.nextSibling); else li.appendChild(w);
+        return true;
+      };
+      if (!go()) { var n = 0, iv = setInterval(function () { if (go() || ++n > 20) clearInterval(iv); }, 500); }
+    })();
+
+    /* 9 · «Сегодня» in the empty left column (desktop) */
+    var tdBox = null;
+    var today = function () {
+      var lc = document.querySelector('.cabLeftContent'); if (!lc) return;
+      if (!tdBox) { tdBox = document.createElement('div'); tdBox.className = 'phx-td'; lc.appendChild(tdBox); }
+      var now = new Date(), td = ('0' + now.getDate()).slice(-2) + '.' + ('0' + (now.getMonth() + 1)).slice(-2) + '.' + now.getFullYear(), k = key(now);
+      var cnt = function (m) { var n = 0; Object.keys(m).forEach(function (u) { if (String(m[u].reg || '').indexOf(td) === 0) n++; }); return n; };
+      var np = null, lis = document.querySelectorAll('#modal-structure .structureList li[data-name]');
+      if (lis.length) { var mm = {}; [].forEach.call(lis, function (li, i) { if (i && li.dataset.name && !mm[li.dataset.name]) mm[li.dataset.name] = { reg: li.dataset.careerSearchDate || '' }; }); np = cnt(mm); }
+      else { try { var c = JSON.parse(sessionStorage.getItem('phxPart1') || 'null'); if (c && c.m) np = cnt(c.m); } catch (e) {} }
+      var E = window.__phxEarn, T2 = (E && E.byT) || {}, ref = (T2.REFERRAL || {})[k], acc = (T2.DEPOSIT_ACCRUAL || {})[k], bon = (T2.BONUS || {})[k];
+      var row = function (ic, l, v, cls) { return '<div class="r ' + cls + '"><span class="ic">' + ic + '</span><span class="l">' + l + '</span><b>' + v + '</b></div>'; };
+      tdBox.innerHTML = '<div class="h"><span>' + (RU ? 'Сегодня' : 'Today') + '</span><small>' + td.slice(0, 5) + '</small></div>' +
+        row('<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.9-7 8-7s7.4 2.6 8 7z"/></svg>', RU ? 'Новые партнёры' : 'New partners', np == null ? '—' : (np ? '+' + np : '0'), 'p') +
+        row('<svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.2-5 3.2 2.2 2.8 5 3.3 5 1.4 5 3.4-2.2 3.2-5 3.2-5-1.1-5-3"/></svg>', RU ? 'Реферальные' : 'Referral', E ? (ref ? '+' + usd2(ref) : '$0') : '…', 'r') +
+        row('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.5h4a2 2 0 0 1 0 4h-3a2 2 0 0 0 0 4h4"/></svg>', RU ? 'Начислено вам' : 'Accrued to you', E ? (acc ? '+' + usd2(acc) : '$0') : '…', 'a') +
+        (bon ? row('<svg viewBox="0 0 24 24"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7c-2-4-6-4-6-1.5S10 7 12 7c2 0 6 0 6-1.5S14 3 12 7z"/></svg>', RU ? 'Бонусы' : 'Bonuses', '+' + usd2(bon), 'b') : '');
+    };
+    today();
+    if (!document.querySelector('#modal-structure .structureList li[data-name]')) {
+      try { if (!sessionStorage.getItem('phxPart1')) fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html'), m = {};
+        [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li, i) { var x = li.dataset; if (i && x.name && !m[x.name]) m[x.name] = { up: x.upline || '', st: x.status || '', dep: +x.personal || 0, tov: +x.turnover || 0, reg: x.careerSearchDate || '' }; });
+        try { sessionStorage.setItem('phxPart1', JSON.stringify({ t: Date.now(), m: m })); } catch (e) {} today();
+      }).catch(function () {}); } catch (e) {}
+    }
+  })();
+
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
