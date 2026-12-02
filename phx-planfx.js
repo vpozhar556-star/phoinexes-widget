@@ -1,5 +1,6 @@
-/* PHOINEXES — main page plan slider (test mode): every plan card gets its own live effect in the style of its picture.
-   One small canvas sits on the active card only; it runs only while the slider is on screen; colours are taken from the picture itself. */
+/* PHOINEXES — main page plan slider (test mode): every plan card gets its own live effect in the style of its picture,
+   only inside the eye (the iris around the pupil), never over the whole card.
+   One small canvas sits on the active card only; it runs only while the slider is on screen; colours and the eye's place are read from the picture. */
 (function () {
   'use strict';
   var SL = document.querySelector('.planSlider');
@@ -10,118 +11,168 @@
   var KIND = {
     firebird: 'embers', pyrogenesis: 'embers', wildfire: 'wild', prometheus: 'flame',
     alfa: 'rain', alpha: 'rain', enigma: 'mist', pulsar: 'rings', prime: 'twinkle', supreme: 'crown',
-    triumph: 'rays', solaris: 'sun', titanus: 'arcs',
+    triumph: 'glint', solaris: 'sun', titanus: 'arcs',
     nova: 'twinkle', helix: 'rain', quantum: 'rings', titan: 'arcs', genesis: 'embers', elysium: 'crown'
   };
   /* fallback colours when the picture cannot be read */
-  var COL = { embers: [255, 120, 30], wild: [255, 70, 20], flame: [255, 140, 40], rain: [52, 211, 153], mist: [168, 85, 247], rings: [80, 180, 255], twinkle: [255, 210, 120], crown: [255, 200, 90], rays: [255, 190, 80], sun: [255, 170, 60], arcs: [150, 200, 255] };
+  var COL = { embers: [255, 120, 30], wild: [255, 70, 20], flame: [255, 140, 40], rain: [52, 211, 153], mist: [168, 85, 247], rings: [80, 180, 255], twinkle: [255, 210, 120], crown: [255, 200, 90], glint: [255, 200, 90], sun: [255, 170, 60], arcs: [150, 200, 255] };
+  /* where the eye sits in the PHOINEXES eye pictures (share of the picture's width / height) and its size (share of the height) */
+  var EYE0 = [0.795, 0.41], R_PUP = 0.11, R_IRIS = 0.33;
 
   var cv = document.createElement('canvas'); cv.className = 'phx-pfx'; cv.setAttribute('aria-hidden', 'true');
   var st = document.createElement('style');
-  st.textContent = '.planSlider .planCard .imageContainer canvas.phx-pfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen}' +
-    '';
+  st.textContent = '.planSlider .planCard .imageContainer canvas.phx-pfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen}';
   document.head.appendChild(st);
   var cx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, MOB ? 1.25 : 1.5);
-  var kind = 'twinkle', col = COL.twinkle, P = [], t0 = performance.now(), raf = 0, onScreen = true, card = null, colCache = {};
+  var kind = 'twinkle', col = COL.twinkle, P = [], t0 = performance.now(), raf = 0, onScreen = true, card = null, cache = {};
+  var EX = 0, EY = 0, RP = 0, RI = 0, eyeRel = null, img = null;
 
   /* the site scrambles the title for a moment when a slide changes: read the original text it keeps on the text node */
   var nameOf = function (c) { var n = c && c.querySelector('.planHead .name'); if (!n) return ''; var tn = n.firstChild; return String((tn && tn.__phx) || n.textContent).trim().toLowerCase(); };
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
-  var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')'; };
+  var rgba = function (c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; };
   var lighten = function (c, k) { return [Math.round(c[0] + (255 - c[0]) * k), Math.round(c[1] + (255 - c[1]) * k), Math.round(c[2] + (255 - c[2]) * k)]; };
 
-  /* the brightest strong colour of the picture's middle, read from a CORS copy of it */
-  var sample = function (src, k, cb) {
-    if (colCache[src]) return cb(colCache[src]);
+  /* colour of the iris and the pupil's place, read once per picture from a CORS copy of it */
+  var read = function (src, k, eyeSet, cb) {
+    if (cache[src]) return cb(cache[src]);
     var im = new Image(); im.crossOrigin = 'anonymous';
     im.onload = function () {
+      var out = { col: COL[k], eye: eyeSet ? EYE0.slice() : null };
       try {
-        var c = document.createElement('canvas'), s = 48; c.width = s; c.height = s;
-        var g = c.getContext('2d'); g.drawImage(im, im.naturalWidth * .25, im.naturalHeight * .15, im.naturalWidth * .6, im.naturalHeight * .7, 0, 0, s, s);
-        var d = g.getImageData(0, 0, s, s).data, best = null, bs = 0;
-        for (var i = 0; i < d.length; i += 4) {
-          var r = d[i], gg = d[i + 1], b = d[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), sat = mx ? (mx - mn) / mx : 0, sc = sat * mx;
+        var w = 200, h = Math.max(20, Math.round(200 * im.naturalHeight / im.naturalWidth)), c = document.createElement('canvas'); c.width = w; c.height = h;
+        var g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h);
+        var d = g.getImageData(0, 0, w, h).data, L = function (x, y) { var i = (y * w + x) * 4; return d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; };
+        if (eyeSet) {
+          /* pupil = the dark round spot near where the eye usually is */
+          var x0 = Math.round((EYE0[0] - .1) * w), x1 = Math.round((EYE0[0] + .1) * w), y0 = Math.round((EYE0[1] - .25) * h), y1 = Math.round((EYE0[1] + .25) * h), sx = 0, sy = 0, n = 0;
+          for (var y = Math.max(0, y0); y < Math.min(h, y1); y++) for (var x = Math.max(0, x0); x < Math.min(w, x1); x++) if (L(x, y) < 28) { sx += x; sy += y; n++; }
+          if (n > 30) out.eye = [sx / n / w, sy / n / h];
+        }
+        /* strongest colour in a ring around the pupil = the iris */
+        var ce = out.eye || [.5, .5], best = null, bs = 0;
+        for (var a = 0; a < 64; a++) for (var rr = .14; rr < .32; rr += .03) {
+          var px = Math.round(ce[0] * w + Math.cos(a / 64 * 6.283) * rr * h), py = Math.round(ce[1] * h + Math.sin(a / 64 * 6.283) * rr * h);
+          if (px < 0 || py < 0 || px >= w || py >= h) continue;
+          var i = (py * w + px) * 4, r = d[i], gg = d[i + 1], b = d[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), sc = (mx ? (mx - mn) / mx : 0) * mx;
           if (sc > bs) { bs = sc; best = [r, gg, b]; }
         }
-        colCache[src] = best && bs > 40 ? best : COL[k]; cb(colCache[src]);
-      } catch (e) { cb(COL[k]); }
+        if (best && bs > 40) out.col = best;
+      } catch (e) {}
+      cache[src] = out; cb(out);
     };
-    im.onerror = function () { cb(COL[k]); };
+    im.onerror = function () { cb({ col: COL[k], eye: eyeSet ? EYE0.slice() : null }); };
     im.src = src;
   };
 
-  var N = function (n) { return MOB ? Math.round(n * .5) : n; };
+  /* picture point → card point (the picture is drawn with object-fit: cover and an object-position) */
+  var geom = function () {
+    if (!img || !W) return;
+    var nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw || !eyeRel) { EX = W * .5; EY = H * .5; RI = Math.min(W, H) * .28; RP = RI * .3; return; }
+    var op = (getComputedStyle(img).objectPosition || '50% 50%').split(' '), px = (parseFloat(op[0]) || 50) / 100, py = (parseFloat(op[1]) || 50) / 100;
+    var fit = getComputedStyle(img).objectFit, s = fit === 'contain' ? Math.min(W / nw, H / nh) : Math.max(W / nw, H / nh), dw = nw * s, dh = nh * s;
+    var ox = (W - dw) * px, oy = (H - dh) * py;
+    EX = ox + eyeRel[0] * dw; EY = oy + eyeRel[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
+  };
+
+  var N = function (n) { return MOB ? Math.round(n * .55) : n; };
+  /* particles live in polar coordinates around the pupil */
   var spawn = function (fresh) {
-    var p = { x: rnd(0, W), y: fresh ? rnd(0, H) : H + 10, a: 0, life: 0 };
+    var p = { a: rnd(0, 6.2832), d: rnd(RP * 1.05, RI * .95), va: rnd(.002, .007) * (Math.random() < .5 ? -1 : 1), vd: 0, life: 0, max: rnd(90, 200), r: rnd(.8, 2.2) };
     switch (kind) {
-      case 'embers': case 'flame': p.r = rnd(1, 2.8); p.vx = rnd(-.25, .25); p.vy = rnd(-1.4, -.5); p.max = rnd(120, 240); break;
-      case 'wild': p.r = rnd(1, 2.4); p.vx = rnd(.4, 1.6); p.vy = rnd(-1.8, -.7); p.max = rnd(80, 160); p.x = rnd(-W * .2, W); break;
-      case 'rain': p.r = rnd(1, 1.8); p.vx = 0; p.vy = rnd(1.4, 3.2); p.y = fresh ? rnd(0, H) : -10; p.max = 9999; p.len = rnd(8, 26); break;
-      case 'mist': p.r = rnd(30, 80); p.vx = rnd(-.25, .25); p.vy = rnd(-.2, .2); p.y = rnd(0, H); p.max = rnd(400, 700); break;
-      case 'twinkle': case 'crown': p.r = rnd(.8, 2.2); p.vx = 0; p.vy = kind === 'crown' ? rnd(-.25, -.05) : 0; p.y = rnd(0, H); p.max = rnd(90, 200); break;
-      default: p.r = rnd(.8, 2); p.vx = rnd(-.3, .3); p.vy = rnd(-.6, -.1); p.y = rnd(0, H); p.max = rnd(120, 220);
+      case 'embers': case 'flame': p.vd = rnd(.12, .45); p.d = rnd(RP * 1.05, RI * .6); p.va *= .6; p.r = rnd(1, 2.6); break;
+      case 'wild': p.vd = rnd(.2, .7); p.va = rnd(.008, .018); p.d = rnd(RP, RI * .5); break;
+      case 'rain': p.x = rnd(-RI, RI); p.y = fresh ? rnd(-RI, RI) : -RI - rnd(0, 20); p.vy = rnd(1, 2.4); p.len = rnd(6, 16); p.max = 9999; p.r = rnd(.9, 1.6); break;
+      case 'mist': p.r = rnd(RI * .18, RI * .34); p.va = rnd(.002, .005); p.max = rnd(300, 520); break;
+      case 'rings': p.r = rnd(.6, 1.4); p.va = rnd(.004, .01); break;
+      case 'sun': p.vd = rnd(-.15, .15); p.va = rnd(.003, .008); break;
+      default: p.va *= .4;
     }
     if (fresh) p.life = rnd(0, p.max);
     return p;
   };
   var reset = function () {
-    var n = { embers: 70, flame: 80, wild: 90, rain: 70, mist: 10, twinkle: 60, crown: 60, rings: 30, rays: 40, sun: 40, arcs: 26 }[kind] || 50;
+    var n = { embers: 46, flame: 52, wild: 56, rain: 40, mist: 8, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
     P = []; for (var i = 0; i < N(n); i++) P.push(spawn(true));
   };
   var size = function () {
     if (!card) return; var b = cv.parentNode && cv.parentNode.getBoundingClientRect(); if (!b || !b.width) return;
-    W = Math.round(b.width); H = Math.round(b.height); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    W = Math.round(b.width); H = Math.round(b.height); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cx.setTransform(DPR, 0, 0, DPR, 0, 0); geom();
   };
 
-  /* little lightning bolt for «arcs» */
   var bolt = function (x1, y1, x2, y2, c, a) {
-    cx.strokeStyle = rgba(c, a); cx.lineWidth = 1.4; cx.shadowColor = rgba(c, a); cx.shadowBlur = 12; cx.beginPath(); cx.moveTo(x1, y1);
-    var seg = 7; for (var i = 1; i < seg; i++) { var k = i / seg; cx.lineTo(x1 + (x2 - x1) * k + rnd(-14, 14), y1 + (y2 - y1) * k + rnd(-14, 14)); }
+    cx.strokeStyle = rgba(c, a); cx.lineWidth = 1.2; cx.shadowColor = rgba(c, a); cx.shadowBlur = 10; cx.beginPath(); cx.moveTo(x1, y1);
+    var seg = 6, j = RI * .06; for (var i = 1; i < seg; i++) { var k = i / seg; cx.lineTo(x1 + (x2 - x1) * k + rnd(-j, j), y1 + (y2 - y1) * k + rnd(-j, j)); }
     cx.lineTo(x2, y2); cx.stroke(); cx.shadowBlur = 0;
   };
   var arcsT = 0, arcsNow = [];
 
   var frame = function (now) {
-    raf = 0; if (!onScreen || document.hidden || !card || !W) return;
-    var t = (now - t0) / 1000, ox = W * .48, oy = H * .5, c2 = lighten(col, .45);
+    raf = 0; if (!onScreen || document.hidden || !card || !W || !RI) return;
+    var t = (now - t0) / 1000, c2 = lighten(col, .5), TAU = 6.2832;
     cx.clearRect(0, 0, W, H);
+    cx.globalCompositeOperation = 'source-over';
+    /* soft glow breathing in the iris */
+    var br = .10 + .06 * Math.sin(t * 1.6), gl = cx.createRadialGradient(EX, EY, RP * .9, EX, EY, RI);
+    gl.addColorStop(0, rgba(col, br)); gl.addColorStop(1, rgba(col, 0)); cx.fillStyle = gl; cx.beginPath(); cx.arc(EX, EY, RI, 0, TAU); cx.fill();
+
     if (kind === 'rings') {
-      for (var r = 0; r < 4; r++) { var ph = ((t * .35 + r / 4) % 1), rr = ph * Math.max(W, H) * .7, al = (1 - ph) * .55; cx.strokeStyle = rgba(c2, al); cx.lineWidth = 2 - ph * 1.5; cx.beginPath(); cx.arc(ox, oy, rr, 0, Math.PI * 2); cx.stroke(); }
+      for (var r = 0; r < 3; r++) { var ph = (t * .45 + r / 3) % 1, rr = RP + ph * (RI - RP), al = Math.sin(ph * Math.PI) * .6; cx.strokeStyle = rgba(c2, al); cx.lineWidth = 1.6; cx.beginPath(); cx.arc(EX, EY, rr, 0, TAU); cx.stroke(); }
     }
-    if (kind === 'rays' || kind === 'sun') {
-      var nR = kind === 'sun' ? 14 : 9, rot = t * (kind === 'sun' ? .08 : .05), L = Math.max(W, H);
-      for (var i = 0; i < nR; i++) {
-        var an = rot + i / nR * Math.PI * 2, w2 = .05 + .03 * Math.sin(t * 1.3 + i), g = cx.createRadialGradient(ox, oy, 0, ox, oy, L * .75);
-        g.addColorStop(0, rgba(c2, .22)); g.addColorStop(1, rgba(col, 0)); cx.fillStyle = g; cx.beginPath(); cx.moveTo(ox, oy);
-        cx.arc(ox, oy, L, an - w2, an + w2); cx.closePath(); cx.fill();
+    if (kind === 'sun' || kind === 'glint') {
+      /* short light spokes from the pupil's edge across the iris */
+      var nS = kind === 'sun' ? 16 : 10, rot = t * (kind === 'sun' ? .25 : .12);
+      cx.lineCap = 'round';
+      for (var i = 0; i < nS; i++) {
+        var an = rot + i / nS * TAU, pulse = .5 + .5 * Math.sin(t * 2.2 + i * 1.3), r1 = RP * 1.08, r2 = RP + (RI - RP) * (.55 + .4 * pulse);
+        var lg = cx.createLinearGradient(EX + Math.cos(an) * r1, EY + Math.sin(an) * r1, EX + Math.cos(an) * r2, EY + Math.sin(an) * r2);
+        lg.addColorStop(0, rgba(c2, .55 * pulse)); lg.addColorStop(1, rgba(col, 0)); cx.strokeStyle = lg; cx.lineWidth = kind === 'sun' ? 2.2 : 1.6;
+        cx.beginPath(); cx.moveTo(EX + Math.cos(an) * r1, EY + Math.sin(an) * r1); cx.lineTo(EX + Math.cos(an) * r2, EY + Math.sin(an) * r2); cx.stroke();
+      }
+      if (kind === 'glint') {
+        /* one bright glint travelling round the iris */
+        var ga = t * .7, gx = EX + Math.cos(ga) * RI * .72, gy = EY + Math.sin(ga) * RI * .72, gs = RI * .09;
+        var gg = cx.createRadialGradient(gx, gy, 0, gx, gy, gs * 2.2); gg.addColorStop(0, rgba([255, 255, 255], .9)); gg.addColorStop(.3, rgba(c2, .5)); gg.addColorStop(1, rgba(col, 0));
+        cx.fillStyle = gg; cx.beginPath(); cx.arc(gx, gy, gs * 2.2, 0, TAU); cx.fill();
       }
     }
     if (kind === 'arcs') {
-      if (now - arcsT > rnd(500, 1500)) { arcsT = now; arcsNow = []; var k2 = 1 + (Math.random() * 2 | 0); for (var j = 0; j < k2; j++) { var a1 = rnd(0, Math.PI * 2), d1 = Math.min(W, H) * rnd(.18, .26), d2 = Math.min(W, H) * rnd(.42, .62), a2 = a1 + rnd(-.5, .5); arcsNow.push([ox + Math.cos(a1) * d1, oy + Math.sin(a1) * d1, ox + Math.cos(a2) * d2, oy + Math.sin(a2) * d2, now]); } }
-      arcsNow.forEach(function (b) { var age = (now - b[4]) / 260; if (age < 1) bolt(b[0], b[1], b[2], b[3], c2, (1 - age) * .9); });
+      if (now - arcsT > rnd(450, 1300)) { arcsT = now; arcsNow = []; var k2 = 1 + (Math.random() * 2 | 0); for (var j = 0; j < k2; j++) { var a1 = rnd(0, TAU), a2 = a1 + rnd(-.6, .6); arcsNow.push([EX + Math.cos(a1) * RP * 1.05, EY + Math.sin(a1) * RP * 1.05, EX + Math.cos(a2) * RI * .92, EY + Math.sin(a2) * RI * .92, now]); } }
+      arcsNow.forEach(function (b) { var age = (now - b[4]) / 240; if (age < 1) bolt(b[0], b[1], b[2], b[3], c2, (1 - age) * .9); });
     }
+
     for (var n = 0; n < P.length; n++) {
-      var p = P[n]; p.life++; p.x += p.vx; p.y += p.vy;
-      if (kind === 'embers' || kind === 'flame' || kind === 'wild') p.vx += Math.sin((p.y + t * 60) * .02) * .02;
+      var p = P[n]; p.life++;
       var lf = p.life / p.max, fade = lf < .15 ? lf / .15 : lf > .75 ? (1 - lf) / .25 : 1;
-      if (p.life > p.max || p.y < -40 || p.y > H + 40 || p.x < -60 || p.x > W + 60) { P[n] = spawn(false); continue; }
       if (kind === 'rain') {
-        var gr = cx.createLinearGradient(p.x, p.y - p.len, p.x, p.y); gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(1, rgba(c2, .75));
-        cx.strokeStyle = gr; cx.lineWidth = p.r; cx.beginPath(); cx.moveTo(p.x, p.y - p.len); cx.lineTo(p.x, p.y); cx.stroke();
-        if (Math.random() < .02) { cx.fillStyle = rgba(c2, .9); cx.fillRect(p.x - 1, p.y - 1, 2, 2); }
-      } else if (kind === 'mist') {
-        var gm = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); gm.addColorStop(0, rgba(col, .16 * fade)); gm.addColorStop(1, rgba(col, 0));
-        cx.fillStyle = gm; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill();
-      } else if (kind === 'twinkle' || kind === 'crown') {
-        var tw = (.5 + .5 * Math.sin(t * 4 + n * 1.7)) * fade, s = p.r * (1 + tw * 1.6);
-        cx.fillStyle = rgba(c2, .85 * tw); cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill();
-        cx.strokeStyle = rgba(c2, .5 * tw); cx.lineWidth = .8; cx.beginPath(); cx.moveTo(p.x - s * 2.2, p.y); cx.lineTo(p.x + s * 2.2, p.y); cx.moveTo(p.x, p.y - s * 2.2); cx.lineTo(p.x, p.y + s * 2.2); cx.stroke();
+        p.y += p.vy; if (p.y > RI + 10) { P[n] = spawn(false); continue; }
+        var x = EX + p.x, y = EY + p.y, gr = cx.createLinearGradient(x, y - p.len, x, y); gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(1, rgba(c2, .8));
+        cx.strokeStyle = gr; cx.lineWidth = p.r; cx.beginPath(); cx.moveTo(x, y - p.len); cx.lineTo(x, y); cx.stroke();
+        continue;
+      }
+      p.a += p.va; p.d += p.vd;
+      if (p.life > p.max || p.d > RI * 1.02 || p.d < RP * .9) { P[n] = spawn(false); continue; }
+      var px2 = EX + Math.cos(p.a) * p.d, py2 = EY + Math.sin(p.a) * p.d;
+      if (kind === 'mist') {
+        var gm = cx.createRadialGradient(px2, py2, 0, px2, py2, p.r); gm.addColorStop(0, rgba(col, .22 * fade)); gm.addColorStop(1, rgba(col, 0));
+        cx.fillStyle = gm; cx.beginPath(); cx.arc(px2, py2, p.r, 0, TAU); cx.fill();
+      } else if (kind === 'twinkle' || kind === 'crown' || kind === 'glint') {
+        var tw = (.5 + .5 * Math.sin(t * 4 + n * 1.7)) * fade, s = p.r * (1 + tw * 1.4);
+        cx.fillStyle = rgba(c2, .9 * tw); cx.beginPath(); cx.arc(px2, py2, p.r, 0, TAU); cx.fill();
+        if (tw > .55) { cx.strokeStyle = rgba(c2, .45 * tw); cx.lineWidth = .7; cx.beginPath(); cx.moveTo(px2 - s * 2, py2); cx.lineTo(px2 + s * 2, py2); cx.moveTo(px2, py2 - s * 2); cx.lineTo(px2, py2 + s * 2); cx.stroke(); }
       } else {
         var fl = kind === 'flame' ? .7 + .3 * Math.sin(t * 9 + n) : 1;
-        cx.fillStyle = rgba(n % 3 ? col : c2, .9 * fade * fl); cx.shadowColor = rgba(col, .8); cx.shadowBlur = MOB ? 0 : 8;
-        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill(); cx.shadowBlur = 0;
+        cx.fillStyle = rgba(n % 3 ? col : c2, .95 * fade * fl); cx.shadowColor = rgba(col, .8); cx.shadowBlur = MOB ? 0 : 6;
+        cx.beginPath(); cx.arc(px2, py2, p.r, 0, TAU); cx.fill(); cx.shadowBlur = 0;
       }
     }
+    /* keep it all inside the eye: fade out softly towards the edge of the iris */
+    cx.globalCompositeOperation = 'destination-in';
+    var mk = cx.createRadialGradient(EX, EY, 0, EX, EY, RI);
+    mk.addColorStop(0, 'rgba(0,0,0,.35)'); mk.addColorStop(Math.min(.9, RP / RI), 'rgba(0,0,0,1)'); mk.addColorStop(.82, 'rgba(0,0,0,1)'); mk.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = mk; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = 'source-over';
     raf = requestAnimationFrame(frame);
   };
   var kick = function () { if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(frame); };
@@ -132,8 +183,9 @@
     card = c; box.appendChild(cv);
     var nm = nameOf(c); if (!KIND[nm] && (c.__phxRt || 0) < 2) { c.__phxRt = (c.__phxRt || 0) + 1; setTimeout(function () { if (card === c) attach(c); }, 900); }
     kind = KIND[nm] || 'twinkle'; col = COL[kind];
-    var im = box.querySelector('img'); size(); reset(); kick();
-    if (im && im.currentSrc) sample(im.currentSrc || im.src, kind, function (cc) { if (card === c) col = cc; });
+    img = box.querySelector('img'); var eyeSet = !!(img && img.classList.contains('phx-pimg'));
+    eyeRel = eyeSet ? EYE0.slice() : null; size(); reset(); kick();
+    if (img && (img.currentSrc || img.src)) read(img.currentSrc || img.src, kind, eyeSet, function (o) { if (card !== c) return; col = o.col; eyeRel = o.eye; geom(); reset(); });
   };
   var activeCard = function () {
     var sw = SL.swiper; if (sw && sw.slides) { var s = sw.slides[sw.activeIndex]; return s && (s.classList.contains('planCard') ? s : s.querySelector('.planCard')); }
@@ -142,12 +194,12 @@
   var hook = function () {
     var sw = SL.swiper; if (!sw || !sw.on) return false;
     sw.on('slideChange', function () { setTimeout(function () { attach(activeCard()); }, 60); });
-    /* a picture swapped to the PHOINEXES set after load: read its colour again */
-    SL.addEventListener('load', function (e) { if (card && e.target && card.contains(e.target)) sample(e.target.currentSrc || e.target.src, kind, function (cc) { col = cc; }); }, true);
+    /* a picture swapped to the PHOINEXES set after load: read it again */
+    SL.addEventListener('load', function (e) { if (card && e.target && card.contains(e.target)) attach(card); }, true);
     attach(activeCard()); return true;
   };
   var tries = 0; (function w() { if (!hook() && ++tries < 40) setTimeout(w, 250); })();
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) kick(); }).observe(SL);
   document.addEventListener('visibilitychange', kick);
-  window.addEventListener('resize', function () { size(); });
+  window.addEventListener('resize', function () { size(); reset(); });
 })();
