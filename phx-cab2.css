@@ -2225,3 +2225,6 @@ html.phx-day.phx-day .phx-wpx .c{color:#5a2810;background:rgba(253,75,3,.08)}htm
 html.phx-day.phx-day .phx-wpx .c.c-a{background:rgba(16,185,129,.08)}
 html.phx-day.phx-day.phx-cab2 .cabLeftContent .welcomePanel>.phx-nr{border-top-color:rgba(253,75,3,.18)!important}
 html.phx-day.phx-day .welcomePanel>.phx-nr .rk .nx b,html.phx-day.phx-day .welcomePanel>.phx-nr .pb .t b{color:#2a1206!important}
+/* day mode: the language flag stays in the banner (softly, on the left), rank names in the welcome panel are not cut */
+html.phx-day.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .phx-hfl{display:block!important;opacity:.28!important;mix-blend-mode:multiply!important;filter:saturate(.85)!important}
+html.phx-cab2 .cabLeftContent .welcomePanel>.phx-nr .rk{gap:4px}html.phx-cab2 .cabLeftContent .welcomePanel>.phx-nr .rk img{width:22px;height:22px}html.phx-cab2 .cabLeftContent .welcomePanel>.phx-nr .rk .a b{font-size:11px;overflow:visible;text-overflow:clip}html.phx-cab2 .cabLeftContent .welcomePanel>.phx-nr .rk em{font-size:13px}
