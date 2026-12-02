@@ -1764,7 +1764,7 @@
 
   /* ---------- «До следующего ранга» in place of the duplicate «Ваш баланс» (right column) — on «Мой офис» and «Пополнение» ---------- */
   (function () {
-    if (!document.querySelector('.phx-d2') && location.pathname.indexOf('/wallets/') !== 0) return;
+    if (location.pathname.indexOf('/wallets/') === 0 || !document.querySelector('.cabRightContent .balanceHead')) return;
     var R0 = document.documentElement, ex = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var nm = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
     var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
@@ -1776,7 +1776,10 @@
       if (!pl) return;
       var url = pl.href, card = document.createElement('div'); card.className = 'phx-nr';
       card.innerHTML = '<div class="h"><span>' + (RU ? 'До следующего ранга' : 'To the next rank') + '</span><a href="' + ex(url) + '">' + (RU ? 'Подробнее' : 'Details') + ' →</a></div><div class="sk"></div>';
-      bh.parentNode.insertBefore(card, bh); R0.classList.add('phx-nrOn');
+      /* computers: inside the welcome panel on the left (every cabinet page); phones: on top of the right column as before */
+      var wpx = innerWidth > 1024 && document.querySelector('.cabLeftContent .welcomePanel');
+      if (wpx) { card.classList.add('phx-nrw'); wpx.appendChild(card); } else bh.parentNode.insertBefore(card, bh);
+      R0.classList.add('phx-nrOn');
       var show = function (D) {
         if (!D || !D.cur) { card.remove(); R0.classList.remove('phx-nrOn'); return; }
         var h = '<div class="rk"><span class="a">' + (D.cur.ic ? '<img src="' + ex(D.cur.ic) + '" alt="">' : '') + '<b>' + ex(D.cur.n) + '</b></span>';
@@ -3016,6 +3019,33 @@
     });
     /* the count on the chip without opening it */
     load().then(function (P) { L = P; var n = 0; P.forEach(function (p) { var d = pdt(p.rs); if (d && d >= from && d <= to) n++; }); b.querySelector('em').textContent = n; }).catch(function () {});
+  })();
+
+  /* ---------- welcome panel: days with the project and the team size (every cabinet page) ---------- */
+  (function () {
+    var wp = document.querySelector('.cabLeftContent .welcomePanel'); if (!wp || wp.querySelector('.phx-wpx')) return;
+    var rv = [].filter.call(wp.querySelectorAll('.welcomeItem .cabValue'), function (v) { return /^\d{4}-\d{2}-\d{2}/.test(v.textContent.trim()); })[0];
+    var days = 0, m = rv && rv.textContent.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) days = Math.max(0, Math.floor((Date.now() - new Date(+m[1], +m[2] - 1, +m[3]).getTime()) / 864e5));
+    var box = document.createElement('div'); box.className = 'phx-wpx';
+    var sl = wp.querySelector('.settingsLink'); if (sl) wp.insertBefore(box, sl); else wp.appendChild(box);
+    var IC = { d: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>', t: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M18 14c1.8.6 3 2.4 3 5"/></svg>', a: '<svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>' };
+    var P = null;
+    var draw = function () {
+      var ch = function (k, h) { return '<span class="c c-' + k + '"><i>' + IC[k] + '</i><span>' + h + '</span></span>'; };
+      box.innerHTML = (days ? ch('d', (RU ? 'С нами <b>' : 'With us <b>') + days + '</b> ' + (RU ? 'дн.' : 'days')) : '') +
+        (P ? ch('t', '<b>' + P.n + '</b> ' + (RU ? 'в команде' : 'in team')) + ch('a', '<b>' + P.a + '</b> ' + (RU ? 'активных' : 'active')) : '');
+    };
+    var fromCache = function () { try { var c = JSON.parse(sessionStorage.getItem('phxPart1') || 'null'); if (c && c.m && c.t > Date.now() - 10 * 60e3) { var ks = Object.keys(c.m); P = { n: ks.length, a: ks.filter(function (u) { return /^active$/i.test(c.m[u].st || ''); }).length }; return true; } } catch (e) {} return false; };
+    draw();
+    if (fromCache()) return draw();
+    setTimeout(function () {
+      if (fromCache()) return draw();
+      fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html'), L = [].slice.call(d.querySelectorAll('#modal-structure .structureList li[data-name]')).slice(1);
+        if (!L.length) return; P = { n: L.length, a: L.filter(function (li) { return /^active$/i.test(li.dataset.status || ''); }).length }; draw();
+      }).catch(function () {});
+    }, 2500);
   })();
 
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
