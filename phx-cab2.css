@@ -2200,3 +2200,15 @@ html.phx-cab2 .cabContent.teamDashboard>.itemPanel.leadersResults.phx-hid2.phx-h
 @media (max-width:700px){html.phx-cab2 .phx-lr3 .items .cabIconItem{padding-left:0!important;gap:10px}html.phx-cab2 .phx-lr3 .items .cabIconItem .cabLabel{flex:1 1 auto!important;min-width:0}html.phx-cab2 .phx-lr3 .items .cabIconItem .cabValue{flex:0 0 auto!important;text-align:right!important;white-space:nowrap!important;font-size:16px!important}}
 /* «Пополнение» (/wallets/): no «До следующего ранга» panel on the right */
 html.phx-wal:not(.phx-wdr) .cabRightContent .phx-nr{display:none!important}
+/* day mode: the balance banner turns light — pearl background, the white-orange chip picture (phx-hero-day.webp), dark text, orange buttons */
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero{background:linear-gradient(120deg,#fffaf6 0%,#ffeee2 50%,#ffdcc4 100%)!important;border:1px solid rgba(253,75,3,.28)!important;box-shadow:0 22px 50px -24px rgba(253,75,3,.45)!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero::before{background:url("https://vpozhar556-star.github.io/phoinexes-widget/phx-hero-day.webp?v=1") 68% 45%/cover no-repeat!important;opacity:1!important;filter:none!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero::after{background:linear-gradient(90deg,rgba(255,250,246,.55) 0%,rgba(255,250,246,0) 40%)!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .kk{color:#c2410c!important;-webkit-text-fill-color:#c2410c!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .v{color:#2a1206!important;-webkit-text-fill-color:#2a1206!important;text-shadow:0 6px 22px rgba(253,75,3,.22)!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .sm{color:#5a2810!important;-webkit-text-fill-color:#5a2810!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .sm b{color:#a83000!important;-webkit-text-fill-color:#a83000!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .bt a{background:rgba(255,255,255,.78)!important;border:1px solid rgba(253,75,3,.4)!important;color:#b83200!important;-webkit-text-fill-color:#b83200!important;box-shadow:0 6px 16px -8px rgba(253,75,3,.5)!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .bt a.b1{background:linear-gradient(135deg,#ff7a2f,#fd4b03)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .w1{fill:rgba(253,75,3,.06)!important}html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .w2{fill:rgba(253,75,3,.1)!important}
+html.phx-day.phx-day.phx-day.phx-cab2 .phx-d2 .hero .phx-hfl{display:none!important}
