@@ -1752,7 +1752,8 @@
       var put = function (el, html, cls) { var o = el.querySelector('.phx-cmp'); if (o) o.remove(); var e = document.createElement('em'); e.className = 'phx-cmp ' + cls; e.innerHTML = html; el.appendChild(e); };
       var y = day(1); if (y > 0) put(tl[0], (RU ? 'вчера ' : 'yesterday ') + '<b>' + usd2(y) + '</b>', 'nt');
       [[7, 1], [30, 2]].forEach(function (p) {
-        var c = sum(0, p[0]), pr = sum(p[0], p[0] * 2); if (!(pr > 0)) return;
+        /* whole days only (today is still being accrued): the last k full days vs the k days before them */
+        var c = sum(1, p[0] + 1), pr = sum(p[0] + 1, p[0] * 2 + 1); if (!(pr > 0)) return;
         var ch = (c - pr) / pr * 100, up = ch >= 0;
         put(tl[p[1]], (up ? '▲ +' : '▼ ') + (Math.abs(ch) < 10 ? ch.toFixed(1) : Math.round(ch)) + '% <i>' + (RU ? 'к прошлым ' + p[0] + ' дн.' : 'vs previous ' + p[0] + ' d') + '</i>', up ? 'up' : 'dn');
       });
