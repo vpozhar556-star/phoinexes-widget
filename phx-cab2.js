@@ -797,6 +797,8 @@
         if (kk !== lk) { lk = kk; [].forEach.call(segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
         /* last 5 minutes before the accrual: the panel flickers green */
         var soon = left > 0 && left <= 300; if (soon !== box.classList.contains('phx-soon')) box.classList.toggle('phx-soon', soon);
+        /* last hour before the accrual: the panel turns green */
+        var hr = left > 0 && left <= 3600; if (hr !== box.classList.contains('phx-hr')) box.classList.toggle('phx-hr', hr);
         /* countdown over: take the next deposit in line (fresh timers from «Мои активы»), retry every 20 s until it is there */
         if (!left && !busy && Date.now() - tried > 20000) { tried = Date.now(); busy = true; nextUp(); }
       };
@@ -2615,7 +2617,7 @@
       [].forEach.call(document.querySelectorAll('.cabContent *, .cabRightContent *, .cabLeftContent *'), function (e) {
         if (e.classList.contains('phx-soft') || /^(BUTTON|A|INPUT|SELECT|I|S|SPAN|B|EM|IMG|SVG|PATH)$/i.test(e.tagName) || e.closest('.phx-soft,.phx-cs3d,.phx-zm,#jivo-iframe-container')) return;
         var r = e.getBoundingClientRect(); if (r.width < 240 || r.height < 56 || r.height > 420) return;
-        var c = getComputedStyle(e); if (hot(c.backgroundColor + ' ' + c.backgroundImage)) e.classList.add('phx-soft');
+        if (e.classList.contains('hero')) return; var c = getComputedStyle(e); if (/url\(/.test(c.backgroundImage)) return; if (hot(c.backgroundColor + ' ' + c.backgroundImage)) e.classList.add('phx-soft');
       });
     };
     new MutationObserver(function () { if (R.classList.contains('phx-day')) setTimeout(scan, 120); }).observe(R, { attributes: true, attributeFilter: ['class'] });
