@@ -235,13 +235,15 @@
     }, true);
     try {
       var q = location.search;
-      if (/[?&]phxch=1/.test(q)) { localStorage.removeItem('phxChOff'); sessionStorage.removeItem('phxChSeen'); }
-      if (/[?&]phxch=0/.test(q)) localStorage.setItem('phxChOff', '1');
-      if (localStorage.getItem('phxChOff') === '1') return;
-      if (Date.now() > Date.UTC(2026, 11, 4, 19, 59, 59)) return;
-      if (sessionStorage.getItem('phxChSeen')) return;
+      /* 02.12.2026: the Challenge poster is replaced by the Zoom poster (CEO Sergey Bogdanov · Thu Dec 3) — phx-zoomad.js;
+         ?phxzm=1 show again, ?phxzm=0 hide in this browser; auto-off after Dec 3 2026 23:59 London; once per visit */
+      if (/[?&]phxzm=1/.test(q)) { localStorage.removeItem('phxZmOff'); sessionStorage.removeItem('phxZmSeen'); }
+      if (/[?&]phxzm=0/.test(q)) localStorage.setItem('phxZmOff', '1');
+      if (localStorage.getItem('phxZmOff') === '1') return;
+      if (Date.now() > Date.UTC(2026, 11, 3, 23, 59, 59)) return;
+      if (sessionStorage.getItem('phxZmSeen')) return;
       var s = document.createElement('script');
-      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-challenge.js?v=6';
+      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomad.js?v=1';
       s.async = true; document.head.appendChild(s);
     } catch (e) {}
   })();
