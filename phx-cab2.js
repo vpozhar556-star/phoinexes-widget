@@ -1807,7 +1807,7 @@
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
   (function () {
-    var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss7', day = false, b = null;
+    var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss8', day = false, b = null;
     try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
     var cl = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
     var hsl = function (r, g, bb) {
@@ -1827,9 +1827,9 @@
         if (onAcc && l > 0.85) return null; /* white text on an orange button stays white */
         return out(h, Math.min(s, 0.12), l > 0.9 ? 0.11 : cl(1.06 - l, 0.12, 0.78), a);
       }
-      if (k === 'bg' || k === 'bgi') {
+      if (k === 'bg' || k === 'bgf') {
         if (acc) return null;
-        if (k === 'bgi' && l < 0.5 && a < 0.95) return null; /* dark fades over pictures stay */
+        if (k === 'bgf' && l < 0.5 && a < 0.95) return null; /* dark fades over pictures (gradients into transparent) stay */
         if (l < 0.5) return a >= 0.75 ? out(h, Math.min(s, 0.5) * 0.35, cl(0.91 + l, 0, 1), a) : out(0, 0, 1, cl(a + 0.4, 0.55, 0.94));
         if (a < 0.5) return out(25, 0.35, 0.18, cl(a * 0.85, 0.022, 0.12));
         return null;
@@ -1852,7 +1852,7 @@
       return ch ? r : null;
     };
     var PK = { 'background-color': 'bg', 'background-image': 'bgi', color: 'tx', 'border-top-color': 'ln', 'border-right-color': 'ln', 'border-bottom-color': 'ln', 'border-left-color': 'ln', 'outline-color': 'ln', fill: 'ln', stroke: 'ln', 'box-shadow': 'sh', 'text-shadow': 'sh', 'caret-color': 'tx', '-webkit-text-fill-color': 'tx', 'column-rule-color': 'ln' };
-    var SKIP = /phx-cs|\.cs[A-Z]|phx-dn|\.hero|phx-hfl|phx-cspost|#jivo|jdiv|phx-ctip/;
+    var SKIP = /phx-cs|\.cs[A-Z]|phx-dn|\.hero|phx-hfl|phx-cspost|#jivo|jdiv|phx-ctip|balanceCard/;
     var pre = function (sel) {
       return sel.split(/,(?![^(]*\))/).map(function (x) {
         x = x.trim(); if (!x) return x;
@@ -1867,7 +1867,7 @@
       for (var i = 0; i < st.length; i++) {
         var p = st[i], k = PK[p]; if (!k) continue;
         var v = st.getPropertyValue(p); if (!v || /url\(/.test(v) && k === 'bgi' && !/gradient/.test(v)) continue;
-        var n = mapV(v, k, bgAcc); if (n == null) continue;
+        var n = mapV(v, k === 'bgi' ? (/transparent|rgba\(0, 0, 0, 0\)/.test(v) ? 'bgf' : 'bg') : k, bgAcc); if (n == null) continue;
         o += p + ':' + n + (st.getPropertyPriority(p) ? '!important' : '') + ';';
       }
       return o;
@@ -1909,7 +1909,10 @@
       if (c && c.sig === sg) return;
       build(function (css) { if (!day) return; apply(css); try { localStorage.setItem(V, JSON.stringify({ sig: sg, css: css })); } catch (e) {} });
     };
+    /* the orange banner keeps exactly its night look: its own background is fixed in place before the page turns light */
+    var freeze = function () { if (R.classList.contains('phx-day')) return; [].forEach.call(document.querySelectorAll('.phx-d2 .hero'), function (el) { if (el.dataset.phxFz) return; var cs = getComputedStyle(el); el.style.setProperty('background-color', cs.backgroundColor, 'important'); el.style.setProperty('background-image', cs.backgroundImage, 'important'); el.dataset.phxFz = '1'; }); };
     var set = function (v) {
+      if (v) freeze();
       day = v; R.classList.toggle('phx-day', v); if (v) ensure(); else if (tag && tag.parentNode) tag.parentNode.removeChild(tag);
       try { localStorage.setItem(K, v ? 'day' : 'night'); } catch (e) {}
       if (b) { b.classList.toggle('on', v); b.title = v ? (RU ? 'Ночной режим' : 'Night mode') : (RU ? 'Дневной режим' : 'Day mode'); }
