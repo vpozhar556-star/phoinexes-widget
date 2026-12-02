@@ -2473,6 +2473,155 @@
     }, 900);
   })();
 
+  /* ---------- «Партнёрская программа» extras: path through the ranks, next rank card, referral stats (today / 7 / 30 days), referral link with QR,
+     earned + partners on each level under the chart, which rank opens which levels, income calculator. Only reads the cabinet. ---------- */
+  (function () {
+    var tabs = document.querySelector('.cabContent .programTabs'); if (!tabs || tabs.__phxPx) return; tabs.__phxPx = true;
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var nm = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
+    var usd = function (v) { return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+    var T = RU ? { nx: 'Следующий ранг', max: 'У вас максимальный ранг', left: 'Осталось', pd: 'Личный депозит', to: 'Оборот структуры', ref: 'Реферальные', td: 'Сегодня', d7: '7 дней', d30: '30 дней', link: 'Ваша реферальная ссылка', cp: 'Копировать', cpd: 'Скопировано ✓', qr: 'QR-код', sh: 'Поделиться', calc: 'Калькулятор дохода', cIf: 'Если партнёры вложат', cLv: 'на уровне', cRes: 'ваш доход', cAll: 'Все открытые уровни', cNote: 'по процентам вашего ранга, с депозитов партнёров', you: 'Вы', ppl: 'чел.', opens: 'открывает', lv: 'ур.', path: 'до', ld: 'Загрузка…', none: 'Пока нет реферальных', txt: 'Присоединяйся к PHOINEXES по моей ссылке:' }
+      : { nx: 'Next rank', max: 'You have the top rank', left: 'Left', pd: 'Personal deposit', to: 'Structure turnover', ref: 'Referral income', td: 'Today', d7: '7 days', d30: '30 days', link: 'Your referral link', cp: 'Copy', cpd: 'Copied ✓', qr: 'QR code', sh: 'Share', calc: 'Income calculator', cIf: 'If partners invest', cLv: 'on level', cRes: 'your income', cAll: 'All open levels', cNote: 'by the percents of your rank, from partners’ deposits', you: 'You', ppl: 'ppl', opens: 'opens', lv: 'lvl', path: 'to', ld: 'Loading…', none: 'No referral income yet', txt: 'Join PHOINEXES with my link:' };
+    var links = [].slice.call(tabs.querySelectorAll('.tabsList a')), cur = -1;
+    links.forEach(function (a, i) { if (cur < 0 && a.parentNode.classList.contains('me')) cur = i; });
+    if (cur < 0) links.forEach(function (a, i) { if (cur < 0 && a.classList.contains('active')) cur = i; });
+    var paneOf = function (a) { try { return tabs.querySelector(a.getAttribute('href')); } catch (e) { return null; } };
+    var panes = links.map(paneOf), names = links.map(function (a) { return tx(a).replace(tx(a.querySelector('em')), '').trim(); });
+    var lvOf = function (p) { var r = []; if (p) [].forEach.call(p.querySelectorAll('.levelCard'), function (c) { var x = c.querySelector('.percent'); if (x) r.push(nm(x.textContent)); }); return r; };
+    var LV = panes.map(lvOf);
+    var items = function (p) { return [].map.call(p ? p.querySelectorAll('.rankPlate') : [], function (pl, i) { var ti = pl.querySelector('.turnoverInfo'), va = ti && ti.querySelector('.value'); return { l: i ? T.to : T.pd, v: nm(va && va.textContent), n: nm((pl.querySelector('.conditionInfo .infoItem .value') || {}).textContent) }; }).filter(function (x) { return x.n > 0; }); };
+
+    /* 2 · path through the ranks under the tiles */
+    var NX = cur >= 0 && panes[cur + 1] ? items(panes[cur + 1]) : [];
+    var nxPc = NX.length ? Math.min.apply(null, NX.map(function (x) { return Math.min(100, x.v / x.n * 100); })) : 100;
+    var path = document.createElement('div'); path.className = 'phx-path';
+    var segs = ''; names.forEach(function (n, i) { segs += '<div class="st' + (i < cur ? ' done' : i === cur ? ' me' : '') + '"><i></i><span></span></div>'; });
+    path.innerHTML = '<div class="tr"><s></s></div><div class="sts">' + segs + '</div>';
+    [].forEach.call(path.querySelectorAll('.st span'), function (s, i) { s.textContent = i === cur ? T.you + ' · ' + names[i] : names[i]; });
+    var fillPc = cur < 0 ? 0 : (cur + (cur < names.length - 1 ? nxPc / 100 : 0)) / Math.max(1, names.length - 1) * 100;
+    var ul = tabs.querySelector('.tabsList'); ul.parentNode.insertBefore(path, ul.nextSibling);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { path.querySelector('.tr s').style.width = fillPc.toFixed(1) + '%'; }); });
+
+    /* cards row: 1 next rank · 8 referral stats · 7 referral link; 5 calculator below */
+    var g = document.createElement('div'); g.className = 'phx-pig';
+    g.innerHTML = '<div class="cd nr"></div><div class="cd rs"><div class="h"></div><div class="nums"></div><div class="sp"></div></div><div class="cd rl"><div class="h"></div><div class="lk"><code></code></div><div class="bt"></div><div class="qrb"></div></div><div class="cd cc"></div>';
+    path.parentNode.insertBefore(g, path.nextSibling);
+    /* 1 */
+    var nr = g.querySelector('.nr');
+    if (cur >= 0 && names[cur + 1]) {
+      var ic = (panes[cur + 1] && panes[cur + 1].querySelector('.rankIcon img') || {}).src || '';
+      var h = '<div class="h">' + esc(T.nx) + '</div><div class="rk">' + (ic ? '<img alt="" src="' + esc(ic) + '">' : '') + '<b>' + esc(names[cur + 1]) + '</b><em>' + Math.floor(nxPc) + '%</em></div>';
+      NX.forEach(function (x) { var p = Math.min(100, x.v / x.n * 100), ok = p >= 100; h += '<div class="pb' + (ok ? ' ok' : '') + '"><div class="t"><span>' + esc(x.l) + '</span><b>' + (ok ? '✓' : usd(x.v) + ' / ' + usd(x.n)) + '</b></div><i><s style="width:' + p.toFixed(1) + '%"></s></i>' + (ok ? '' : '<small>' + esc(T.left) + ' ' + usd(x.n - x.v) + '</small>') + '</div>'; });
+      var nOpen = (LV[cur + 1] || []).length - (LV[cur] || []).length; if (nOpen > 0) h += '<div class="op">' + esc(names[cur + 1] + ' ' + T.opens + ' +' + nOpen + ' ' + T.lv) + '</div>';
+      nr.innerHTML = h;
+    } else nr.innerHTML = '<div class="h">' + esc(T.nx) + '</div><div class="rk"><b>' + esc(T.max) + '</b></div>';
+
+    /* 8 · referral income: today / 7 / 30 days + 30-day bars */
+    var rs = g.querySelector('.rs'); rs.querySelector('.h').textContent = T.ref; rs.querySelector('.nums').textContent = T.ld;
+    var ER = {}, CNT = {};
+    refLoad().then(function (rows) {
+      var now = new Date(), by = {}, d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      rows.forEach(function (r) {
+        var a = String(r.amt || '').trim().split(' '), cur2 = a.length > 1 ? a.pop() : 'USDT'; if (!/^(USDT|USD|USDC|\$)$/i.test(cur2)) return;
+        var v = parseFloat(String(a[0]).replace(/,/g, '')) || 0, m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(r.date || '');
+        if (r.lvl) ER[r.lvl] = (ER[r.lvl] || 0) + v;
+        if (m) { var d = new Date(+m[3], +m[2] - 1, +m[1]), k = Math.round((d0 - d) / 864e5); if (k >= 0 && k < 30) by[k] = (by[k] || 0) + v; }
+      });
+      var s = function (n) { var t = 0; for (var i = 0; i < n; i++) t += by[i] || 0; return t; };
+      rs.querySelector('.nums').innerHTML = '<div><span>' + esc(T.td) + '</span><b>+' + usd(s(1)) + '</b></div><div><span>' + esc(T.d7) + '</span><b>+' + usd(s(7)) + '</b></div><div><span>' + esc(T.d30) + '</span><b>+' + usd(s(30)) + '</b></div>';
+      var mx = 0; for (var i = 0; i < 30; i++) mx = Math.max(mx, by[i] || 0);
+      var sp = ''; for (var j = 29; j >= 0; j--) { var dd = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() - j); sp += '<i title="' + esc(lbl(dd) + ' · ' + usd(by[j] || 0)) + '"><s style="height:' + (by[j] ? Math.max(8, by[j] / (mx || 1) * 100) : 3).toFixed(1) + '%"></s></i>'; }
+      rs.querySelector('.sp').innerHTML = sp; if (!rows.length) rs.querySelector('.nums').textContent = T.none;
+      chartAdd();
+    }).catch(function () { rs.querySelector('.nums').textContent = '—'; });
+
+    /* 7 · referral link: copy, QR, Telegram / WhatsApp */
+    var rl = g.querySelector('.rl'); rl.querySelector('.h').textContent = T.link;
+    var useLink = function (L) {
+      if (!L) { rl.style.display = 'none'; return; }
+      rl.querySelector('code').textContent = L;
+      var bt = rl.querySelector('.bt'), msg = T.txt + ' ' + L;
+      bt.innerHTML = '<button type="button" class="cp"></button><button type="button" class="q"></button><a class="tg" target="_blank" rel="noopener">Telegram</a><a class="wa" target="_blank" rel="noopener">WhatsApp</a>';
+      bt.querySelector('.cp').textContent = T.cp; bt.querySelector('.q').textContent = T.qr;
+      bt.querySelector('.tg').href = 'https://t.me/share/url?url=' + encodeURIComponent(L) + '&text=' + encodeURIComponent(T.txt);
+      bt.querySelector('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      bt.querySelector('.cp').addEventListener('click', function () { var b = this; var done = function () { b.textContent = T.cpd; setTimeout(function () { b.textContent = T.cp; }, 1600); }; try { navigator.clipboard.writeText(L).then(done, function () { fb(); done(); }); } catch (e) { fb(); done(); } function fb() { var ta = document.createElement('textarea'); ta.value = L; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); } });
+      bt.querySelector('.q').addEventListener('click', function () { var qb = rl.querySelector('.qrb'); if (qb.firstChild) { qb.innerHTML = ''; return; } var im = document.createElement('img'); im.alt = 'QR'; im.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(L); qb.appendChild(im); });
+    };
+    var LC = null; try { LC = JSON.parse(sessionStorage.getItem('phxRefLink1') || 'null'); } catch (e) {}
+    if (LC && LC.l) useLink(LC.l);
+    else fetch('/account/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h2) { var d = new DOMParser().parseFromString(h2, 'text/html'), L = tx(d.querySelector('#refLink')); try { sessionStorage.setItem('phxRefLink1', JSON.stringify({ l: L })); } catch (e) {} useLink(L); }).catch(function () { useLink(''); });
+
+    /* 4 · partners on each level (from «Моя команда») */
+    var CK = 'phxLvlCnt1', cc0 = null; try { cc0 = JSON.parse(sessionStorage.getItem(CK) || 'null'); } catch (e) {}
+    if (cc0 && cc0.t > Date.now() - 10 * 60e3) { CNT = cc0.c; }
+    else fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h3) {
+      var d = new DOMParser().parseFromString(h3, 'text/html'), c = {}, seen = {};
+      [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) { var x = li.dataset, k = parseInt(String(x.careerSearchLevel || '').replace(/\D/g, ''), 10); if (!k || seen[x.name]) return; seen[x.name] = 1; c[k] = (c[k] || 0) + 1; });
+      CNT = c; try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), c: c })); } catch (e) {} chartAdd();
+    }).catch(function () {});
+
+    /* 3 + 4 · under every level column: earned there and how many partners */
+    var chartAdd = function () {
+      [].forEach.call(tabs.querySelectorAll('.phx-lv'), function (w) {
+        var many = !!w.querySelector('.lc.many');
+        [].forEach.call(w.querySelectorAll('.lc .col'), function (c, i) {
+          var L = i + 1, e = c.querySelector('.phx-le'); if (!e) { e = document.createElement('div'); e.className = 'phx-le'; e.innerHTML = '<b></b><small></small>'; c.appendChild(e); }
+          var ev = ER[L] || 0, pv = CNT[L] || 0;
+          e.querySelector('b').textContent = ev ? (many ? '$' + (ev >= 1000 ? Math.round(ev / 100) / 10 + 'k' : Math.round(ev)) : usd(ev)) : '—';
+          e.querySelector('small').textContent = pv ? pv + (many ? '' : ' ' + T.ppl) : '';
+          c.title = (RU ? 'Уровень ' : 'Level ') + L + ' · ' + usd(ev) + (pv ? ' · ' + pv + ' ' + T.ppl : '');
+        });
+        /* legend line under the chart */
+        if (!w.querySelector('.phx-lel')) { var lg = document.createElement('div'); lg.className = 'phx-lel'; lg.innerHTML = '<span><i class="e"></i></span><span><i class="p"></i></span>'; var sp2 = lg.querySelectorAll('span'); sp2[0].appendChild(document.createTextNode(RU ? 'заработано на уровне' : 'earned on the level')); sp2[1].appendChild(document.createTextNode(RU ? 'партнёров на уровне' : 'partners on the level')); var lk = w.querySelector('.lk'); w.insertBefore(lg, lk || null); }
+      });
+    };
+    chartAdd();
+
+    /* 6 · instead of «N levels locked»: which rank opens which levels */
+    panes.forEach(function (p, i) {
+      var lk = p && p.querySelector('.phx-lv .lk'); if (!lk || lk.querySelector('.phx-lk2')) return;
+      var have = (LV[i] || []).length, out = [];
+      for (var j = i + 1; j < panes.length; j++) { var a = (LV[j - 1] || []).length, b = (LV[j] || []).length; if (b > Math.max(a, have)) { var from = Math.max(a, have) + 1, ps = (LV[j] || []).slice(from - 1, b), uq = ps.filter(function (x, k) { return ps.indexOf(x) === k; }); out.push('<span><b>' + esc(names[j]) + '</b> ' + esc(T.lv) + ' ' + from + (b > from ? '–' + b : '') + ' · ' + esc(uq.join(' / ')) + '%</span>'); } }
+      if (out.length) { var d2 = document.createElement('div'); d2.className = 'phx-lk2'; d2.innerHTML = out.join(''); lk.appendChild(d2); }
+    });
+
+    /* 5 · income calculator with the percents of the rank shown on screen (follows the selected rank tab) */
+    var cc = g.querySelector('.cc');
+    cc.innerHTML = '<div class="h"></div><div class="row"><label><span></span><input type="number" min="0" step="100" value="10000"></label><label><span></span><select></select></label><div class="res"><span></span><b></b><em></em></div></div><div class="nt"></div>';
+    cc.querySelector('.h').textContent = T.calc; var lb = cc.querySelectorAll('label span'); lb[0].textContent = T.cIf + ', $'; lb[1].textContent = T.cLv;
+    cc.querySelector('.res span').textContent = T.cRes; cc.querySelector('.nt').textContent = T.cNote;
+    var ci = cc.querySelector('input'), cs = cc.querySelector('select'), showRank = cur;
+    var fillSel = function () {
+      var L = LV[showRank] || [], v = cs.value; cs.innerHTML = '';
+      L.forEach(function (p, i) { var o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + ' · ' + p + '%'; cs.appendChild(o); });
+      var oa = document.createElement('option'); oa.value = 'all'; oa.textContent = T.cAll + ' (' + L.length + ')'; cs.appendChild(oa);
+      cs.value = v && cs.querySelector('option[value="' + v + '"]') ? v : '0';
+    };
+    var calc = function () {
+      var L = LV[showRank] || [], a = parseFloat(ci.value) || 0, p = cs.value === 'all' ? L.reduce(function (s, x) { return s + x; }, 0) : (L[+cs.value] || 0);
+      cc.querySelector('.res b').textContent = '+' + usd(a * p / 100); cc.querySelector('.res em').textContent = (cs.value === 'all' ? (RU ? 'по ' + usd(a) + ' на каждом уровне · ' : usd(a) + ' on each level · ') : '') + (Math.round(p * 100) / 100) + '% · ' + names[showRank];
+    };
+    fillSel(); calc(); ci.addEventListener('input', calc); cs.addEventListener('change', calc);
+    links.forEach(function (a, i) { a.addEventListener('click', function () { showRank = i; fillSel(); calc(); setTimeout(chartAdd, 80); }); });
+  })();
+
+  /* ---------- day mode: big solid-orange panels (team tiles, totals) become a soft light-orange card with dark text, so the page does not glare ---------- */
+  (function () {
+    var R = document.documentElement, ORG = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/g;
+    var hot = function (s) { var m, n = 0; ORG.lastIndex = 0; while ((m = ORG.exec(s))) { var a = m[4] == null ? 1 : +m[4]; if (+m[1] > 200 && +m[2] < 160 && +m[3] < 90 && a >= 0.55) n++; } return n; };
+    var scan = function () {
+      if (!R.classList.contains('phx-day')) return;
+      [].forEach.call(document.querySelectorAll('.cabContent *, .cabRightContent *, .cabLeftContent *'), function (e) {
+        if (e.classList.contains('phx-soft') || /^(BUTTON|A|INPUT|SELECT|I|S|SPAN|B|EM|IMG|SVG|PATH)$/i.test(e.tagName) || e.closest('.phx-soft,.phx-cs3d,.phx-zm,#jivo-iframe-container')) return;
+        var r = e.getBoundingClientRect(); if (r.width < 240 || r.height < 56 || r.height > 420) return;
+        var c = getComputedStyle(e); if (hot(c.backgroundColor + ' ' + c.backgroundImage)) e.classList.add('phx-soft');
+      });
+    };
+    new MutationObserver(function () { if (R.classList.contains('phx-day')) setTimeout(scan, 120); }).observe(R, { attributes: true, attributeFilter: ['class'] });
+    [400, 1500, 3500].forEach(function (t) { setTimeout(scan, t); });
+  })();
+
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
