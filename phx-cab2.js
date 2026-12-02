@@ -2056,6 +2056,29 @@
 
     f.addEventListener('change', function (e) { if (e.target && e.target.name === 'WithdrawForm[id_wallet]') setTimeout(function () { fold(); showDst(); check(); }, 60); });
 
+    /* 9 · memo under the finance code (fills the empty space of step 2): network check, balance left after, where the status shows, keep the code secret */
+    var p2 = amt && amt.closest('.cabPanel');
+    if (p2 && !p2.querySelector('.phx-memo')) {
+      var NET = { BEP20: 'BNB Smart Chain (BEP20)', TRC20: 'Tron (TRC20)', ERC20: 'Ethereum (ERC20)', SOL: 'Solana', TON: 'TON', POLYGON: 'Polygon', MATIC: 'Polygon', BTC: 'Bitcoin', LTC: 'Litecoin', TRX: 'Tron', ETH: 'Ethereum', BNB: 'BNB Smart Chain' };
+      var mo = document.createElement('div'); mo.className = 'phx-memo';
+      mo.innerHTML = '<div class="mt">' + (RU ? 'Памятка перед выводом' : 'Before you withdraw') + '</div>' +
+        '<div class="mi n"><i>⇄</i><div><b>' + (RU ? 'Проверьте сеть кошелька' : 'Check the wallet network') + '</b><span class="mn"></span></div></div>' +
+        '<div class="mi a"><i>$</i><div><b>' + (RU ? 'Останется после вывода' : 'Left after the withdrawal') + '</b><span class="ma"></span></div></div>' +
+        '<div class="mi s"><i>⏱</i><div><b>' + (RU ? 'Сроки и статус' : 'Timing and status') + '</b><span>' + (RU ? 'Заявка сразу появится в «Последних выводах» справа и в Истории — там виден её статус.' : 'The request shows at once in «Latest withdrawals» on the right and in History, with its status.') + '</span></div></div>' +
+        '<div class="mi k"><i>🔒</i><div><b>' + (RU ? 'Финансовый код — только ваш' : 'Your finance code is yours only') + '</b><span>' + (RU ? 'Никому его не сообщайте: поддержка никогда не спрашивает код.' : 'Never share it: support never asks for the code.') + '</span></div></div>';
+      p2.appendChild(mo);
+      var mUpd = function () {
+        var k = keyOf(lab(cur())), ps = k.split('_'), n = ps[1] || ps[0], unit = tx(f.querySelector('.phx-cur')) || ps[0];
+        var nt = (RU ? 'Адрес получателя должен быть в сети ' : 'The receiving address must be on ') + (NET[n] || n) + (RU ? '. В другой сети перевод может потеряться.' : '. In another network the transfer can be lost.');
+        var v = parseFloat(String(amt.value).replace(',', '.')) || 0, b = bal(), r = b - v, d = stable(k) ? 2 : 6, F = function (x) { return x.toLocaleString('en-US', { maximumFractionDigits: d }); };
+        var bad = v > 0 && r < -1e-9;
+        var at = bad ? F(b) + ' ' + unit + (RU ? ' — сумма больше баланса' : ' — the amount is above the balance') : v > 0 ? F(Math.max(0, r)) + ' ' + unit + (RU ? ' (сейчас ' : ' (now ') + F(b) + ')' : F(b) + ' ' + unit;
+        var mn = mo.querySelector('.mn'), ma = mo.querySelector('.ma'); if (mn.textContent !== nt) mn.textContent = nt; if (ma.textContent !== at) ma.textContent = at;
+        mo.querySelector('.mi.a').classList.toggle('bad', bad);
+      };
+      mUpd(); setInterval(mUpd, 700);
+    }
+
     /* 7 · last withdrawals under step 3 */
     var p3 = sb && sb.closest('.cabPanel'), hw = document.createElement('div'); hw.className = 'phx-thist';
     hw.innerHTML = '<div class="hh"><b>' + (RU ? 'Последние выводы' : 'Latest withdrawals') + '</b><a href="/transactions/?Filter%5Btype%5D=WITHDRAW">' + (RU ? 'Вся история' : 'All history') + ' →</a></div><div class="hl"><div class="hm">' + (RU ? 'Загружаем…' : 'Loading…') + '</div></div>';
