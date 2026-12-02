@@ -947,6 +947,22 @@ window.__phxTestFile = true;
       var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-nav.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
     })();
 
+    /* Main page plan slider (test mode): the same PHOINEXES pictures as in the cabinet for the plans that have them (Medium plans keep their own) */
+    (function(){
+      if (!document.querySelector('.planCard .planHead .name')) return;
+      var PL = 'prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus pyrogenesis'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
+      var st = document.createElement('style'); st.textContent = '.planSlider .planCard .imageContainer img.phx-pimg{object-fit:cover!important;object-position:92% 50%!important}.planSlider .planCard .imageContainer img.phx-pimg[src*="plan-alfa.webp"]{filter:hue-rotate(-52deg) saturate(1.15)!important}'; document.head.appendChild(st);
+      var run = function(){
+        [].forEach.call(document.querySelectorAll('.planCard .planHead .name'), function(nm){
+          var k = (nm.textContent || '').trim().toLowerCase(); if (k === 'alpha') k = 'alfa'; if (PL.indexOf(k) < 0) return;
+          var c = nm.closest('.planCard'), im = c && c.querySelector('.imageContainer img');
+          if (!im || im.classList.contains('phx-pimg')) return;
+          im.removeAttribute('srcset'); im.src = B + (k === 'pyrogenesis' ? 'firebird' : k) + '.webp'; im.classList.add('phx-pimg');
+        });
+      };
+      run(); setTimeout(run, 1200); setTimeout(run, 3000);
+    })();
+
     /* Sign-up page (test mode): one clean card, live checks, financial code helpers, side panel (phx-signup.js / .css) */
     (function(){
       if (!/^\/signup\/?$/.test(location.pathname) || !document.querySelector('form.regForm')) return;
