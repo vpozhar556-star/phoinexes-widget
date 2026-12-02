@@ -2170,3 +2170,18 @@ form.phx-pydirty button[type=submit]{box-shadow:0 10px 30px rgba(253,75,3,.55)!i
 @media (max-width:800px){.formItem.phx-pygrid{grid-template-columns:1fr}}
 img[src*="plan-alfa.webp"]{filter:hue-rotate(-52deg) saturate(1.15)}
 .cabContent .leadersResults>.textTitle{display:none!important}
+/* ===== «История»: новые в структуре (02.12) ===== */
+.phx-tch .phx-nwb{display:inline-flex;align-items:center;gap:7px;margin-left:auto;border-color:rgba(52,211,153,.45)!important;color:#a7f3d0!important}
+.phx-tch .phx-nwb em{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(52,211,153,.18);color:#34d399}
+.phx-tch .phx-nwb.on{background:linear-gradient(135deg,#10b981,#059669)!important;border-color:#10b981!important;color:#fff!important}.phx-tch .phx-nwb.on em{background:rgba(255,255,255,.25);color:#fff}
+.phx-nwp{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(16,185,129,.08),rgba(255,255,255,.015));border:1px solid rgba(52,211,153,.3)}
+.phx-nwp .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-bottom:10px}.phx-nwp .hd b{font-size:14px;color:#fff}.phx-nwp .hd span{font-size:12px;color:#34d399}
+.phx-nwp .em{font-size:12px;color:#8d8d97}
+.phx-nwp .ls{display:flex;flex-direction:column;gap:5px}
+.phx-nwp .rw{display:grid;grid-template-columns:10px minmax(110px,1.2fr) 70px minmax(0,1.3fr) 100px 140px;gap:10px;align-items:center;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);font-size:12px;color:#a9a9b3}
+.phx-nwp .rw i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399}.phx-nwp .rw.off i{background:#6b6b75;box-shadow:none}
+.phx-nwp .rw b{color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phx-nwp .rw span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phx-nwp .rw .dp{color:#ff8a4c;font-weight:700;text-align:right}.phx-nwp .rw .dt{text-align:right}
+.phx-nwp .mr{margin-top:8px;width:100%;padding:8px;border-radius:10px;border:1px dashed rgba(52,211,153,.4);background:none;color:#34d399;font-size:12px;cursor:pointer}
+:is(.phx-nwp,.phx-nwp *,.phx-nwb,.phx-nwb *){font-family:"Nasalization Rg",sans-serif}
+@media (max-width:700px){.phx-tch .phx-nwb{margin-left:0}.phx-nwp .rw{grid-template-columns:10px minmax(0,1fr) auto;row-gap:2px}.phx-nwp .rw .up,.phx-nwp .rw .dt{display:none}.phx-nwp .rw .dp{grid-column:3;grid-row:1}}
