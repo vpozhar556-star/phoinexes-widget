@@ -2404,3 +2404,6 @@ html.phx-day.phx-day .phx-tm .cd{background:linear-gradient(135deg,rgba(var(--ac
 .phx-l2b:hover{background:rgba(253,75,3,.14);border-color:rgba(253,75,3,.8);color:#fff}
 .phx-l2b i{display:inline-flex;width:14px;height:14px;transition:transform .25s}.phx-l2b svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .structureLatest.phx-l2o .phx-l2b i{transform:rotate(180deg)}
+/* «Моя команда» top row: the turnover panel in a 2 × 2 grid, so the whole row is low (no empty space in the orange cards) */
+html.phx-cab2 .teamDashboard .leadersResults.phx-lr3 .items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 14px!important;width:100%;align-content:center}html.phx-cab2 .teamDashboard .leadersResults.phx-lr3 .items>.cabIconItem{min-width:0!important;width:auto!important;margin:0!important}html.phx-cab2 .teamDashboard .leadersResults.phx-lr3 .items>.cabIconItem *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){html.phx-cab2 .teamDashboard .leadersResults.phx-lr3 .items{grid-template-columns:minmax(0,1fr)!important}}
