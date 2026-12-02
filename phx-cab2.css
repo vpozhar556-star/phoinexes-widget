@@ -2198,3 +2198,5 @@ html.phx-cab2 .phx-eb .ebt{display:flex;flex-direction:column;align-items:center
 /* «Моя команда»: the emptied second results panel stays hidden (a stronger team-panel rule was showing it as an empty box); phones: turnover rows read label left, sum right */
 html.phx-cab2 .cabContent.teamDashboard>.itemPanel.leadersResults.phx-hid2.phx-hid2.phx-hid2.phx-hid2.phx-hid2{display:none!important}
 @media (max-width:700px){html.phx-cab2 .phx-lr3 .items .cabIconItem{padding-left:0!important;gap:10px}html.phx-cab2 .phx-lr3 .items .cabIconItem .cabLabel{flex:1 1 auto!important;min-width:0}html.phx-cab2 .phx-lr3 .items .cabIconItem .cabValue{flex:0 0 auto!important;text-align:right!important;white-space:nowrap!important;font-size:16px!important}}
+/* «Пополнение» (/wallets/): no «До следующего ранга» panel on the right */
+html.phx-wal:not(.phx-wdr) .cabRightContent .phx-nr{display:none!important}
