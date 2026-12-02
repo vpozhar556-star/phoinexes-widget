@@ -181,6 +181,12 @@
   '.phx-cs .csChip .core b{font:800 30px/1 Arial,sans-serif;color:#b9ffd0;text-shadow:0 0 10px #2ee66b}' +
   '.phx-cs .csChip .core em{font:700 8.5px/1.25 Arial,sans-serif;letter-spacing:.06em;color:#c9ffdb;font-style:normal}' +
   '.phx-cs .csChip .fl{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(160,255,200,.75),rgba(46,230,107,.35) 40%,transparent 70%);opacity:0}' +
+  '.phx-cs .csGep{position:absolute;left:0;top:0;width:90px;margin:-6px 0 0 -45px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;will-change:transform;font:700 9px/1 Arial,sans-serif;letter-spacing:.24em;color:rgba(160,160,172,.75)}' +
+  '.phx-cs .csGep::before{content:"";width:0;height:22px;border-left:2px dashed rgba(150,150,165,.45);margin-bottom:2px}' +
+  '.phx-cs .csGep .bx{width:40px;height:40px;display:grid;place-items:center;border:1.5px dashed rgba(150,150,165,.6);border-radius:10px;background:linear-gradient(160deg,#1a1a20,#0c0c10);box-shadow:inset 0 0 12px rgba(0,0,0,.6)}' +
+  '.phx-cs .csGep svg{width:20px;height:20px;fill:none;stroke:#a0a0ac;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
+  '.phx-cs .csGep b{font-size:11px;letter-spacing:.3em;color:#c4c4ce}.phx-cs .csGep span{font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#7c7c88}' +
+  '.phx-cs .csV.csFoc .csGep{opacity:.15}' +
   '.phx-cs .csChip>span{margin-top:4px;font:700 9px Arial,sans-serif;letter-spacing:.32em;color:rgba(46,230,107,.75)}' +
   '@keyframes phxChipG{0%,100%{box-shadow:0 0 18px rgba(46,230,107,.55),inset 0 0 18px rgba(46,230,107,.18)}50%{box-shadow:0 0 30px rgba(46,230,107,.85),inset 0 0 24px rgba(46,230,107,.3)}}' +
   '.phx-cs .csCard{position:absolute;right:14px;top:14px;width:232px;z-index:3001;padding:14px;border-radius:14px;background:rgba(12,12,16,.9);border:1px solid rgba(253,75,3,.6);box-shadow:0 0 40px rgba(253,75,3,.22);display:none;flex-direction:column;gap:6px;font:12px/1.35 Arial,sans-serif;color:#e8e8ec;cursor:default}' +
@@ -208,6 +214,7 @@
     '<button type="button" class="csB csDim" data-a="dim">3D</button><button type="button" class="csB" data-a="zout">−</button><button type="button" class="csB" data-a="zin">+</button><button type="button" class="csB" data-a="reset">⟲</button><button type="button" class="csB" data-a="fs">⛶</button></div></div>' +
     '<div class="csV"><canvas></canvas><div class="csChip" aria-hidden="true"><div class="pn"><div class="fl"></div><s class="h" style="top:2px"></s><s class="h" style="bottom:2px"></s><s class="v" style="left:2px"></s><s class="v" style="right:2px"></s>' +
     '<div class="core"><b>AI</b><em>PHOINEXES<br>PULSE</em></div></div><span>PHOINEXES</span></div>' +
+    '<div class="csGep" aria-hidden="true"><div class="bx"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><b>GEP</b><span></span></div>' +
     '<div class="csSrv"><div class="rk"><i></i><i></i><i></i></div><b>SERVER</b><span class="cc"></span><span class="pg">…</span><div class="sd"></div></div>' +
     '<div class="csCard" role="dialog"><button type="button" class="x">×</button><span class="k"></span><span class="nm"></span><span class="stt"></span><div class="g"></div><span class="upl" style="color:#9a9aa4"></span><button type="button" class="tb"></button></div>' +
     '<div class="csLg"><span><b style="color:#ff8a4c">●</b> ' + T.a1 + '</span><span><b style="color:#9a9aa4">●</b> ' + T.a0 + '</span><span><b style="color:#fd4b03">●</b> ' + T.youL + '</span><span>' + T.hint + '</span></div></div>';
@@ -222,6 +229,7 @@
 
   var view = q('.csV'), cv = q('canvas'), g = cv.getContext('2d'), chipEl = q('.csChip'), chipFl = q('.csChip .fl'), card = q('.csCard'), srvEl = q('.csSrv');
   srvEl.querySelector('.cc').textContent = CC;
+  var gepEl = q('.csGep'); gepEl.querySelector('span').textContent = RU ? 'не подключён' : 'not connected'; gepEl.title = RU ? 'GEP — скоро' : 'GEP — coming soon';
   /* the account itself: no active deposit -> chip, server line and the "you" core go grey and stop glowing */
   var meOff = false;
   (function () {
@@ -454,6 +462,8 @@
     chipEl.style.zIndex = String(Math.round(1000 - c.z)); P.__chip = c; P.__chip.ck = ck;
     var sv = proj(SRV); sv.ck = ck; P.__srv = sv;
     srvEl.style.transform = 'translate3d(' + sv.X.toFixed(1) + 'px,' + sv.Y.toFixed(1) + 'px,0) scale(' + ck.toFixed(3) + ')'; srvEl.style.zIndex = String(Math.round(1000 - sv.z));
+    /* GEP module under the chip: shown, locked, not connected yet */
+    gepEl.style.transform = 'translate3d(' + c.X.toFixed(1) + 'px,' + (c.Y + 118 * ck).toFixed(1) + 'px,0) scale(' + ck.toFixed(3) + ')'; gepEl.style.zIndex = String(Math.round(1000 - c.z));
     declutter(c, ck);
   };
 
