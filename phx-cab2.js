@@ -1827,6 +1827,26 @@
 
   })();
 
+  /* ---------- «Моя команда»: referral link + link activity sit between «Начисления / ранг» and «Команда подробно»; «Последние 10» shows 2, the rest under a button ---------- */
+  (function () {
+    if (!document.querySelector('.teamDashboard')) return;
+    var run = function () {
+      var tm = document.querySelector('.teamDashboard > .phx-tm'), li = document.querySelector('.teamDashboard > .linkInfo'), ck = document.querySelector('.teamDashboard > .phx-clk');
+      if (tm) [li, ck].forEach(function (e) { if (e && e.nextElementSibling !== tm && !(e === li && ck && li.nextElementSibling === ck && ck.nextElementSibling === tm)) { tm.parentNode.insertBefore(e, tm); } if (e) { e.style.setProperty('order', '-1', 'important'); e.classList.add('phx-lkup'); } });
+      if (li && ck && li.nextElementSibling !== ck) li.parentNode.insertBefore(ck, li.nextSibling);
+      var sl = document.querySelector('.teamDashboard .structureLatest'), l10 = sl && sl.querySelector('.phx-l10');
+      if (l10 && !sl.querySelector('.phx-l2b')) {
+        var n = l10.querySelectorAll('.rw').length; if (n <= 2) return;
+        sl.classList.add('phx-l2');
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'phx-l2b';
+        var lab = function () { var o = sl.classList.contains('phx-l2o'); b.innerHTML = '<span>' + (o ? (RU ? 'Свернуть' : 'Collapse') : (RU ? 'Показать ещё ' + (n - 2) : 'Show ' + (n - 2) + ' more')) + '</span><i><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i>'; };
+        lab(); b.addEventListener('click', function () { sl.classList.toggle('phx-l2o'); lab(); });
+        l10.parentNode.insertBefore(b, l10.nextSibling);
+      }
+    };
+    run(); [700, 2000, 4500].forEach(function (t) { setTimeout(run, t); });
+  })();
+
   /* ---------- «Инвестировать»: the amount «types itself in» like a code — each new digit flickers through random digits, then locks in with a glow ---------- */
   (function () {
     var ins = document.querySelectorAll('form.tarifCard input[name*="[amount]"]'); if (!ins.length) return;
