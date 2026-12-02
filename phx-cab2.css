@@ -1796,13 +1796,13 @@ html.phx-wal .qrItem img{cursor:zoom-in}
 .phx-qrz code{font:12px/1.4 monospace;color:#c9c9d1;word-break:break-all;text-align:center}
 .phx-qrz button{padding:10px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:700 13px Arial,sans-serif;cursor:pointer}
 @keyframes phxQz{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.phx-wh{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);font-family:Arial,sans-serif}
-.phx-wh .hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.phx-wh .hh b{color:#fff;font-size:14px}.phx-wh .hh a{color:#ff8a4c!important;font-size:12px;font-weight:700;text-decoration:none}
-.phx-wh .hr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.05)}
-.phx-wh .dt{font-size:12px;color:#9a9aa4}.phx-wh .hr b{font-size:14px;color:#34d399;white-space:nowrap}
-.phx-wh .hr i{font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.phx-wh .hr.ok i{color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}.phx-wh .hr.wt i{color:#ffb020;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.35)}.phx-wh .hr.no i{color:#f87171;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35)}.phx-wh .hr.no b{color:#9a9aa4}
-.phx-wh .hm{font-size:12px;color:#8f8f9a;padding:6px 0}
+.phx-thist{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);font-family:Arial,sans-serif}
+.phx-thist .hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.phx-thist .hh b{color:#fff;font-size:14px}.phx-thist .hh a{color:#ff8a4c!important;font-size:12px;font-weight:700;text-decoration:none}
+.phx-thist .hr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.05)}
+.phx-thist .dt{font-size:12px;color:#9a9aa4}.phx-thist .hr b{font-size:14px;color:#34d399;white-space:nowrap}
+.phx-thist .hr i{font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.phx-thist .hr.ok i{color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}.phx-thist .hr.wt i{color:#ffb020;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.35)}.phx-thist .hr.no i{color:#f87171;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35)}.phx-thist .hr.no b{color:#9a9aa4}
+.phx-thist .hm{font-size:12px;color:#8f8f9a;padding:6px 0}
 .phx-s3 .phx-live{flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:8px;font:12px Arial,sans-serif;color:#c9c9d1}
 .phx-s3{flex-wrap:wrap}
 .phx-s3 .phx-live>i{width:8px;height:8px;border-radius:50%;background:#ffb020;box-shadow:0 0 0 0 rgba(255,176,32,.6);animation:phxLv 1.6s ease-out infinite;flex:none}
@@ -1815,3 +1815,17 @@ html.phx-wal .qrItem img{cursor:zoom-in}
 /* step 3 live line: a row under the step text (an older rule stacks the children of step 3 in a column) */
 .phx-s3 .phx-live{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex:1 1 100%!important;text-align:left!important;margin-left:88px!important}.phx-s3 .phx-live>span{display:inline!important}
 @media (max-width:700px){.phx-s3 .phx-live{margin-left:0!important;flex-wrap:wrap}}
+/* ===== «Вывод» extras (02.12) ===== */
+html.phx-wdr .phx-pct{display:flex;gap:8px;margin:10px 0 2px}
+html.phx-wdr .phx-pct button{flex:1 1 0;padding:9px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#e5e5ea;font:700 13px Arial,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+html.phx-wdr .phx-pct button:hover{border-color:var(--wcoin,#fd4b03);color:#fff;background:color-mix(in srgb,var(--wcoin,#fd4b03) 14%,transparent)}
+html.phx-wdr .phx-hint{min-height:18px;margin-top:6px;font:700 12px Arial,sans-serif}
+html.phx-wdr .phx-hint.bad{color:#f87171}html.phx-wdr .phx-hint.ok{color:#34d399}
+html.phx-wdr .phx-usd2{flex-basis:100%;text-align:right;font:600 12px Arial,sans-serif;color:#c9c9d1;margin-top:2px}
+html.phx-wdr .calcResultLine.phx-get{flex-wrap:wrap}
+html.phx-wdr .phx-dst{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;padding:12px 14px;border-radius:14px;font:12px Arial,sans-serif;color:#c9c9d1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+html.phx-wdr .phx-dst b{font:700 13px monospace;color:#fff}html.phx-wdr .phx-dst em{font-style:normal;color:#ffb07a}
+html.phx-wdr .phx-dst a{margin-left:auto;color:#ff8a4c!important;font-weight:700;text-decoration:none}
+html.phx-wdr .phx-dst.ok{border-color:rgba(52,211,153,.35)}html.phx-wdr .phx-dst.no{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.07)}html.phx-wdr .phx-dst.no span{color:#fca5a5;font-weight:700}
+html.phx-wdr #withdraw-form button[type=submit].phx-off2{opacity:.45!important;filter:grayscale(.5);cursor:not-allowed!important;animation:none!important}
+html.phx-wdr #withdraw-form.phx-ready button[type=submit]{animation:phxBtnBeat 2.2s ease-in-out infinite}
