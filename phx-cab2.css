@@ -2027,3 +2027,5 @@ html.phx-pi .phx-lv .lc.many .col .phx-le .v{font-size:8px!important}
 html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft *{-webkit-text-fill-color:currentColor!important}
 html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft,html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft *{color:#3a1a08!important}
 html.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft :is(b,strong,.value,.cabValue,.num,.sum){color:#a83000!important}
+html.phx-day.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft.phx-soft :is(.cabLabel,small,span,em,p,div,label){color:#5a2810!important;-webkit-text-fill-color:#5a2810!important;opacity:1!important}
+html.phx-day.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft.phx-soft :is(b,strong,.value,.cabValue,.num,.sum){color:#a83000!important;-webkit-text-fill-color:#a83000!important}
