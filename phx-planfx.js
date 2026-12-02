@@ -16,8 +16,11 @@
   };
   /* fallback colours when the picture cannot be read */
   var COL = { embers: [255, 120, 30], wild: [255, 70, 20], flame: [255, 140, 40], rain: [52, 211, 153], mist: [168, 85, 247], rings: [80, 180, 255], twinkle: [255, 210, 120], crown: [255, 200, 90], glint: [255, 200, 90], sun: [255, 170, 60], arcs: [150, 200, 255] };
-  /* where the eye sits in the PHOINEXES eye pictures (share of the picture's width / height) and its size (share of the height) */
-  var EYE0 = [0.795, 0.41], R_PUP = 0.11, R_IRIS = 0.33;
+  /* the PHOINEXES eye pictures share one layout: the pupil's centre, its size and the eye opening (between the lids),
+     as shares of the picture's width / height — measured on the pictures themselves */
+  var EYE0 = [0.792, 0.418], R_PUP = 0.095, R_IRIS = 0.44;
+  var LID = [[0.722, 0.57], [0.733, 0.45], [0.75, 0.37], [0.775, 0.30], [0.81, 0.265], [0.85, 0.24], [0.885, 0.235], [0.9, 0.27], [0.902, 0.36], [0.895, 0.47], [0.877, 0.565], [0.848, 0.64], [0.81, 0.69], [0.772, 0.685], [0.742, 0.645]];
+  var POLY = [];
 
   var cv = document.createElement('canvas'); cv.className = 'phx-pfx'; cv.setAttribute('aria-hidden', 'true');
   var st = document.createElement('style');
@@ -25,7 +28,7 @@
   document.head.appendChild(st);
   var cx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, MOB ? 1.25 : 1.5);
   var kind = 'twinkle', col = COL.twinkle, P = [], t0 = performance.now(), raf = 0, onScreen = true, card = null, cache = {};
-  var EX = 0, EY = 0, RP = 0, RI = 0, eyeRel = null, img = null;
+  var EX = 0, EY = 0, RP = 0, RI = 0, eyeRel = null, img = null, BLUR = 'filter' in cx;
 
   /* the site scrambles the title for a moment when a slide changes: read the original text it keeps on the text node */
   var nameOf = function (c) { var n = c && c.querySelector('.planHead .name'); if (!n) return ''; var tn = n.firstChild; return String((tn && tn.__phx) || n.textContent).trim().toLowerCase(); };
@@ -43,12 +46,6 @@
         var w = 200, h = Math.max(20, Math.round(200 * im.naturalHeight / im.naturalWidth)), c = document.createElement('canvas'); c.width = w; c.height = h;
         var g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h);
         var d = g.getImageData(0, 0, w, h).data, L = function (x, y) { var i = (y * w + x) * 4; return d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; };
-        if (eyeSet) {
-          /* pupil = the dark round spot near where the eye usually is */
-          var x0 = Math.round((EYE0[0] - .1) * w), x1 = Math.round((EYE0[0] + .1) * w), y0 = Math.round((EYE0[1] - .25) * h), y1 = Math.round((EYE0[1] + .25) * h), sx = 0, sy = 0, n = 0;
-          for (var y = Math.max(0, y0); y < Math.min(h, y1); y++) for (var x = Math.max(0, x0); x < Math.min(w, x1); x++) if (L(x, y) < 28) { sx += x; sy += y; n++; }
-          if (n > 30) out.eye = [sx / n / w, sy / n / h];
-        }
         /* strongest colour in a ring around the pupil = the iris */
         var ce = out.eye || [.5, .5], best = null, bs = 0;
         for (var a = 0; a < 64; a++) for (var rr = .14; rr < .32; rr += .03) {
@@ -69,11 +66,12 @@
   var geom = function () {
     if (!img || !W) return;
     var nw = img.naturalWidth, nh = img.naturalHeight;
-    if (!nw || !eyeRel) { EX = W * .5; EY = H * .5; RI = Math.min(W, H) * .28; RP = RI * .3; return; }
+    if (!nw || !eyeRel) { RI = 0; POLY = []; return; }
     var op = (getComputedStyle(img).objectPosition || '50% 50%').split(' '), px = (parseFloat(op[0]) || 50) / 100, py = (parseFloat(op[1]) || 50) / 100;
     var fit = getComputedStyle(img).objectFit, s = fit === 'contain' ? Math.min(W / nw, H / nh) : Math.max(W / nw, H / nh), dw = nw * s, dh = nh * s;
     var ox = (W - dw) * px, oy = (H - dh) * py;
     EX = ox + eyeRel[0] * dw; EY = oy + eyeRel[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
+    POLY = LID.map(function (q) { return [ox + q[0] * dw, oy + q[1] * dh]; });
   };
 
   var N = function (n) { return MOB ? Math.round(n * .55) : n; };
@@ -109,7 +107,7 @@
   var arcsT = 0, arcsNow = [];
 
   var frame = function (now) {
-    raf = 0; if (!onScreen || document.hidden || !card || !W || !RI) return;
+    raf = 0; if (!onScreen || document.hidden || !card || !W || !RI || !POLY.length) { if (W) cx.clearRect(0, 0, W, H); return; }
     var t = (now - t0) / 1000, c2 = lighten(col, .5), TAU = 6.2832;
     cx.clearRect(0, 0, W, H);
     cx.globalCompositeOperation = 'source-over';
@@ -167,11 +165,15 @@
         cx.beginPath(); cx.arc(px2, py2, p.r, 0, TAU); cx.fill(); cx.shadowBlur = 0;
       }
     }
-    /* keep it all inside the eye: fade out softly towards the edge of the iris */
+    /* keep it all inside the eye opening: anything that drifts up goes under the lid */
     cx.globalCompositeOperation = 'destination-in';
-    var mk = cx.createRadialGradient(EX, EY, 0, EX, EY, RI);
-    mk.addColorStop(0, 'rgba(0,0,0,.35)'); mk.addColorStop(Math.min(.9, RP / RI), 'rgba(0,0,0,1)'); mk.addColorStop(.82, 'rgba(0,0,0,1)'); mk.addColorStop(1, 'rgba(0,0,0,0)');
-    cx.fillStyle = mk; cx.fillRect(0, 0, W, H);
+    if (BLUR) cx.filter = 'blur(' + Math.max(2, RP * .12).toFixed(1) + 'px)';
+    cx.fillStyle = '#000'; cx.beginPath(); POLY.forEach(function (q, i) { if (i) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); cx.closePath(); cx.fill();
+    cx.filter = 'none';
+    /* the pupil stays dark */
+    cx.globalCompositeOperation = 'destination-out';
+    var pk = cx.createRadialGradient(EX, EY, 0, EX, EY, RP * 1.05); pk.addColorStop(0, 'rgba(0,0,0,.75)'); pk.addColorStop(.8, 'rgba(0,0,0,.45)'); pk.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = pk; cx.beginPath(); cx.arc(EX, EY, RP * 1.05, 0, TAU); cx.fill();
     cx.globalCompositeOperation = 'source-over';
     raf = requestAnimationFrame(frame);
   };
