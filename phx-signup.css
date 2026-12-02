@@ -97,7 +97,7 @@ html.phx-su form.regForm .codeInput.phx-ok .inputContainer.md input{border-color
 @media (prefers-reduced-motion:reduce){html.phx-su form.regForm .codeInput .inputContainer.md input{animation:none!important}}
 .phx-suh2{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1)}
 .phx-suh2>b{display:block;font-size:14px;color:#fff;margin-bottom:3px}.phx-suh2>span{display:block;font-size:12px;line-height:1.45;color:#c9c9d1;margin-bottom:10px}
-.phx-suh2 .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phx-suh2 .bt{display:grid;grid-template-columns:1fr;gap:8px}
 .phx-suh2 .bt>*{display:flex;align-items:center;justify-content:center;min-height:38px;padding:6px 8px;border-radius:10px;font-size:12px;font-weight:600;line-height:1.2;font-family:inherit;text-align:center;text-decoration:none!important;cursor:pointer;box-sizing:border-box;overflow-wrap:anywhere}
 .phx-suh2 .ch{border:0;background:linear-gradient(135deg,#ff7a2f,#fd4b03);color:#fff;box-shadow:0 6px 16px rgba(253,75,3,.3)}
 .phx-suh2 .tq{border:1px solid rgba(41,169,235,.55);background:rgba(41,169,235,.1);color:#7fd0ff!important}
