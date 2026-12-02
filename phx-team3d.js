@@ -389,10 +389,13 @@
     if (!sel) { tc = home.slice(); if (!fitted) cam = home.slice(); } fitted = true;
   };
   var P = {};
+  /* 3D: the eye stays outside the whole constellation whatever way it is turned (big teams used to swallow the eye and break into long lines);
+     anything that still ends up behind the eye is not drawn */
+  var DPV = 0, dpv = function () { if (DPV) return DPV; var r = 0; N.forEach(function (n) { var q = n.p3 || n.p; if (q) r = Math.max(r, Math.hypot(q[0] - root.p[0], q[1], q[2])); }); return (DPV = Math.max(900, r * 1.35 + 250)); };
   var proj = function (p) {
     var X0 = p[0] - cam[0], Y0 = p[1] - cam[1], Z0 = p[2] - cam[2], cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
     var x = X0 * cy - Z0 * sy, z = X0 * sy + Z0 * cy, y = Y0 * cx - z * sx; z = Y0 * sx + z * cx;
-    var f = 900 / (900 + z), k = f * zoom * base; return { X: W / 2 + x * k, Y: H / 2 + y * k, f: f, z: z, k: k };
+    var D = flat ? 900 : dpv(), bh = z < -D * .8, f = D / (D + (bh ? -D * .8 : z)), k = f * zoom * base; return { X: W / 2 + x * k, Y: H / 2 + y * k, f: f, z: z, k: k, bh: bh };
   };
   var hh = function (s, k) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) % 100003; var v = Math.sin(x * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
   var loc = function (id, ph) { var Pp = 5500 + hh(id, 1) * 6500; return (ph + hh(id, 2) * Pp) % Pp; };
@@ -431,7 +434,7 @@
     E.forEach(function (n) { P[n.id] = proj(n.p); });
     var many = E.filter(vis).length > 22;
     E.forEach(function (n) {
-      var v = vis(n), p = P[n.id], el = n.el;
+      var p = P[n.id], v = vis(n) && !(p.bh && n !== root), el = n.el;
       if (!v) { el.style.display = 'none'; return; }
       el.style.display = 'flex';
       var s = n === root ? Math.max(.4, Math.min(1.6, p.f * zoom * Math.min(1, base * 1.3))) : Math.max(.45, Math.min(2.2, p.f * zoom * Math.sqrt(base * 1.4)));
@@ -499,14 +502,14 @@
       G.strokeStyle = gr; G.lineWidth = i === 1 ? 1.5 : 1; G.shadowColor = 'rgba(' + GC + ',.55)'; G.shadowBlur = meOff ? 0 : 8; path(); G.stroke(); G.shadowBlur = 0;
     });
     if (dustA.length || dustI.length) {
-      var dd = function (arr, col) { G.fillStyle = col; for (var i = 0; i < arr.length; i++) { var pp = proj(arr[i].p); if (pp.f < .35) continue; var s2 = Math.max(1, 1.7 * pp.f * zoom); G.fillRect(pp.X - s2 / 2, pp.Y - s2 / 2, s2, s2); } };
+      var dd = function (arr, col) { G.fillStyle = col; for (var i = 0; i < arr.length; i++) { var pp = proj(arr[i].p); if (pp.f < .35 || pp.bh) continue; var s2 = Math.max(1, 1.7 * pp.f * zoom); G.fillRect(pp.X - s2 / 2, pp.Y - s2 / 2, s2, s2); } };
       G.globalAlpha = .7; dd(dustA, '#ff9a5c'); if (!only || team) { G.globalAlpha = .35; dd(dustI, '#c8c8d2'); } G.globalAlpha = 1;
     }
     /* links grouped into a few paths: (hot / cold) x 4 opacity buckets */
     var B = {};
     E.filter(vis).forEach(function (n) {
       if (!n.par) return;
-      var a = P[n.par], b = P[n.id]; if (!a || !b) return;
+      var a = P[n.par], b = P[n.id]; if (!a || !b || a.bh || b.bh) return;
       var hot = n.act || n.id === sel || n.par === sel, op = Math.max(.2, Math.min(1, ((a.f + b.f) / 2 - .55) * 1.9)), k = (hot ? 'h' : 'c') + Math.round(op * 4);
       (B[k] = B[k] || []).push([a, b, n.par === '__root']);
     });
