@@ -1909,7 +1909,7 @@
     }, true);
 
     /* 1 · last top-ups under the steps */
-    var pp = f.querySelector('.paymentPanel'), hw = document.createElement('div'); hw.className = 'phx-wh';
+    var pp = f.querySelector('.paymentPanel'), hw = document.createElement('div'); hw.className = 'phx-thist';
     hw.innerHTML = '<div class="hh"><b>' + (RU ? 'Последние пополнения' : 'Latest top-ups') + '</b><a href="/transactions/?Filter%5Btype%5D=ADDFUNDS">' + (RU ? 'Вся история' : 'All history') + ' →</a></div><div class="hl"><div class="hm">' + (RU ? 'Загружаем…' : 'Loading…') + '</div></div>';
     if (pp) pp.appendChild(hw);
     var hist = function () {
@@ -1946,6 +1946,131 @@
       }).catch(function () {});
     };
     setInterval(poll, 30000);
+  })();
+
+  /* ---------- «Вывод» extras: wallet with money chosen by default, empty wallets folded, 25/50/75 %, live check of the amount (the button works only for a valid amount),
+     the payout address from «Платёжные данные», ≈ $ for coins, last withdrawals, steps ticked as they are done. Nothing is sent by this code — only the site's own button sends. ---------- */
+  (function () {
+    if (location.pathname.indexOf('/withdraw/') !== 0) return;
+    var f = document.getElementById('withdraw-form'); if (!f || f.__phxWd2) return; f.__phxWd2 = true;
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var nm = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
+    var ex = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var list = f.querySelector('.currenciesList'), amt = f.querySelector('#withdrawform-amount'), sb = f.querySelector('button[type=submit]');
+    var radios = function () { return [].slice.call(f.querySelectorAll('input[name="WithdrawForm[id_wallet]"]')); };
+    var lab = function (r) { return r && f.querySelector('label[for="' + r.id + '"]'); };
+    var keyOf = function (l) { var im = l && l.querySelector('img'), m = /\/([A-Za-z0-9_]+)\.svg/.exec(im ? im.getAttribute('src') || '' : ''); return m ? m[1].toUpperCase() : ''; };
+    var cur = function () { return f.querySelector('input[name="WithdrawForm[id_wallet]"]:checked'); };
+    var stable = function (k) { return /^USD[TC]/.test(k); };
+
+    /* 1 · open on the wallet that has money (stablecoins first, the biggest sum) */
+    (function () {
+      var c = cur(), cl = lab(c); if (c && nm((cl && cl.querySelector('.sum') || {}).textContent) > 0) return;
+      var best = null, bv = 0;
+      radios().forEach(function (r) { var l = lab(r), v = nm((l && l.querySelector('.sum') || {}).textContent), k = keyOf(l), w = stable(k) ? v * 1e6 : v; if (v > 0 && w > bv) { bv = w; best = l; } });
+      if (best) { var sy = window.scrollY; best.click(); setTimeout(function () { if (Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy); }, 60); }
+    })();
+
+    /* 2 · wallets with nothing on them fold behind «Другие валюты (N)» */
+    var fold = function () {
+      if (!list) return;
+      var bt = list.querySelector('.phx-zbtn'), zs = [].filter.call(list.querySelectorAll('.currencyBtn'), function (b) {
+        var l = b.querySelector('.currencyLabel'), r = l && f.querySelector('#' + CSS.escape(l.getAttribute('for') || 'x')), z = !(nm((b.querySelector('.sum') || {}).textContent) > 0) && !(r && r.checked);
+        b.classList.toggle('phx-zf', z); return z;
+      });
+      if (!zs.length) { if (bt) bt.remove(); return; }
+      if (!bt) { bt = document.createElement('button'); bt.type = 'button'; bt.className = 'phx-zbtn'; bt.addEventListener('click', function () { list.classList.toggle('phx-zopen'); fold(); }); }
+      var o = list.classList.contains('phx-zopen'); bt.textContent = (o ? (RU ? 'Скрыть пустые' : 'Hide empty') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + zs.length + ')') + (o ? ' ▴' : ' ▾');
+      list.appendChild(bt);
+    };
+    setTimeout(fold, 300);
+
+    /* 3 · 25 / 50 / 75 % of the chosen wallet */
+    var setAmt = function (v) { if (!amt) return; amt.value = v; amt.dispatchEvent(new Event('input', { bubbles: true })); amt.dispatchEvent(new Event('change', { bubbles: true })); amt.dispatchEvent(new Event('keyup', { bubbles: true })); };
+    var bal = function () { var l = lab(cur()); return nm((l && l.querySelector('.sum') || {}).textContent) || nm(tx(document.getElementById('withdraw_balance'))); };
+    var all = f.querySelector('.button_all');
+    if (all && !f.querySelector('.phx-pct')) {
+      var pw = document.createElement('div'); pw.className = 'phx-pct';
+      [25, 50, 75].forEach(function (p) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = p + '%';
+        b.addEventListener('click', function () { var k = keyOf(lab(cur())), d = stable(k) ? 100 : 1e6, v = Math.floor(bal() * p / 100 * d) / d; setAmt(v > 0 ? String(v) : ''); check(); });
+        pw.appendChild(b);
+      });
+      var lim = f.querySelector('.inputLimits'); if (lim) lim.parentNode.insertBefore(pw, lim); else all.parentNode.appendChild(pw);
+    }
+
+    /* 4 · live check under the amount; the «Вывести» button works only for a valid amount */
+    var hint = document.createElement('div'); hint.className = 'phx-hint'; var fi = amt && amt.closest('.formItem'); if (fi) fi.appendChild(hint);
+    var PX = {}, price = function (k, cb) {
+      var c = k.split('_')[0]; if (stable(k)) return cb(1); if (PX[c] != null) return cb(PX[c]);
+      fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=' + c + 'USDT').then(function (r) { return r.json(); }).then(function (j) { PX[c] = parseFloat(j && j.price) || 0; cb(PX[c]); }).catch(function () { PX[c] = 0; cb(0); });
+    };
+    var usdEl = document.createElement('div'); usdEl.className = 'phx-usd2'; var gl = f.querySelector('.calcResultLine.phx-get'); if (gl) gl.appendChild(usdEl);
+    var codeOk = function () { var bx = f.querySelectorAll('.codeInput input'); return bx.length && [].every.call(bx, function (i) { return /^\d$/.test(i.value); }); };
+    var last = '';
+    var check = function () {
+      if (!amt) return;
+      var v = parseFloat(String(amt.value).replace(',', '.')) || 0, mn = nm(tx(document.getElementById('withdraw_min'))), mx = nm(tx(document.getElementById('withdraw_max'))), b = bal();
+      var c = cur(), k = keyOf(lab(c)), unit = tx(f.querySelector('.phx-cur')) || k.split('_')[0];
+      var st = '', cls = '', ok = false;
+      if (!amt.value) st = '';
+      else if (v <= 0) { st = RU ? 'Введите сумму больше нуля' : 'Enter an amount above zero'; cls = 'bad'; }
+      else if (mn && v < mn) { st = (RU ? 'Меньше минимума ' : 'Below the minimum ') + mn + ' ' + unit; cls = 'bad'; }
+      else if (v > b + 1e-9) { st = (RU ? 'Больше, чем на балансе (' : 'More than the balance (') + b + ' ' + unit + ')'; cls = 'bad'; }
+      else if (mx && v > mx) { st = (RU ? 'Больше максимума ' : 'Above the maximum ') + mx.toLocaleString('en-US') + ' ' + unit; cls = 'bad'; }
+      else { st = '✓ ' + (RU ? 'Можно выводить' : 'Ready to withdraw'); cls = 'ok'; ok = true; }
+      var sig = st + '|' + cls; if (sig !== last) { last = sig; hint.className = 'phx-hint ' + cls; hint.textContent = st; }
+      if (sb) { sb.disabled = !ok; sb.classList.toggle('phx-off2', !ok); }
+      /* 8 · steps ticked as they are done */
+      var hs = f.querySelectorAll('.stepHead'); if (hs[0]) hs[0].classList.toggle('phx-done', !!c && b > 0); if (hs[1]) hs[1].classList.toggle('phx-done', ok && codeOk()); if (hs[2]) hs[2].classList.toggle('phx-done', ok && codeOk());
+      f.classList.toggle('phx-ready', ok && codeOk());
+      /* 6 · ≈ $ for coins */
+      if (!stable(k) && v > 0) price(k, function (p) { usdEl.textContent = p > 0 ? '≈ $' + (v * p >= 100 ? Math.round(v * p).toLocaleString('en-US') : (v * p).toFixed(2)) : ''; }); else usdEl.textContent = '';
+    };
+    if (amt) ['input', 'change', 'keyup'].forEach(function (e) { amt.addEventListener(e, check); });
+    f.addEventListener('input', function (e) { if (e.target && e.target.closest && e.target.closest('.codeInput')) check(); });
+    setInterval(check, 700); check();
+    /* the site's own check still runs; this one only stops an obviously wrong amount from being sent */
+    f.addEventListener('submit', function (e) { check(); if (sb && sb.disabled) { e.preventDefault(); e.stopPropagation(); amt && amt.focus(); } }, true);
+
+    /* 5 · where the money goes: the address from «Платёжные данные» for this network */
+    var dst = document.createElement('div'); dst.className = 'phx-dst'; var rl = f.querySelector('.resultList'); if (rl) rl.parentNode.insertBefore(dst, rl.nextSibling);
+    var ADR = null, showDst = function () {
+      var c = cur(), l = lab(c), k = keyOf(l); if (!ADR) { dst.innerHTML = '<span>' + (RU ? 'Адрес получения…' : 'Payout address…') + '</span>'; return; }
+      var a = ADR[k];
+      if (a && a.w) { var s = a.w.length > 18 ? a.w.slice(0, 8) + '…' + a.w.slice(-6) : a.w;
+        dst.className = 'phx-dst ok'; dst.innerHTML = '<span>' + (RU ? 'Деньги уйдут на адрес' : 'Money goes to') + '</span><b title="' + ex(a.w) + '">' + ex(s) + '</b>' + (a.t ? '<em>tag ' + ex(a.t) + '</em>' : '') + '<a href="/payments/">' + (RU ? 'Изменить' : 'Change') + '</a>'; }
+      else { dst.className = 'phx-dst no'; dst.innerHTML = '<span>⚠ ' + (RU ? 'Адрес для этой сети не указан' : 'No address set for this network') + '</span><a href="/payments/">' + (RU ? 'Указать в платёжных данных →' : 'Set it in Payment details →') + '</a>'; }
+    };
+    showDst();
+    fetch('/payments/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), m = {};
+      [].forEach.call(d.querySelectorAll('.paymentItem'), function (pi) {
+        var im = pi.querySelector('img'), mm = /\/([A-Za-z0-9_]+)\.svg/.exec(im ? im.getAttribute('src') || '' : ''); if (!mm) return;
+        var k = mm[1].toUpperCase(), w = pi.querySelector('input[name$="[wallet]"]'), t = pi.querySelector('input[name$="[tag]"]');
+        if (w) m[k] = Object.assign(m[k] || {}, { w: (w.value || '').trim() }); if (t) m[k] = Object.assign(m[k] || {}, { t: (t.value || '').trim() });
+      });
+      /* the tag field may sit in its own block right after the wallet one */
+      ADR = m; showDst();
+    }).catch(function () { dst.innerHTML = ''; });
+
+    f.addEventListener('change', function (e) { if (e.target && e.target.name === 'WithdrawForm[id_wallet]') setTimeout(function () { fold(); showDst(); check(); }, 60); });
+
+    /* 7 · last withdrawals under step 3 */
+    var p3 = sb && sb.closest('.cabPanel'), hw = document.createElement('div'); hw.className = 'phx-thist';
+    hw.innerHTML = '<div class="hh"><b>' + (RU ? 'Последние выводы' : 'Latest withdrawals') + '</b><a href="/transactions/?Filter%5Btype%5D=WITHDRAW">' + (RU ? 'Вся история' : 'All history') + ' →</a></div><div class="hl"><div class="hm">' + (RU ? 'Загружаем…' : 'Loading…') + '</div></div>';
+    if (p3) p3.appendChild(hw);
+    fetch('/transactions/?Filter%5Bfrom%5D=&Filter%5Bto%5D=&Filter%5Btype%5D=WITHDRAW&Filter%5Bstatus%5D=0&page=1', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), hl = hw.querySelector('.hl'), its = [].slice.call(d.querySelectorAll('.historyTable .accordItem'), 0, 5);
+      if (!its.length) { hl.innerHTML = '<div class="hm">' + (RU ? 'Выводов пока нет' : 'No withdrawals yet') + '</div>'; return; }
+      hl.innerHTML = '';
+      its.forEach(function (it) {
+        var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
+        var st = v[5] || '', k = /complet|выполн|заверш|успеш/i.test(st) ? 'ok' : /cancel|отмен/i.test(st) ? 'no' : 'wt';
+        var r = document.createElement('div'); r.className = 'hr ' + k; r.innerHTML = '<span class="dt"></span><b></b><i></i>';
+        r.querySelector('.dt').textContent = v[2] || ''; r.querySelector('b').textContent = '−' + (v[3] || ''); r.querySelector('i').textContent = st; hl.appendChild(r);
+      });
+    }).catch(function () { hw.querySelector('.hl').innerHTML = '<div class="hm">—</div>'; });
   })();
 
   /* ---------- day / night switch (header, next to the language): night = as now; day = the same cabinet with white panels and our orange.
