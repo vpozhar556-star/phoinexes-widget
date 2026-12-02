@@ -2760,6 +2760,9 @@
     var K = [['close', /закрыт|clos/i, 1], ['add', /пополн|top.?up|add.?fund|refill/i, 1], ['wd', /вывод|withdraw/i, -1], ['acc', /начисл|accru/i, 1], ['ref', /реферал|referr/i, 1], ['bon', /бонус|bonus/i, 1], ['crs', /курс|course/i, -1], ['dep', /депозит|deposit/i, -1]];
     var kOf = function (op) { return K.filter(function (q) { return q[1].test(op); })[0] || ['oth', null, 0]; };
     var U = new URL(location.href), qp = U.searchParams, from = pdt(qp.get('Filter[from]')), to = pdt(qp.get('Filter[to]'));
+    /* the site's date picker reads dd.mm as mm.dd and shows wrong dates — put the dates from the address back into the fields */
+    var fixD = function () { ['Filter[from]', 'Filter[to]'].forEach(function (k) { var v = qp.get(k), i = document.querySelector('input[name="' + k + '"]'); if (v && i && i.value !== v) i.value = v; }); };
+    [300, 1200, 3000].forEach(function (t) { setTimeout(fixD, t); });
     var link = function (a, b) { var p = new URLSearchParams(location.search); p.set('Filter[from]', a ? dstr(a) : ''); p.set('Filter[to]', b ? dstr(b) : ''); ['Filter[type]', 'Filter[status]'].forEach(function (k) { if (!p.has(k)) p.set(k, '0'); }); p.delete('page'); return location.pathname + '?' + p.toString(); };
     var now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var PR = [['td', T.td, t0, t0], ['d7', T.d7, new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() - 6), t0], ['d30', T.d30, new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() - 29), t0], ['mo', T.mo, new Date(t0.getFullYear(), t0.getMonth(), 1), t0], ['all', T.all, null, null]];
