@@ -2352,3 +2352,5 @@ html.phx-day.phx-day .phx-tm .cd .h .tg{color:#a3400c;background:rgba(253,75,3,.
 html.phx-day.phx-day .phx-d2 .c.team .phx-tq{background:linear-gradient(135deg,rgba(253,75,3,.08),rgba(253,75,3,.02) 60%);border-color:rgba(253,75,3,.25)}
 html.phx-day.phx-day .phx-d2 .c.team .phx-tq p{color:#2a1206}html.phx-day.phx-day .phx-d2 .c.team .phx-tq b{color:#7a5a48}html.phx-day.phx-day .phx-d2 .c.team .phx-tq .lb{color:#c2410c}
 @media (max-width:700px){.phx-d2 .c.team .phx-tq p{font-size:14px}.phx-d2 .c.team .phx-tq>i{font-size:42px}}
+/* day mode · «Инвестировать»: no dark fade over the plan cards; the plan picture keeps its night look (skipped by the day palette) */
+html.phx-day.phx-inv .phx-pc::before{display:none!important}
