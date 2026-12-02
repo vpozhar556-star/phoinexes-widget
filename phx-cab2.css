@@ -2099,3 +2099,4 @@ html.phx-day.phx-day.phx-day.phx-day .phx-soft.phx-soft.phx-soft.phx-soft :is(b,
 :is(.phx-tm,.phx-tm *,.phx-l10,.phx-l10 *){font-family:"Nasalization Rg",sans-serif}
 @media (max-width:1000px){.phx-tm .g2{grid-template-columns:1fr}}
 @media (max-width:700px){.phx-tm{padding:12px!important}.phx-l10 .rw{grid-template-columns:10px minmax(0,1fr) auto;row-gap:2px}.phx-l10 .rw .up,.phx-l10 .rw .dt{display:none}.phx-l10 .rw .lv{grid-column:2}.phx-l10 .rw .dp{grid-column:3;grid-row:1}}
+.cabContent .structureLatest.phx-l10on{flex:0 0 100%!important;max-width:100%!important;box-sizing:border-box}.cabContent .phx-tm{flex:0 0 100%!important}
