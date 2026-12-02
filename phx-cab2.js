@@ -2915,10 +2915,6 @@
 
     /* header: filled N of M + problems; groups */
     var hd = document.createElement('div'); hd.className = 'phx-pyh'; fm.insertBefore(hd, fm.firstChild);
-    var cont = items[0].parentNode;
-    var gh = function (t, o) { var h = document.createElement('div'); h.className = 'phx-pyg'; h.textContent = t; h.style.order = o; cont.appendChild(h); };
-    cont.classList.add('phx-pygrid'); gh(T.st, 0); gh(T.cr, 100);
-    var oS = 1, oC = 101; D.forEach(function (x) { x.pi.style.order = x.st ? oS++ : oC++; });
 
     /* per field: status line, tools, XRP tag hint */
     D.forEach(function (x) {
