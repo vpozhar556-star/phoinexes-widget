@@ -1076,7 +1076,13 @@
         (all ? '<div class="pr"><div class="pl"><span></span><b>' + done + ' / ' + all + ' · ' + pc + '%</b></div><div class="bar"><i></i></div></div>' : '') +
         '<div class="ft"></div></div>';
       var q = function (s) { return b.querySelector(s); };
-      if (img) q('.bg').style.backgroundImage = 'url("' + img.src + '")';
+      /* special plans (not in the public plan list, e.g. «Elysium Leader») have no picture on the site: a locked golden eye and a «Спец-план» tag */
+      var spc = function () {
+        q('.bg').style.backgroundImage = 'url("https://vpozhar556-star.github.io/phoinexes-widget/phx-special.webp")';
+        b.classList.add('phx-sp', 'phx-pk'); b.style.setProperty('--ph', 40); b.style.setProperty('--ps', '92%');
+        if (!q('.phx-spt')) { var tg = document.createElement('i'); tg.className = 'phx-spt'; tg.innerHTML = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' + (RU ? 'Спец-план' : 'Special plan'); q('.nm').appendChild(tg); }
+      };
+      if (img) { q('.bg').style.backgroundImage = 'url("' + img.src + '")'; var tst = new Image(); tst.onerror = spc; tst.src = img.src; } else spc();
       q('.cnt').textContent = tx(c.querySelector('.planHead .count'));
       q('.nm b').textContent = tx(c.querySelector('.planHead .name'));
       q('.nm span').textContent = tx(c.querySelector('.planHead .profit')).replace(/^\(|\)$/g, '');
