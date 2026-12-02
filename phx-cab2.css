@@ -2341,3 +2341,14 @@ html.phx-dep .phx-ac.phx-pk:not(.off) .phx-cce{background:radial-gradient(circle
 .phx-tm .cd:not(.cl)>:not(.h){animation:phxWpIn .3s ease both}
 .phx-tm .g2:has(.cd.cl){align-items:start}
 html.phx-day.phx-day .phx-tm .cd .h .tg{color:#a3400c;background:rgba(253,75,3,.08);border-color:rgba(253,75,3,.35)}
+/* «Мой офис» · team card: content at the top, quote of the day below */
+@media (min-width:701px){html.phx-cab2 .phx-d2 .c.team.phx-tqOn{flex-wrap:wrap;align-items:flex-start;align-content:space-between;row-gap:18px}}
+.phx-d2 .c.team .phx-tq{flex:1 1 100%;position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px 18px 16px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(253,75,3,.1),rgba(253,75,3,.02) 60%);border:1px solid rgba(253,75,3,.22);overflow:hidden}
+.phx-d2 .c.team .phx-tq::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#fd4b03,#ffb07a)}
+.phx-d2 .c.team .phx-tq>i{flex:none;font:700 54px/0.8 Georgia,serif;font-style:normal;color:#fd4b03;opacity:.85;margin-top:6px;text-shadow:0 0 18px rgba(253,75,3,.5)}
+.phx-d2 .c.team .phx-tq .lb{display:block;font:700 10px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ff8a4c;margin-bottom:6px}
+.phx-d2 .c.team .phx-tq p{margin:0;font:italic 500 15px/1.45 Georgia,'Times New Roman',serif;color:#ecebef}
+.phx-d2 .c.team .phx-tq b{display:block;margin-top:6px;font:600 12px/1.2 Arial,sans-serif;color:#9a9aa4}
+html.phx-day.phx-day .phx-d2 .c.team .phx-tq{background:linear-gradient(135deg,rgba(253,75,3,.08),rgba(253,75,3,.02) 60%);border-color:rgba(253,75,3,.25)}
+html.phx-day.phx-day .phx-d2 .c.team .phx-tq p{color:#2a1206}html.phx-day.phx-day .phx-d2 .c.team .phx-tq b{color:#7a5a48}html.phx-day.phx-day .phx-d2 .c.team .phx-tq .lb{color:#c2410c}
+@media (max-width:700px){.phx-d2 .c.team .phx-tq p{font-size:14px}.phx-d2 .c.team .phx-tq>i{font-size:42px}}
