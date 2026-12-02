@@ -6,6 +6,16 @@
   var st = document.createElement('style'); st.id = 'phx-daybtn';
   st.textContent = ".phx-dn{position:relative;flex:none;align-self:center;display:inline-block;vertical-align:middle;width:60px;height:30px;margin:0 14px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#17171c,#0c0c10);box-shadow:inset 0 1px 4px rgba(0,0,0,.65);cursor:pointer;transition:border-color .25s,background .3s}\n.phx-dn:hover{border-color:rgba(253,75,3,.7)}\n.phx-dn::before{content:\"\";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#ff9a55,#fd4b03);box-shadow:0 0 10px rgba(253,75,3,.55),inset 0 1px 1px rgba(255,255,255,.35);transition:transform .38s cubic-bezier(.3,1.35,.5,1),background .3s}\n.phx-dn.on::before{transform:translateX(30px);background:linear-gradient(145deg,#ffd27a,#ff9a1b);box-shadow:0 0 12px rgba(255,170,40,.6),inset 0 1px 1px rgba(255,255,255,.5)}\n.phx-dn svg{position:absolute;top:7px;z-index:1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .3s;pointer-events:none}\n.phx-dn .moon{left:6px;fill:currentColor;stroke:none;color:#fff}.phx-dn .sun{right:6px;color:#6f6f78}\n.phx-dn.on .moon{color:#a39a93}.phx-dn.on .sun{color:#fff}\n.phx-dn.fx{position:fixed;left:16px;bottom:70px;z-index:9990}\n@media (max-width:700px){.phx-dn{width:54px;height:28px;margin:0 8px}.phx-dn::before{width:22px;height:22px}.phx-dn.on::before{transform:translateX(26px)}.phx-dn svg{top:6px;width:15px;height:15px}.phx-dn .moon{left:5px}.phx-dn .sun{right:5px}}";
   document.head.appendChild(st);
+  /* in the public header the switch wears the same cut-corner frame as the PDF / YouTube / language / Telegram buttons */
+  var st2 = document.createElement('style'); st2.id = 'phx-daybtn2';
+  st2.textContent = 'header.siteHeader .phx-dn{width:66px;height:34px;margin:0 10px;border:0;border-radius:0;background:#141418;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}' +
+    'header.siteHeader .phx-dn:hover{box-shadow:inset 0 0 0 1px rgba(253,75,3,.75)}' +
+    'header.siteHeader .phx-dn::before{top:4px;left:4px;width:26px;height:26px;border-radius:0;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}' +
+    'header.siteHeader .phx-dn.on::before{transform:translateX(32px)}' +
+    'header.siteHeader .phx-dn svg{top:9px}header.siteHeader .phx-dn .moon{left:9px}header.siteHeader .phx-dn .sun{right:9px}' +
+    'html.phx-day header.siteHeader .phx-dn{background:#fff;box-shadow:inset 0 0 0 1px rgba(60,40,25,.22)}' +
+    '@media (max-width:700px){header.siteHeader .phx-dn{width:58px;height:30px;margin:0 6px}header.siteHeader .phx-dn::before{width:22px;height:22px}header.siteHeader .phx-dn.on::before{transform:translateX(28px)}header.siteHeader .phx-dn svg{top:7px}}';
+  document.head.appendChild(st2);
   (function () {
     var R = document.documentElement, K = 'phxTheme', V = 'phxDayPub2', day = false, b = null;
     try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
@@ -136,10 +146,23 @@
     };
     /* the orange banner keeps exactly its night look: its own background is fixed in place before the page turns light */
     var freeze = function () { if (R.classList.contains('phx-day')) return; [].forEach.call(document.querySelectorAll('.phx-d2 .hero'), function (el) { if (el.dataset.phxFz) return; var cs = getComputedStyle(el); el.style.setProperty('background-color', cs.backgroundColor, 'important'); el.style.setProperty('background-image', cs.backgroundImage, 'important'); el.dataset.phxFz = '1'; }); };
+    /* site pictures redrawn for PHOINEXES: a night and a day version of each (phx-n-*.webp / phx-d-*.webp), switched with the theme */
+    var IMG = { 'hero-about': 'about', 'hero-industry': 'industry', 'hero-investors': 'investors', 'hero-partners': 'partners', 'hero-faq': 'faq', 'hero-contacts': 'contacts' };
+    var IB = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-', BGL = null;
+    var RX = /\/img\/([\w-]+)\.(?:jpe?g|png|webp)/;
+    var pics = function () {
+      var v = day ? 'd' : 'n', url = function (k) { return IB + v + '-' + IMG[k] + '.webp'; };
+      [].forEach.call(document.querySelectorAll('img'), function (im) {
+        var o = im.dataset.phxO || im.getAttribute('src') || '', m = RX.exec(o); if (!m || !IMG[m[1]]) return;
+        im.dataset.phxO = o; im.removeAttribute('srcset'); var u = url(m[1]); if (im.getAttribute('src') !== u) im.src = u;
+      });
+      if (!BGL) { BGL = []; [].forEach.call(document.querySelectorAll('.pageWrapper section, .pageWrapper section div, .pageWrapper section a, footer, footer div'), function (e) { var m = RX.exec(getComputedStyle(e).backgroundImage || ''); if (m && IMG[m[1]]) BGL.push([e, m[1]]); }); }
+      BGL.forEach(function (x) { x[0].style.setProperty('background-image', 'url("' + url(x[1]) + '")', 'important'); });
+    };
     var set = function (v) {
       if (v) { freeze(); mark(); }
       day = v; R.classList.toggle('phx-day', v); if (v) ensure(); else if (tag && tag.parentNode) tag.parentNode.removeChild(tag);
-      logo(v);
+      logo(v); pics();
       try { localStorage.setItem(K, v ? 'day' : 'night'); } catch (e) {}
       if (b) { b.classList.toggle('on', v); b.title = v ? (RU ? 'Ночной режим' : 'Night mode') : (RU ? 'Дневной режим' : 'Day mode'); }
     };
@@ -163,6 +186,7 @@
     };
     if (day) { mark(); setTimeout(mark, 1500); setTimeout(mark, 4000); set(true); }
     mount(); setTimeout(mount, 1200);
+    pics(); setTimeout(pics, 1500);
     /* styles added later by other parts (team page, widgets): rebuild once things settle */
     if (day) setTimeout(function () { if (day) ensure(); }, 3500);
   })();
