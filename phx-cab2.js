@@ -3064,14 +3064,14 @@
       box.innerHTML = (days ? ch('d', (RU ? 'С нами <b>' : 'With us <b>') + days + '</b> ' + (RU ? 'дн.' : 'days')) : '') +
         (P ? ch('t', '<b>' + P.n + '</b> ' + (RU ? 'в команде' : 'in team')) + ch('a', '<b>' + P.a + '</b> ' + (RU ? 'активных' : 'active')) : '');
     };
-    var fromCache = function () { try { var c = JSON.parse(sessionStorage.getItem('phxPart1') || 'null'); if (c && c.m && c.t > Date.now() - 10 * 60e3) { var ks = Object.keys(c.m); P = { n: ks.length, a: ks.filter(function (u) { return /^active$/i.test(c.m[u].st || ''); }).length }; return true; } } catch (e) {} return false; };
+    var fromCache = function () { try { var c = JSON.parse(sessionStorage.getItem('phxPart1') || 'null'); if (c && c.m && c.t > Date.now() - 10 * 60e3) { var ks = Object.keys(c.m); P = { n: ks.length, a: ks.filter(function (u) { return /^(active|активн)/i.test(c.m[u].st || ''); }).length }; return true; } } catch (e) {} return false; };
     draw();
     if (fromCache()) return draw();
     setTimeout(function () {
       if (fromCache()) return draw();
       fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
         var d = new DOMParser().parseFromString(h, 'text/html'), L = [].slice.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'));
-        if (!L.length) return; P = { n: L.length, a: L.filter(function (li) { return /^active$/i.test(li.dataset.status || ''); }).length }; draw();
+        if (!L.length) return; P = { n: L.length, a: L.filter(function (li) { return /^(active|активн)/i.test(li.dataset.status || ''); }).length }; draw();
       }).catch(function () {});
     }, 2500);
   })();
