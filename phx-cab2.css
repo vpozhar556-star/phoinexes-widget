@@ -1838,3 +1838,43 @@ html.phx-wdr .phx-memo .mi b{display:block;font:700 12.5px Arial,sans-serif;colo
 html.phx-wdr .phx-memo .mi span{display:block;font:12px/1.45 Arial,sans-serif;color:#b9b9c3}
 html.phx-wdr .phx-memo .mi.a span{color:#34d399;font-weight:700}html.phx-wdr .phx-memo .mi.a.bad span{color:#f87171}
 @media (max-width:700px){html.phx-wdr .phx-memo{grid-template-columns:1fr}}
+/* ===== «Инвестировать» extras (02.12) ===== */
+html.phx-inv .phx-cur.phx-fz:not(.open)>button.phx-zero:not(.on){display:none!important}
+html.phx-inv .phx-cur.phx-fz>.phx-cgh.phx-hz{display:none!important}
+html.phx-inv .phx-cur.phx-fz .phx-ctg{display:flex;grid-column:1/-1;align-items:center;justify-content:center;order:999;padding:9px 10px;border-radius:12px;border:1px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03);color:#ff9a66;font:700 12px Arial,sans-serif;cursor:pointer}
+html.phx-inv .phx-cur.phx-fz .phx-ctg:hover{border-color:rgba(253,75,3,.6);background:rgba(253,75,3,.08)}
+html.phx-inv .phx-ipct{display:flex;gap:8px;margin:10px 0 0}
+html.phx-inv .phx-ipct button{flex:1 1 0;padding:9px 0;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#e5e5ea;font:700 13px Arial,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+html.phx-inv .phx-ipct button:hover{border-color:#fd4b03;color:#fff;background:rgba(253,75,3,.14)}
+html.phx-inv .phx-ihint{min-height:18px;margin:8px 0 2px;font:700 12px Arial,sans-serif;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+html.phx-inv .phx-ihint.bad{color:#f87171}html.phx-inv .phx-ihint.ok{color:#34d399}
+html.phx-inv .phx-ihint a{color:#ff8a4c!important;text-decoration:none}
+html.phx-inv :is(.planListCard,.tarifCard) button[type=submit].phx-off2{opacity:.45!important;filter:grayscale(.5);cursor:not-allowed!important;animation:none!important}
+html.phx-inv .phx-ret{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);font:12.5px Arial,sans-serif;color:#b9b9c3}
+html.phx-inv .phx-ret b{color:#fff}html.phx-inv .phx-ret i{font-style:normal;color:#ff8a4c;font-weight:700}
+html.phx-inv .phx-ret em{margin-left:auto;font-style:normal;font-size:11px;color:#8d8d97}
+html.phx-inv .phx-iusd{flex-basis:100%;text-align:right;font:600 12px Arial,sans-serif;color:#c9f5e3;opacity:.85}
+html.phx-inv .calcResultLine:has(.phx-iusd:not(:empty)){flex-wrap:wrap}
+html.phx-inv .phx-pbar{display:flex;gap:8px;overflow-x:auto;margin:0 0 18px;padding:6px 2px 8px;position:sticky;top:0;z-index:20;scrollbar-width:thin}
+html.phx-inv .phx-pbar button{flex:1 0 150px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(14,8,6,.92);backdrop-filter:blur(6px);color:#fff;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
+html.phx-inv .phx-pbar button:hover{border-color:#fd4b03;transform:translateY(-1px)}
+html.phx-inv .phx-pbar b{font:800 15px Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+html.phx-inv .phx-pbar span{font:700 12px Arial,sans-serif;color:#ff8a4c}
+html.phx-inv .phx-pbar em{font:600 11px Arial,sans-serif;font-style:normal;color:#8d8d97}
+html.phx-inv .phx-pbar button.ok em{color:#34d399}html.phx-inv .phx-pbar button.no em{color:#fca5a5}
+html.phx-inv .phx-pflash{animation:phxPFl 1.6s ease-out}
+@keyframes phxPFl{0%,40%{filter:drop-shadow(0 0 18px rgba(253,75,3,.75))}100%{filter:none}}
+html.phx-inv .phx-mine{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);font:12px Arial,sans-serif;color:#c9f5e3!important;text-decoration:none!important}
+html.phx-inv .phx-mine i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;flex:none}
+html.phx-inv .phx-mine b{margin-left:auto;color:#34d399;white-space:nowrap}
+html.phx-inv .phx-mine.none{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);color:#8d8d97!important}html.phx-inv .phx-mine.none i{background:#555;box-shadow:none}
+.phx-iok{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.66);backdrop-filter:blur(4px)}
+.phx-iok.on{display:flex}
+.phx-iok .bx{width:min(420px,100%);padding:22px;border-radius:20px;background:linear-gradient(160deg,#1c0e07,#0d0705);border:1px solid rgba(253,75,3,.45);box-shadow:0 20px 60px rgba(0,0,0,.6);color:#fff;font-family:Arial,sans-serif}
+.phx-iok .hd{font:800 18px Arial,sans-serif;margin-bottom:14px}
+.phx-iok .rw>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+.phx-iok .rw span{color:#a9a9b3}.phx-iok .rw b{text-align:right}
+.phx-iok .bt{display:flex;gap:10px;margin-top:18px}
+.phx-iok .bt button{flex:1;padding:12px;border-radius:12px;font:700 14px Arial,sans-serif;cursor:pointer;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#e5e5ea}
+.phx-iok .bt .yes{border:0;background:linear-gradient(135deg,#ff7a2f,#fd4b03);color:#fff;box-shadow:0 8px 22px rgba(253,75,3,.35)}
+@media (max-width:700px){html.phx-inv .phx-pbar button{flex-basis:130px}html.phx-inv .phx-ret em{margin-left:0;flex-basis:100%}}
