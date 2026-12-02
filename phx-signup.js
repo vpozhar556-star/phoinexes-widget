@@ -60,12 +60,11 @@
     ['Henry Ford', "Whether you think you can, or you think you can't — you're right.", 'Думаете, что можете, или думаете, что не можете, — вы правы в обоих случаях.'],
     ['Walt Disney', 'The way to get started is to quit talking and begin doing.', 'Чтобы начать, нужно перестать говорить и начать делать.']
   ];
-  var qi = Math.floor((Date.now() + 3 * 36e5) / 864e5) % QQ.length;
+  var qi = Math.floor(Date.now() / 864e5) % QQ.length; /* one quote a day, the next one from midnight (London) */
   var qb = document.createElement('div'); qb.className = 'phx-suq';
-  qb.innerHTML = '<div class="qh"><span></span><button type="button" aria-label="next">↻</button></div><p></p><b></b>';
+  qb.innerHTML = '<div class="qh"><span></span></div><p></p><b></b>';
   qb.querySelector('.qh span').textContent = RU ? 'Цитата дня — перед большим шагом' : 'Quote of the day — before a big step';
   var qput = function () { var q = QQ[qi]; qb.querySelector('p').textContent = '«' + (RU ? q[2] : q[1]) + '»'; qb.querySelector('b').textContent = '— ' + q[0]; qb.classList.remove('on'); void qb.offsetWidth; qb.classList.add('on'); };
-  qb.querySelector('button').addEventListener('click', function () { qi = (qi + 1) % QQ.length; qput(); });
   qput(); side.insertBefore(qb, side.querySelector('.ln'));
   var wrap = document.createElement('div'); wrap.className = 'phx-suw'; card.parentNode.insertBefore(wrap, card); wrap.appendChild(card); wrap.appendChild(side);
 
