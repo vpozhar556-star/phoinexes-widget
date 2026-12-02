@@ -48,6 +48,25 @@
   side.querySelector('.h').textContent = T.sideH;
   [[T.b1, T.b1t], [T.b2, T.b2t], [T.b3, T.b3t], [T.b4, T.b4t]].forEach(function (x, i) { var it = side.querySelectorAll('.it')[i]; it.querySelector('b').textContent = x[0]; it.querySelector('span').textContent = x[1]; });
   side.querySelector('.tg').textContent = T.tgc; side.querySelector('.lg').textContent = T.have;
+  /* quote of the day before the big step */
+  var QQ = [
+    ['Robert Kiyosaki', 'The single most powerful asset we all have is our mind.', 'Самый сильный актив, который есть у каждого из нас, — это наш разум.'],
+    ['Robert Kiyosaki', "It's not how much money you make, but how much money you keep.", 'Важно не то, сколько денег вы зарабатываете, а то, сколько сохраняете.'],
+    ['Warren Buffett', "Someone's sitting in the shade today because someone planted a tree a long time ago.", 'Кто-то сидит сегодня в тени, потому что кто-то давно посадил дерево.'],
+    ['Lao Tzu', 'The journey of a thousand miles begins with one step.', 'Путь в тысячу ли начинается с первого шага.'],
+    ['Benjamin Franklin', 'An investment in knowledge pays the best interest.', 'Вложения в знания приносят наибольший доход.'],
+    ['Napoleon Hill', 'Whatever the mind can conceive and believe, it can achieve.', 'Всё, что разум может представить и во что может поверить, он может достичь.'],
+    ['Jim Rohn', 'Formal education will make you a living; self-education will make you a fortune.', 'Образование даст вам на жизнь, самообразование — состояние.'],
+    ['Henry Ford', "Whether you think you can, or you think you can't — you're right.", 'Думаете, что можете, или думаете, что не можете, — вы правы в обоих случаях.'],
+    ['Walt Disney', 'The way to get started is to quit talking and begin doing.', 'Чтобы начать, нужно перестать говорить и начать делать.']
+  ];
+  var qi = Math.floor((Date.now() + 3 * 36e5) / 864e5) % QQ.length;
+  var qb = document.createElement('div'); qb.className = 'phx-suq';
+  qb.innerHTML = '<div class="qh"><span></span><button type="button" aria-label="next">↻</button></div><p></p><b></b>';
+  qb.querySelector('.qh span').textContent = RU ? 'Цитата дня — перед большим шагом' : 'Quote of the day — before a big step';
+  var qput = function () { var q = QQ[qi]; qb.querySelector('p').textContent = '«' + (RU ? q[2] : q[1]) + '»'; qb.querySelector('b').textContent = '— ' + q[0]; qb.classList.remove('on'); void qb.offsetWidth; qb.classList.add('on'); };
+  qb.querySelector('button').addEventListener('click', function () { qi = (qi + 1) % QQ.length; qput(); });
+  qput(); side.insertBefore(qb, side.querySelector('.ln'));
   var wrap = document.createElement('div'); wrap.className = 'phx-suw'; card.parentNode.insertBefore(wrap, card); wrap.appendChild(card); wrap.appendChild(side);
 
   /* a hint line under every field */
