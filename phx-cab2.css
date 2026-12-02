@@ -1704,14 +1704,15 @@ html.phx-pi .programTabs .tabsList li:not(.done) a::after{display:none!important
 html.phx-inv .planTabs>.tabsList li::before,html.phx-inv .planTabs>.tabsList li::after,html.phx-inv .planTabs>.tabsList .decor{display:none!important}
 html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;transform:none!important;clip-path:none!important;-webkit-mask:none!important;mask:none!important;border:0!important}
 /* day / night switch button (the day palette itself is built in phx-cab2.js) */
-.phx-dn{position:relative;flex:none;width:40px;height:40px;margin:0 10px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#ffb07a;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:border-color .2s,background .2s,transform .2s;vertical-align:middle}
-.phx-dn:hover{border-color:#fd4b03;background:rgba(253,75,3,.12);transform:rotate(15deg)}
-.phx-dn svg{position:absolute;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,transform .4s}
-.phx-dn .moon{fill:currentColor;stroke:none}
-.phx-dn .sun{opacity:1;transform:none}.phx-dn .moon{opacity:0;transform:rotate(-60deg) scale(.6)}
-.phx-dn.on .sun{opacity:0;transform:rotate(90deg) scale(.6)}.phx-dn.on .moon{opacity:1;transform:none}
+.phx-dn{position:relative;flex:none;align-self:center;display:inline-block;vertical-align:middle;width:60px;height:30px;margin:0 14px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#17171c,#0c0c10);box-shadow:inset 0 1px 4px rgba(0,0,0,.65);cursor:pointer;transition:border-color .25s,background .3s}
+.phx-dn:hover{border-color:rgba(253,75,3,.7)}
+.phx-dn::before{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#ff9a55,#fd4b03);box-shadow:0 0 10px rgba(253,75,3,.55),inset 0 1px 1px rgba(255,255,255,.35);transition:transform .38s cubic-bezier(.3,1.35,.5,1),background .3s}
+.phx-dn.on::before{transform:translateX(30px);background:linear-gradient(145deg,#ffd27a,#ff9a1b);box-shadow:0 0 12px rgba(255,170,40,.6),inset 0 1px 1px rgba(255,255,255,.5)}
+.phx-dn svg{position:absolute;top:7px;z-index:1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .3s;pointer-events:none}
+.phx-dn .moon{left:6px;fill:currentColor;stroke:none;color:#fff}.phx-dn .sun{right:6px;color:#6f6f78}
+.phx-dn.on .moon{color:#a39a93}.phx-dn.on .sun{color:#fff}
 .phx-dn.fx{position:fixed;left:16px;bottom:70px;z-index:9990}
-@media (max-width:700px){.phx-dn{width:34px;height:34px;margin:0 6px}.phx-dn svg{width:17px;height:17px}}
+@media (max-width:700px){.phx-dn{width:54px;height:28px;margin:0 8px}.phx-dn::before{width:22px;height:22px}.phx-dn.on::before{transform:translateX(26px)}.phx-dn svg{top:6px;width:15px;height:15px}.phx-dn .moon{left:5px}.phx-dn .sun{right:5px}}
 /* «Ближайшее начисление»: the next deposit takes over after the countdown — its name flashes in */
 html.phx-cab2 .phx-d2 .acc .hd .phx-dpn.phx-dpnew{animation:phxDpNew .9s ease-out}
 @keyframes phxDpNew{0%{opacity:0;transform:translateY(-6px)}60%{opacity:1;text-shadow:0 0 14px rgba(253,75,3,.8)}100%{transform:none;text-shadow:none}}
