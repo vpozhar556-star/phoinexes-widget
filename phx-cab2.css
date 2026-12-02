@@ -1782,3 +1782,33 @@ html.phx-cab2 .linkInfo .phx-shr .wa:hover{background:rgba(37,211,102,.14);borde
 /* next-rank card: the wallet list starts right under it (the site keeps room for the hidden balance head); the «Другие валюты» button stays under the cards */
 html.phx-nrOn .cabRightContent .balanceContainer{top:0!important}
 html.phx-cab2 .balanceList{display:flex!important;flex-direction:column!important}html.phx-cab2 .balanceList>.balanceCard{order:1}
+/* ===== «Пополнение» extras (02.12) ===== */
+html.phx-wal .currenciesList:not(.phx-zopen) .currencyBtn.phx-zf{display:none!important}
+html.phx-wal .currenciesList .phx-zbtn{grid-column:1/-1;width:100%;margin:4px 0 2px;padding:10px;border-radius:12px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.02);color:#ff8a4c;font:700 12px Arial,sans-serif;cursor:pointer;order:999}
+html.phx-wal .currenciesList .phx-zbtn:hover{border-color:rgba(253,75,3,.6);color:#fff}
+html.phx-wal .currencyLabel .phx-usd{display:block;font:600 10px/1.2 Arial,sans-serif;font-style:normal;color:#9a9aa4;margin-top:1px}
+html.phx-wal .phx-net .phx-eta{display:block;flex-basis:100%;margin-top:4px;font:600 11px Arial,sans-serif;font-style:normal;color:#c9c9d1}
+html.phx-wal .phx-net{flex-wrap:wrap}
+html.phx-wal .qrItem img{cursor:zoom-in}
+.phx-qrz{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:phxQz .25s ease}
+.phx-qrz .b{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px;border-radius:20px;background:#101014;border:1px solid rgba(253,110,40,.45);box-shadow:0 30px 80px rgba(0,0,0,.6);max-width:min(440px,100%)}
+.phx-qrz b{color:#fff;font:700 16px Arial,sans-serif}.phx-qrz img{width:min(340px,78vw);height:auto;border-radius:14px;background:#fff;padding:10px;box-sizing:border-box}
+.phx-qrz code{font:12px/1.4 monospace;color:#c9c9d1;word-break:break-all;text-align:center}
+.phx-qrz button{padding:10px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:700 13px Arial,sans-serif;cursor:pointer}
+@keyframes phxQz{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.phx-wh{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);font-family:Arial,sans-serif}
+.phx-wh .hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.phx-wh .hh b{color:#fff;font-size:14px}.phx-wh .hh a{color:#ff8a4c!important;font-size:12px;font-weight:700;text-decoration:none}
+.phx-wh .hr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.05)}
+.phx-wh .dt{font-size:12px;color:#9a9aa4}.phx-wh .hr b{font-size:14px;color:#34d399;white-space:nowrap}
+.phx-wh .hr i{font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.phx-wh .hr.ok i{color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}.phx-wh .hr.wt i{color:#ffb020;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.35)}.phx-wh .hr.no i{color:#f87171;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35)}.phx-wh .hr.no b{color:#9a9aa4}
+.phx-wh .hm{font-size:12px;color:#8f8f9a;padding:6px 0}
+.phx-s3 .phx-live{flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:8px;font:12px Arial,sans-serif;color:#c9c9d1}
+.phx-s3{flex-wrap:wrap}
+.phx-s3 .phx-live>i{width:8px;height:8px;border-radius:50%;background:#ffb020;box-shadow:0 0 0 0 rgba(255,176,32,.6);animation:phxLv 1.6s ease-out infinite;flex:none}
+@keyframes phxLv{0%{box-shadow:0 0 0 0 rgba(255,176,32,.6)}100%{box-shadow:0 0 0 10px rgba(255,176,32,0)}}
+.phx-s3.phx-lock .phx-live{display:none}
+.phx-s3.phx-got .phx-live>i{background:#34d399;animation:none;box-shadow:0 0 10px #34d399}.phx-s3.phx-got .phx-live b{color:#34d399}
+.phx-s3 .phx-live a{margin-left:auto;padding:7px 14px;border-radius:10px;background:linear-gradient(135deg,#ff7a1f,#fd4b03);color:#fff!important;font-weight:700;text-decoration:none}
+.phx-s3.phx-got{animation:phxGot 1.2s ease}
+@keyframes phxGot{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px #34d399,0 0 30px rgba(52,211,153,.6)}}
