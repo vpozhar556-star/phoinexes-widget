@@ -19,7 +19,7 @@
   var key = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
   var lbl = function (d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var money = function (v) { return '$' + (Math.round(v * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 }); };
+  var money = function (v) { var r = Math.round(v * 100) / 100; return '$' + r.toLocaleString('en-US', { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
 
   var css =
   /* wallets */
@@ -1111,7 +1111,7 @@
     var ul = tabs.querySelector('.tabsList');
     var hd = document.createElement('div'); hd.className = 'phx-dh';
     hd.innerHTML = '<div class="l"><div class="sm"></div></div>';
-    var r = function (v) { return (Math.round(v * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var r = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     if (tot.n) hd.querySelector('.sm').innerHTML = '<span>' + esc(T.act) + ' <b>' + tot.n + '</b></span><span>' + esc(T.sum) + ' <b>' + r(tot.dep) + ' ' + esc(tot.cur) + '</b></span><span class="o">' + esc(T.exp) + ' <b>+' + r(tot.exp) + ' ' + esc(tot.cur) + '</b></span>';
     var nb = document.createElement('a'); nb.className = 'phx-new'; nb.href = '/invest/'; nb.textContent = T.newD; hd.querySelector('.l').appendChild(nb);
     tabs.insertBefore(hd, tabs.firstChild); if (ul) { var tw = document.createElement('div'); tw.className = 'phx-tw'; tabs.insertBefore(tw, hd.nextSibling); tw.appendChild(ul); [].forEach.call(ul.querySelectorAll('a'), function (a2, i) { var pn = null; try { pn = tabs.querySelector(a2.getAttribute('href')); } catch (e) {} var cn = document.createElement('em'); cn.textContent = pn ? pn.querySelectorAll('.assetsCard').length : 0; a2.appendChild(cn); a2.classList.add(i === 0 ? 'k-on' : 'k-off'); }); }
@@ -1231,7 +1231,7 @@
         var v = num((pl.querySelector('.turnoverInfo .value') || {}).textContent), n = num((pl.querySelector('.conditionInfo .infoItem .value') || {}).textContent), pc = n ? Math.min(100, v / n * 100) : 100;
         var f = document.createElement('div'); f.className = 'phx-pf' + (pc >= 100 ? ' ok' : '');
         f.innerHTML = '<b>' + (Math.round(pc * 10) / 10) + '%</b><span></span>';
-        f.querySelector('span').textContent = pc >= 100 ? '✓ ' + T.done : T.left + ' $' + Math.round(n - v).toLocaleString();
+        f.querySelector('span').textContent = pc >= 100 ? '✓ ' + T.done : T.left + ' $' + Math.round(n - v).toLocaleString('en-US');
         pl.appendChild(f);
       });
       var ll = pane.querySelector('.levelList'); if (!ll || pane.querySelector('.phx-lv')) return;
@@ -1303,7 +1303,7 @@
         if (k[4] > 0) { TOT.inn += amt; TOT.k[k[0]] = (TOT.k[k[0]] || 0) + amt; if (DH) DH.inn += amt; } else { TOT.out += amt; if (DH) DH.out += amt; }
       }
     });
-    var f2 = function (v) { return v.toLocaleString(RU ? 'ru-RU' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var f2 = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     [].forEach.call(tb.querySelectorAll('.phx-dday'), function (h) {
       var a = h._phx; if (!a || h.querySelector('.ds')) return;
       var t = h.textContent; h.textContent = ''; var sp = document.createElement('span'); sp.textContent = t; h.appendChild(sp);
@@ -3334,7 +3334,7 @@
       tip: function (k, v) { var ls = by[k] || []; return (v ? '+' + v + ' ' + pl(v) + '<br>' + esc(ls.slice(0, 3).join(', ')) + (v > 3 ? ' +' + (v - 3) : '') : L.nonep) + (cd[k] != null ? '<br>' + L.cl + ': ' + cd[k] : ''); },
       kpi: function (K, days, vals, bi, n) {
         var sum = vals.reduce(function (a, b) { return a + b; }, 0);
-        K[0].firstChild.textContent = L.clk; K[0].lastChild.textContent = total.toLocaleString();
+        K[0].firstChild.textContent = L.clk; K[0].lastChild.textContent = total.toLocaleString('en-US');
         K[1].firstChild.textContent = L.np + ' · ' + (n ? n + ' ' + L.d : L.all.toLowerCase()); K[1].lastChild.textContent = '+' + sum;
         K[2].firstChild.textContent = L.conv; K[2].lastChild.textContent = total ? (nAll / total * 100).toFixed(1) + '%' : '—';
         K[3].firstChild.textContent = L.best; K[3].lastChild.textContent = bi >= 0 ? lbl(days[bi]) + ' · ' + vals[bi] : '—';
