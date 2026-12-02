@@ -102,7 +102,21 @@
       'html.phx-day ::selection{background:#fd4b03;color:#fff}html.phx-day .phx-d2 .hero{color:#fff}' +
       /* the tinted wallet cards and the SUPPORT button stay dark tiles — their text stays light */
       'html.phx-day .balanceCard .cabValue{color:#fff!important}html.phx-day .balanceCard .cabLabel{color:rgba(255,255,255,.62)!important}' +
-      'html.phx-day #phx-support-btn,html.phx-day #phx-support-btn *{color:#fff!important}';
+      'html.phx-day #phx-support-btn,html.phx-day #phx-support-btn *{color:#fff!important}' +
+      /* public header: Telegram button in its own blue (its icon is white) */
+      'html.phx-day header.siteHeader .phx-tgb{background:#229ED9!important;border-color:#229ED9!important}';
+    /* the header logo: its white wordmark turns dark in day mode (the orange mark stays) */
+    var LG = null;
+    var logo = function (v) {
+      var im = document.querySelector('header.siteHeader .logoContainer img'); if (!im) return;
+      if (!im.dataset.phxN) im.dataset.phxN = im.getAttribute('src');
+      if (!v) { im.src = im.dataset.phxN; return; }
+      if (LG) { im.src = LG; return; }
+      fetch(im.dataset.phxN).then(function (r) { return r.text(); }).then(function (t) {
+        LG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t.replace(/fill:#FFFFFF/gi, 'fill:#1c1410').replace(/fill="#fff(fff)?"/gi, 'fill="#1c1410"'));
+        if (day) im.src = LG;
+      }).catch(function () {});
+    };
     var tag = null;
     var apply = function (css) {
       if (!tag) { tag = document.createElement('style'); tag.id = 'phx-daycss'; }
@@ -119,6 +133,7 @@
     var set = function (v) {
       if (v) { freeze(); mark(); }
       day = v; R.classList.toggle('phx-day', v); if (v) ensure(); else if (tag && tag.parentNode) tag.parentNode.removeChild(tag);
+      logo(v);
       try { localStorage.setItem(K, v ? 'day' : 'night'); } catch (e) {}
       if (b) { b.classList.toggle('on', v); b.title = v ? (RU ? 'Ночной режим' : 'Night mode') : (RU ? 'Дневной режим' : 'Day mode'); }
     };
