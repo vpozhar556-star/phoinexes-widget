@@ -734,7 +734,7 @@
     var pct = function (a) { return pt ? (a / pt * 100).toFixed(2).replace(/\.?0+$/, '') + '%' : '0%'; };
     w.innerHTML =
       '<div class="c hero">' + (embS ? '<img class="wm" src="' + esc2(embS) + '" alt="">' : '') +
-        '<div class="top"><div class="lft"><span class="kk">' + T.pulse + '</span><b class="v">' + esc2(balV) + '</b><div class="sm">' + T.ern + ' <b>' + esc2(ernV) + '</b> · ' + T.dpd + ' <b>' + esc2(bDep) + '</b> · ' + T.wd + ' <b>' + esc2(bWd) + '</b></div></div>' +
+        '<div class="top"><div class="lft"><span class="kk">' + T.pulse + '</span><b class="v">' + esc2(balV) + '</b><div class="sm">' + T.ern + ' <b>' + esc2(ernV) + '</b></div></div>' +
         '<div class="bt"><a class="b1" href="/wallets/">+ ' + T.topS + '</a><a href="/withdraw/">' + T.wdB + '</a><a href="/invest/">' + T.inv + '</a></div></div>' +
         '<svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="w1" d="M-200 60 C-50 20 100 20 250 60 S550 100 700 60 S1000 20 1150 60 S1450 100 1450 60 V120 H-200Z"/><path class="w2" d="M-200 92 C0 62 150 112 400 86 S750 34 1000 72 S1300 100 1450 80 V120 H-200Z"/><path class="w3" d="M-200 98 C0 110 150 104 300 96 S560 70 700 62 S960 48 1080 64 S1320 96 1450 82"/></svg></div>' +
       '<div class="r2">' +
