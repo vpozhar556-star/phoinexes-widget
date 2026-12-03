@@ -1929,7 +1929,7 @@
       inp.classList.add('phx-genI');
       var prev = '';
       var draw = function (typed) {
-        var v = String(inp.value || '').replace('.', SEP), p = 0; if (v === prev) return;
+        var raw = String(inp.value || ''), mm = /^(-?)(\d+)(.*)$/.exec(raw), v = mm ? mm[1] + mm[2].replace(/\B(?=(\d{3})+(?!\d))/g, SEP === ',' ? '\u202f' : ',') + mm[3].replace('.', SEP) : raw.replace('.', SEP), p = 0; if (v === prev) return;
         while (p < v.length && p < prev.length && v[p] === prev[p]) p++;
         var add = typed ? Math.max(0, v.length - prev.length) : 0;
         ov.textContent = '';
@@ -2209,6 +2209,9 @@
     var last = '';
     var check = function () {
       if (!amt) return;
+      /* the amount can't go above the maximum (99,999): anything bigger is cut down to it */
+      var mx0 = nm(tx(document.getElementById('withdraw_max'))), v0 = parseFloat(String(amt.value).replace(',', '.')) || 0;
+      if (mx0 && v0 > mx0) { amt.value = String(mx0); amt.dispatchEvent(new Event('input', { bubbles: true })); amt.dispatchEvent(new Event('change', { bubbles: true })); return; }
       var v = parseFloat(String(amt.value).replace(',', '.')) || 0, mn = nm(tx(document.getElementById('withdraw_min'))), mx = nm(tx(document.getElementById('withdraw_max'))), b = bal();
       var c = cur(), k = keyOf(lab(c)), unit = tx(f.querySelector('.phx-cur')) || k.split('_')[0];
       var st = '', cls = '', ok = false;
