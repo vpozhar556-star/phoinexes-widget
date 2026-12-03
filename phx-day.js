@@ -149,7 +149,7 @@
     /* site pictures redrawn for PHOINEXES: a night and a day version of each (phx-n-*.webp / phx-d-*.webp), switched with the theme */
     var IMG = { 'hero-about': 'about', 'hero-industry': 'industry', 'hero-investors': 'investors', 'hero-partners': 'partners', 'hero-faq': 'faq', 'hero-contacts': 'contacts' };
     /* section pictures redrawn in one dark style (phx-s-<name>.webp), the same in both themes */
-    'back-management-1 back-management-2 back-management-3 back-management-4 back-about back-about-2 image-about back-bullet-1 back-bullet-2 back-bullet-3 back-bullet-4 image-roadmap-1 image-roadmap-2 image-roadmap-3 image-roadmap-4 image-roadmap-5 image-roadmap-6 image-roadmap-7 image-roadmap-8 image-advantage-1 image-advantage-2 back-step-1 back-step-2 back-step-3 back-footer'.split(' ').forEach(function (k) { IMG[k] = '*'; });
+    'back-management-1 back-management-2 back-management-3 back-management-4 back-about back-about-2 image-about back-bullet-1 back-bullet-2 back-bullet-3 back-bullet-4 image-roadmap-1 image-roadmap-2 image-roadmap-3 image-roadmap-4 image-roadmap-5 image-roadmap-6 image-roadmap-7 image-roadmap-8 image-advantage-1 image-advantage-2 back-step-1 back-step-2 back-step-3 back-footer back-investing'.split(' ').forEach(function (k) { IMG[k] = '*'; });
     var IB = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-', BGL = null;
     var RX = /\/img\/([\w-]+)\.(?:jpe?g|png|webp)/;
     var pics = function () {
