@@ -145,3 +145,23 @@ html.phx-home .themeBtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px 
 html.phx-home .themeBtn.light:hover{box-shadow:inset 0 0 0 1px rgba(253,75,3,.6)!important}
 html.phx-home .calcSection .choices__inner,html.phx-home .calcSection input{border-radius:12px!important;background:#16161b!important;border:1px solid rgba(255,255,255,.1)!important}
 html.phx-home .phx-tl>li:not(.on){opacity:.68}
+/* ---------- «О нас» · company documents in the cabinet's card style ---------- */
+html.phx-docs .docSection .layoutGrid>.layoutItem{clip-path:inset(6px round 18px)}
+html.phx-docs .docSection .layoutGrid>.layoutItem:not(.docItem){padding:34px 36px!important;justify-content:center}
+html.phx-docs .docSection .layoutGrid>.layoutItem:not(.docItem)::after{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:4px;border-radius:18px 0 0 18px;background:linear-gradient(#fd4b03,#ff8a3d);box-shadow:0 0 18px rgba(253,75,3,.7)}
+html.phx-docs .docSection .textItem{margin-bottom:14px!important}
+html.phx-docs .docSection .textItem>span{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ff8a3d}
+html.phx-docs .docSection .textItem .textValue{color:#fff;font-weight:700;line-height:1.4}
+html.phx-docs .docSection .textItem:first-child .textValue:first-child{font-size:20px;letter-spacing:.03em}
+html.phx-docs .docSection .textItem:first-child .textValue+.textValue{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:12px;background:rgba(253,75,3,.15);border:1px solid rgba(253,75,3,.45);color:#ffb07a}
+html.phx-docs .docSection .authLink .themeBtn{clip-path:none!important;border-radius:12px!important;border:0!important;background:linear-gradient(135deg,#fd4b03,#ff8a3d)!important;color:#fff!important;box-shadow:0 8px 22px rgba(253,75,3,.35);padding:0 18px!important}
+html.phx-docs .docSection .authLink .themeBtn::before,html.phx-docs .docSection .authLink .themeBtn::after,html.phx-docs .docSection .btnParent>.decor{display:none!important}
+html.phx-docs .docSection .docItem{background:radial-gradient(circle at 50% 38%,rgba(253,75,3,.18),transparent 62%),linear-gradient(160deg,#1d1d23,#0f0f12)!important;flex-direction:column;align-items:center;justify-content:center}
+html.phx-docs .docSection .docItem .docLink{transform:translateY(-14px) scale(.86);transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+html.phx-docs .docSection .docItem .imageContainer{border-radius:10px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1)}
+html.phx-docs .docSection .docItem:hover .docLink{transform:translateY(-22px) scale(.9) rotate(-1.5deg);filter:drop-shadow(0 0 22px rgba(253,75,3,.45))}
+html.phx-docs .docSection .docItem .iconBtn .themeBtn{clip-path:none!important;border-radius:50%!important;border:0!important;background:#fd4b03!important;box-shadow:0 6px 18px rgba(253,75,3,.55)}
+html.phx-docs .docSection .docItem .iconBtn .icon{color:#fff!important}
+html.phx-docs .docSection .phx-dcap{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;pointer-events:none}
+html.phx-docs .docSection .phx-dcap b{font-size:13px;color:#fff;letter-spacing:.02em}
+html.phx-docs .docSection .phx-dcap span{font-size:10px;letter-spacing:.14em;color:#8f8f9a}
