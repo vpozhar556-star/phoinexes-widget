@@ -2517,3 +2517,4 @@ html.phx-cab2 .cabRightContent .phx-bihb:hover{border-color:rgba(253,75,3,.6);ba
 .cabHeadContent .langContainer{z-index:200!important}.cabHeadContent .langContainer .langMenu{z-index:200!important}
 /* right column: no «Пополнено и выведено» button either, only the PDF block */
 html.phx-cab2 .cabRightContent .phx-bihb{display:none!important}
+html.phx-cab2 .cabRightContent .balanceInner{display:none!important}html.phx-cab2 .cabRightContent .balancePanel{flex:none!important;min-height:0!important;height:auto!important}
