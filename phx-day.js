@@ -148,15 +148,17 @@
     var freeze = function () { if (R.classList.contains('phx-day')) return; [].forEach.call(document.querySelectorAll('.phx-d2 .hero'), function (el) { if (el.dataset.phxFz) return; var cs = getComputedStyle(el); el.style.setProperty('background-color', cs.backgroundColor, 'important'); el.style.setProperty('background-image', cs.backgroundImage, 'important'); el.dataset.phxFz = '1'; }); };
     /* site pictures redrawn for PHOINEXES: a night and a day version of each (phx-n-*.webp / phx-d-*.webp), switched with the theme */
     var IMG = { 'hero-about': 'about', 'hero-industry': 'industry', 'hero-investors': 'investors', 'hero-partners': 'partners', 'hero-faq': 'faq', 'hero-contacts': 'contacts' };
+    /* section pictures redrawn in one dark style (phx-s-<name>.webp), the same in both themes */
+    'back-management-1 back-management-2 back-management-3 back-management-4 back-about back-about-2 image-about back-bullet-1 back-bullet-2 back-bullet-3 back-bullet-4 image-roadmap-1 image-roadmap-2 image-roadmap-3 image-roadmap-4 image-roadmap-5 image-roadmap-6 image-roadmap-7 image-roadmap-8 image-advantage-1 image-advantage-2 back-step-1 back-step-2 back-step-3 back-footer'.split(' ').forEach(function (k) { IMG[k] = '*'; });
     var IB = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-', BGL = null;
     var RX = /\/img\/([\w-]+)\.(?:jpe?g|png|webp)/;
     var pics = function () {
-      var v = day ? 'd' : 'n', url = function (k) { return IB + v + '-' + IMG[k] + '.webp'; };
+      var v = day ? 'd' : 'n', url = function (k) { return IMG[k] === '*' ? IB + 's-' + k + '.webp' : IB + v + '-' + IMG[k] + '.webp'; };
       [].forEach.call(document.querySelectorAll('img'), function (im) {
         var o = im.dataset.phxO || im.getAttribute('src') || '', m = RX.exec(o); if (!m || !IMG[m[1]]) return;
         im.dataset.phxO = o; im.removeAttribute('srcset'); var u = url(m[1]); if (im.getAttribute('src') !== u) im.src = u;
       });
-      if (!BGL) { BGL = []; [].forEach.call(document.querySelectorAll('.pageWrapper section, .pageWrapper section div, .pageWrapper section a, footer, footer div'), function (e) { var m = RX.exec(getComputedStyle(e).backgroundImage || ''); if (m && IMG[m[1]]) BGL.push([e, m[1]]); }); }
+      if (!BGL) { BGL = []; [].forEach.call(document.querySelectorAll('.pageWrapper section, .pageWrapper section div, .pageWrapper section a, [class*=Section], [class*=Section] div, .sectionBack, footer, footer div'), function (e) { var m = RX.exec(getComputedStyle(e).backgroundImage || ''); if (m && IMG[m[1]]) BGL.push([e, m[1]]); }); }
       BGL.forEach(function (x) { x[0].style.setProperty('background-image', 'url("' + url(x[1]) + '")', 'important'); });
     };
     var set = function (v) {
