@@ -33,6 +33,12 @@
       }
     } catch (e) {}
   }
+  /* the site may load this file early in <head>, before the page body exists: then everything runs again once the page is parsed */
+  if (document.readyState === 'loading' && !window.__phxLate) {
+    window.__phxLate = 1; var meSrc = (document.currentScript && document.currentScript.src) || 'https://vpozhar556-star.github.io/phoinexes-widget/phx-widget.js';
+    document.addEventListener('DOMContentLoaded', function(){ var s2 = document.createElement('script'); s2.src = meSrc; document.head.appendChild(s2); });
+    return;
+  }
   if (window.__phxWidget) return; window.__phxWidget = true;
 
   /* ===================== CONFIG ===================== */
@@ -2221,7 +2227,7 @@
 
 /* FAQ «Profile»: multi-accounting question, shown in the visitor's language (server + widget languages) */
 (function () { try {
-  if (location.pathname.indexOf('/faq') !== 0) return;
+  if (location.pathname.indexOf('/faq') !== 0 || document.readyState === 'loading') return;
   var D = {
     en: ['Can I have several accounts, and what are the consequences of multi-accounting?', 'No. Each PHOINEXES participant may have only one personal account. Multi-accounting is strictly prohibited, regardless of the number of devices used.', 'If violations are detected, accounts may be blocked, financial operations suspended and the entire partner structure reviewed. Reviewing one account takes from 72 business hours.', 'KYC verification is mandatory to confirm the identity of the account owner. Each participant is responsible for violating the company’s rules.'],
     ru: ['Можно ли иметь несколько аккаунтов и какие последствия предусмотрены за мультиаккаунтинг?', 'Нет. Каждый участник PHOINEXES может иметь только один личный аккаунт. Мультиаккаунтинг строго запрещён, независимо от количества используемых устройств.', 'При выявлении нарушений возможны блокировка аккаунтов, приостановление финансовых операций и проверка всей партнёрской структуры. Проверка одного аккаунта занимает от 72 рабочих часов.', 'Для подтверждения личности владельца обязательна KYC-верификация. Каждый участник несёт ответственность за нарушение правил компании.'],
