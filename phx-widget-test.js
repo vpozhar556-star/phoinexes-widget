@@ -11,6 +11,20 @@ window.__phxTestFile = true;
   if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 })();
 /* ===== end of test prefix ===== */
+/* No flash of the old design on reload: the page waits under a dark veil until the new design's styles are in (at most 1.5 s), then fades in */
+(function(){
+  try {
+    var R = document.documentElement; if (window.__phxVeil) return; window.__phxVeil = 1; window.__phxPend = window.__phxPend || 0;
+    var st = document.createElement('style'); st.id = 'phx-veil-css';
+    st.textContent = 'html.phx-veil{background:#0b0b0e!important}html.phx-veil body{opacity:0!important}html.phx-unveil body{transition:opacity .25s ease}';
+    (document.head || R).appendChild(st); R.classList.add('phx-veil');
+    var done = false, show = function(){ if (done) return; done = true; R.classList.add('phx-unveil'); R.classList.remove('phx-veil'); setTimeout(function(){ R.classList.remove('phx-unveil'); }, 400); };
+    window.__phxUnveil = show; window.__phxStyleIn = function(el){ window.__phxPend++; var f = function(){ el.onload = el.onerror = null; if (--window.__phxPend <= 0) setTimeout(show, 40); }; el.onload = el.onerror = f; };
+    setTimeout(show, 1500);
+    var idle = function(){ setTimeout(function(){ if (!window.__phxPend) show(); }, 120); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', idle); else idle();
+  } catch (e) { try { document.documentElement.classList.remove('phx-veil'); } catch (x) {} }
+})();
 /* PHOINEXES site widget — Jivo chat (Cyber Frame) + SUPPORT button + Zoom countdown.
    Edit ONLY the CONFIG block below; the site loads this file automatically. */
 (function(){
@@ -266,6 +280,7 @@ window.__phxTestFile = true;
     document.documentElement.classList.add('phx-cab2');
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'phx-cab2-css';
     l.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-cab2.css?v=' + Date.now();
+    if (window.__phxStyleIn) window.__phxStyleIn(l);
     document.head.appendChild(l);
     /* highlight the current menu item even when the URL has a query string */
     if (!document.querySelector('.cabMenuList a.active')) [].forEach.call(document.querySelectorAll('.cabMenuList a'), function(a){ if (a.getAttribute('href') === location.pathname) a.classList.add('active'); });
@@ -947,7 +962,7 @@ window.__phxTestFile = true;
     /* Public pages (test mode): new header — glass bar, icons, active pill, sticky bar, drop-down cards, phone menu (phx-nav.js / .css) */
     (function(){
       if (!document.querySelector('header.siteHeader')) return;
-      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-nav.css?v=' + Date.now(); document.head.appendChild(lk);
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-nav.css?v=' + Date.now(); if (window.__phxStyleIn) window.__phxStyleIn(lk); document.head.appendChild(lk);
       var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-nav.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
     })();
 
