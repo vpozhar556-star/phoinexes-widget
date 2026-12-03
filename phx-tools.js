@@ -37,6 +37,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var tx = function (e) { return String((e && e.textContent) || '').replace(/\s+/g, ' ').trim(); };
   var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  /* 3D icons drawn for PHOINEXES (two 4x4 sprites, phx-ic-a / phx-ic-g); an emoji without a drawn icon stays as text */
+  var ICB = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-ic-', EM = {
+    '\ud83d\udc8e': ['a', 0], '\ud83d\udd25': ['a', 1], '\u26a1': ['a', 2], '\ud83e\udd1d': ['a', 3], '\ud83d\udc65': ['a', 4], '\ud83d\ude80': ['a', 5], '\ud83c\udfc5': ['a', 6], '\ud83d\udc51': ['a', 7],
+    '\ud83c\udf0c': ['a', 8], '\ud83d\udcb0': ['a', 9], '\ud83d\udcb5': ['a', 10], '\ud83c\udfe6': ['a', 11], '\ud83d\udcc8': ['a', 12], '\ud83c\udf1f': ['a', 13],
+    '\ud83d\ude97': ['g', 0], '\ud83c\udfd6\ufe0f': ['g', 1], '\ud83c\udfe0': ['g', 2], '\ud83d\udcf1': ['g', 3], '\u2708\ufe0f': ['g', 4], '\ud83d\udc8d': ['g', 5], '\ud83c\udf93': ['g', 6], '\ud83c\udfaf': ['g', 7],
+    '\u2603\ufe0f': ['g', 8], '\ud83e\udeaa': ['g', 9], '\ud83c\udfc6': ['g', 10], '\ud83d\udcca': ['g', 11] };
+  var icn = function (e) { var m = EM[e]; if (!m) return document.createTextNode(e || ''); var s = el('span', 'pic'); s.style.backgroundImage = 'url(' + ICB + m[0] + '.webp)'; s.style.backgroundPosition = (m[1] % 4) * 100 / 3 + '% ' + Math.floor(m[1] / 4) * 100 / 3 + '%'; return s; };
   var f2 = function (v) { return (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var f0 = function (v) { return Math.round(v).toLocaleString('en-US'); };
   var two = function (v) { return (v < 10 ? '0' : '') + v; };
@@ -147,6 +154,30 @@
     'html.phx-day .phx-tools .tbs button em{background:rgba(16,185,129,.14);color:#0f8a5f}html.phx-day .phx-tools .tbs button.on em{background:rgba(255,255,255,.28);color:#fff}' +
     'html.phx-day .phx-tools .ab.lk{opacity:.6}html.phx-day .phx-tools .ab .pb{background:rgba(60,40,25,.1)}html.phx-day .phx-tools .sc line{stroke:rgba(60,40,25,.1)}' +
     'html.phx-day .phx-tools .lr .bar{background:linear-gradient(90deg,rgba(253,75,3,.12),rgba(253,75,3,0))}';
+  /* new look: 3D icons, glass panel, segmented tabs, badge cards that wrap instead of running off the panel */
+  css += '.phx-tools .pic{display:inline-block;width:1em;height:1em;background-size:400% 400%;background-repeat:no-repeat;vertical-align:middle;flex:none}' +
+    '.phx-tools{box-sizing:border-box;max-width:100%;min-width:0;background:radial-gradient(70% 120% at 100% 0,rgba(253,75,3,.12),rgba(253,75,3,0) 60%),linear-gradient(165deg,#17171c,#0e0e12)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 0 rgba(255,140,60,.18),0 20px 50px -30px rgba(0,0,0,.8)!important}' +
+    '.phx-tools .pn{min-width:0;max-width:100%}' +
+    '.phx-tools .tbs{flex:0 1 auto;padding:4px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06)}' +
+    '.phx-tools .tbs button{height:38px;padding:0 14px 0 8px;gap:8px;border-radius:12px;border-color:transparent;background:none;font-size:13px}' +
+    '.phx-tools .tbs button .pic{font-size:26px;filter:drop-shadow(0 2px 6px rgba(253,75,3,.35))}' +
+    '.phx-tools .tbs button:hover{background:rgba(255,255,255,.05)}' +
+    '.phx-tools .tbs button.on{background:linear-gradient(135deg,rgba(253,75,3,.95),rgba(255,138,61,.9));box-shadow:0 6px 20px rgba(253,75,3,.35)}' +
+    '.phx-tools .tbs button.on .pic{filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}' +
+    '.phx-tools .gi{gap:8px}.phx-tools .gi button{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}' +
+    '.phx-tools .gi button .pic{font-size:38px;transition:transform .2s}.phx-tools .gi button:hover .pic{transform:scale(1.12)}' +
+    '.phx-tools .gi button.on{box-shadow:0 0 0 1px #fd4b03,0 0 18px rgba(253,75,3,.35)}' +
+    '.phx-tools .bt .pic{font-size:22px}' +
+    '.phx-tools .ring .in b .pic{font-size:58px;filter:drop-shadow(0 4px 10px rgba(253,75,3,.4))}' +
+    '.phx-tools .ag{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;width:100%}' +
+    '.phx-tools .ab{padding:16px 10px 12px;background:linear-gradient(170deg,rgba(255,255,255,.045),rgba(255,255,255,.01));border-color:rgba(255,255,255,.07);overflow:hidden}' +
+    '.phx-tools .ab.got{border-color:rgba(253,75,3,.28);background:radial-gradient(80% 60% at 50% 0,rgba(253,75,3,.16),rgba(253,75,3,0) 70%),linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}' +
+    '.phx-tools .ab .ic{width:64px;height:64px;background:radial-gradient(circle at 50% 70%,rgba(253,75,3,.28),rgba(253,75,3,0) 65%)!important;box-shadow:none!important}' +
+    '.phx-tools .ab .ic .pic{font-size:60px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55));transition:transform .25s}.phx-tools .ab.got:hover .ic .pic{transform:scale(1.1) rotate(-4deg)}' +
+    '.phx-tools .ab.lk .ic{background:none!important}.phx-tools .ab.lk .ic .pic{filter:grayscale(1) brightness(.7)}' +
+    '.phx-ach-t .ic .pic{display:inline-block;width:44px;height:44px;background-size:400% 400%;background-repeat:no-repeat}' +
+    'html.phx-day .phx-tools{background:linear-gradient(165deg,#fff,#fbf7f3)!important;border-color:rgba(60,40,25,.1)!important}html.phx-day .phx-tools .tbs{background:rgba(60,40,25,.05);border-color:rgba(60,40,25,.08)}html.phx-day .phx-tools .tbs button{background:none}html.phx-day .phx-tools .tbs button.on{background:linear-gradient(135deg,#fd4b03,#ff8a3d)}' +
+    'html.phx-day .phx-tools .ab,html.phx-day .phx-tools .gi button{background:#fff}';
   var st = el('style'); st.id = 'phx-tools-css'; st.textContent = css; document.head.appendChild(st);
 
   /* ---------- shell: one card with tabs, placed under the referral link ---------- */
@@ -158,7 +189,7 @@
     var tabs = [['goal', '🎯', T.goal], ['snow', '☃️', T.snow], ['card', '🪪', T.card], ['ach', '🏆', T.ach], ['lead', '📊', T.lead]];
     var cur = ls('phxToolTab') || 'goal', P = {};
     tabs.forEach(function (t) {
-      var b = el('button'); b.type = 'button'; b.dataset.k = t[0]; b.textContent = t[1] + ' ' + t[2]; $('.tbs', sec).appendChild(b);
+      var b = el('button'); b.type = 'button'; b.dataset.k = t[0]; b.appendChild(icn(t[1])); b.appendChild(el('span', '', t[2])); $('.tbs', sec).appendChild(b);
       var p = el('div', 'pn'); p.dataset.k = t[0]; sec.appendChild(p); P[t[0]] = p;
       b.addEventListener('click', function () { show(t[0]); });
     });
@@ -188,8 +219,8 @@
       $('.gl', p).textContent = T.gNew; var ls2 = p.querySelectorAll('label'); ls2[0].textContent = T.gName; ls2[1].textContent = T.gSum; ls2[2].textContent = T.gHave;
       var nm = $('.nm', p), sm = $('.sm', p), hv = $('.hv', p), ic = g ? g.ic : ICS[0]; nm.placeholder = T.gNameP;
       if (g) { nm.value = g.n; sm.value = g.s; hv.value = g.h || ''; }
-      ICS.forEach(function (c) { var b = el('button', c === ic ? 'on' : '', c); b.type = 'button'; b.addEventListener('click', function () { ic = c; [].forEach.call(p.querySelectorAll('.gi button'), function (x) { x.classList.toggle('on', x === b); }); }); $('.gi', p).appendChild(b); });
-      var go = $('.bt', p); go.textContent = '🎯 ' + T.gSet;
+      ICS.forEach(function (c) { var b = el('button', c === ic ? 'on' : ''); b.appendChild(icn(c)); b.type = 'button'; b.addEventListener('click', function () { ic = c; [].forEach.call(p.querySelectorAll('.gi button'), function (x) { x.classList.toggle('on', x === b); }); }); $('.gi', p).appendChild(b); });
+      var go = $('.bt', p); go.appendChild(icn('🎯')); go.appendChild(el('span', '', T.gSet));
       go.addEventListener('click', function () {
         var s = parseFloat(sm.value), h = parseFloat(hv.value) || 0;
         if (!(s > 0)) { sm.focus(); return; }
@@ -206,7 +237,7 @@
       var have = g.h + g.acc + (g.d0 <= today ? (+by[today] || 0) : 0), pc = Math.min(1, have / g.s), left = Math.max(0, g.s - have), rate = avg30(by);
       p.innerHTML = '<div class="gv"><div class="ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="phxGg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd4b03"/><stop offset="1" stop-color="#ffc06a"/></linearGradient></defs><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62"/></svg><div class="in"><b></b><span></span></div></div>' +
         '<div><p class="gn"></p><p class="gs"></p><div class="gk"><div><small></small><b class="o"></b></div><div><small></small><b></b></div><div><small></small><b></b></div></div><div class="ga"></div></div></div><p class="nt"></p>';
-      $('.in b', p).textContent = g.ic; $('.in span', p).textContent = Math.floor(pc * 100) + '%'; $('.gn', p).textContent = g.n;
+      $('.in b', p).textContent = ''; $('.in b', p).appendChild(icn(g.ic)); $('.in span', p).textContent = Math.floor(pc * 100) + '%'; $('.gn', p).textContent = g.n;
       var gs = $('.gs', p); gs.textContent = T.gAcc + ': '; var bb = el('b', '', '$' + f2(have)); gs.appendChild(bb); gs.appendChild(document.createTextNode(' ' + T.gOf + ' $' + f2(g.s)));
       var k = p.querySelectorAll('.gk small'), kb = p.querySelectorAll('.gk b');
       k[0].textContent = T.gLeft; kb[0].textContent = '$' + f2(left);
@@ -356,7 +387,7 @@
       var nw = {}; if (!first) fresh.forEach(function (a) { nw[a[0]] = 1; });
       A.sort(function (a, b) { return (b[3] >= b[4]) - (a[3] >= a[4]); }).forEach(function (a) {
         var ok = a[3] >= a[4], d = el('div', 'ab ' + (ok ? 'got' : 'lk') + (nw[a[0]] ? ' nw' : '')), ic = el('div', 'ic');
-        if (a[5]) { var im = el('img'); im.src = a[5]; im.alt = ''; ic.appendChild(im); } else ic.textContent = a[1];
+        if (a[5]) { var im = el('img'); im.src = a[5]; im.alt = ''; ic.appendChild(im); } else ic.appendChild(icn(a[1]));
         d.appendChild(ic); d.appendChild(el('b', '', a[2]));
         if (ok) d.appendChild(el('small', '', seen[a[0]] ? dmy(new Date(seen[a[0]])) : ''));
         else if (a[4] > 1) { d.appendChild(el('small', '', f0(Math.min(a[3], a[4])) + ' / ' + f0(a[4]))); var pb = el('div', 'pb'), pi = el('i'); pi.style.width = Math.min(100, a[3] / a[4] * 100) + '%'; pb.appendChild(pi); d.appendChild(pb); }
@@ -371,7 +402,7 @@
     });
   };
   var toast = function (a) {
-    var t = el('div', 'phx-ach-t'), ic = el('div', 'ic'); if (a[5]) { var im = el('img'); im.src = a[5]; ic.appendChild(im); } else ic.textContent = a[1];
+    var t = el('div', 'phx-ach-t'), ic = el('div', 'ic'); if (a[5]) { var im = el('img'); im.src = a[5]; ic.appendChild(im); } else ic.appendChild(icn(a[1]));
     var tx2 = el('div'); tx2.appendChild(el('small', '', T.aNew)); tx2.appendChild(el('b', '', a[2])); t.appendChild(ic); t.appendChild(tx2);
     var C = ['#fd4b03', '#ffb84d', '#34d399', '#fff', '#ff6fae'];
     for (var i = 0; i < 18; i++) { var s = el('i', 'sp'), an = i / 18 * Math.PI * 2, r = 50 + Math.random() * 40; s.style.background = C[i % C.length]; s.style.setProperty('--x', Math.cos(an) * r + 'px'); s.style.setProperty('--y', Math.sin(an) * r + 'px'); t.appendChild(s); }
