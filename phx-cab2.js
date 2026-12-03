@@ -2810,18 +2810,20 @@
     q('.th b').textContent = T.h; q('.ex').textContent = '⬇ ' + T.exp; q('.sr label').textContent = T.srch; q('.sr input').placeholder = T.ph;
     q('.tp .h b').textContent = T.top; q('.bn .h b').textContent = T.brn; q('.bn .h small').textContent = T.brnS; q('.lv .h b').textContent = T.byL;
     q('.lv .lg .a').textContent = T.act; q('.lv .lg .i').textContent = T.ina; q('.nw .h b').textContent = T.nw;
-    /* the four cards open and close together with one clear button in the section header; on phones they start closed so the page is short */
+    /* the four cards start half-hidden (the top of the first row shows under a fade); one button in the header opens them all or folds them back */
     (function () {
-      var MOBT = innerWidth <= 760, f = MOBT, sv = null; try { sv = localStorage.getItem('phxTmFall'); } catch (e) {}
-      if (sv !== null) f = sv === '1';
+      var f = true, sv = null; try { sv = localStorage.getItem('phxTmFull'); } catch (e) {}
+      if (sv === '1') f = false;
       var th = q('.th'), tb = document.createElement('button'); tb.type = 'button'; tb.className = 'tga'; th.insertBefore(tb, q('.th .ex'));
       var set = function (v) {
         f = v; sec.classList.toggle('phx-tmcl', v);
-        tb.innerHTML = '<span>' + (v ? (RU ? 'Открыть аналитику' : 'Open analytics') : (RU ? 'Скрыть аналитику' : 'Hide analytics')) + '</span><i><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i>';
+        tb.innerHTML = '<span>' + (v ? (RU ? 'Показать всю аналитику' : 'Show all analytics') : (RU ? 'Свернуть аналитику' : 'Fold analytics')) + '</span><i><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i>';
         tb.setAttribute('aria-expanded', v ? 'false' : 'true');
       };
+      var flip = function (v) { set(v); try { localStorage.setItem('phxTmFull', v ? '0' : '1'); } catch (e) {} if (!v) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30); };
       set(f);
-      tb.addEventListener('click', function () { set(!f); try { localStorage.setItem('phxTmFall', f ? '1' : '0'); } catch (e) {} if (!f) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30); });
+      tb.addEventListener('click', function () { flip(!f); });
+      var g2 = q('.g2'); if (g2) g2.addEventListener('click', function (e) { if (f) { e.preventDefault(); e.stopPropagation(); flip(false); } }, true);
     })();
     var anchor = document.querySelector('.cabContent .rankInfo') || document.querySelector('.cabContent .structureLatest');
     if (anchor) { sec.style.order = getComputedStyle(anchor).order; anchor.parentNode.insertBefore(sec, anchor.nextSibling); } else cc.appendChild(sec);
