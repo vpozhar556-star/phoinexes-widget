@@ -217,7 +217,7 @@
     '<div class="csGep" aria-hidden="true"><div class="bx"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><b>GEP</b><span></span></div>' +
     '<div class="csSrv"><div class="rk"><i></i><i></i><i></i></div><b>SERVER</b><span class="cc"></span><span class="pg">…</span><div class="sd"></div></div>' +
     '<div class="csCard" role="dialog"><button type="button" class="x">×</button><span class="k"></span><span class="nm"></span><span class="stt"></span><div class="g"></div><span class="upl" style="color:#9a9aa4"></span><button type="button" class="tb"></button></div>' +
-    '<div class="csLg"><span><b style="color:#ff8a4c">●</b> ' + T.a1 + '</span><span><b style="color:#9a9aa4">●</b> ' + T.a0 + '</span><span><b style="color:#fd4b03">●</b> ' + T.youL + '</span><span>' + T.hint + '</span></div></div>';
+    '<div class="csLg"><span><b style="color:#ff8a4c">●</b> ' + T.a1 + '</span><span><b style="color:#9a9aa4">●</b> ' + T.a0 + '</span><span><b style="color:#fd4b03">●</b> ' + T.youL + '</span><span><b style="color:#ff8a4c">✦</b> ' + (RU ? 'искры — депозиты партнёров работают в обороте вашей структуры (больше депозит — ярче)' : 'sparks — partner deposits working in your structure turnover (bigger deposit — brighter)') + '</span><span>' + T.hint + '</span></div></div>';
   var q = function (s) { return sec.querySelector(s); };
   q('.csT b').textContent = T.title; (function () { var sp = q('.csT span'), parts = T.sub(N.length - 1, actCount, maxLvl).split(' · '), cls = ['', 'a', 'l']; sp.textContent = ''; parts.forEach(function (t, i) { var c = document.createElement('i'); c.className = cls[i] || ''; c.textContent = t; sp.appendChild(c); }); })();
   q('input[type=text]').placeholder = T.search; q('input[type=text]').setAttribute('aria-label', T.search);
@@ -504,9 +504,11 @@
       ambT = now + 600 + Math.random() * 900;
       var pool = E.filter(function (n) { return n.par && n.act && vis(n) && P[n.id] && !P[n.id].bh; });
       if (pool.length) {
-        var n0 = pool[Math.floor(Math.random() * pool.length)], ch = [];
+        /* a spark = a partner's active deposit working in your structure turnover: bigger deposits send sparks more often and brighter */
+        var tw = 0; pool.forEach(function (n) { tw += Math.sqrt(Math.max(1, n.dep)); }); var r0 = Math.random() * tw, n0 = pool[0], ch = [];
+        for (var pi = 0; pi < pool.length; pi++) { r0 -= Math.sqrt(Math.max(1, pool[pi].dep)); if (r0 <= 0) { n0 = pool[pi]; break; } }
         for (var m = n0; m && m.par; m = m.par === '__root' ? null : byName[m.par]) ch.push([m.id, m.par]);
-        amb.push({ ch: ch, t0: now, sp: 380 + Math.random() * 220 });
+        amb.push({ ch: ch, t0: now, sp: 380 + Math.random() * 220, sz: Math.min(30, 12 + Math.log(Math.max(10, n0.dep)) / Math.LN10 * 4) });
       }
     }
     var rp = P.__root;
@@ -520,11 +522,11 @@
         return [u * u * a.X + 2 * u * f * qx + f * f * b.X, u * u * a.Y + 2 * u * f * qy + f * f * b.Y];
       };
       var f = k - i, p1 = pt(f), p2 = pt(Math.max(0, f - .1));
-      g.globalAlpha = .4; spark(p2[0], p2[1], 'o'); g.globalAlpha = .95; spark(p1[0], p1[1], 'o'); g.globalAlpha = 1;
+      g.globalAlpha = .4; spark(p2[0], p2[1], 'o', s.sz * .8); g.globalAlpha = .95; spark(p1[0], p1[1], 'o', s.sz); g.globalAlpha = 1;
       return true;
     });
   };
-  var spark = function (x, y, kind) { g.drawImage(SPR[kind] || SPR.g, x - 10, y - 10, 20, 20); };
+  var spark = function (x, y, kind, sz) { sz = sz || 20; g.drawImage(SPR[kind] || SPR.g, x - sz / 2, y - sz / 2, sz, sz); };
   var flash = function (p, a, orange, mul) {
     var r = (14 + 12 * a) * (mul || 1) * Math.max(.6, p.f * zoom); if (a <= 0) return;
     g.globalAlpha = Math.min(1, a); g.drawImage(orange ? FL.o : FL.g, p.X - r, p.Y - r, r * 2, r * 2); g.globalAlpha = 1;
