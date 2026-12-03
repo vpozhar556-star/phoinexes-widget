@@ -1207,9 +1207,9 @@ window.__phxTestFile = true;
             f++; if (f < 0) return;
             var done = true;
             ch.forEach(function(x, k){
-              var t0 = k * o.step, t1 = t0 + o.scr, i = x.i;
+              var t0 = k * o.step, t1 = t0 + Math.min(o.scr, 3), i = x.i;
               if (f < t0) { done = false; }
-              else if (f < t1) { if (i.className !== 'c' || f % 2 === 0) { i.className = 'c'; i.textContent = PHX_GL.charAt((Math.random() * PHX_GL.length) | 0); } done = false; }
+              else if (f < t1) { if (i.className !== 'c') { i.className = 'c'; i.textContent = x.c; } done = false; } /* letters light up one by one, no random symbols */
               else if (i.className !== 'k') { i.className = 'k'; i.textContent = x.c; }
             });
             if (done) {
@@ -1574,6 +1574,8 @@ window.__phxTestFile = true;
             '@media (max-width:900px){.phx-news .phx-gr{grid-template-columns:1fr}.phx-news{padding:40px 0}}';
           document.head.appendChild(nc);
           var lang = document.documentElement.lang || 'en';
+          /* labels in the page language (English for the rest) */
+          var NL = { ru: ['Последние новости', 'ЧИТАТЬ В TELEGRAM', 'TELEGRAM-КАНАЛ'], uk: ['Останні новини', 'ЧИТАТИ В TELEGRAM', 'TELEGRAM-КАНАЛ'], de: ['Neuigkeiten', 'IN TELEGRAM LESEN', 'TELEGRAM-KANAL'], es: ['Últimas noticias', 'LEER EN TELEGRAM', 'CANAL DE TELEGRAM'], fr: ['Actualités', 'LIRE SUR TELEGRAM', 'CHAÎNE TELEGRAM'], it: ['Ultime notizie', 'LEGGI SU TELEGRAM', 'CANALE TELEGRAM'], pl: ['Najnowsze wiadomości', 'CZYTAJ W TELEGRAMIE', 'KANAŁ TELEGRAM'], pt: ['Últimas notícias', 'LER NO TELEGRAM', 'CANAL DO TELEGRAM'] }[String(lang).slice(0, 2).toLowerCase()] || ['Latest News', 'READ IN TELEGRAM', 'TELEGRAM CHANNEL'];
           var cards = j.posts.slice(0, 3).map(function(p){
             var lines = String(p.text || '').split('\n').filter(function(s){ return s.trim(); });
             var title = lines.shift() || '', body = lines.join('\n');
@@ -1582,11 +1584,11 @@ window.__phxTestFile = true;
             return '<a class="phx-nc" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
               '<span class="phx-im">' + (p.image ? '<i style="background-image:url(\'' + esc(p.image) + '\')"></i><img src="' + esc(p.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.removeChild(this.previousSibling);this.remove()">' : '') + '<b>PHOINEXES</b></span>' +
               '<span class="phx-bd"><span class="phx-dt"><i></i>' + esc(dt) + '</span><span class="phx-tl">' + esc(title) + '</span>' +
-              (body ? '<span class="phx-tx">' + esc(body) + '</span>' : '') + '<span class="phx-mo">READ IN TELEGRAM \u203A</span></span></a>';
+              (body ? '<span class="phx-tx">' + esc(body) + '</span>' : '') + '<span class="phx-mo">' + NL[1] + ' \u203A</span></span></a>';
           }).join('');
           var sec = document.createElement('section'); sec.className = 'phx-news';
-          sec.innerHTML = '<div class="container"><div class="phx-nh"><div class="titleWrapper"><h2 class="sectionTitle">Latest News</h2></div>' +
-            '<a class="phx-ch" href="' + esc(j.channel || 'https://t.me/phoinexesofficial') + '" target="_blank" rel="noopener">TELEGRAM CHANNEL \u203A</a></div>' +
+          sec.innerHTML = '<div class="container"><div class="phx-nh"><div class="titleWrapper"><h2 class="sectionTitle">' + NL[0] + '</h2></div>' +
+            '<a class="phx-ch" href="' + esc(j.channel || 'https://t.me/phoinexesofficial') + '" target="_blank" rel="noopener">' + NL[2] + ' \u203A</a></div>' +
             '<div class="phx-gr">' + cards + '</div></div>';
           var tapS = document.querySelector('.phx-tap');
           ft.parentNode.insertBefore(sec, tapS && tapS.parentNode === ft.parentNode ? tapS : ft);
