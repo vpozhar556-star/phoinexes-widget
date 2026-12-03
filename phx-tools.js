@@ -6,7 +6,7 @@
   window.__phxTools = 1;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   var T = RU ? {
-    h: 'Инструменты', goal: 'Цель', snow: 'Снежный ком', card: 'Карточка', ach: 'Достижения', lead: 'Лидеры недели',
+    h: 'Инструменты', goal: 'Цель', snow: 'Сила реинвеста', card: 'Карточка', ach: 'Достижения', lead: 'Лидеры недели',
     gNew: 'Поставьте цель — и увидите, через сколько дней накопите на неё из своих начислений.', gName: 'На что копим', gNameP: 'Машина, отпуск, квартира…', gSum: 'Сумма цели, USDT', gHave: 'Уже есть, USDT (необязательно)', gSet: 'Поставить цель',
     gAcc: 'Накоплено', gOf: 'из', gLeft: 'Осталось', gEta: 'При текущем темпе', gDays: 'дн.', gDate: 'примерно', gDone: 'Цель достигнута! 🎉', gRate: 'Ваш темп', gPerDay: 'в день',
     gNoRate: 'Пока нет начислений за 30 дней — срок посчитаем, когда они появятся.', gEdit: 'Изменить', gDel: 'Удалить', gSure: 'Удалить цель?', gYes: 'Да', gNo: 'Нет',
@@ -20,7 +20,7 @@
     lW: '7 дней', lM: '30 дней', lNone: 'За этот период новых партнёров в команде нет.', lYou: 'вы', lNew: 'новых', lAct: 'активных', lTot: 'Всего новых в команде', lLd: 'Загружаем команду…',
     lNote: 'Кто лично пригласил больше всего новых партнёров в вашей структуре.'
   } : {
-    h: 'Tools', goal: 'Goal', snow: 'Snowball', card: 'Share card', ach: 'Achievements', lead: 'Weekly leaders',
+    h: 'Tools', goal: 'Goal', snow: 'Reinvest power', card: 'Share card', ach: 'Achievements', lead: 'Weekly leaders',
     gNew: 'Set a goal and see in how many days your accruals will cover it.', gName: 'Saving for', gNameP: 'Car, holiday, flat…', gSum: 'Goal amount, USDT', gHave: 'Already saved, USDT (optional)', gSet: 'Set the goal',
     gAcc: 'Saved', gOf: 'of', gLeft: 'Left', gEta: 'At the current pace', gDays: 'days', gDate: 'around', gDone: 'Goal reached! 🎉', gRate: 'Your pace', gPerDay: 'a day',
     gNoRate: 'No accruals in the last 30 days yet — the time frame appears once they come in.', gEdit: 'Edit', gDel: 'Delete', gSure: 'Delete the goal?', gYes: 'Yes', gNo: 'No',
@@ -164,8 +164,8 @@
     '.phx-tools .tbs button:hover{background:rgba(255,255,255,.05)}' +
     '.phx-tools .tbs button.on{background:linear-gradient(135deg,rgba(253,75,3,.95),rgba(255,138,61,.9));box-shadow:0 6px 20px rgba(253,75,3,.35)}' +
     '.phx-tools .tbs button.on .pic{filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}' +
-    '.phx-tools .gi{gap:8px}.phx-tools .gi button{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}' +
-    '.phx-tools .gi button .pic{font-size:38px;transition:transform .2s}.phx-tools .gi button:hover .pic{transform:scale(1.12)}' +
+    '.phx-tools .gi{gap:10px}.phx-tools .gi button{width:68px;height:68px;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}' +
+    '.phx-tools .gi button .pic{font-size:66px;transition:transform .2s}.phx-tools .gi button:hover .pic{transform:scale(1.12)}' +
     '.phx-tools .gi button.on{box-shadow:0 0 0 1px #fd4b03,0 0 18px rgba(253,75,3,.35)}' +
     '.phx-tools .bt .pic{font-size:22px}' +
     '.phx-tools .ring .in b .pic{font-size:58px;filter:drop-shadow(0 4px 10px rgba(253,75,3,.4))}' +
@@ -186,7 +186,7 @@
     var dash = $('.cabContent.dashboard'), li = dash && $('.linkInfo', dash); if (!dash || !li || !$('.phx-d2 .orbit .ctr')) return false;
     var sec = el('section', 'cabPanel phx-tools'); sec.innerHTML = '<div class="tth"><h3><i></i><span></span></h3><div class="tbs"></div></div>';
     $('h3 span', sec).textContent = T.h;
-    var tabs = [['goal', '🎯', T.goal], ['snow', '☃️', T.snow], ['card', '🪪', T.card], ['ach', '🏆', T.ach], ['lead', '📊', T.lead]];
+    var tabs = [['goal', '🎯', T.goal], ['snow', '📈', T.snow], ['card', '🪪', T.card], ['ach', '🏆', T.ach], ['lead', '📊', T.lead]];
     var cur = ls('phxToolTab') || 'goal', P = {};
     tabs.forEach(function (t) {
       var b = el('button'); b.type = 'button'; b.dataset.k = t[0]; b.appendChild(icn(t[1])); b.appendChild(el('span', '', t[2])); $('.tbs', sec).appendChild(b);
@@ -380,6 +380,8 @@
       ];
       for (var k = 2; k <= Math.max(rk.k + 1, 2) && k <= 8; k++) A.push(['r' + k, '', (RU ? 'Ранг ' : 'Rank ') + (k === rk.k ? rk.n : (k === rk.k + 1 && rk.nx ? rk.nx.n : String(k))), rk.k >= k ? 1 : 0, 1, rkIm(k)]);
       var KS = 'phxAch_' + ME, seen = ls(KS), first = !seen; seen = seen || {};
+      /* badges already held when tracking started have no real date: they show «получено», only later ones get their day */
+      if (!seen.__f) { var dl = Object.keys(seen).map(function (k) { return seen[k]; }).sort(); seen.__f = dl[0] || iso(new Date()); }
       var got = A.filter(function (a) { return a[3] >= a[4]; }), fresh = got.filter(function (a) { return !seen[a[0]]; });
       got.forEach(function (a) { if (!seen[a[0]]) seen[a[0]] = iso(new Date()); }); ls(KS, seen);
       p.innerHTML = '<p class="as"></p><div class="ag"></div>';
@@ -389,7 +391,7 @@
         var ok = a[3] >= a[4], d = el('div', 'ab ' + (ok ? 'got' : 'lk') + (nw[a[0]] ? ' nw' : '')), ic = el('div', 'ic');
         if (a[5]) { var im = el('img'); im.src = a[5]; im.alt = ''; ic.appendChild(im); } else ic.appendChild(icn(a[1]));
         d.appendChild(ic); d.appendChild(el('b', '', a[2]));
-        if (ok) d.appendChild(el('small', '', seen[a[0]] ? dmy(new Date(seen[a[0]])) : ''));
+        if (ok) d.appendChild(el('small', '', seen[a[0]] ? (seen[a[0]] === seen.__f ? '✓ ' + (RU ? 'получено' : 'earned') : dmy(new Date(seen[a[0]]))) : ''));
         else if (a[4] > 1) { d.appendChild(el('small', '', f0(Math.min(a[3], a[4])) + ' / ' + f0(a[4]))); var pb = el('div', 'pb'), pi = el('i'); pi.style.width = Math.min(100, a[3] / a[4] * 100) + '%'; pb.appendChild(pi); d.appendChild(pb); }
         $('.ag', p).appendChild(d);
       });
