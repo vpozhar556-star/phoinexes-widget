@@ -4,6 +4,56 @@
   if (window.__phxCab2js) return; window.__phxCab2js = true;
   if (!document.querySelector('.cabWrapper')) return;
   var RU = /^ru/i.test(document.documentElement.lang || '');
+  /* real Excel files (.xlsx) for the downloads: bold orange header, column widths, frozen header row, filter, numbers as numbers, coloured status */
+  /* Telegram icons everywhere lead to the company Telegram; WhatsApp buttons are not shown */
+  (function () {
+    var TG = 'https://t.me/phoinexesofficial';
+    var fix = function () {
+      [].forEach.call(document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"], a.wa'), function (a) { a.style.setProperty('display', 'none', 'important'); });
+      [].forEach.call(document.querySelectorAll('a[href*="t.me/share"]'), function (a) { a.href = TG; a.title = 'PHOINEXES Telegram'; });
+    };
+    fix(); setTimeout(fix, 1500); setTimeout(fix, 4000);
+    var tm; new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(fix, 250); }).observe(document.body, { childList: true, subtree: true });
+  })();
+  if (!window.phxXlsx) window.phxXlsx = function (rows, file, opt) {
+    opt = opt || {};
+    var X = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); };
+    var col = function (i) { var s = ''; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+    var st = opt.st || [-1, ''];
+    var sd = rows.map(function (r, ri) {
+      return '<row r="' + (ri + 1) + '">' + r.map(function (v, ci) {
+        var ref = col(ci) + (ri + 1);
+        if (ri === 0) return '<c r="' + ref + '" t="inlineStr" s="1"><is><t>' + X(v) + '</t></is></c>';
+        if (typeof v === 'number' && isFinite(v)) return '<c r="' + ref + '" s="' + (Math.round(v) === v && (opt.int || []).indexOf(ci) > -1 ? 0 : 2) + '"><v>' + v + '</v></c>';
+        var s = ci === st[0] ? (v === st[1] ? ' s="3"' : ' s="4"') : '';
+        return '<c r="' + ref + '" t="inlineStr"' + s + '><is><t xml:space="preserve">' + X(v) + '</t></is></c>';
+      }).join('') + '</row>';
+    }).join('');
+    var nC = rows[0].length, W = opt.w || [], last = col(nC - 1) + rows.length;
+    var cols = ''; for (var i = 0; i < nC; i++) cols += '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (W[i] || 16) + '" customWidth="1"/>';
+    var NS = 'http://schemas.openxmlformats.org/', HD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    var F = [
+      ['[Content_Types].xml', HD + '<Types xmlns="' + NS + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels', HD + '<Relationships xmlns="' + NS + 'package/2006/relationships"><Relationship Id="rId1" Type="' + NS + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', HD + '<workbook xmlns="' + NS + 'spreadsheetml/2006/main" xmlns:r="' + NS + 'officeDocument/2006/relationships"><sheets><sheet name="' + X(opt.sheet || 'PHOINEXES') + '" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'' + X(opt.sheet || 'PHOINEXES') + '\'!$A$1:$' + col(nC - 1) + '$' + rows.length + '</definedName></definedNames></workbook>'],
+      ['xl/_rels/workbook.xml.rels', HD + '<Relationships xmlns="' + NS + 'package/2006/relationships"><Relationship Id="rId1" Type="' + NS + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + NS + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', HD + '<styleSheet xmlns="' + NS + 'spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF1E9E5A"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FF8A8A8A"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFD4B03"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+      ['xl/worksheets/sheet1.xml', HD + '<worksheet xmlns="' + NS + 'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/><cols>' + cols + '</cols><sheetData>' + sd + '</sheetData><autoFilter ref="A1:' + last + '"/></worksheet>']
+    ];
+    var T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+    var crc = function (b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+    var enc = new TextEncoder(), parts = [], cen = [], off = 0, cs = 0;
+    F.forEach(function (f) {
+      var nm = enc.encode(f[0]), d = enc.encode(f[1]), c = crc(d), h = new DataView(new ArrayBuffer(30)), e = new DataView(new ArrayBuffer(46));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(12, 0x21, true); h.setUint32(14, c, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nm.length, true);
+      e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); e.setUint16(6, 20, true); e.setUint16(14, 0x21, true); e.setUint32(16, c, true); e.setUint32(20, d.length, true); e.setUint32(24, d.length, true); e.setUint16(28, nm.length, true); e.setUint32(42, off, true);
+      parts.push(h.buffer, nm, d); cen.push(e.buffer, nm); off += 30 + nm.length + d.length; cs += 46 + nm.length;
+    });
+    var z = new DataView(new ArrayBuffer(22)); z.setUint32(0, 0x06054b50, true); z.setUint16(8, F.length, true); z.setUint16(10, F.length, true); z.setUint32(12, cs, true); z.setUint32(16, off, true);
+    var blob = new Blob(parts.concat(cen, [z.buffer]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    if (opt.blob) return blob;
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  };
   var L = RU ? {
     showW: 'Все кошельки', hideW: 'Скрыть пустые', noW: 'Пополнений пока нет',
     act: 'Активность ссылки', clk: 'Клики по ссылке', np: 'Новые партнёры', conv: 'Конверсия', best: 'Лучший день', since: 'клики по дням — с',
@@ -2593,11 +2643,10 @@
     drawF();
     [].forEach.call(tabs.querySelectorAll('.tabsList a'), function (a) { a.addEventListener('click', function () { setTimeout(drawF, 60); }); });
     tb.querySelector('.rep').addEventListener('click', function () {
-      var q = function (s) { s = String(s == null ? '' : s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-      var rows = [T.cols].concat(D.map(function (x) { return [x.name + (x.pr ? ' (' + x.pr + ')' : ''), x.on ? T.on : T.off, x.amt.toFixed(2), x.cur, x.op, x.cl, x.got.toFixed(2), x.will.toFixed(2), Math.round(x.pbp)]; }));
-      var csv = '﻿' + rows.map(function (r) { return r.map(q).join(';'); }).join('\r\n');
-      var a = document.createElement('a'), d = new Date(); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = 'phoinexes-deposits-' + d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      var r2 = function (v) { return Math.round(v * 100) / 100; };
+      var rows = [T.cols].concat(D.map(function (x) { return [x.name + (x.pr ? ' (' + x.pr + ')' : ''), x.on ? T.on : T.off, r2(x.amt), x.cur, x.op, x.cl, r2(x.got), r2(x.will), Math.round(x.pbp)]; }));
+      var d = new Date();
+      window.phxXlsx(rows, 'phoinexes-deposits-' + d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + '.xlsx', { sheet: RU ? 'Депозиты' : 'Deposits', st: [1, T.on], int: [8], w: [26, 13, 14, 10, 13, 13, 14, 14, 10] });
     });
 
     /* 7 · weekends on the earnings chart */
@@ -2797,7 +2846,7 @@
     var P = [], seen = {};
     [].forEach.call(document.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) {
       var x = li.dataset; if (!x.name || seen[x.name] || x.name === me) return; seen[x.name] = 1;
-      P.push({ n: x.name, l: parseInt(String(x.careerSearchLevel || '').replace(/\D/g, ''), 10) || 0, up: x.upline || '', on: /^active$/i.test(x.status || ''), st: x.status || '', dep: +x.personal || 0, to: +x.turnover || 0, rs: x.careerSearchDate || '', d: pdt(x.careerSearchDate), br: 0 });
+      P.push({ n: x.name, l: parseInt(String(x.careerSearchLevel || '').replace(/\D/g, ''), 10) || 0, up: x.upline || '', on: +x.personal > 0 || /^(active|активн)/i.test(x.status || ''), st: x.status || '', dep: +x.personal || 0, to: +x.turnover || 0, rs: x.careerSearchDate || '', d: pdt(x.careerSearchDate), br: 0 });
     });
     if (!P.length) return;
     var byN = {}; P.forEach(function (p) { byN[p.n.toLowerCase()] = p; });
@@ -2914,11 +2963,9 @@
 
     /* 8 · export */
     q('.ex').addEventListener('click', function () {
-      var qq = function (s) { s = String(s == null ? '' : s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
       var rows = [T.cols].concat(P.slice().sort(function (a, b) { return a.l - b.l || b.dep - a.dep; }).map(function (p) { return [p.n, p.l, p.up, p.on ? T.on : T.off, p.dep, p.to, p.rs, Math.round(p.br * 100) / 100]; }));
-      var csv = '﻿' + rows.map(function (r) { return r.map(qq).join(';'); }).join('\r\n'), d = new Date(), a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'phoinexes-team-' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.csv';
-      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      var d = new Date();
+      window.phxXlsx(rows, 'phoinexes-team-' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.xlsx', { sheet: RU ? 'Команда' : 'Team', st: [3, T.on], int: [1], w: [20, 9, 20, 13, 16, 18, 13, 14] });
     });
   })();
 
@@ -3019,9 +3066,8 @@
     /* export the period */
     box.querySelector('.ex').addEventListener('click', function () {
       var b = this, run = function (rows) {
-        var qq = function (s) { s = String(s == null ? '' : s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-        var csv = '﻿' + [T.cols].concat(rows.map(function (r) { return [r.id, r.op, r.dt, (r.s < 0 ? -r.amt : r.amt).toFixed(2), r.cur, r.fee, r.st, r.user, r.lvl]; })).map(function (r) { return r.map(qq).join(';'); }).join('\r\n');
-        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'phoinexes-history-' + (from ? dstr(from) : 'all') + (to ? '_' + dstr(to) : '') + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        var xr = [T.cols].concat(rows.map(function (r) { return [r.id, r.op, r.dt, Math.round((r.s < 0 ? -r.amt : r.amt) * 100) / 100, r.cur, r.fee, r.st, r.user, r.lvl]; }));
+        window.phxXlsx(xr, 'phoinexes-history-' + (from ? dstr(from) : 'all') + (to ? '_' + dstr(to) : '') + '.xlsx', { sheet: RU ? 'История' : 'History', w: [10, 24, 18, 14, 10, 10, 14, 18, 8] });
         b.disabled = false; b.textContent = '⬇ ' + T.exp;
       };
       b.disabled = true; b.textContent = T.ld;
@@ -3177,7 +3223,7 @@
       try { var c = JSON.parse(sessionStorage.getItem('phxTeamL1') || 'null'); if (c && c.t > Date.now() - 10 * 60e3) return Promise.resolve(c.p); } catch (e) {}
       return fetch('/partner/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
         var d = new DOMParser().parseFromString(h, 'text/html'), me = tx((d.querySelector('.welcomePanel .name, .cabValue.lg.name') || {}).textContent), seen = {}, P = [];
-        [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) { var x = li.dataset; if (!x.name || seen[x.name] || x.name === me) return; seen[x.name] = 1; P.push({ n: x.name, l: parseInt(String(x.careerSearchLevel || '').replace(/\D/g, ''), 10) || 0, up: x.upline || '', on: /^active$/i.test(x.status || ''), dep: +x.personal || 0, rs: x.careerSearchDate || '' }); });
+        [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) { var x = li.dataset; if (!x.name || seen[x.name] || x.name === me) return; seen[x.name] = 1; P.push({ n: x.name, l: parseInt(String(x.careerSearchLevel || '').replace(/\D/g, ''), 10) || 0, up: x.upline || '', on: +x.personal > 0 || /^(active|активн)/i.test(x.status || ''), dep: +x.personal || 0, rs: x.careerSearchDate || '' }); });
         try { sessionStorage.setItem('phxTeamL1', JSON.stringify({ t: Date.now(), p: P })); } catch (e) {} return P;
       });
     };
