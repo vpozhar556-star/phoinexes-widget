@@ -3985,3 +3985,16 @@
     })();
   })();
 })();
+/* right column: the «Пополнено / Выведено» totals stay folded behind a small button until someone opens them */
+(function () {
+  var go = function () {
+    var h = document.querySelector('.cabRightContent .balanceInnerHead'); if (!h || h.__phxF) return; h.__phxF = 1;
+    var ru = /^ru/i.test(document.documentElement.lang || '');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'phx-bihb';
+    var lb = function () { var o = h.classList.contains('phx-bio'); b.textContent = (ru ? 'Пополнено и выведено' : 'Deposited & withdrawn') + (o ? ' ▴' : ' ▾'); };
+    b.addEventListener('click', function () { h.classList.toggle('phx-bio'); lb(); }); lb();
+    h.parentNode.insertBefore(b, h);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  setTimeout(go, 1500);
+})();
