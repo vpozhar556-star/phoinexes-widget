@@ -3447,7 +3447,8 @@
       'html.phx-day .phx-tc .tx a.go{color:#fff!important}' +
       /* figures the converter can't reach (colours set through variables): darker shades that read on light cards */
       'html.phx-day .calcResultLine .value span{color:#0f8a5f!important}html.phx-day .cardInfo .planCharItem .value.accent{color:#c25e00!important}' +
-      'html.phx-day .phx-tm .cd.tp .h b{color:#a66300!important}html.phx-day .phx-tm .cd.bn .h b{color:#0f8a5f!important}html.phx-day .phx-tm .cd.lv .h b{color:#2563eb!important}html.phx-day .phx-tm .cd.nw .h b{color:#c0267a!important}';
+      'html.phx-day .phx-tm .cd.tp .h b{color:#a66300!important}html.phx-day .phx-tm .cd.bn .h b{color:#0f8a5f!important}html.phx-day .phx-tm .cd.lv .h b{color:#2563eb!important}html.phx-day .phx-tm .cd.nw .h b{color:#c0267a!important}' +
+      'html.phx-day .phx-tsum .ck b,html.phx-day .phx-tsum .ck b small{color:#15803d!important}html.phx-day .it-fee.zero{opacity:.75!important}html.phx-day .formContent .formLabel{color:#55555f!important}';
     var tag = null;
     var apply = function (css) {
       if (!tag) { tag = document.createElement('style'); tag.id = 'phx-daycss'; }
