@@ -619,6 +619,8 @@
     if (location.pathname.indexOf('/invest/') !== 0) return;
     var root = document.querySelector('.planTabs'); if (!root || root.__phxInv) return; root.__phxInv = true;
     document.documentElement.classList.add('phx-inv');
+    /* Pulse Pro opens first, unless the link asks for another plan */
+    if (!/phxplan|plans-/.test(location.hash || '')) { var ppt = root.querySelector(':scope > .tabsList a[href="#plans-pulsepro"]'); if (ppt && !ppt.classList.contains('active')) { var psy = window.scrollY; ppt.click(); setTimeout(function () { if (Math.abs(window.scrollY - psy) > 2) window.scrollTo(0, psy); }, 40); } }
     var A = RU ? 'Сумма инвестиции' : 'Investment amount', E = RU ? 'Пример расчёта' : 'Calculation example';
     [].forEach.call(document.querySelectorAll('.planListCard, .tarifCard'), function (fm) {
       var cf = fm.querySelector('.cardForm');
@@ -888,7 +890,6 @@
       var r0 = big ? 3.4 : 4.6, r1 = big ? 2 : 2.6;
       R.forEach(function (x) { for (var i = 0; i < x[0]; i++, k++) { var an = (x[2] + i * 360 / x[0]) * Math.PI / 180, on = !!ons[k]; h += '<circle class="' + (on ? 'on' : '') + '" cx="' + (80 + x[1] * Math.cos(an)).toFixed(1) + '" cy="' + (80 + x[1] * Math.sin(an)).toFixed(1) + '" r="' + (on ? r0 : r1) + '"/>'; } });
       sv.innerHTML = h + '</g>';
-      if (per > 1) { var ct = cE('.orbit .ctr'); if (ct && !ct.querySelector('.per')) { var pe = document.createElement('small'); pe.className = 'per'; pe.textContent = (RU ? '1 точка ≈ ' : '1 dot ≈ ') + per + (RU ? ' партн.' : ' partners'); ct.appendChild(pe); } }
     })();
     var iv2 = inc.map(function (s) { return parseFloat(String(s).replace(/[^\d.]/g, '')) || 0; }), mx = Math.max.apply(null, iv2.concat([0]));
     [].forEach.call(w.querySelectorAll('.inc .tl .phx-ib i'), function (e, i) { grow(e, mx ? Math.max(3, iv2[i] / mx * 100) : 0); });
@@ -903,6 +904,10 @@
         li.appendChild(qi); li.classList.add('phx-hasqr');
         var btn = qi.querySelector('.qrBtn'), tip = qi.querySelector('.qrTooltip'), cl = tip && tip.querySelector('.closeBtn');
         if (!tip) return;
+        /* inside the QR window: the referral link on top, a clear caption under the code */
+        var rin = li.querySelector('input'), ru = rin ? (rin.value || '').trim() : '', qim = tip.querySelector('.qrImage');
+        if (ru && !tip.querySelector('.phx-qrl')) { var ql = document.createElement('div'); ql.className = 'phx-qrl'; ql.textContent = ru.replace(/^https?:\/\//, ''); tip.insertBefore(ql, tip.firstChild); }
+        if (qim && !tip.querySelector('.phx-qrcap')) { var qc = document.createElement('div'); qc.className = 'phx-qrcap'; qc.innerHTML = '<b>' + (RU ? 'QR-код вашей реферальной ссылки' : 'QR code of your referral link') + '</b><span>' + (RU ? 'Наведите камеру телефона — откроется регистрация в вашу команду' : 'Point a phone camera at it — sign-up into your team opens') + '</span>'; tip.insertBefore(qc, qim.nextSibling); }
         btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); tip.classList.toggle('active'); });
         if (cl) cl.addEventListener('click', function (e) { e.preventDefault(); tip.classList.remove('active'); });
         document.addEventListener('click', function (e) { if (tip.classList.contains('active') && !qi.contains(e.target)) tip.classList.remove('active'); });
@@ -1336,7 +1341,7 @@
     document.documentElement.classList.add('phx-tx');
     var K = [
       /* only our two colours: green for money coming in, orange for referral / bonus / money going out */
-      ['close', /закрыт|clos/i, '↺', '#6ee7b7', 1], ['add', /пополн|top.?up|add.?fund|refill/i, '↓', '#34d399', 1], ['wd', /вывод|withdraw/i, '↑', '#ff6a3d', -1],
+      ['close', /закрыт|clos/i, '↺', '#6ee7b7', 1], ['add', /пополн|top.?up|add.?fund|refill/i, '↓', '#34d399', 1], ['wd', /вывод|withdraw/i, '↑', '#34d399', 1],
       ['acc', /начисл|accru/i, '+', '#22c55e', 1], ['ref', /реферал|referr/i, '★', '#fd6a1f', 1], ['bon', /бонус|bonus/i, '✦', '#ffb020', 1],
       ['crs', /курс|course/i, '▣', '#ff9a5c', -1], ['dep', /депозит|deposit/i, '◆', '#fd4b03', -1]
     ];
@@ -1378,7 +1383,7 @@
     });
     /* summary strip for the transactions on this page */
     if (TOT.n && !document.querySelector('.phx-tsum')) {
-      var TL = RU ? { n: 'Операций на странице', inn: 'Всего получено', out: 'Списано', acc: 'Начисления', ref: 'Реферальные', bon: 'Бонусы', add: 'Пополнения', close: 'Возвраты депозитов' } : { n: 'Transactions on page', inn: 'Total received', out: 'Spent', acc: 'Accruals', ref: 'Referral', bon: 'Bonuses', add: 'Top-ups', close: 'Deposits returned' };
+      var TL = RU ? { n: 'Операций на странице', inn: 'Всего получено', out: 'Вложено', acc: 'Начисления', ref: 'Реферальные', bon: 'Бонусы', add: 'Пополнения', close: 'Возвраты депозитов' } : { n: 'Transactions on page', inn: 'Total received', out: 'Invested', acc: 'Accruals', ref: 'Referral', bon: 'Bonuses', add: 'Top-ups', close: 'Deposits returned' };
       var top = Object.keys(TOT.k).sort(function (a, b) { return TOT.k[b] - TOT.k[a]; }).slice(0, 2);
       var cell = function (cl, lb, v, c) { return '<div class="' + cl + '"' + (c ? ' style="--kc:' + c + '"' : '') + '><span>' + esc(lb) + '</span><b>' + v + '</b></div>'; };
       var html = cell('c0', TL.n, String(TOT.n)) + cell('c1', TL.inn, '+' + f2(TOT.inn) + ' <small>USDT</small>');
@@ -1417,7 +1422,7 @@
       var st = [];
       items.forEach(function (c, i) {
         var a = amt(c), isS = /USD[TC]/i.test(name(c)); c.classList.toggle('phx-zero', dim && !(a > 0));
-        if (isS) { if (a > 0) st.push([c, a]); else c.style.order = '60'; } else c.style.order = a > 0 ? String(101 + i) : String(160 + i);
+        if (isS) { if (a > 0) st.push([c, a]); else c.style.order = /USDT/i.test(name(c)) && /BEP-?20/i.test(name(c)) ? '59' : '60'; } else c.style.order = a > 0 ? String(101 + i) : String(160 + i);
       });
       st.sort(function (x, y) { return y[1] - x[1]; }).forEach(function (x, i) { x[0].style.order = String(1 + i); });
     };
@@ -1581,8 +1586,8 @@
     /* also on the home page «Мой офис», to the left of the constellation there */
     var HOME = /^\/account\/?$/.test(location.pathname); if (!HOME && location.pathname.indexOf('/partner/') !== 0) return;
     var content = document.querySelector('.cabContent'); if (!content || !content.querySelector('.rankInfo')) return;
-    var T = RU ? { h: 'Начисления с депозитов партнёров', s: 'реферальные выплаты — каждая с депозита партнёра', tot: 'Всего получено', n: 'Начислений', lv: 'ур.', dep: 'депозит партнёра', p: 'Партнёры по реферальному доходу', ps: 'сколько принёс каждый партнёр · нажмите на партнёра — история получения', hist: 'История получения', first: 'Первое', last: 'Последнее', avg: 'В среднем', pay: 'выплат', all: 'Показать всех', less: 'Свернуть', none: 'Начислений пока нет', load: 'Загружаем…', err: 'Не удалось загрузить' }
-      : { h: 'Payouts from partners’ deposits', s: 'referral payouts — each from a partner’s deposit', tot: 'Total received', n: 'Payouts', lv: 'lvl', dep: 'partner deposit', p: 'Partners by referral income', ps: 'how much each partner brought · click a partner for the payout history', hist: 'Payout history', first: 'First', last: 'Last', avg: 'Average', pay: 'payouts', all: 'Show all', less: 'Collapse', none: 'No payouts yet', load: 'Loading…', err: 'Could not load' };
+    var T = RU ? { h: 'Реферальные начисления команды', s: 'ваш бонус с каждого вложения партнёров по уровням', tot: 'Всего получено', n: 'Начислений', lv: 'ур.', dep: 'депозит партнёра', p: 'Партнёры по реферальному доходу', ps: 'сколько принёс каждый партнёр · нажмите на партнёра — история получения', hist: 'История получения', first: 'Первое', last: 'Последнее', avg: 'В среднем', pay: 'выплат', all: 'Показать всех', less: 'Свернуть', none: 'Начислений пока нет', load: 'Загружаем…', err: 'Не удалось загрузить' }
+      : { h: 'Team referral income', s: 'your bonus from every investment of partners on your levels', tot: 'Total received', n: 'Payouts', lv: 'lvl', dep: 'partner deposit', p: 'Partners by referral income', ps: 'how much each partner brought · click a partner for the payout history', hist: 'Payout history', first: 'First', last: 'Last', avg: 'Average', pay: 'payouts', all: 'Show all', less: 'Collapse', none: 'No payouts yet', load: 'Loading…', err: 'Could not load' };
     var LC = ['#fd4b03', '#ff8a4c', '#ffb020', '#34d399', '#38bdf8', '#a78bfa', '#f472b6'];
     var lc = function (l) { return LC[Math.max(0, (l || 1) - 1) % LC.length]; };
     var st = document.createElement('style'); st.textContent =
@@ -1940,7 +1945,8 @@
       inp.addEventListener('input', function () { draw(true); });
       inp.addEventListener('change', function () { draw(false); });
       /* Min / 25% / Max buttons set the value from code: catch those too */
-      setInterval(function () { if (document.contains(inp)) draw(false); }, 400);
+      /* plans in hidden tabs (Pulse+ / Pulse Pro) get measured once their tab opens */
+      setInterval(function () { if (!document.contains(inp)) return; if (inp.offsetWidth && (Math.abs(ov.offsetWidth - inp.offsetWidth) > 1 || Math.abs(ov.offsetTop - inp.offsetTop) > 1)) fit(); draw(false); }, 400);
       window.addEventListener('resize', fit); setTimeout(fit, 800);
     });
   })();
@@ -2045,19 +2051,23 @@
     var list = f.querySelector('.currenciesList');
 
     /* 4 · coins with nothing on them fold behind «Другие валюты (N)»; the chosen coin and USDT BEP20 always stay */
+    var mq = window.matchMedia('(max-width:700px)');
     var fold = function () {
       if (!list) return;
-      var bt = list.querySelector('.phx-zbtn'), zs = [].filter.call(list.querySelectorAll('.currencyBtn'), function (b) {
-        var l = b.querySelector('.currencyLabel'), im = b.querySelector('img'), ck = l && f.querySelector('#' + CSS.escape(l.getAttribute('for') || 'x'));
-        var z = !(nm((b.querySelector('.sum') || {}).textContent) > 0) && !(ck && ck.checked) && !/USDT_BEP20/i.test(im ? im.getAttribute('src') || '' : '');
+      var bt = list.querySelector('.phx-zbtn'), all = [].slice.call(list.querySelectorAll('.currencyBtn')).map(function (b, i) { return [b, (+b.style.order || 0) * 1000 + i]; }).sort(function (x, y) { return x[1] - y[1]; }).map(function (x) { return x[0]; });
+      var zs = all.filter(function (b, i) {
+        var l = b.querySelector('.currencyLabel'), ck = l && f.querySelector('#' + CSS.escape(l.getAttribute('for') || 'x')), z = mq.matches && i >= 3 && !(ck && ck.checked);
         b.classList.toggle('phx-zf', z); return z;
       });
+      var o = list.classList.contains('phx-zopen'), hs = list.querySelectorAll(':scope > .phx-cgh');
+      if (hs[1]) hs[1].style.display = !o && zs.length && !all.some(function (b) { return !b.classList.contains('phx-zf') && (+b.style.order || 0) > 100; }) ? 'none' : '';
       if (!zs.length) { if (bt) bt.remove(); return; }
-      if (!bt) { bt = document.createElement('button'); bt.type = 'button'; bt.className = 'phx-zbtn'; bt.addEventListener('click', function () { list.classList.toggle('phx-zopen'); fold(); }); list.appendChild(bt); }
-      var o = list.classList.contains('phx-zopen'); bt.textContent = (o ? (RU ? 'Скрыть пустые' : 'Hide empty') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + zs.length + ')') + (o ? ' ▴' : ' ▾');
+      if (!bt) { bt = document.createElement('button'); bt.type = 'button'; bt.className = 'phx-zbtn'; bt.addEventListener('click', function () { list.classList.toggle('phx-zopen'); fold(); }); }
+      bt.textContent = o ? (RU ? 'Свернуть ▴' : 'Collapse ▴') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + zs.length + ') ▾';
       list.appendChild(bt);
     };
-    setTimeout(fold, 350); f.addEventListener('change', function () { setTimeout(fold, 80); });
+    if (mq.addEventListener) mq.addEventListener('change', fold);
+    setTimeout(fold, 350); setTimeout(fold, 1000); setTimeout(fold, 2800); f.addEventListener('change', function () { setTimeout(fold, 80); });
 
     /* 3 · ≈ $ value under each coin that has something on it */
     var SY = { BNB: 'BNBUSDT', BTC: 'BTCUSDT', ETH: 'ETHUSDT', TRX: 'TRXUSDT', LTC: 'LTCUSDT', XRP: 'XRPUSDT', DASH: 'DASHUSDT', SOL: 'SOLUSDT', TON: 'TONUSDT', DOGE: 'DOGEUSDT' };
@@ -2151,22 +2161,28 @@
       var c = cur(), cl = lab(c); if (c && nm((cl && cl.querySelector('.sum') || {}).textContent) > 0) return;
       var best = null, bv = 0;
       radios().forEach(function (r) { var l = lab(r), v = nm((l && l.querySelector('.sum') || {}).textContent), k = keyOf(l), w = stable(k) ? v * 1e6 : v; if (v > 0 && w > bv) { bv = w; best = l; } });
+      if (!best) best = [].filter.call(f.querySelectorAll('label.currencyLabel'), function (l) { var im = l.querySelector('img'); return im && /USDT_BEP20/i.test(im.getAttribute('src') || ''); })[0] || null;
       if (best) { var sy = window.scrollY; best.click(); setTimeout(function () { if (Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy); }, 60); }
     })();
 
     /* 2 · wallets with nothing on them fold behind «Другие валюты (N)» */
+    var mq = window.matchMedia('(max-width:700px)');
     var fold = function () {
       if (!list) return;
-      var bt = list.querySelector('.phx-zbtn'), zs = [].filter.call(list.querySelectorAll('.currencyBtn'), function (b) {
-        var l = b.querySelector('.currencyLabel'), r = l && f.querySelector('#' + CSS.escape(l.getAttribute('for') || 'x')), z = !(nm((b.querySelector('.sum') || {}).textContent) > 0) && !(r && r.checked);
+      var bt = list.querySelector('.phx-zbtn'), all = [].slice.call(list.querySelectorAll('.currencyBtn')).map(function (b, i) { return [b, (+b.style.order || 0) * 1000 + i]; }).sort(function (x, y) { return x[1] - y[1]; }).map(function (x) { return x[0]; });
+      var zs = all.filter(function (b, i) {
+        var l = b.querySelector('.currencyLabel'), ck = l && f.querySelector('#' + CSS.escape(l.getAttribute('for') || 'x')), z = mq.matches && i >= 3 && !(ck && ck.checked);
         b.classList.toggle('phx-zf', z); return z;
       });
+      var o = list.classList.contains('phx-zopen'), hs = list.querySelectorAll(':scope > .phx-cgh');
+      if (hs[1]) hs[1].style.display = !o && zs.length && !all.some(function (b) { return !b.classList.contains('phx-zf') && (+b.style.order || 0) > 100; }) ? 'none' : '';
       if (!zs.length) { if (bt) bt.remove(); return; }
       if (!bt) { bt = document.createElement('button'); bt.type = 'button'; bt.className = 'phx-zbtn'; bt.addEventListener('click', function () { list.classList.toggle('phx-zopen'); fold(); }); }
-      var o = list.classList.contains('phx-zopen'); bt.textContent = (o ? (RU ? 'Скрыть пустые' : 'Hide empty') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + zs.length + ')') + (o ? ' ▴' : ' ▾');
+      bt.textContent = o ? (RU ? 'Свернуть ▴' : 'Collapse ▴') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + zs.length + ') ▾';
       list.appendChild(bt);
     };
-    setTimeout(fold, 300);
+    if (mq.addEventListener) mq.addEventListener('change', fold);
+    setTimeout(fold, 300); setTimeout(fold, 1000); setTimeout(fold, 2800);
 
     /* 3 · 25 / 50 / 75 % of the chosen wallet */
     var setAmt = function (v) { if (!amt) return; amt.value = v; amt.dispatchEvent(new Event('input', { bubbles: true })); amt.dispatchEvent(new Event('change', { bubbles: true })); amt.dispatchEvent(new Event('keyup', { bubbles: true })); };
@@ -2329,20 +2345,22 @@
         var best = null, bv = 0;
         [].forEach.call(sel.options, function (o) { var v = nm(o.getAttribute('data-sum')), c = (o.getAttribute('data-currency') || '').trim(), w = stable(c) ? v * 1e6 : v; if (v > 0 && w > bv) { bv = w; best = o; } });
         if (best) { var bb = g.querySelector('button[data-v="' + best.value + '"]'); if (bb) bb.click(); }
+        else { var b20 = [].filter.call(g.querySelectorAll('button[data-v]'), function (b) { return /USDT/i.test(b.textContent) && /BEP-?20/i.test(b.textContent); })[0]; if (b20 && !b20.classList.contains('on')) b20.click(); }
       }
       if (g && tg) {
         g.classList.add('phx-fz');
         var mob = window.matchMedia('(max-width:700px)');
         var tgS = function () {
-          var bs = [].filter.call(g.children, function (b) { return b.tagName === 'BUTTON' && b !== tg; });
-          var hid = mob.matches ? bs.filter(function (b) { return !b.classList.contains('on'); }).length : bs.filter(function (b) { return b.classList.contains('phx-zero') && !b.classList.contains('on'); }).length;
+          /* computer: every currency open; phone: the first 3 (and the chosen one), the rest behind «Другие валюты» */
+          var bs = [].filter.call(g.children, function (b) { return b.tagName === 'BUTTON' && b !== tg; }).map(function (b, i) { return [b, (+b.style.order || 0) * 1000 + i]; }).sort(function (x, y) { return x[1] - y[1]; }).map(function (x) { return x[0]; });
+          var hb = bs.filter(function (b, i) { var h = mob.matches && i >= 3 && !b.classList.contains('on'); b.classList.toggle('phx-mh', h); return h; }), hid = hb.length;
           var o = g.classList.contains('open');
           tg.style.display = hid ? '' : 'none';
-          tg.textContent = o ? (RU ? 'Скрыть пустые ▴' : 'Hide empty ▴') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + hid + ') ▾';
-          var hs = g.querySelectorAll(':scope > .phx-cgh'), cr = bs.some(function (b) { var od = +b.style.order || 0; return od > 100 && od < 160; });
-          if (hs[1]) hs[1].classList.toggle('phx-hz', !o && !cr && !bs.some(function (b) { return b.classList.contains('on') && (+b.style.order || 0) > 100; }));
+          tg.textContent = o ? (RU ? 'Свернуть ▴' : 'Collapse ▴') : (RU ? 'Другие валюты' : 'Other currencies') + ' (' + hid + ') ▾';
+          var hs = g.querySelectorAll(':scope > .phx-cgh');
+          if (hs[1]) hs[1].classList.toggle('phx-hz', !o && hid > 0 && !bs.some(function (b) { return !b.classList.contains('phx-mh') && (+b.style.order || 0) > 100; }));
         };
-        g.addEventListener('click', function () { setTimeout(tgS, 0); }); sel && sel.addEventListener('change', function () { setTimeout(tgS, 0); });
+        g.addEventListener('click', function () { setTimeout(tgS, 0); }); if (mob.addEventListener) mob.addEventListener('change', tgS); sel && sel.addEventListener('change', function () { setTimeout(tgS, 0); });
         tgS(); setTimeout(tgS, 1000); setTimeout(tgS, 2800);
       }
 
@@ -2425,8 +2443,8 @@
       if (!pd) { var mh = /([\d.,]+)\s*%/.exec(tx(fm.querySelector('.planHead .profit'))); if (mh) pd = (parseFloat(mh[1].replace(',', '.')) || 0) / (/total|всего|итого/i.test(tx(fm.querySelector('.planHead .profit'))) && t ? t.n : 1); }
       var day = v * pd / 100, all = t ? day * t.n : 0, back = inc ? all : all + v;
       var so = selOf(fm), oo = so && so.options[so.selectedIndex], net = oo ? tx(oo).replace(c, '').replace(/[\d.,\s]+$/, '').trim() : '';
-      /* first accrual: in 24 h, Monday if that falls on a weekend (site time — London) */
-      var lon = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
+      /* first accrual: in 24 h, Monday if that falls on a weekend; times shown in the visitor's own clock */
+      var lon = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
       var fa = Date.now() + 864e5, wd = new Date(fa).getUTCDay(); if (wd === 6) fa += 2 * 864e5; else if (wd === 0) fa += 864e5;
       var fp = lon(fa), faS = fp.day + '.' + fp.month + ' ' + fp.hour + ':' + fp.minute;
       var im = fm.querySelector('.imageContainer img, img'), src = im ? (im.currentSrc || im.src) : '';
@@ -2441,14 +2459,17 @@
       am.querySelector('span').textContent = RU ? 'Сумма инвестиции' : 'Investment amount'; am.querySelector('b').textContent = F(v, c) + ' ' + c; am.querySelector('em').textContent = net ? (RU ? 'с баланса ' : 'from ') + c + ' ' + net : '';
       rw.appendChild(am);
       var tl = document.createElement('div'); tl.className = 'tl3';
-      [[RU ? 'В день' : 'A day', '+' + F(day, c)], [RU ? 'За срок' : 'For the term', '+' + F(all, c)], [inc ? (RU ? 'Итого (депозит внутри)' : 'Total (deposit included)') : (RU ? 'Итого с капиталом' : 'Total with capital'), F(back, c)]].forEach(function (x, i) { var e = document.createElement('div'); if (i === 2) e.className = 'hi'; e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = x[0]; e.querySelector('b').textContent = x[1] + ' ' + c; tl.appendChild(e); });
+      [[RU ? 'В день' : 'A day', '+' + F(day, c)], [RU ? 'За весь период' : 'For the whole period', '+' + F(all, c)], [inc ? (RU ? 'Итог' : 'Total') : (RU ? 'Итог с капиталом' : 'Total with capital'), F(back, c)]].forEach(function (x, i) { var e = document.createElement('div'); if (i === 2) e.className = 'hi'; e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = x[0]; e.querySelector('b').textContent = x[1] + ' ' + c; tl.appendChild(e); });
       rw.appendChild(tl);
       var ln = document.createElement('div'); ln.className = 'tln';
       ln.innerHTML = '<div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div>';
-      var L3 = [[RU ? 'Старт' : 'Start', RU ? 'сейчас' : 'now'], [RU ? 'Первое начисление' : 'First accrual', '≈ ' + faS], [inc ? (RU ? 'Последнее начисление' : 'Last accrual') : (RU ? 'Возврат капитала' : 'Capital back'), d ? '≈ ' + dS(d) : '—']];
+      var nowS = function () { var q2 = lon(Date.now()); return q2.day + '.' + q2.month + ' ' + q2.hour + ':' + q2.minute; };
+      var L3 = [[RU ? 'Старт' : 'Start', nowS()], [RU ? 'Первое начисление' : 'First accrual', '≈ ' + faS], [inc ? (RU ? 'Последнее начисление' : 'Last accrual') : (RU ? 'Возврат капитала' : 'Capital back'), d ? '≈ ' + dS(d) : '—']];
       [].forEach.call(ln.children, function (e, i) { e.querySelector('span').textContent = L3[i][0]; e.querySelector('b').textContent = L3[i][1]; });
       rw.appendChild(ln);
-      var nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = RU ? 'Начисления каждые 24 часа, кроме выходных · время сайта — Лондон' : 'Accruals every 24 hours except weekends · site time is London';
+      /* «Старт» shows the current time (London) and keeps it fresh while the window is open */
+      var nwb = ln.children[0].querySelector('b'), nwT = setInterval(function () { if (!document.body.contains(nwb)) return clearInterval(nwT); nwb.textContent = nowS(); }, 10000);
+      var nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = RU ? 'Начисления каждые 24 часа, кроме выходных' : 'Accruals every 24 hours except weekends';
       rw.appendChild(nt);
       ov.querySelector('.no').textContent = RU ? 'Отмена' : 'Cancel'; ov.querySelector('.yes').textContent = (RU ? 'Подтвердить' : 'Confirm') + ' →';
       askFor = fm; ov.classList.add('on');
@@ -2978,9 +2999,9 @@
     var dstr = function (d) { return two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + d.getFullYear(); };
     var pdt = function (s) { var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; };
     var f2 = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-    var T = RU ? { per: 'Период', td: 'Сегодня', d7: '7 дней', d30: '30 дней', mo: 'Этот месяц', all: 'Всё', tot: 'Итоги за период', ld: 'Загружаем операции…', ldN: 'загружено', of: 'из', pages: 'стр.', inn: 'Получено', out: 'Списано', acc: 'Начисления', ref: 'Реферальные', bon: 'Бонусы', add: 'Пополнения', wd: 'Выводы', dep: 'В депозиты', n: 'Операций', vs: 'к прошлому периоду', pick: 'Выберите период — итоги посчитаются по всем страницам', sr: 'Поиск по ID или логину партнёра', srp: 'ID операции или логин…', found: 'Найдено', none: 'Ничего не найдено', exp: 'Скачать за период (Excel)', more: 'Показать ещё', cp: 'ID скопирован', cols: ['ID', 'Операция', 'Дата', 'Сумма', 'Валюта', 'Комиссия', 'Статус', 'Пользователь', 'Уровень'], lim: 'показаны первые' }
-      : { per: 'Period', td: 'Today', d7: '7 days', d30: '30 days', mo: 'This month', all: 'All', tot: 'Totals for the period', ld: 'Loading operations…', ldN: 'loaded', of: 'of', pages: 'pages', inn: 'Received', out: 'Spent', acc: 'Accruals', ref: 'Referral', bon: 'Bonuses', add: 'Top-ups', wd: 'Withdrawals', dep: 'Into deposits', n: 'Operations', vs: 'vs previous period', pick: 'Pick a period — totals are counted over all pages', sr: 'Search by ID or partner login', srp: 'Operation ID or login…', found: 'Found', none: 'Nothing found', exp: 'Download the period (Excel)', more: 'Show more', cp: 'ID copied', cols: ['ID', 'Operation', 'Date', 'Amount', 'Currency', 'Fee', 'Status', 'User', 'Level'], lim: 'showing the first' };
-    var K = [['close', /закрыт|clos/i, 1], ['add', /пополн|top.?up|add.?fund|refill/i, 1], ['wd', /вывод|withdraw/i, -1], ['acc', /начисл|accru/i, 1], ['ref', /реферал|referr/i, 1], ['bon', /бонус|bonus/i, 1], ['crs', /курс|course/i, -1], ['dep', /депозит|deposit/i, -1]];
+    var T = RU ? { per: 'Период', td: 'Сегодня', d7: '7 дней', d30: '30 дней', mo: 'Этот месяц', all: 'Всё', tot: 'Итоги за период', ld: 'Загружаем операции…', ldN: 'загружено', of: 'из', pages: 'стр.', inn: 'Получено', out: 'Вложено', acc: 'Начисления', ref: 'Реферальные', bon: 'Бонусы', add: 'Пополнения', wd: 'Выводы', dep: 'В депозиты', n: 'Операций', vs: 'к прошлому периоду', pick: 'Выберите период — итоги посчитаются по всем страницам', sr: 'Поиск по ID или логину партнёра', srp: 'ID операции или логин…', found: 'Найдено', none: 'Ничего не найдено', exp: 'Скачать за период (Excel)', more: 'Показать ещё', cp: 'ID скопирован', cols: ['ID', 'Операция', 'Дата', 'Сумма', 'Валюта', 'Комиссия', 'Статус', 'Пользователь', 'Уровень'], lim: 'показаны первые' }
+      : { per: 'Period', td: 'Today', d7: '7 days', d30: '30 days', mo: 'This month', all: 'All', tot: 'Totals for the period', ld: 'Loading operations…', ldN: 'loaded', of: 'of', pages: 'pages', inn: 'Received', out: 'Invested', acc: 'Accruals', ref: 'Referral', bon: 'Bonuses', add: 'Top-ups', wd: 'Withdrawals', dep: 'Into deposits', n: 'Operations', vs: 'vs previous period', pick: 'Pick a period — totals are counted over all pages', sr: 'Search by ID or partner login', srp: 'Operation ID or login…', found: 'Found', none: 'Nothing found', exp: 'Download the period (Excel)', more: 'Show more', cp: 'ID copied', cols: ['ID', 'Operation', 'Date', 'Amount', 'Currency', 'Fee', 'Status', 'User', 'Level'], lim: 'showing the first' };
+    var K = [['close', /закрыт|clos/i, 1], ['add', /пополн|top.?up|add.?fund|refill/i, 1], ['wd', /вывод|withdraw/i, 1], ['acc', /начисл|accru/i, 1], ['ref', /реферал|referr/i, 1], ['bon', /бонус|bonus/i, 1], ['crs', /курс|course/i, -1], ['dep', /депозит|deposit/i, -1]];
     var kOf = function (op) { return K.filter(function (q) { return q[1].test(op); })[0] || ['oth', null, 0]; };
     var U = new URL(location.href), qp = U.searchParams, from = pdt(qp.get('Filter[from]')), to = pdt(qp.get('Filter[to]'));
     /* the site's date picker reads dd.mm as mm.dd and shows wrong dates — put the dates from the address back into the fields */
@@ -3334,7 +3355,8 @@
       /* first accrual: open time (London) + 24 h, Monday if that is a weekend */
       var tmm = /(\d{2})\.(\d{2})\.(\d{4})\s+(\d{1,2}):(\d{2})/.exec(tm), t0 = tmm ? Date.UTC(+tmm[3], +tmm[2] - 1, +tmm[1], +tmm[4], +tmm[5]) : lonNow();
       var fa = t0 + 864e5, w = new Date(fa).getUTCDay(); if (w === 6) fa += 2 * 864e5; else if (w === 0) fa += 864e5;
-      var fd = new Date(fa), faS = ('0' + fd.getUTCDate()).slice(-2) + '.' + ('0' + (fd.getUTCMonth() + 1)).slice(-2) + ' ' + ('0' + fd.getUTCHours()).slice(-2) + ':' + ('0' + fd.getUTCMinutes()).slice(-2);
+      /* shown in the visitor's own clock (the count itself runs on site time) */
+      var lnF = new Date(), dLoc = Date.UTC(lnF.getFullYear(), lnF.getMonth(), lnF.getDate(), lnF.getHours(), lnF.getMinutes(), lnF.getSeconds()) - lonNow(), fd = new Date(fa + Math.round(dLoc / 9e5) * 9e5), faS = ('0' + fd.getUTCDate()).slice(-2) + '.' + ('0' + (fd.getUTCMonth() + 1)).slice(-2) + ' ' + ('0' + fd.getUTCHours()).slice(-2) + ':' + ('0' + fd.getUTCMinutes()).slice(-2);
 
       var box = link.closest('.modal__container, .modalContainer, .modal-content, [role=dialog]') || M;
       [].forEach.call(box.children, function (ch) { if (!ch.matches('[data-micromodal-close], .modal__close, .close, button')) ch.classList.add('phx-sxh'); });
@@ -3354,16 +3376,16 @@
       q('.st').textContent = '● ' + (st || (RU ? 'Активный' : 'Active'));
       q('.am span').textContent = RU ? 'Сумма депозита' : 'Deposit amount'; q('.am b').textContent = am; q('.am small').textContent = [ps, tm ? (RU ? 'открыт ' : 'opened ') + tm : ''].filter(Boolean).join(' · ');
       var T3 = S.querySelectorAll('.tl3 > div');
-      [[RU ? 'В день' : 'A day', '+' + f2(day) + ' ' + cur], [RU ? 'За срок' : 'For the term', '+' + f2(all) + ' ' + cur], [inc ? (RU ? 'Итого (депозит внутри)' : 'Total (deposit inside)') : (RU ? 'Итого с капиталом' : 'Total with capital'), f2(back) + ' ' + cur]].forEach(function (x, i) { T3[i].querySelector('span').textContent = x[0]; T3[i].querySelector('b').textContent = x[1]; });
+      [[RU ? 'В день' : 'A day', '+' + f2(day) + ' ' + cur], [RU ? 'За весь период' : 'For the whole period', '+' + f2(all) + ' ' + cur], [inc ? (RU ? 'Итог' : 'Total') : (RU ? 'Итог с капиталом' : 'Total with capital'), f2(back) + ' ' + cur]].forEach(function (x, i) { T3[i].querySelector('span').textContent = x[0]; T3[i].querySelector('b').textContent = x[1]; });
       if (!pd) q('.tl3').style.display = 'none';
-      q('.fa > div:first-child span').textContent = RU ? 'Первое начисление' : 'First accrual'; q('.fa > div:first-child b').textContent = '≈ ' + faS + (RU ? ' (Лондон)' : ' (London)');
+      q('.fa > div:first-child span').textContent = RU ? 'Первое начисление' : 'First accrual'; q('.fa > div:first-child b').textContent = '≈ ' + faS;
       q('.fa .cd span').textContent = RU ? 'Осталось' : 'In';
       var cdB = q('.fa .cd b'), tick = function () { var l = Math.max(0, fa - lonNow()), h = Math.floor(l / 36e5), m = Math.floor(l % 36e5 / 6e4), s = Math.floor(l % 6e4 / 1e3); cdB.textContent = (h < 10 ? '0' : '') + h + ':' + ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2); };
       tick(); var iv = setInterval(function () { if (!document.body.contains(S)) return clearInterval(iv); tick(); }, 1000);
       q('.pg .t span').textContent = RU ? 'Начисления' : 'Accruals'; q('.pg .t b').textContent = aN ? aD + ' / ' + aN : ac;
       requestAnimationFrame(function () { q('.pg s').style.width = aN ? Math.max(2, aD / aN * 100) + '%' : '2%'; });
       q('.rw').textContent = RU ? 'Начисления каждые 24 часа, кроме выходных. Все депозиты — в «Мои активы».' : 'Accruals every 24 hours except weekends. All deposits are in «My assets».';
-      var go = q('.go'); go.href = link.href; go.textContent = (tx2(link) || (RU ? 'К списку депозитов' : 'To the list of deposits')) + ' →';
+      var go = q('.go'); go.href = link.href; go.textContent = (RU ? 'Мои планы' : 'My plans') + ' →';
       var closeIt = function () { var x = M.querySelector('[data-micromodal-close]'); if (x) x.click(); else M.classList.remove('is-open'); };
       q('.more').textContent = RU ? 'Открыть ещё' : 'Open another'; q('.more').addEventListener('click', function () { closeIt(); if (!/\/invest\//.test(location.pathname)) location.href = '/invest/'; });
       var rb = q('.ref'); rb.textContent = RU ? '🔗 Скопировать реф. ссылку' : '🔗 Copy referral link';
