@@ -5,6 +5,18 @@
   var H = document.querySelector('header.siteHeader');
   if (!H || document.documentElement.classList.contains('phx-nav')) return;
   document.documentElement.classList.add('phx-nav');
+  /* «О нас» · company documents: cards in the cabinet's style, a caption under each document */
+  (function () {
+    var ds = document.querySelector('.docSection'); if (!ds) return;
+    document.documentElement.classList.add('phx-docs');
+    var RU = /^ru/i.test(document.documentElement.lang || '');
+    var N = RU ? ['Свидетельство о регистрации компании', 'Выписка из реестра ASIC', 'Протокол собрания учредителей'] : ['Certificate of Registration', 'Current Company Extract (ASIC)', 'Minutes of the first meeting'];
+    [].forEach.call(ds.querySelectorAll('.docItem'), function (it, i) {
+      if (it.querySelector('.phx-dcap') || !N[i]) return;
+      var c = document.createElement('div'); c.className = 'phx-dcap'; c.innerHTML = '<b></b><span></span>';
+      c.querySelector('b').textContent = N[i]; c.querySelector('span').textContent = RU ? 'PDF · ОТКРЫТЬ' : 'PDF · OPEN'; it.appendChild(c);
+    });
+  })();
   /* main page in the cabinet's style (test build): rounded panels with gaps between them, text panels as dark glass cards */
   (function () {
     if (location.pathname !== '/') return;
