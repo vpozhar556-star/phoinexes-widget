@@ -180,7 +180,7 @@ html.phx-docs .docSection .phx-dcap span{font-size:10px;letter-spacing:.14em;col
 .contactsLocation .addressCard::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25) 65%,rgba(0,0,0,0));z-index:-1}
 /* «Наши предложения»: the currency list opens over the result card (it was cut by the select's own overflow); the result card without the dotted picture */
 .calcSection .paymentSelect .choices.is-open{overflow:visible!important;z-index:40!important}
-.calcSection .calcForm .sectionHead{z-index:5}
+.calcSection .calcForm .sectionHead{z-index:5}.calcSection .calcForm .sectionHead:has(.choices.is-open){clip-path:none!important}
 .calcSection .resultItem{background-image:radial-gradient(70% 90% at 50% 120%,rgba(253,75,3,.22),rgba(253,75,3,0) 70%),linear-gradient(165deg,#16161b,#0d0d11)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 /* section pictures placed so their subject is whole: «03» bull without the logo under the number; on wide screens the step and office pictures fill only the open window */
 .phx-bg-back-management-3{background-position:20% center!important}
