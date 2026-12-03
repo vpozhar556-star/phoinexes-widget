@@ -2508,3 +2508,5 @@ html.phx-cab2 .phx-d2 .lg .st>div{display:flex!important;flex-wrap:wrap;align-it
 html.phx-cab2 .phx-d2 .lg .st>div>span,html.phx-cab2 .phx-d2 .lg .st>div>i{flex:0 0 100%}
 html.phx-cab2 .phx-d2 .lg .st b{font-size:clamp(22px,1.9vw,30px)!important}
 html.phx-cab2 .phx-d2 .lg .st em{margin-left:auto;white-space:nowrap}
+/* right column: no per-wallet list (Пополнено / Выведено by coin, «Другие валюты») */
+html.phx-cab2 .cabRightContent .balanceContainer{display:none!important}
