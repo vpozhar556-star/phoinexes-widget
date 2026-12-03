@@ -155,7 +155,8 @@
     'html.phx-day .phx-tools .ab.lk{opacity:.6}html.phx-day .phx-tools .ab .pb{background:rgba(60,40,25,.1)}html.phx-day .phx-tools .sc line{stroke:rgba(60,40,25,.1)}' +
     'html.phx-day .phx-tools .lr .bar{background:linear-gradient(90deg,rgba(253,75,3,.12),rgba(253,75,3,0))}';
   /* new look: 3D icons, glass panel, segmented tabs, badge cards that wrap instead of running off the panel */
-  css += '.phx-tools .pic{display:inline-block;width:1em;height:1em;background-size:400% 400%;background-repeat:no-repeat;vertical-align:middle;flex:none}' +
+  css += '.phx-tools .gb{margin:2px 0 10px;font-size:12px;line-height:1.4;color:#9a9aa6}.phx-tools .gk em{display:block;font-style:normal;font-size:10.5px;color:#8a8a94;margin-top:3px}html.phx-day .phx-tools .gb,html.phx-day .phx-tools .gk em{color:#6b6b76}' +
+    '.phx-tools .pic{display:inline-block;width:1em;height:1em;background-size:400% 400%;background-repeat:no-repeat;vertical-align:middle;flex:none}' +
     '.phx-tools{box-sizing:border-box;max-width:100%;min-width:0;background:radial-gradient(70% 120% at 100% 0,rgba(253,75,3,.12),rgba(253,75,3,0) 60%),linear-gradient(165deg,#17171c,#0e0e12)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 0 rgba(255,140,60,.18),0 20px 50px -30px rgba(0,0,0,.8)!important}' +
     '.phx-tools .pn{min-width:0;max-width:100%}' +
     '.phx-tools .tbs{flex:0 1 auto;padding:4px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06)}' +
@@ -239,9 +240,14 @@
         '<div><p class="gn"></p><p class="gs"></p><div class="gk"><div><small></small><b class="o"></b></div><div><small></small><b></b></div><div><small></small><b></b></div></div><div class="ga"></div></div></div><p class="nt"></p>';
       $('.in b', p).textContent = ''; $('.in b', p).appendChild(icn(g.ic)); $('.in span', p).textContent = Math.floor(pc * 100) + '%'; $('.gn', p).textContent = g.n;
       var gs = $('.gs', p); gs.textContent = T.gAcc + ': '; var bb = el('b', '', '$' + f2(have)); gs.appendChild(bb); gs.appendChild(document.createTextNode(' ' + T.gOf + ' $' + f2(g.s)));
+      /* where «Накоплено» comes from: what was already there + accruals since the goal was set */
+      var gb = el('p', 'gb', (RU ? '= уже было $' : '= already had $') + f2(g.h) + (RU ? ' + начисления с ' : ' + accruals since ') + dmy(new Date(g.d0 + 'T12:00:00')) + (RU ? ' (депозиты и реферальные) $' : ' (deposits and referral) $') + f2(Math.max(0, have - g.h)));
+      gs.parentNode.insertBefore(gb, gs.nextSibling);
       var k = p.querySelectorAll('.gk small'), kb = p.querySelectorAll('.gk b');
       k[0].textContent = T.gLeft; kb[0].textContent = '$' + f2(left);
       k[1].textContent = T.gRate; kb[1].textContent = rate > 0 ? '$' + f2(rate) + ' ' + T.gPerDay : '—';
+      kb[1].parentNode.appendChild(el('em', '', RU ? 'в среднем за последние 30 дней' : 'average of the last 30 days'));
+      kb[2].parentNode.appendChild(el('em', '', RU ? 'если темп сохранится' : 'if the pace stays the same'));
       k[2].textContent = T.gEta;
       if (pc >= 1) { kb[2].textContent = '✓'; kb[2].className = 'gd'; gs.textContent = T.gDone; }
       else if (rate > 0) { var dd = Math.ceil(left / rate), dt = new Date(Date.now() + dd * 864e5); kb[2].textContent = dd + ' ' + T.gDays + ' · ' + dmy(dt); }
@@ -265,11 +271,11 @@
 
   /* ---------- 2. snowball calculator ---------- */
   B.snow = function (p) {
-    var S = { am: Math.round(depSum()) || 1000, pc: 2, days: 30, re: 100 }, avg = 0;
+    var S = { am: 0, pc: 0, days: 30, re: 100 }, avg = 0; /* fields start empty: the user types the amount and the daily % */
     p.innerHTML = '<div class="sf"><div><label></label><input type="number" min="1" class="am"></div><div><label></label><input type="number" min="0.1" max="10" step="0.1" class="pc"></div><div><label></label><div class="ch dy"></div></div><div><label></label><input type="range" min="0" max="100" step="25" class="re"></div></div>' +
       '<div class="sk"><div><small><i style="background:#8b8b96"></i></small><b></b></div><div><small><i style="background:#fd4b03"></i></small><b></b></div><div><small></small><b style="color:#34d399"></b></div></div><div class="sc"><svg viewBox="0 0 640 230"></svg><div class="tp"></div></div><p class="nt"></p>';
     var lb = p.querySelectorAll('.sf label'); lb[0].textContent = T.sAm; lb[1].textContent = T.sPc; lb[2].textContent = T.sDays;
-    var am = $('.am', p), pc = $('.pc', p), re = $('.re', p); am.value = S.am; pc.value = S.pc; re.value = S.re;
+    var am = $('.am', p), pc = $('.pc', p), re = $('.re', p); am.value = ''; pc.value = ''; am.placeholder = RU ? 'например, 1000' : 'e.g. 1000'; pc.placeholder = RU ? 'например, 1.5' : 'e.g. 1.5'; re.value = S.re;
     [30, 60, 90].forEach(function (d) { var b = el('button', d === S.days ? 'on' : '', d + ' ' + T.sD); b.type = 'button'; b.addEventListener('click', function () { S.days = d; [].forEach.call(p.querySelectorAll('.dy button'), function (x) { x.classList.toggle('on', x === b); }); draw(); }); $('.dy', p).appendChild(b); });
     var sm = p.querySelectorAll('.sk small'); sm[0].appendChild(document.createTextNode(T.sNo)); sm[1].appendChild(document.createTextNode(T.sYes)); sm[2].textContent = T.sDiff;
     $('.nt', p).textContent = T.sNote;
@@ -277,6 +283,7 @@
     var draw = function () {
       S.am = Math.max(0, parseFloat(am.value) || 0); S.pc = Math.max(0, Math.min(10, parseFloat(pc.value) || 0)); S.re = +re.value;
       lb[3].textContent = T.sRe + ': ' + S.re + '%';
+      if (!(S.am > 0 && S.pc > 0)) { A = []; Bn = []; [].forEach.call(p.querySelectorAll('.sk b'), function (b) { b.textContent = '—'; }); sv.setAttribute('viewBox', '0 0 640 230'); sv.innerHTML = '<text x="320" y="120" fill="#8b8b96" font-size="14" font-family="Arial" text-anchor="middle">' + (RU ? 'Введите сумму и доход в день — график появится здесь' : 'Enter the amount and the daily income — the chart appears here') + '</text>'; return; }
       A = [S.am]; Bn = [S.am]; var bal = S.am, cash = 0, out = 0;
       for (var d = 1; d <= S.days; d++) { cash += S.am * S.pc / 100; A.push(S.am + cash); var pr = bal * S.pc / 100; bal += pr * S.re / 100; out += pr * (1 - S.re / 100); Bn.push(bal + out); }
       var kb = p.querySelectorAll('.sk b'); kb[0].textContent = '$' + f0(A[S.days]); kb[1].textContent = '$' + f0(Bn[S.days]); kb[2].textContent = '+$' + f0(Bn[S.days] - A[S.days]);
@@ -293,6 +300,7 @@
       var ln = $('.ln', sv), L = ln.getTotalLength ? ln.getTotalLength() : 0; if (L) { ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L; ln.getBoundingClientRect(); ln.style.transition = 'stroke-dashoffset 1.1s ease'; ln.style.strokeDashoffset = 0; }
     };
     sv.addEventListener('pointermove', function (e) {
+      if (!A.length) return;
       var r = sv.getBoundingClientRect(), i = Math.max(0, Math.min(S.days, Math.round((e.clientX - r.left) / r.width * S.days))), cr = $('.cr', sv);
       if (cr) { var x = 8 + i * (S.W - 16) / S.days; cr.setAttribute('x1', x); cr.setAttribute('x2', x); cr.style.display = ''; }
       tp.style.display = 'block'; tp.style.left = Math.max(70, Math.min(r.width - 70, (e.clientX - r.left))) + 'px';
@@ -304,7 +312,7 @@
     draw();
     /* default daily % = the real one: deposit accruals over 30 days ÷ deposits */
     when(function () { return ss('phxDepEarn90'); }, function (E) {
-      var a = avg30(E && E.by), s = depSum(); if (a > 0 && s > 0 && document.activeElement !== pc) { avg = Math.round(a / s * 1000) / 10; pc.value = avg; lb[1].textContent = T.sPc + ' (' + T.sAvg + ')'; draw(); }
+      var a = avg30(E && E.by), s = depSum(); if (a > 0 && s > 0) { avg = Math.round(a / s * 1000) / 10; pc.placeholder = (RU ? 'ваш средний ' : 'your average ') + avg; lb[1].textContent = T.sPc + ' (' + (RU ? 'ваш средний: ' : 'your average: ') + avg + '%)'; }
     });
   };
 
