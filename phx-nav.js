@@ -330,3 +330,22 @@
   };
   go(); setTimeout(go, 1200);
 })();
+
+/* «Партнёрам»: the level grid shows only the levels the chosen rank opens; the locked ones fold into one line */
+(function () {
+  'use strict';
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var pl = function (n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'уровень' : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'уровня' : 'уровней'); };
+  var go = function () {
+    [].forEach.call(document.querySelectorAll('.levelList'), function (l) {
+      if (l.__phxLk || l.closest('.cabContent')) return;
+      var lk = [].filter.call(l.children, function (c) { return c.classList.contains('levelCard') && c.querySelector('.lock'); });
+      if (!lk.length) return; l.__phxLk = 1;
+      lk.forEach(function (c) { c.classList.add('phx-lkH'); });
+      var n = document.createElement('div'); n.className = 'phx-lkN';
+      n.textContent = RU ? 'Ещё ' + lk.length + ' ' + pl(lk.length) + ' открываются на следующих рангах' : lk.length + ' more levels open on the next ranks';
+      l.appendChild(n);
+    });
+  };
+  go(); setTimeout(go, 1500);
+})();
