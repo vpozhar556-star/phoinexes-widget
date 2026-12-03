@@ -133,3 +133,15 @@ html.phx-prg .programTabs .levelCard.phx-l1 .percent{color:#fff!important;text-s
 .phx-ps .dots button.on{width:26px;border-radius:6px;background:#fd4b03}
 @media (max-width:1100px){.phx-ps .sl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.phx-ps .im{grid-column:1/-1;height:240px}}
 @media (max-width:700px){.phx-ps{grid-template-columns:minmax(0,1fr)}.phx-ps .ar{position:absolute;top:96px;z-index:3;width:42px;height:42px;background:rgba(10,10,14,.75)}.phx-ps .ar.l{left:8px}.phx-ps .ar.r{right:8px}.phx-ps .sl{grid-template-columns:minmax(0,1fr);min-height:0}.phx-ps .im{height:220px}.phx-ps .in{padding:20px}.phx-ps .nm b{font-size:24px}}
+
+/* ---------- main page in the cabinet's style (test build) ---------- */
+html.phx-home,html.phx-home body{background:#0b0b0e!important}
+html.phx-home section.padSection .layoutItem,html.phx-home section.padSection .sectionBack{clip-path:inset(6px round 18px)}
+html.phx-home section.padSection .layoutItem.phx-tx{background:linear-gradient(160deg,rgba(32,32,38,.92),rgba(16,16,20,.92))!important;box-shadow:inset 0 0 0 7px #0b0b0e,inset 0 0 0 8px rgba(255,255,255,.08)}
+html.phx-home .themeBtn{clip-path:none!important;border-radius:12px!important;border:0!important;background:linear-gradient(135deg,#fd4b03,#ff8a3d)!important;color:#fff!important;box-shadow:0 8px 22px rgba(253,75,3,.35);transition:transform .2s,box-shadow .2s}
+html.phx-home .themeBtn::before,html.phx-home .themeBtn::after{display:none!important}
+html.phx-home .themeBtn.light{background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important}
+html.phx-home .themeBtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(253,75,3,.45)}
+html.phx-home .themeBtn.light:hover{box-shadow:inset 0 0 0 1px rgba(253,75,3,.6)!important}
+html.phx-home .calcSection .choices__inner,html.phx-home .calcSection input{border-radius:12px!important;background:#16161b!important;border:1px solid rgba(255,255,255,.1)!important}
+html.phx-home .phx-tl>li:not(.on){opacity:.68}
