@@ -78,6 +78,7 @@
     '.phx-tools .tbs button.on em{background:rgba(255,255,255,.25);color:#fff}' +
     '.phx-tools .tbs button .dot{position:absolute;top:4px;right:6px;width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}' +
     '.phx-tools .pn{display:none;animation:phxTlIn .35s ease}.phx-tools .pn.on{display:block}' +
+    '.phx-tools.phx-tcl .tth{margin-bottom:0!important}.phx-tools.phx-tcl{padding-bottom:14px!important}' +
     '@keyframes phxTlIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
     '.phx-tools .nt{margin-top:12px;font-size:11px;line-height:1.5;color:#8b8b96}' +
     '.phx-tools label{display:block;font-size:11px;color:#a9a9b3;margin:0 0 5px;letter-spacing:.02em}' +
@@ -192,10 +193,16 @@
     tabs.forEach(function (t) {
       var b = el('button'); b.type = 'button'; b.dataset.k = t[0]; b.appendChild(icn(t[1])); b.appendChild(el('span', '', t[2])); $('.tbs', sec).appendChild(b);
       var p = el('div', 'pn'); p.dataset.k = t[0]; sec.appendChild(p); P[t[0]] = p;
-      b.addEventListener('click', function () { show(t[0]); });
+      b.addEventListener('click', function () { if (opened && cur === t[0]) close(); else show(t[0]); });
     });
-    var built = {};
+    var built = {}, opened = false;
+    /* the tools stay folded (only the tab row) until someone opens one; a second click on the open tab folds it again */
+    var close = function () {
+      opened = false; sec.classList.add('phx-tcl');
+      [].forEach.call(sec.querySelectorAll('.tbs button, .pn'), function (e) { e.classList.remove('on'); });
+    };
     var show = function (k) {
+      opened = true; sec.classList.remove('phx-tcl');
       cur = k; ls('phxToolTab', k);
       [].forEach.call(sec.querySelectorAll('.tbs button'), function (b) { b.classList.toggle('on', b.dataset.k === k); if (b.dataset.k === k) { var d = $('.dot', b); if (d) d.remove(); } });
       [].forEach.call(sec.querySelectorAll('.pn'), function (p) { p.classList.toggle('on', p.dataset.k === k); });
@@ -203,7 +210,7 @@
     };
     li.parentNode.insertBefore(sec, li.nextSibling);
     window.__phxToolsShow = show; window.__phxToolsSec = sec;
-    show(cur);
+    close();
     if (!built.ach) { built.ach = 1; B.ach(P.ach); } /* badges are checked on every visit (for the «new» toast) */
     return true;
   };
