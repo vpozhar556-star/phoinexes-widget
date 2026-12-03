@@ -492,9 +492,37 @@
     });
     chipFl.style.opacity = chipF.toFixed(2);
     if (accFx && now - accFx.t0 > 1600) accFx = null;
-    /* no looping decoration on the links: a green impulse runs only when a partner's deposit accrual brings you a referral payout (see flowDraw) */
+    /* green impulses = real referral payouts (flowDraw); small orange signals = ambient life of the active branches (ambDraw) */
     if (rootF >= 0) flash(rp, 1 - rootF, false, 2.2);
     if (flowDraw) flowDraw(now);
+    if (!RM && !meOff) ambDraw(now);
+  };
+  /* ambient signals: small orange impulses run from active partners up their links to you, a few at a time */
+  var amb = [], ambT = 0;
+  var ambDraw = function (now) {
+    if (now > ambT && amb.length < (LITE ? 2 : 5)) {
+      ambT = now + 600 + Math.random() * 900;
+      var pool = E.filter(function (n) { return n.par && n.act && vis(n) && P[n.id] && !P[n.id].bh; });
+      if (pool.length) {
+        var n0 = pool[Math.floor(Math.random() * pool.length)], ch = [];
+        for (var m = n0; m && m.par; m = m.par === '__root' ? null : byName[m.par]) ch.push([m.id, m.par]);
+        amb.push({ ch: ch, t0: now, sp: 380 + Math.random() * 220 });
+      }
+    }
+    var rp = P.__root;
+    amb = amb.filter(function (s) {
+      var k = (now - s.t0) / s.sp, i = Math.floor(k);
+      if (i >= s.ch.length) { var fa = 1 - (k - s.ch.length) / .7; if (fa <= 0) return false; if (rp) flash(rp, fa * .45, true, 1.3); return true; }
+      var L = s.ch[i], a = P[L[0]], b = P[L[1]]; if (!a || !b || a.bh || b.bh) return false;
+      var pt = function (f) {
+        if (L[1] !== '__root') return [a.X + (b.X - a.X) * f, a.Y + (b.Y - a.Y) * f];
+        var qx = (a.X + b.X) / 2, qy = (a.Y + b.Y) / 2 - 30 * b.f * zoom, u = 1 - f;
+        return [u * u * a.X + 2 * u * f * qx + f * f * b.X, u * u * a.Y + 2 * u * f * qy + f * f * b.Y];
+      };
+      var f = k - i, p1 = pt(f), p2 = pt(Math.max(0, f - .1));
+      g.globalAlpha = .4; spark(p2[0], p2[1], 'o'); g.globalAlpha = .95; spark(p1[0], p1[1], 'o'); g.globalAlpha = 1;
+      return true;
+    });
   };
   var spark = function (x, y, kind) { g.drawImage(SPR[kind] || SPR.g, x - 10, y - 10, 20, 20); };
   var flash = function (p, a, orange, mul) {
