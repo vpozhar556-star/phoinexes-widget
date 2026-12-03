@@ -165,6 +165,13 @@
     [].forEach.call(H.querySelectorAll('.headerRight .themeBtn'), function (b) {
       var c = document.createElement('a'); c.href = b.href; c.className = b.classList.contains('phx-bsu') ? 'fill' : 'line'; c.textContent = (b.textContent || '').trim(); bb.appendChild(c);
     });
+    /* languages inside the phone menu (the floating language pill over the page is hidden on phones) */
+    var seenL = {}, lgs = [].slice.call(H.querySelectorAll('.langMenu a')).filter(function (a) { var k = a.getAttribute('href'); if (!k || seenL[k]) return false; seenL[k] = 1; return true; });
+    if (lgs.length > 1) {
+      var lw = document.createElement('div'); lw.className = 'lgs';
+      lgs.forEach(function (a) { var c = a.cloneNode(true); c.removeAttribute('id'); c.className = a.classList.contains('active') ? 'on' : ''; lw.appendChild(c); });
+      bb.parentNode.insertBefore(lw, bb.nextSibling); document.documentElement.classList.add('phx-fmlg');
+    }
     var tgA = fm.querySelector('.tg'); tgA.href = 'https://t.me/phoinexesofficial'; tgA.innerHTML = IC.tg + '<span></span>'; tgA.querySelector('span').textContent = T.tg;
     var sp = fm.querySelector('.sp'); sp.innerHTML = IC.sup + '<span></span>'; sp.querySelector('span').textContent = T.sup;
     sp.addEventListener('click', function () { close(); if (window.jivo_api) window.jivo_api.open(); else window.open('https://t.me/phoinexessupportreserve', '_blank'); });
