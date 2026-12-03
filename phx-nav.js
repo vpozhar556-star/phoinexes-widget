@@ -349,3 +349,9 @@
   };
   go(); setTimeout(go, 1500);
 })();
+
+/* «О нас», company card: the director's date of birth is not shown (personal data) */
+(function () {
+  var go = function () { [].forEach.call(document.querySelectorAll('.textItem .textValue'), function (p) { if (/^\s*\d{2}\.\d{2}\.\d{4}\s*$/.test(p.textContent)) p.style.display = 'none'; }); };
+  go(); setTimeout(go, 1500);
+})();
