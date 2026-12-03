@@ -14,7 +14,7 @@
     sAm: 'Сумма, USDT', sPc: 'Доход в день, %', sDays: 'Срок', sRe: 'Реинвест прибыли', sNo: 'Без реинвеста', sYes: 'С реинвестом', sDiff: 'Разница', sD: 'дн.',
     sNote: 'Иллюстрация: прибыль каждый день добавляется к сумме в выбранной доле. Реальные планы имеют свои сроки, минимальные суммы и правила возврата капитала — это не обещание дохода.',
     sAvg: 'по вашим начислениям за 30 дней',
-    cTitle: 'Присоединяйся к моей команде', cRank: 'Ранг', cTeam: 'Команда', cPrt: 'партнёров', cScan: 'Сканируй и регистрируйся', cDl: 'Скачать картинку', cSh: 'Поделиться', cTg: 'В Telegram', cLd: 'Готовим карточку…',
+    cTitle: 'Присоединяйся к моей команде', cRank: 'Ранг', cTeam: 'Команда', cPrt: 'партнёров', cScan: 'Сканируй и регистрируйся', cDl: 'Скачать картинку', cSh: 'Поделиться', cTg: 'Наш Telegram', cLd: 'Готовим карточку…',
     cNote: 'Без сумм дохода специально: посты с цифрами заработка соцсети чаще режут как финансовую рекламу. Ссылка и QR ведут на вашу регистрацию.',
     aNew: 'Новое достижение!', aGot: 'получено', aOf: 'из',
     lW: '7 дней', lM: '30 дней', lNone: 'За этот период новых партнёров в команде нет.', lYou: 'вы', lNew: 'новых', lAct: 'активных', lTot: 'Всего новых в команде', lLd: 'Загружаем команду…',
@@ -28,7 +28,7 @@
     sAm: 'Amount, USDT', sPc: 'Daily income, %', sDays: 'Term', sRe: 'Reinvest profit', sNo: 'No reinvest', sYes: 'With reinvest', sDiff: 'Difference', sD: 'd',
     sNote: 'An illustration: each day the chosen share of profit is added to the amount. Real plans have their own terms, minimums and capital-return rules — this is not a promise of income.',
     sAvg: 'from your accruals over 30 days',
-    cTitle: 'Join my team', cRank: 'Rank', cTeam: 'Team', cPrt: 'partners', cScan: 'Scan to sign up', cDl: 'Download picture', cSh: 'Share', cTg: 'To Telegram', cLd: 'Preparing the card…',
+    cTitle: 'Join my team', cRank: 'Rank', cTeam: 'Team', cPrt: 'partners', cScan: 'Scan to sign up', cDl: 'Download picture', cSh: 'Share', cTg: 'Our Telegram', cLd: 'Preparing the card…',
     cNote: 'No income figures on purpose: social networks often cut posts with earnings as financial ads. The link and QR lead to your sign-up.',
     aNew: 'New achievement!', aGot: 'unlocked', aOf: 'of',
     lW: '7 days', lM: '30 days', lNone: 'No new partners in the team for this period.', lYou: 'you', lNew: 'new', lAct: 'active', lTot: 'New in the team', lLd: 'Loading the team…',
@@ -357,7 +357,7 @@
           var fl = new File([bl], 'phoinexes-' + ME + '.png', { type: 'image/png' }); if (!navigator.canShare({ files: [fl] })) return;
           var sh = el('button', 'bt gh', '↗ ' + T.cSh); sh.type = 'button'; sh.addEventListener('click', function () { navigator.share({ files: [fl], text: T.cTitle + ' ' + ref }).catch(function () {}); }); dl.parentNode.insertBefore(sh, dl.nextSibling);
         });
-        if (ref) { var tg = el('a', 'bt tg', '✈ ' + T.cTg); tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(ref) + '&text=' + encodeURIComponent(T.cTitle); tg.target = '_blank'; tg.rel = 'noopener'; ca.insertBefore(tg, $('.gl', p)); }
+        if (ref) { var tg = el('a', 'bt tg', '✈ ' + T.cTg); tg.href = 'https://t.me/phoinexesofficial'; tg.target = '_blank'; tg.rel = 'noopener'; ca.insertBefore(tg, $('.gl', p)); }
       });
     });
   };
