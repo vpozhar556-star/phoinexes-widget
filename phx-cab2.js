@@ -2188,6 +2188,8 @@
     var setAmt = function (v) { if (!amt) return; amt.value = v; amt.dispatchEvent(new Event('input', { bubbles: true })); amt.dispatchEvent(new Event('change', { bubbles: true })); amt.dispatchEvent(new Event('keyup', { bubbles: true })); };
     var bal = function () { var l = lab(cur()); return nm((l && l.querySelector('.sum') || {}).textContent) || nm(tx(document.getElementById('withdraw_balance'))); };
     var all = f.querySelector('.button_all');
+    /* the site's «Всё» fills the amount without telling the form: recount «Вы получите» right after it */
+    if (all && amt && !all.__phxAll) { all.__phxAll = 1; all.addEventListener('click', function () { setTimeout(function () { ['input', 'change', 'keyup'].forEach(function (e) { amt.dispatchEvent(new Event(e, { bubbles: true })); }); }, 30); }); }
     if (all && !f.querySelector('.phx-pct')) {
       var pw = document.createElement('div'); pw.className = 'phx-pct';
       [25, 50, 75].forEach(function (p) {
