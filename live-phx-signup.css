@@ -1,0 +1,104 @@
+/* PHOINEXES · «Регистрация» (test build) — one card, three sections, side panel. Only for html.phx-su (set by phx-signup.js). */
+html.phx-su .signWrapper .signTitle{display:none!important}
+html.phx-su .signWrapper .signInner{display:block!important;grid-template-columns:none!important;max-width:1280px;margin:0 auto!important;padding:24px 16px 40px!important}
+html.phx-su .signWrapper .signContent{display:block!important;width:100%!important;max-width:none!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html.phx-su .signWrapper .signInner::before,html.phx-su .signWrapper .signInner::after,html.phx-su .signWrapper .signContent::before,html.phx-su .signWrapper .signContent::after{display:none!important}
+html.phx-su .signWrapper [class*="layoutItem"] img{display:none!important}
+.phx-suw{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start;font-family:"Nasalization Rg",sans-serif}
+.phx-suc{position:relative;padding:26px 28px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(28,14,8,.96),rgba(12,7,5,.96));border:1px solid rgba(253,75,3,.35);box-shadow:0 30px 80px -40px rgba(253,75,3,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+.phx-suh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:6px}
+.phx-suh .tt{font-size:34px;line-height:1.1;color:#fff;letter-spacing:.02em}
+.phx-suh .pg{display:flex;align-items:center;gap:10px;flex:0 1 320px;min-width:200px}
+.phx-suh .pg span{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.phx-suh .pg span::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0);border-radius:99px;background:linear-gradient(90deg,#fd4b03,#34d399);transition:width .4s}
+.phx-suh .pg b{font-size:12px;color:#c9c9d1;white-space:nowrap}
+.phx-sus{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:13px;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.phx-sus i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff7a2f,#fd4b03);box-shadow:0 4px 14px rgba(253,75,3,.45)}
+.phx-sus::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(253,75,3,.5),transparent)}
+html.phx-su form.regForm{display:block!important;width:100%!important;margin:0!important}
+html.phx-su form.regForm>.formContent{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important}
+html.phx-su form.regForm .formItem{margin:0 0 6px!important;width:auto!important;min-width:0}
+html.phx-su form.regForm .itemLabel{font-size:12px!important;color:#a9a9b3!important;margin-bottom:6px!important}
+html.phx-su form.regForm .inputContainer:not(.md){border-radius:12px;transition:box-shadow .2s}
+html.phx-su form.regForm .inputContainer input.form-control{border-radius:12px!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.12)!important;color:#fff!important;height:48px!important}
+html.phx-su form.regForm .inputContainer input.form-control:focus{border-color:#fd4b03!important;box-shadow:0 0 0 3px rgba(253,75,3,.18)!important}
+html.phx-su form.regForm .inputContainer.phx-ok input.form-control{border-color:rgba(52,211,153,.55)!important}
+html.phx-su form.regForm .inputContainer.phx-bad input.form-control{border-color:rgba(248,113,113,.75)!important}
+.phx-sv{min-height:16px;margin-top:4px;font-size:11px;line-height:1.35}
+.phx-sv.ok{color:#34d399}.phx-sv.bad{color:#f87171}
+.phx-pwm{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11px;color:#8d8d97}
+.phx-pwm div{display:flex;gap:3px;flex:1;max-width:150px}.phx-pwm div i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.1)}
+.phx-pwm.s1 div i:nth-child(1){background:#f87171}.phx-pwm.s2 div i:nth-child(-n+2){background:#fbbf24}.phx-pwm.s3 div i{background:#34d399}
+.phx-pwm.s0 b,.phx-pwm.s1 b{color:#f87171}.phx-pwm.s2 b{color:#fbbf24}.phx-pwm.s3 b{color:#34d399}.phx-pwm.sx{opacity:.5}
+.phx-spn{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:9px 12px;border-radius:12px;font-size:12px;color:#c9c9d1;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18)}
+.phx-spn i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;background:rgba(255,255,255,.1);color:#fff}
+.phx-spn.on{border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.1)}.phx-spn.on i{background:#10b981}.phx-spn.on b{color:#34d399;font-size:14px}
+html.phx-su form.regForm .checkRow{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start;margin:0!important;padding:0!important;background:none!important}
+html.phx-su form.regForm .checkRow .codeItem{padding:16px!important;border-radius:16px;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.09)!important}
+html.phx-su form.regForm .codeInput.phx-ok .inputContainer.md input{border-color:rgba(52,211,153,.6)!important}
+.phx-pine{margin:8px 0 0;padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#c9c9d1;font:600 11px "Nasalization Rg",sans-serif;cursor:pointer}
+.phx-pins{display:flex;align-items:flex-start;gap:9px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(253,75,3,.08);border:1px solid rgba(253,75,3,.35);font-size:12px;line-height:1.4;color:#ffd0b5;cursor:pointer}
+.phx-pins input{width:18px;height:18px;margin:1px 0 0;accent-color:#fd4b03;flex:none;cursor:pointer}
+html.phx-su form.regForm button[type=submit]{min-width:220px}
+html.phx-su form.regForm button[type=submit].phx-off2{opacity:.55;filter:grayscale(.4)}
+.phx-sum:empty{display:none}
+.phx-sum{margin:12px 0;padding:12px 14px;border-radius:12px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.45);font-size:12px;color:#fecaca}
+.phx-sum b{display:block;margin-bottom:6px;color:#fff}.phx-sum ul{margin:0;padding-left:18px}.phx-sum li{margin:3px 0;cursor:pointer;text-decoration:underline dotted}
+.phx-sua{position:sticky;top:20px;padding:22px;border-radius:24px;background:linear-gradient(160deg,rgba(253,75,3,.14),rgba(255,255,255,.02));border:1px solid rgba(253,75,3,.3)}
+.phx-sua .h{font-size:20px;color:#fff;margin-bottom:14px}
+.phx-sua .it{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.phx-sua .it i{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff7a2f,#fd4b03);box-shadow:0 6px 16px rgba(253,75,3,.4)}
+.phx-sua .it b{display:block;font-size:14px;color:#fff;margin-bottom:3px}.phx-sua .it span{font-size:12px;line-height:1.45;color:#c9c9d1}
+.phx-sua .ln{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.phx-sua .ln a{display:block;padding:11px 14px;border-radius:12px;text-align:center;font-size:13px;text-decoration:none!important}
+.phx-sua .ln .tg{background:linear-gradient(135deg,#29a9eb,#1d8cc7);color:#fff!important}
+.phx-sua .ln .lg{border:1px solid rgba(255,255,255,.16);color:#e5e5ea!important}
+@media (max-width:1000px){.phx-suw{grid-template-columns:1fr}.phx-sua{position:static}}
+@media (max-width:700px){.phx-suc{padding:18px 14px}.phx-suh .tt{font-size:26px}html.phx-su form.regForm>.formContent,html.phx-su form.regForm .checkRow{grid-template-columns:1fr}}
+/* fixes after the first look: the site's grey side panels, the 2nd block's wide rows, the financial code and the agreement in place */
+html.phx-su form.regForm::before,html.phx-su form.regForm::after{display:none!important}
+html.phx-su body{background:radial-gradient(60% 50% at 20% 0%,rgba(253,75,3,.12),transparent 60%),#0f0a08!important}
+html.phx-su form.regForm>.formContent>.phx-sus,html.phx-su form.regForm>.formContent>.checkRow,html.phx-su form.regForm>.formContent>.btnRow{grid-column:1/-1!important}
+html.phx-su form.regForm>.formContent>.field-signupform-referral{grid-column:1/-1}
+html.phx-su form.regForm .checkRow{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+html.phx-su form.regForm .checkRow .checkOffsetItem{position:static!important;transform:none!important;left:auto!important;top:auto!important;width:auto!important;margin:0!important;padding:16px!important;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+html.phx-su form.regForm .checkRow .checkOffsetItem .checkInput{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;text-align:left!important}
+html.phx-su form.regForm .checkRow .checkOffsetItem .checkLabel{margin:0!important;text-align:left!important}
+html.phx-su form.regForm .codeInput{display:flex!important;gap:8px!important;flex-wrap:nowrap}
+html.phx-su form.regForm .codeInput .inputContainer.md{flex:0 0 46px!important;width:46px!important;height:54px!important;margin:0!important}
+html.phx-su form.regForm .codeInput .inputContainer.md input{width:100%!important;height:100%!important;text-align:center;font-size:20px!important;border-radius:10px!important;background:rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;padding:0!important}
+html.phx-su form.regForm .codeInput .inputContainer.md input:focus{border-color:#fd4b03!important}
+html.phx-su form.regForm .codeItem .formNote p{font-size:12px!important;line-height:1.45!important;color:#c9c9d1!important}
+html.phx-su form.regForm>.formContent>.btnRow{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px!important}
+html.phx-su form.regForm>.formContent>.btnRow .phx-sum{flex-basis:100%}
+@media (max-width:700px){html.phx-su form.regForm .codeInput .inputContainer.md{flex-basis:40px!important;width:40px!important}}
+html.phx-su form.regForm .checkOffsetItem .checkLabel{position:relative!important;padding:0 0 0 64px!important;min-height:50px;display:flex!important;align-items:center;justify-content:flex-start!important;text-align:left!important}
+html.phx-su form.regForm .checkOffsetItem .checkLabel p{margin:0!important;text-align:left!important}
+html.phx-su form.regForm .codeInput{justify-content:flex-start!important}
+html.phx-su form.regForm .checkOffsetItem .checkLabel::before,html.phx-su form.regForm .checkOffsetItem .checkLabel::after{left:0!important;top:50%!important;transform:translateY(-50%)!important}
+.phx-suq{position:relative;margin:4px 0 14px;padding:16px 16px 14px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(253,75,3,.18),rgba(0,0,0,.25));border:1px solid rgba(253,75,3,.35);overflow:hidden}
+.phx-suq::before{content:"\201C";position:absolute;left:8px;bottom:-44px;font-size:90px;line-height:1;color:rgba(253,75,3,.22);font-family:Georgia,serif;pointer-events:none}
+.phx-suq .qh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.phx-suq .qh span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ff9f66}
+.phx-suq .qh button{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.phx-suq .qh button:hover{border-color:#fd4b03}
+.phx-suq p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#fff;font-style:italic}
+.phx-suq b{display:block;font-size:12px;color:#ffb27f;text-align:right}
+.phx-suq.on p,.phx-suq.on b{animation:phxQin .45s ease both}
+@keyframes phxQin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* financial code boxes lit like on the withdraw page: orange fill, empty boxes light up one after another, filled ones stay bright */
+html.phx-su form.regForm .codeInput .inputContainer.md input{background:rgba(253,75,3,.16)!important;border-color:rgba(253,75,3,.55)!important;border-radius:12px!important;font-size:22px!important;transition:background .2s,border-color .2s}
+html.phx-su form.regForm .codeInput .inputContainer.md input:invalid{animation:phxSuSeq 3s ease-in-out infinite}
+html.phx-su form.regForm .codeInput .inputContainer.md:nth-child(2) input{animation-delay:.5s}html.phx-su form.regForm .codeInput .inputContainer.md:nth-child(3) input{animation-delay:1s}html.phx-su form.regForm .codeInput .inputContainer.md:nth-child(4) input{animation-delay:1.5s}html.phx-su form.regForm .codeInput .inputContainer.md:nth-child(5) input{animation-delay:2s}html.phx-su form.regForm .codeInput .inputContainer.md:nth-child(6) input{animation-delay:2.5s}
+html.phx-su form.regForm .codeInput .inputContainer.md input:valid{background:rgba(253,75,3,.32)!important;border-color:#fd4b03!important}
+html.phx-su form.regForm .codeInput .inputContainer.md input:focus{animation:none;background:rgba(253,75,3,.3)!important;border-color:#ff7a3d!important;box-shadow:0 0 0 3px rgba(253,75,3,.25),0 0 18px rgba(253,75,3,.35)!important}
+html.phx-su form.regForm .codeInput.phx-ok .inputContainer.md input{border-color:rgba(52,211,153,.7)!important;box-shadow:0 0 12px rgba(52,211,153,.25)!important}
+@keyframes phxSuSeq{0%,24%,100%{box-shadow:inset 0 0 0 40px rgba(253,75,3,0),0 0 0 0 rgba(253,75,3,0)}10%{box-shadow:inset 0 0 0 40px rgba(253,75,3,.38),0 0 16px rgba(253,75,3,.6)}}
+@media (prefers-reduced-motion:reduce){html.phx-su form.regForm .codeInput .inputContainer.md input{animation:none!important}}
+.phx-suh2{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1)}
+.phx-suh2>b{display:block;font-size:14px;color:#fff;margin-bottom:3px}.phx-suh2>span{display:block;font-size:12px;line-height:1.45;color:#c9c9d1;margin-bottom:10px}
+.phx-suh2 .bt{display:grid;grid-template-columns:1fr;gap:8px}
+.phx-suh2 .bt>*{display:flex;align-items:center;justify-content:center;min-height:38px;padding:6px 8px;border-radius:10px;font-size:12px;font-weight:600;line-height:1.2;font-family:inherit;text-align:center;text-decoration:none!important;cursor:pointer;box-sizing:border-box;overflow-wrap:anywhere}
+.phx-suh2 .ch{border:0;background:linear-gradient(135deg,#ff7a2f,#fd4b03);color:#fff;box-shadow:0 6px 16px rgba(253,75,3,.3)}
+.phx-suh2 .tq{border:1px solid rgba(41,169,235,.55);background:rgba(41,169,235,.1);color:#7fd0ff!important}
+@media (max-width:380px){.phx-suh2 .bt{grid-template-columns:1fr}}
