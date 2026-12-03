@@ -131,7 +131,22 @@
     '.phx-tools .lr.me{border-color:rgba(253,75,3,.45)}' +
     '.phx-tools .em{padding:18px;text-align:center;color:#8b8b96;font-size:13px;border-radius:12px;border:1px dashed rgba(255,255,255,.12)}' +
     '@media(max-width:900px){.phx-tools .gf,.phx-tools .sf{grid-template-columns:1fr 1fr}.phx-tools .gf .bt{grid-column:1/-1}.phx-tools .cv{grid-template-columns:1fr}.phx-tools .cv .pv{max-width:320px}}' +
-    '@media(max-width:560px){.phx-tools{padding:14px!important}.phx-tools .gv{grid-template-columns:1fr;justify-items:center;text-align:center}.phx-tools .ga{justify-content:center}.phx-tools .gk,.phx-tools .sk{grid-template-columns:1fr 1fr}.phx-tools .gf,.phx-tools .sf{grid-template-columns:1fr}.phx-tools .lr{grid-template-columns:30px minmax(0,1fr) 70px}.phx-tools .lr .a{display:none}.phx-tools .lh .ch{width:100%}}';
+    '@media(max-width:560px){.phx-tools{padding:14px!important}.phx-tools .gv{grid-template-columns:1fr;justify-items:center;text-align:center}.phx-tools .ga{justify-content:center}.phx-tools .gk,.phx-tools .sk{grid-template-columns:1fr 1fr}.phx-tools .gf,.phx-tools .sf{grid-template-columns:1fr}.phx-tools .lr{grid-template-columns:30px minmax(0,1fr) 70px}.phx-tools .lr .a{display:none}.phx-tools .lh .ch{width:100%}}' +
+    /* day mode (the cabinet's light theme): own colours, the automatic converter may run before this file loads */
+    'html.phx-day .phx-tools .tth h3,html.phx-day .phx-tools .gn,html.phx-day .phx-tools .gk b,html.phx-day .phx-tools .sk b,html.phx-day .phx-tools .ab b,html.phx-day .phx-tools .lr b,html.phx-day .phx-tools .as b,html.phx-day .phx-tools .lh span b,html.phx-day .phx-tools .ring .in span{color:#1d1d22}' +
+    'html.phx-day .phx-tools label,html.phx-day .phx-tools .gl,html.phx-day .phx-tools .gs,html.phx-day .phx-tools .as,html.phx-day .phx-tools .lh span{color:#55555f}' +
+    'html.phx-day .phx-tools .nt,html.phx-day .phx-tools small,html.phx-day .phx-tools .em{color:#6b6b74}' +
+    'html.phx-day .phx-tools .tbs button,html.phx-day .phx-tools .ch button,html.phx-day .phx-tools .bt.gh,html.phx-day .phx-tools .gi button{background:#fff;border-color:rgba(60,40,25,.16);color:#3a3a42}' +
+    'html.phx-day .phx-tools .tbs button.on{background:linear-gradient(135deg,#fd4b03,#ff8a3d);border-color:transparent;color:#fff}' +
+    'html.phx-day .phx-tools .ch button.on,html.phx-day .phx-tools .gi button.on{border-color:#fd4b03;background:#fff1ea;color:#c23a00}' +
+    'html.phx-day .phx-tools input[type=text],html.phx-day .phx-tools input[type=number]{background:#fff;border-color:rgba(60,40,25,.2);color:#1d1d22}' +
+    'html.phx-day .phx-tools .gk div,html.phx-day .phx-tools .sk div,html.phx-day .phx-tools .ab,html.phx-day .phx-tools .lr{background:#fff;border-color:rgba(60,40,25,.1);box-shadow:0 2px 8px rgba(60,40,25,.05)}' +
+    'html.phx-day .phx-tools .ring .bg{stroke:rgba(60,40,25,.09)}html.phx-day .phx-tools .em{border-color:rgba(60,40,25,.2)}' +
+    'html.phx-day .phx-tools .gs b,html.phx-day .phx-tools .gd,html.phx-day .phx-tools .lr .a,html.phx-day .phx-tools .sk b[style]{color:#0f8a5f!important}' +
+    'html.phx-day .phx-tools .gk b.o,html.phx-day .phx-tools .lr .n{color:#d24a00}html.phx-day .phx-tools .lr b em{background:#fff1ea;color:#c23a00}' +
+    'html.phx-day .phx-tools .tbs button em{background:rgba(16,185,129,.14);color:#0f8a5f}html.phx-day .phx-tools .tbs button.on em{background:rgba(255,255,255,.28);color:#fff}' +
+    'html.phx-day .phx-tools .ab.lk{opacity:.6}html.phx-day .phx-tools .ab .pb{background:rgba(60,40,25,.1)}html.phx-day .phx-tools .sc line{stroke:rgba(60,40,25,.1)}' +
+    'html.phx-day .phx-tools .lr .bar{background:linear-gradient(90deg,rgba(253,75,3,.12),rgba(253,75,3,0))}';
   var st = el('style'); st.id = 'phx-tools-css'; st.textContent = css; document.head.appendChild(st);
 
   /* ---------- shell: one card with tabs, placed under the referral link ---------- */
