@@ -10,7 +10,7 @@
     s1: 'Личные данные', s2: 'Аккаунт', s3: 'Финансовый код', prog: 'Заполнено', of: 'из',
     ok: '✓', need: 'Заполните поле', name: 'Только буквы, от 2 символов', mail: 'Проверьте e-mail — пример: name@mail.com', phone: 'Номер слишком короткий',
     user: 'Латиница, цифры, «_» и «-», от 3 до 30 символов', pw: ['Слишком короткий — от 6 символов', 'Слабый', 'Средний', 'Надёжный'], pwT: 'Надёжность пароля',
-    rp: 'Пароли не совпадают', rpOk: 'Пароли совпадают', tg: 'Логин Telegram: от 5 символов, латиница, цифры и «_»', tgFix: 'исправлено на',
+    rp: 'Пароли не совпадают', rpOk: 'Пароли совпадают', tg: 'Telegram — по желанию', tgOpt: ' (по желанию)', tgFix: 'исправлено на',
     sp: 'Вас пригласил', spNo: 'Кто вас пригласил? Введите логин спонсора', pin: 'Введите все 6 цифр', pinShow: 'Показать', pinHide: 'Скрыть',
     saved: 'Я записал(а) финансовый код — восстановить его нельзя', agree: 'Примите пользовательское соглашение', miss: 'Проверьте поля:', go: 'Поправить →',
     sideH: 'Что вы получаете', b1: 'Инвестиционные планы', b1t: 'NOVA, HELIX, QUANTUM, TITAN, GENESIS, ELYSIUM — от 0.7% до 5% в день, старт от $10',
@@ -20,7 +20,7 @@
     s1: 'Personal details', s2: 'Account', s3: 'Financial code', prog: 'Filled', of: 'of',
     ok: '✓', need: 'Fill in this field', name: 'Letters only, at least 2', mail: 'Check the e-mail — e.g. name@mail.com', phone: 'The number is too short',
     user: 'Latin letters, digits, «_» and «-», 3 to 30 characters', pw: ['Too short — at least 6 characters', 'Weak', 'Medium', 'Strong'], pwT: 'Password strength',
-    rp: 'Passwords do not match', rpOk: 'Passwords match', tg: 'Telegram username: at least 5 characters, Latin letters, digits and «_»', tgFix: 'changed to',
+    rp: 'Passwords do not match', rpOk: 'Passwords match', tg: 'Telegram — optional', tgOpt: ' (optional)', tgFix: 'changed to',
     sp: 'Invited by', spNo: 'Who invited you? Enter your sponsor login', pin: 'Enter all 6 digits', pinShow: 'Show', pinHide: 'Hide',
     saved: 'I wrote the financial code down — it cannot be restored', agree: 'Accept the user agreement', miss: 'Check the fields:', go: 'Fix →',
     sideH: 'What you get', b1: 'Investment plans', b1t: 'NOVA, HELIX, QUANTUM, TITAN, GENESIS, ELYSIUM — 0.7% to 5% a day, from $10',
@@ -79,6 +79,8 @@
   var wrap = document.createElement('div'); wrap.className = 'phx-suw'; card.parentNode.insertBefore(wrap, card); wrap.appendChild(card); wrap.appendChild(side);
 
   /* a hint line under every field */
+  if (F.telegram) { F.telegram.removeAttribute('required'); F.telegram.removeAttribute('aria-required'); var tgL = (F.telegram.closest('.formItem') || {}).querySelector ? F.telegram.closest('.formItem').querySelector('.itemLabel') : null; if (tgL && tgL.textContent.indexOf(T.tgOpt.trim()) < 0) tgL.appendChild(document.createTextNode(T.tgOpt)); }
+  Object.keys(F).forEach(function (k) { var i = F[k]; if (i) { i.removeAttribute('maxlength'); i.removeAttribute('minlength'); i.removeAttribute('pattern'); } });
   var hint = function (inp) { if (!inp) return null; var c = inp.closest('.formItem') || inp.parentNode, h = c.querySelector(':scope > .phx-sv'); if (!h) { h = document.createElement('div'); h.className = 'phx-sv'; c.appendChild(h); } return h; };
   var put = function (inp, st, txt) { var h = hint(inp); if (!h) return; h.className = 'phx-sv ' + (st || ''); h.textContent = txt || ''; var ic = inp.closest('.inputContainer'); if (ic) { ic.classList.toggle('phx-ok', st === 'ok'); ic.classList.toggle('phx-bad', st === 'bad'); } };
   var touched = {};
@@ -116,22 +118,23 @@
   var check = function () {
     probs = []; var fill = 0, all = 0;
     var one = function (k, inp, ok, bad, okTxt) { if (!inp) return; all++; var v = String(inp.value || '').trim(); if (v) fill++; var st = !v ? '' : ok(v) ? 'ok' : 'bad'; if (!v) { if (touched[k]) { put(inp, 'bad', T.need); probs.push([inp, T.need]); } else put(inp, '', ''); if (!touched[k]) probs.push([inp, T.need]); return; } put(inp, st, st === 'ok' ? (okTxt || T.ok) : bad); if (st === 'bad') probs.push([inp, bad]); };
-    one('first_name', F.first_name, function (v) { try { return RX.name.test(v); } catch (e) { return v.length >= 2; } }, T.name);
-    one('last_name', F.last_name, function (v) { try { return RX.name.test(v); } catch (e) { return v.length >= 2; } }, T.name);
+    one('first_name', F.first_name, function (v) { return v.length > 0; }, T.need);
+    one('last_name', F.last_name, function (v) { return v.length > 0; }, T.need);
     one('email', F.email, function (v) { return RX.mail.test(v); }, T.mail);
-    one('phone', F.phone, function (v) { return v.replace(/\D/g, '').length >= 6; }, T.phone);
-    one('username', F.username, function (v) { return RX.user.test(v); }, T.user);
+    one('phone', F.phone, function (v) { return /\d/.test(v); }, T.phone);
+    one('username', F.username, function (v) { return v.length > 0; }, T.need);
     if (F.password) {
       all++; var p = F.password.value; if (p) fill++; var s = score(p);
       pm.className = 'phx-pwm s' + (p ? s : 'x'); pm.querySelector('b').textContent = p ? T.pw[s] : '';
-      if (!p) { put(F.password, touched.password ? 'bad' : '', touched.password ? T.need : ''); probs.push([F.password, T.need]); } else if (!s) { put(F.password, 'bad', T.pw[0]); probs.push([F.password, T.pw[0]]); } else put(F.password, 'ok', '');
+      if (!p) { put(F.password, touched.password ? 'bad' : '', touched.password ? T.need : ''); probs.push([F.password, T.need]); } else put(F.password, 'ok', '');
     }
     if (F.password_repeat) {
       all++; var r = F.password_repeat.value; if (r) fill++;
       if (!r) { put(F.password_repeat, touched.password_repeat ? 'bad' : '', touched.password_repeat ? T.need : ''); probs.push([F.password_repeat, T.need]); }
       else if (r !== (F.password ? F.password.value : '')) { put(F.password_repeat, 'bad', T.rp); probs.push([F.password_repeat, T.rp]); } else put(F.password_repeat, 'ok', '✓ ' + T.rpOk);
     }
-    one('telegram', F.telegram, function (v) { return RX.tg.test(tgClean(v)); }, T.tg);
+    /* Telegram is optional: never blocks the button and is not counted in the progress */
+    if (F.telegram) { var tv = String(F.telegram.value || '').trim(); put(F.telegram, tv ? 'ok' : '', tv ? T.ok : T.tg); }
     if (F.referral) {
       all++; var rv = F.referral.value.trim(); if (rv) fill++;
       spP.className = 'phx-spn' + (rv ? ' on' : ''); spP.innerHTML = rv ? '<i>✓</i><span></span><b></b>' : '<i>?</i><span></span>';
