@@ -1,0 +1,250 @@
+/* PHOINEXES — public site header (test mode), see phx-nav.js */
+
+/* 1 — dark glass cells with a thin orange line under them */
+html.phx-nav .siteHeader .headerInner>.layoutItem,html.phx-nav .siteHeader .logoContainer{background:linear-gradient(180deg,rgba(18,14,14,.78),rgba(8,8,10,.82))!important;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 -1px 0 rgba(253,75,3,.75),inset 0 -14px 18px -16px rgba(253,75,3,.55)!important}
+html.phx-nav .siteHeader{position:relative;z-index:50}
+
+/* 2 · 3 · 4 — items: icon, hover line, active pill */
+html.phx-nav .siteHeader .menuList a.phx-nl{position:relative;display:inline-flex!important;align-items:center;gap:7px;padding:6px 12px!important;border-radius:999px;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s}
+html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni{display:inline-flex;flex:none;width:15px;height:15px;color:#ff7a2f;filter:drop-shadow(0 0 6px rgba(253,75,3,.45))}
+html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni svg{width:100%;height:100%}
+html.phx-nav .siteHeader .menuList a.phx-nl::after{content:"";position:absolute;left:14px;right:14px;bottom:1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff9a5c,#fd4b03);transform:scaleX(0);transform-origin:left center;transition:transform .25s ease}
+html.phx-nav .siteHeader .menuList a.phx-nl:hover::after,html.phx-nav .siteHeader .menuList a.phx-nl:focus-visible::after{transform:scaleX(1)}
+html.phx-nav .siteHeader .menuList a.phx-nl:hover{color:#fff!important}
+html.phx-nav .siteHeader .menuList a.phx-nl.phx-on{background:rgba(253,75,3,.16);border-color:rgba(253,75,3,.55);color:#fff!important;box-shadow:0 0 18px -6px rgba(253,75,3,.7)}
+html.phx-nav .siteHeader .menuList a.phx-nl.phx-on::after{display:none}
+html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors],html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]{padding-right:22px!important}
+html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors]::before,html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]::before{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;margin-top:-4px;border-right:1.5px solid #ff8a4c;border-bottom:1.5px solid #ff8a4c;transform:rotate(45deg)}
+
+/* 5 — sign-up filled orange, log-in outlined */
+html.phx-nav .siteHeader .headerRight .themeBtn.phx-bsu{background:linear-gradient(135deg,#ff7a2f,#fd4b03)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 22px -8px rgba(253,75,3,.9)}
+html.phx-nav .siteHeader .headerRight .themeBtn.phx-bsu:hover{filter:brightness(1.1)}
+html.phx-nav .siteHeader .headerRight .themeBtn.phx-bli{background:rgba(255,255,255,.02)!important;color:#fff!important}
+html.phx-nav .siteHeader .headerRight .themeBtn.phx-bli:hover{background:rgba(253,75,3,.12)!important}
+
+/* 6 — sticky compact bar */
+.phx-hph{height:0}
+html.phx-nav .siteHeader.phx-hfix{position:fixed!important;top:0;left:0;right:0;z-index:9990;animation:phxHdIn .3s ease both}
+html.phx-nav .siteHeader.phx-hfix .headerInner{min-height:0!important}
+html.phx-nav .siteHeader.phx-hfix .headerInner>.layoutItem,html.phx-nav .siteHeader.phx-hfix .logoContainer{height:60px!important;min-height:0!important;background:linear-gradient(180deg,rgba(14,11,11,.6),rgba(8,8,10,.7))!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+html.phx-nav .siteHeader.phx-hfix .logoContainer img{max-height:34px;width:auto}
+html.phx-nav .siteHeader.phx-hfix .menuContainer{margin-top:0!important}
+@keyframes phxHdIn{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+
+/* 7 — drop-down card */
+.phx-mm{position:fixed;z-index:9995;width:420px;display:flex;gap:14px;padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(30,18,12,.96),rgba(10,10,12,.97));border:1px solid rgba(253,75,3,.45);box-shadow:0 24px 60px -20px rgba(0,0,0,.9),0 0 40px -18px rgba(253,75,3,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s linear .18s;font-family:inherit}
+.phx-mm.on{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.phx-mm::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.phx-mm .pic{flex:none;width:140px;height:140px;border-radius:13px;background:#120a07 center/cover no-repeat;border:1px solid rgba(255,255,255,.08)}
+.phx-mm .pic.none{background:radial-gradient(60% 60% at 50% 45%,rgba(253,110,40,.5),transparent 70%),linear-gradient(160deg,#1a0f0a,#08080a)}
+.phx-mm .tx{display:flex;flex-direction:column;min-width:0}
+.phx-mm b{font-size:17px;color:#fff;text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px}
+.phx-mm p{margin:0 0 12px;font:13px/1.5 Arial,sans-serif;color:#c9c9d1}
+.phx-mm .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.phx-mm .bt a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:10px;font:700 12px Arial,sans-serif;text-decoration:none!important}
+.phx-mm .bt .go{background:linear-gradient(135deg,#ff7a2f,#fd4b03);color:#fff!important}
+.phx-mm .bt .su{border:1px solid rgba(255,255,255,.18);color:#e5e5ea!important}
+.phx-mm .bt a:hover{filter:brightness(1.12)}
+
+/* 8 — full-screen phone menu */
+.phx-fm{position:fixed;inset:0;z-index:2147483100;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));background:radial-gradient(80% 50% at 50% 0%,rgba(253,75,3,.22),transparent 70%),rgba(7,7,9,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s linear .22s;overflow-y:auto;font-family:inherit}
+.phx-fm.on{opacity:1;visibility:visible;transition:opacity .22s}
+html.phx-fmo,html.phx-fmo body{overflow:hidden!important}
+.phx-fm .tp{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.phx-fm .lg img{height:34px;width:auto;display:block}
+.phx-fm .x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font:400 26px/1 Arial,sans-serif;cursor:pointer}
+.phx-fm .ls{display:flex;flex-direction:column;gap:8px}
+.phx-fm .ls .it{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);color:#fff!important;text-decoration:none!important;font-size:17px;letter-spacing:.03em;text-transform:uppercase;opacity:0;transform:translateY(8px)}
+.phx-fm.on .ls .it{animation:phxFmIn .32s ease forwards;animation-delay:var(--d,0ms)}
+@keyframes phxFmIn{to{opacity:1;transform:none}}
+.phx-fm .ls .it i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,rgba(255,122,47,.25),rgba(253,75,3,.12));border:1px solid rgba(253,75,3,.4);color:#ff8a4c}
+.phx-fm .ls .it i svg{width:20px;height:20px}
+.phx-fm .ls .it span{flex:1 1 auto;min-width:0}
+.phx-fm .ls .it em{font-style:normal;color:#ff8a4c}
+.phx-fm .ls .it.on{background:rgba(253,75,3,.16);border-color:rgba(253,75,3,.55)}
+.phx-fm .bb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.phx-fm .bb a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;font-size:15px;text-decoration:none!important}
+.phx-fm .bb .fill{background:linear-gradient(135deg,#ff7a2f,#fd4b03);color:#fff!important;box-shadow:0 10px 24px -10px rgba(253,75,3,.9)}
+.phx-fm .bb .line{border:1px solid rgba(255,255,255,.22);color:#fff!important}
+.phx-fm .ft{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:6px}
+.phx-fm .ft>*{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;font:700 14px Arial,sans-serif;text-decoration:none!important;cursor:pointer}
+.phx-fm .ft svg{width:18px;height:18px}
+.phx-fm .ft .tg{background:linear-gradient(135deg,#29a9eb,#1d8cc7);color:#fff!important;border:0}
+.phx-fm .ft .sp{background:rgba(253,75,3,.14);border:1px solid rgba(253,75,3,.5);color:#ffb07a}
+@media (prefers-reduced-motion:reduce){.phx-fm.on .ls .it{animation:none;opacity:1;transform:none}html.phx-nav .siteHeader.phx-hfix{animation:none}}
+/* items a bit tighter so they fit next to the PDF button; under 1440px the icons step aside */
+html.phx-nav .siteHeader .menuList a.phx-nl{padding:5px 8px!important;gap:6px}html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni{width:14px;height:14px}html.phx-nav .siteHeader .menuList a.phx-nl::after{left:9px;right:9px}html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors],html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]{padding-right:18px!important}html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors]::before,html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]::before{right:6px}@media (max-width:1440px){html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni{display:none}}
+
+/* «Партнёрам»: rank tabs, status card and the level grid in the cabinet's style */
+html.phx-prg .programTabs .tabsList{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+html.phx-prg .programTabs .tabsList li{margin:0!important;min-width:0}
+html.phx-prg .programTabs .tabsList li .decor{display:none!important}
+html.phx-prg .programTabs .tabsList{grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%!important}html.phx-prg .programTabs .tabsList li{width:auto!important;max-width:none!important;justify-self:stretch!important;flex:none!important}html.phx-prg .programTabs .tabsList a{width:100%!important;max-width:none!important}
+html.phx-prg .programTabs .tabsList a{display:flex!important;align-items:center;justify-content:center;gap:10px;height:56px!important;padding:0 14px!important;border-radius:16px!important;border:1px solid rgba(255,255,255,.1)!important;background:linear-gradient(160deg,rgba(30,30,36,.92),rgba(14,14,18,.92))!important;clip-path:none!important;color:#d9d9e0!important;font-size:15px!important;transition:background .25s,border-color .25s,box-shadow .25s,transform .2s}
+html.phx-prg .programTabs .tabsList a::before,html.phx-prg .programTabs .tabsList a::after{display:none!important}
+html.phx-prg .programTabs .tabsList a .ri{width:34px;height:34px;object-fit:contain;flex:none;filter:drop-shadow(0 0 8px rgba(253,90,10,.45))}
+html.phx-prg .programTabs .tabsList a:hover{border-color:rgba(253,75,3,.55)!important;transform:translateY(-2px)}
+html.phx-prg .programTabs .tabsList a.active{color:#fff!important;border-color:transparent!important;background:linear-gradient(135deg,#ff8a3d,#fd4b03)!important;box-shadow:0 10px 28px -10px rgba(253,75,3,.85)}
+html.phx-prg .programTabs .tabsList a.active .ri{filter:drop-shadow(0 0 10px rgba(255,255,255,.55))}
+html.phx-prg .programTabs .statusPanel{border-radius:22px!important;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,rgba(253,75,3,.22),rgba(253,75,3,0) 60%),linear-gradient(170deg,#1c1612,#0e0e12)!important;border:1px solid rgba(253,75,3,.28)!important;box-shadow:0 24px 60px -30px rgba(253,75,3,.6)}
+html.phx-prg .programTabs .statusPanel .rankIcon img{width:130px!important;height:130px!important;object-fit:contain;filter:drop-shadow(0 0 24px rgba(253,90,10,.65));animation:phxRkF 5s ease-in-out infinite}
+@keyframes phxRkF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+html.phx-prg .programTabs .levelList{gap:8px!important}
+html.phx-prg .programTabs .levelCard{--k:.3;position:relative;border-radius:14px!important;border:1px solid rgba(253,75,3,calc(.1 + .5 * var(--k)))!important;background:radial-gradient(90% 90% at 50% 110%,rgba(253,75,3,calc(.05 + .35 * var(--k))),rgba(253,75,3,0) 70%),linear-gradient(160deg,#18181d,#0d0d11)!important;transition:transform .2s,box-shadow .25s,border-color .25s;overflow:hidden}
+html.phx-prg .programTabs .levelCard:hover{transform:translateY(-3px);box-shadow:0 12px 26px -12px rgba(253,75,3,.8);border-color:rgba(253,75,3,.8)!important}
+html.phx-prg .programTabs .levelCard .level{border-radius:999px!important;background:rgba(255,255,255,.06)!important;color:#a9a9b3!important;font-size:11px!important}
+html.phx-prg .programTabs .levelCard .percent{color:hsl(24,100%,calc(62% + 20% * var(--k)))!important;text-shadow:0 0 calc(18px * var(--k)) rgba(253,90,10,.6)}
+html.phx-prg .programTabs .levelCard.phx-l1{border-color:#fd4b03!important;background:linear-gradient(150deg,rgba(253,75,3,.38),rgba(253,75,3,.08) 70%),#120c09!important}
+html.phx-prg .programTabs .levelCard.phx-l1 .percent{color:#fff!important;text-shadow:0 0 18px rgba(253,90,10,.9)}
+@media (max-width:1100px){html.phx-prg .programTabs .tabsList{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:600px){html.phx-prg .programTabs .tabsList{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.phx-prg .programTabs .tabsList a{height:48px!important;font-size:13px!important}html.phx-prg .programTabs .tabsList a .ri{width:26px;height:26px}html.phx-prg .programTabs .statusPanel .rankIcon img{width:96px!important;height:96px!important}}
+@media (prefers-reduced-motion:reduce){html.phx-prg .programTabs .statusPanel .rankIcon img{animation:none}}
+
+/* Pulse + / Pulse Pro tabs: one plan at a time, like Medium */
+.tarifsList.phx-psH{display:none!important}
+.phx-ps{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;align-items:stretch;margin-top:4px}
+.phx-ps .ar{display:flex;align-items:center;justify-content:center;border:0;border-radius:14px;cursor:pointer;color:#fff;background:linear-gradient(160deg,#1b1b20,#0d0d11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .2s,background .2s}
+.phx-ps .ar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.phx-ps .ar:hover{box-shadow:inset 0 0 0 1px rgba(253,75,3,.8),0 0 22px -6px rgba(253,75,3,.8);background:linear-gradient(160deg,#2a160c,#120c09)}
+.phx-ps .sl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px;min-height:520px}
+.phx-ps .sl.fx>*{animation:phxPsIn .45s ease both}.phx-ps .sl.fx>.in{animation-delay:.05s}.phx-ps .sl.fx>.rs{animation-delay:.1s}
+@keyframes phxPsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.phx-ps .im{position:relative;border-radius:16px;overflow:hidden;background:#050505}
+.phx-ps .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 50%}
+.phx-ps .in{display:flex;flex-direction:column;gap:20px;padding:28px 30px;border-radius:16px;background:linear-gradient(170deg,#232328,#18181c)}
+.phx-ps .nm b{display:block;font:400 30px/1.1 "Nasalization Rg",Arial,sans-serif;color:#fd4b03;letter-spacing:.02em}
+.phx-ps .nm span{display:block;margin-top:4px;color:#e9e9ee;font-size:15px}
+.phx-ps .rw{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}
+.phx-ps .rw i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.18);color:#d8d8de;font-size:18px}
+.phx-ps .rw span{display:block;color:#9d9da8;font-size:13px}.phx-ps .rw b{display:block;color:#fff;font-size:15px;font-weight:600}
+.phx-ps .amt{margin-top:auto}.phx-ps .amt label{display:block;color:#9d9da8;font-size:13px;margin-bottom:8px}
+.phx-ps .ip{position:relative}.phx-ps .ip input{width:100%;height:52px;padding:0 80px 0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#2c2c32;color:#fff;font:600 18px Arial,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.phx-ps .ip input:focus{border-color:rgba(253,75,3,.75);box-shadow:0 0 0 3px rgba(253,75,3,.18)}
+.phx-ps .ip span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#c9c9d1;font-weight:700;font-size:13px}
+.phx-ps .amt small{display:block;margin-top:10px;color:#9d9da8;font-size:12.5px}.phx-ps .amt small b{color:#fff}.phx-ps .amt small em{font-style:normal;color:#f87171}
+.phx-ps.bad .ip input{border-color:rgba(248,113,113,.8)}
+.phx-ps .rs{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:28px 22px;border-radius:16px;text-align:center;background:radial-gradient(90% 70% at 70% 80%,rgba(253,75,3,.28),rgba(253,75,3,0) 70%),linear-gradient(170deg,#140d09,#070606)}
+.phx-ps .rs span{display:block;color:#fff;font-size:13px;margin-bottom:4px}.phx-ps .rs b{color:#ff6a1f;font-size:18px;font-weight:700}
+.phx-ps .rs .go{align-self:center;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;min-width:200px;height:48px;padding:0 24px;border:1px solid #fd4b03;color:#fff;text-decoration:none;font-weight:700;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));background:rgba(253,75,3,.08);transition:background .2s,box-shadow .2s}
+.phx-ps .rs .go:hover{background:#fd4b03;box-shadow:0 0 26px rgba(253,75,3,.7)}
+.phx-ps.bad .rs .go{opacity:.5;pointer-events:none}
+.phx-ps .dots{grid-column:1/-1;display:flex;justify-content:center;gap:8px;margin-top:6px}
+.phx-ps .dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:width .25s,background .25s}
+.phx-ps .dots button.on{width:26px;border-radius:6px;background:#fd4b03}
+@media (max-width:1100px){.phx-ps .sl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.phx-ps .im{grid-column:1/-1;height:240px}}
+@media (max-width:700px){.phx-ps{grid-template-columns:minmax(0,1fr)}.phx-ps .ar{position:absolute;top:96px;z-index:3;width:42px;height:42px;background:rgba(10,10,14,.75)}.phx-ps .ar.l{left:8px}.phx-ps .ar.r{right:8px}.phx-ps .sl{grid-template-columns:minmax(0,1fr);min-height:0}.phx-ps .im{height:220px}.phx-ps .in{padding:20px}.phx-ps .nm b{font-size:24px}}
+
+/* ---------- main page in the cabinet's style (test build) ---------- */
+html.phx-home,html.phx-home body{background:#0b0b0e!important}
+html.phx-home section.padSection .layoutItem,html.phx-home section.padSection .sectionBack{clip-path:inset(6px round 18px)}
+html.phx-home section.padSection .layoutItem.phx-tx{background:linear-gradient(160deg,rgba(32,32,38,.92),rgba(16,16,20,.92))!important;box-shadow:inset 0 0 0 7px #0b0b0e,inset 0 0 0 8px rgba(255,255,255,.08)}
+html.phx-home .themeBtn{clip-path:none!important;border-radius:12px!important;border:0!important;background:linear-gradient(135deg,#fd4b03,#ff8a3d)!important;color:#fff!important;box-shadow:0 8px 22px rgba(253,75,3,.35);transition:transform .2s,box-shadow .2s}
+html.phx-home .themeBtn::before,html.phx-home .themeBtn::after{display:none!important}
+html.phx-home .themeBtn.light{background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important}
+html.phx-home .themeBtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(253,75,3,.45)}
+html.phx-home .themeBtn.light:hover{box-shadow:inset 0 0 0 1px rgba(253,75,3,.6)!important}
+html.phx-home .calcSection .choices__inner,html.phx-home .calcSection input{border-radius:12px!important;background:#16161b!important;border:1px solid rgba(255,255,255,.1)!important}
+html.phx-home .phx-tl>li:not(.on){opacity:.68}
+/* ---------- «О нас» · company documents in the cabinet's card style ---------- */
+html.phx-docs .docSection .layoutGrid>.layoutItem{clip-path:inset(6px round 18px)}
+html.phx-docs .docSection .layoutGrid>.layoutItem:not(.docItem){padding:34px 36px!important;justify-content:center}
+html.phx-docs .docSection .layoutGrid>.layoutItem:not(.docItem)::after{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:4px;border-radius:18px 0 0 18px;background:linear-gradient(#fd4b03,#ff8a3d);box-shadow:0 0 18px rgba(253,75,3,.7)}
+html.phx-docs .docSection .textItem{margin-bottom:14px!important}
+html.phx-docs .docSection .textItem>span{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ff8a3d}
+html.phx-docs .docSection .textItem .textValue{color:#fff;font-weight:700;line-height:1.4}
+html.phx-docs .docSection .textItem:first-child .textValue:first-child{font-size:20px;letter-spacing:.03em}
+html.phx-docs .docSection .textItem:first-child .textValue+.textValue{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:12px;background:rgba(253,75,3,.15);border:1px solid rgba(253,75,3,.45);color:#ffb07a}
+html.phx-docs .docSection .authLink .themeBtn{clip-path:none!important;border-radius:12px!important;border:0!important;background:linear-gradient(135deg,#fd4b03,#ff8a3d)!important;color:#fff!important;box-shadow:0 8px 22px rgba(253,75,3,.35);padding:0 18px!important}
+html.phx-docs .docSection .authLink .themeBtn::before,html.phx-docs .docSection .authLink .themeBtn::after,html.phx-docs .docSection .btnParent>.decor{display:none!important}
+html.phx-docs .docSection .docItem{background:radial-gradient(circle at 50% 38%,rgba(253,75,3,.18),transparent 62%),linear-gradient(160deg,#1d1d23,#0f0f12)!important;flex-direction:column;align-items:center;justify-content:center}
+html.phx-docs .docSection .docItem .docLink{transform:translateY(-14px) scale(.86);transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+html.phx-docs .docSection .docItem .imageContainer{border-radius:10px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1)}
+html.phx-docs .docSection .docItem:hover .docLink{transform:translateY(-22px) scale(.9) rotate(-1.5deg);filter:drop-shadow(0 0 22px rgba(253,75,3,.45))}
+html.phx-docs .docSection .docItem .iconBtn .themeBtn{clip-path:none!important;border-radius:50%!important;border:0!important;background:#fd4b03!important;box-shadow:0 6px 18px rgba(253,75,3,.55)}
+html.phx-docs .docSection .docItem .iconBtn .icon{color:#fff!important}
+html.phx-docs .docSection .phx-dcap{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;pointer-events:none}
+html.phx-docs .docSection .phx-dcap b{font-size:13px;color:#fff;letter-spacing:.02em}
+html.phx-docs .docSection .phx-dcap span{font-size:10px;letter-spacing:.14em;color:#8f8f9a}
+
+/* Medium in the Pulse look */
+.tabsPlanSlider.phx-psH{display:none!important}
+.phx-psM .im img{object-position:50% 50%}
+.phx-ps .rws{display:flex;flex-direction:column;gap:20px}
+.phx-ps .rw.ac i,.phx-ps .rw.ac span,.phx-ps .rw.ac b{color:#fd4b03;border-color:rgba(253,75,3,.6)}
+.phx-ps .res{display:flex;flex-direction:column;gap:16px}
+/* Instagram, Facebook, X hidden everywhere for now */
+.contactsList li:has(a[href*="instagram.com"]),.contactsList li:has(a[href*="facebook.com"]),.contactsList li:has(a[href*="//x.com"]),.contactsList li:has(a[href*="twitter.com"]),.socialsList li:has(a[href*="instagram.com"]),.socialsList li:has(a[href*="facebook.com"]),.socialsList li:has(a[href*="//x.com"]),.socialsList li:has(a[href*="twitter.com"]){display:none!important}
+/* «Контакты» on wide screens: the map no longer runs under the address card — map on top, the address card as a wide strip under it */
+@media (min-width:1800px){.contactsMap{height:calc(50% - 1px)!important}.contactsLocation .addressCard{grid-column:1/span 2!important;grid-row-start:2!important;background-position:center 40%!important;box-shadow:inset 0 0 0 1px rgba(253,75,3,.25)}}
+.contactsLocation .addressCard{position:relative;isolation:isolate}
+.contactsLocation .addressCard::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25) 65%,rgba(0,0,0,0));z-index:-1}
+/* «Наши предложения»: the currency list opens over the result card (it was cut by the select's own overflow); the result card without the dotted picture */
+.calcSection .paymentSelect .choices.is-open{overflow:visible!important;z-index:40!important}
+.calcSection .calcForm .sectionHead{z-index:5}.calcSection .calcForm .sectionHead:has(.choices.is-open){clip-path:none!important}
+.calcSection .resultItem{background-image:radial-gradient(70% 90% at 50% 120%,rgba(253,75,3,.22),rgba(253,75,3,0) 70%),linear-gradient(165deg,#16161b,#0d0d11)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+/* section pictures placed so their subject is whole: «03» bull without the logo under the number; on wide screens the step and office pictures fill only the open window */
+.phx-bg-back-management-3{background-position:20% center!important}
+@media (min-width:1800px){.phx-bg-back-step-2{top:0!important;height:auto!important;background-position:center bottom!important}.phx-bg-back-about{left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;background-position:center!important;background-size:cover!important}}
+/* phones: languages live in the burger menu, no floating «RU» pill over the page */
+@media (max-width:991px){html.phx-fmlg .phx-lpill,html.phx-fmlg .phx-lpl{display:none!important}}
+.phx-fm .lgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.phx-fm .lgs a{display:flex;align-items:center;gap:7px;min-width:0;height:38px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#e9e9ee!important;font:600 12px/1 Arial,sans-serif;text-decoration:none!important;white-space:nowrap;overflow:hidden}
+.phx-fm .lgs a.on{background:linear-gradient(90deg,rgba(253,75,3,.28),rgba(253,75,3,.06));border-color:#fd4b03;color:#fff!important}
+.phx-fm .lgs a img,.phx-fm .lgs a svg,.phx-fm .lgs a .phx-flag{width:18px;height:13px;flex:none;border-radius:2px;overflow:hidden}
+.phx-fm .lgs a .phx-flag svg{width:100%;height:100%}
+/* «О нас»: the road map slider no longer makes the page wider than the phone screen */
+.roadmapSection{overflow-x:hidden;overflow-x:clip}
+/* company documents: the card itself opens the PDF, the small round icon no longer covers the caption */
+html.phx-docs .docSection .docItem .btnContainer{display:none!important}
+/* «Партнёрам»: locked levels folded into one line */
+.levelList .levelCard.phx-lkH{display:none!important}
+.levelList .phx-lkN{grid-column:1/-1;flex:1 1 100%;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:12px;border:1px dashed rgba(253,75,3,.45);background:rgba(253,75,3,.06);color:#d6d6dc;font:600 13px/1.3 Arial,sans-serif;text-align:center}
+.levelList .phx-lkN::before{content:"";width:14px;height:14px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fd4b03' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+/* FAQ: section buttons in the new style (rounded cards, the active one orange), no old corner decoration */
+.faqTabs .tabsList li{padding:0!important;margin:0 0 8px!important;list-style:none}
+.faqTabs .tabsList li .decor{display:none!important}
+.faqTabs .tabsList li a{clip-path:none!important;-webkit-clip-path:none!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:14px!important;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012))!important;color:#d6d6dc!important;height:48px!important;padding:0 18px!important;font-weight:600;justify-content:flex-start!important;transition:border-color .2s,color .2s,box-shadow .2s,background .2s}
+.faqTabs .tabsList li a::before,.faqTabs .tabsList li a::after{display:none!important}
+.faqTabs .tabsList li a:hover{border-color:rgba(253,75,3,.55)!important;color:#fff!important}
+.faqTabs .tabsList li a.active{background:linear-gradient(135deg,#fd4b03,#ff8a3d)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 10px 24px -10px rgba(253,75,3,.7)}
+@media (max-width:767px){.faqTabs .tabsList li a{height:42px!important;padding:0 12px!important;font-size:13px!important;justify-content:center!important}}
+/* phone menu languages: two columns, flag + full name (no short code, nothing cut) */
+.phx-fm .lgs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phx-fm .lgs .phx-lcode{display:none!important}
+.phx-fm .lgs .phx-ln{overflow:hidden;text-overflow:ellipsis}
+/* header on computers: one continuous bar — the menu takes the room it needs, the right buttons only their own width; nothing slides under the right part in any language */
+@media (min-width:992px){
+html.phx-nav .siteHeader .headerInner{display:flex!important;gap:0!important}
+html.phx-nav .siteHeader .headerInner>.layoutItem{margin:0!important;border-radius:0!important}
+html.phx-nav .siteHeader .headerInner>.layoutItem.mainItem{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important}
+html.phx-nav .siteHeader .headerInner>.layoutItem:not(.mainItem){flex:0 0 auto!important;width:auto!important;max-width:none!important;padding-left:18px!important}
+html.phx-nav .siteHeader .menuContainer{min-width:0;flex:1 1 auto}
+html.phx-nav .siteHeader .menuList{flex-wrap:nowrap!important;white-space:nowrap}
+html.phx-nav.phx-mt1 .siteHeader .menuList a.phx-nl .phx-ni{display:none!important}
+html.phx-nav.phx-mt2 .siteHeader .menuList a.phx-nl{padding:5px 6px!important;font-size:12px!important;letter-spacing:.02em}
+html.phx-nav.phx-mt3 .siteHeader .menuList a.phx-nl{padding:4px 4px!important;font-size:11px!important;letter-spacing:0}
+html.phx-nav.phx-mt3 .siteHeader .menuList li{margin:0 1px!important}
+}
+/* no divider lines: the header parts and the picture cells keep only the orange bottom line, not a grey frame between them */
+html.phx-nav .siteHeader .headerInner>.layoutItem,html.phx-nav .siteHeader .logoContainer{box-shadow:inset 0 -1px 0 rgba(253,75,3,.75),inset 0 -14px 18px -16px rgba(253,75,3,.55)!important}
+html.phx-nav .siteHeader.phx-hfix .headerInner>.layoutItem,html.phx-nav .siteHeader.phx-hfix .logoContainer{background:linear-gradient(180deg,rgba(14,11,11,.95),rgba(8,8,10,.97))!important}
+html.phx-nav .pageWrapper .stubItem,html.phx-nav .pageWrapper .backItem,html.phx-nav .pageWrapper .layoutItem.phx-hasimg{box-shadow:none!important}
+html.phx-nav .pageWrapper .imageItem>.layoutItem{background-color:transparent!important}
+/* computers: the content no longer sticks to the right edge of the screen */
+@media (min-width:1400px){html.phx-nav .pageWrapper .container,html.phx-nav .siteHeader .container{padding-right:clamp(16px,2.6vw,72px)!important;box-sizing:border-box}}
+/* «Контакты» address card: no location icon, label and address together at the bottom */
+html.phx-nav .contactsLocation .addressCard{justify-content:flex-end!important;gap:6px!important}
+html.phx-nav .contactsLocation .addressCard .themeIcon,html.phx-nav .contactsLocation .addressCard .socIcon{display:none!important}
+html.phx-nav .contactsLocation .addressCard .itemLabel{margin:0!important}
+html.phx-nav .contactsLocation .addressCard .itemLabel+*{margin-top:4px!important}
+html.phx-nav .contactsLocation .addressContent{gap:4px;margin:0!important}
+html.phx-nav .contactsLocation .addressContent>*{margin-top:0!important;margin-bottom:0!important}
+/* main page: no grey grid behind the cards, empty grey tiles gone, text never glued to the card's top edge */
+html.phx-home section.padSection .layoutGrid.mainItem,html.phx-home section.padSection .sectionHead{background-color:transparent!important}
+html.phx-home section.padSection .layoutItem.phx-emp{background:transparent!important;box-shadow:none!important}
+html.phx-home section.padSection .layoutItem.phx-tx{padding-top:clamp(28px,2.6vw,46px)!important}
+html.phx-home section.padSection .layoutItem:has(>.titleWrapper){clip-path:none!important;padding-top:14px!important;height:auto!important;min-height:0}
+/* «О нас»: address and registration number as two clean cards, text centred inside (no fixed-height frame drawn above it) */
+html.phx-nav .layoutGrid.addGrid:has(.iconTextItem){gap:10px!important;padding-top:10px!important}
+html.phx-nav .layoutGrid.addGrid:has(.iconTextItem)>.layoutItem::before{display:none!important}
+html.phx-nav .layoutGrid.addGrid:has(.iconTextItem)>.layoutItem{min-height:72px!important;height:auto!important;padding-top:14px!important;padding-bottom:14px!important;align-items:center!important;border-radius:16px;background:linear-gradient(160deg,rgba(32,32,38,.92),rgba(16,16,20,.92))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;clip-path:none!important}
