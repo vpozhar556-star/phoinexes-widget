@@ -239,3 +239,8 @@ html.phx-nav .contactsLocation .addressCard .itemLabel{margin:0!important}
 html.phx-nav .contactsLocation .addressCard .itemLabel+*{margin-top:4px!important}
 html.phx-nav .contactsLocation .addressContent{gap:4px;margin:0!important}
 html.phx-nav .contactsLocation .addressContent>*{margin-top:0!important;margin-bottom:0!important}
+/* main page: no grey grid behind the cards, empty grey tiles gone, text never glued to the card's top edge */
+html.phx-home section.padSection .layoutGrid.mainItem,html.phx-home section.padSection .sectionHead{background-color:transparent!important}
+html.phx-home section.padSection .layoutItem.phx-emp{background:transparent!important;box-shadow:none!important}
+html.phx-home section.padSection .layoutItem.phx-tx{padding-top:clamp(28px,2.6vw,46px)!important}
+html.phx-home section.padSection .layoutItem:has(>.titleWrapper){clip-path:none!important;padding-top:14px!important;height:auto!important;min-height:0}
