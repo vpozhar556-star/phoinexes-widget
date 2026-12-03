@@ -2503,3 +2503,8 @@ html.phx-cab2 .settingsTabs .passwordPanel .textTitle{display:block;text-align:l
 /* success window: only the first accrual date and one orange «Мои планы» button */
 .phx-sx .bt .more,.phx-sx .bt .ref,.phx-sx .fa .cd,.phx-sx .pg{display:none!important}
 .phx-sx .bt{grid-template-columns:1fr!important}
+/* «Орбита команды»: big counts (1515 …) and their % never run out of the Active / Inactive cards */
+html.phx-cab2 .phx-d2 .lg .st>div{display:flex!important;flex-wrap:wrap;align-items:baseline;column-gap:8px;overflow:hidden}
+html.phx-cab2 .phx-d2 .lg .st>div>span,html.phx-cab2 .phx-d2 .lg .st>div>i{flex:0 0 100%}
+html.phx-cab2 .phx-d2 .lg .st b{font-size:clamp(22px,1.9vw,30px)!important}
+html.phx-cab2 .phx-d2 .lg .st em{margin-left:auto;white-space:nowrap}
