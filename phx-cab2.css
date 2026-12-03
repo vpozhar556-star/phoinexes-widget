@@ -2452,3 +2452,15 @@ html.phx-cab2 .linkInfo.phx-lqrOn .formItem{width:100%;max-width:440px}
 @media (max-width:760px){.phx-lqr .q img{width:120px;height:120px}}
 /* laptop screens: the three partner counters on «Моя команда» fit their cards */
 @media (min-width:1025px) and (max-width:1419px){html.phx-cab2 .partnersInfo .infoItem .cabValue{font-size:20px!important}html.phx-cab2 .partnersInfo .infoItem .cabLabel{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.phx-cab2 .partnersInfo .infoItem{column-gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.phx-cab2 .partnersInfo .infoItem>i,html.phx-cab2 .partnersInfo .infoItem .cabIcon{width:30px!important;height:30px!important}}
+
+/* «Партнёрская программа» ref-link card on wide screens: link + share buttons on the left, QR on the right, no big empty box */
+@media (min-width:1101px){
+html.phx-cab2 .linkInfo.phx-lqrOn{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"f q" "s q" "b q"!important;align-content:center!important;justify-items:start!important;column-gap:40px!important;row-gap:12px!important;padding:26px 40px!important;background:radial-gradient(60% 90% at 88% 50%,rgba(253,75,3,.16),rgba(253,75,3,0) 70%),linear-gradient(160deg,#17171c,#0f0f13)!important}
+html.phx-cab2 .linkInfo.phx-lqrOn .formItem{grid-area:f;max-width:560px!important}
+html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr{display:contents}
+html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr .q{grid-area:q;align-self:center}
+html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr .q img{width:170px;height:170px}
+html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr small{grid-area:s;text-align:left;font-size:12px;max-width:420px}
+html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr .sh{grid-area:b}
+html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr .sh a{height:38px;padding:0 20px;font-size:13px}
+}
