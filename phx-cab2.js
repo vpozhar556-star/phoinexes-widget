@@ -3606,6 +3606,11 @@
     setInterval(function () { if (!document.hidden && L.some(function (d) { return Date.now() + d.off > d.en + 20000; })) load(); }, 30000);
   })();
 
+  /* currency cards (wallets, withdraw, invest): for plain coins the network line repeats the name (BTC / BTC) — the copy is hidden */
+  (function () {
+    var run = function () { [].forEach.call(document.querySelectorAll('.currencyLabel .name'), function (n) { var x = n.nextElementSibling; if (x && x.tagName === 'SPAN' && !x.className && x.textContent.trim() === n.textContent.trim()) x.style.display = 'none'; }); };
+    run(); setTimeout(run, 1200); setTimeout(run, 3500);
+  })();
   if (location.pathname.indexOf('/partner/') !== 0) return;
   /* «Моя команда»: on wide screens the page title sits in one row with the three tiles */
   (function () {
@@ -3882,11 +3887,6 @@
       var lh = lv.querySelector('.lh'); if (lh && !lh.querySelector('.bd')) { var bd = document.createElement('em'); bd.className = 'bd'; bd.textContent = D.o.length + ' ' + T.open; lh.appendChild(bd); }
       var lc = lv.querySelector('.lc'); lv.insertBefore(g, lc ? lc.nextSibling : null); lv.classList.add('phx-lg2');
     });
-  })();
-  /* currency cards (wallets, withdraw, invest): for plain coins the network line repeats the name (BTC / BTC) — the copy is hidden */
-  (function () {
-    var run = function () { [].forEach.call(document.querySelectorAll('.currencyLabel .name'), function (n) { var x = n.nextElementSibling; if (x && x.tagName === 'SPAN' && !x.className && x.textContent.trim() === n.textContent.trim()) x.style.display = 'none'; }); };
-    run(); setTimeout(run, 1200); setTimeout(run, 3500);
   })();
   /* «Моя команда»: the referral link card fills its height — the QR code right in the card and share buttons under the link */
   (function () {
