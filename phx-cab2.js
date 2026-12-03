@@ -5,12 +5,12 @@
   if (!document.querySelector('.cabWrapper')) return;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   /* real Excel files (.xlsx) for the downloads: bold orange header, column widths, frozen header row, filter, numbers as numbers, coloured status */
-  /* Telegram icons everywhere lead to the company Telegram; WhatsApp buttons are not shown */
+  /* Telegram share icons everywhere lead to the company Telegram group; WhatsApp buttons are not shown */
   (function () {
-    var TG = 'https://t.me/phoinexesofficial';
+    var TG = 'https://t.me/phoinexesgroup';
     var fix = function () {
       [].forEach.call(document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"], a.wa'), function (a) { a.style.setProperty('display', 'none', 'important'); });
-      [].forEach.call(document.querySelectorAll('a[href*="t.me/share"]'), function (a) { a.href = TG; a.title = 'PHOINEXES Telegram'; });
+      [].forEach.call(document.querySelectorAll('a[href*="t.me/share"]'), function (a) { a.href = TG; a.title = 'PHOINEXES Telegram group'; });
     };
     fix(); setTimeout(fix, 1500); setTimeout(fix, 4000);
     var tm; new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(fix, 250); }).observe(document.body, { childList: true, subtree: true });
