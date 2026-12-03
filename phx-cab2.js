@@ -3896,7 +3896,7 @@
       var li = document.querySelector('.cabContent .linkInfo.qrPanel'), im = li && li.querySelector('.qrItem img, .qrImage img');
       if (!li || !im || !im.getAttribute('src')) { if (++n < 20) setTimeout(go, 500); return; }
       if (li.querySelector('.phx-lqr')) return;
-      var inp = li.querySelector('input'), url = inp ? inp.value : '', tx = RU ? 'Присоединяйся к PHOINEXES' : 'Join PHOINEXES';
+      var inp = li.querySelector('#refLink, input'), url = inp ? (inp.value || inp.textContent || '').trim() : '', tx = RU ? 'Присоединяйся к PHOINEXES' : 'Join PHOINEXES';
       var w = document.createElement('div'); w.className = 'phx-lqr';
       w.innerHTML = '<div class="q"><img alt="QR"></div><small></small><div class="sh"><a class="tg" target="_blank" rel="noopener">Telegram</a><a class="wa" target="_blank" rel="noopener">WhatsApp</a></div>';
       w.querySelector('img').src = im.getAttribute('src');
