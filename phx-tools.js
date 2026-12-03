@@ -164,8 +164,8 @@
     '.phx-tools .tbs button:hover{background:rgba(255,255,255,.05)}' +
     '.phx-tools .tbs button.on{background:linear-gradient(135deg,rgba(253,75,3,.95),rgba(255,138,61,.9));box-shadow:0 6px 20px rgba(253,75,3,.35)}' +
     '.phx-tools .tbs button.on .pic{filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}' +
-    '.phx-tools .gi{gap:10px}.phx-tools .gi button{width:68px;height:68px;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}' +
-    '.phx-tools .gi button .pic{font-size:66px;transition:transform .2s}.phx-tools .gi button:hover .pic{transform:scale(1.12)}' +
+    '.phx-tools .gi{gap:6px;margin-bottom:10px}.phx-tools .gi button{width:50px;height:50px;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}' +
+    '.phx-tools .gi button .pic{font-size:48px;transition:transform .2s}.phx-tools .gi button:hover .pic{transform:scale(1.12)}' +
     '.phx-tools .gi button.on{box-shadow:0 0 0 1px #fd4b03,0 0 18px rgba(253,75,3,.35)}' +
     '.phx-tools .bt .pic{font-size:22px}' +
     '.phx-tools .ring .in b .pic{font-size:58px;filter:drop-shadow(0 4px 10px rgba(253,75,3,.4))}' +
