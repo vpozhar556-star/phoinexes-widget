@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var H = document.querySelector('header.siteHeader');
-  if (!H || document.documentElement.classList.contains('phx-nav')) return;
+  if (!H || window.__phxNavOn) return; window.__phxNavOn = 1; /* a flag, not the class: the site's <html> may already carry phx-nav */
   document.documentElement.classList.add('phx-nav');
   /* «Соглашение» in the top menu too (the same link as in the footer menu) */
   (function () { var ml = H.querySelector('.menuList'); if (!ml || ml.querySelector('a[href*="agreement"]')) return; var src = document.querySelector('a[href*="/agreements"]'); if (!src) return; var li = document.createElement('li'), a = document.createElement('a'); a.href = src.getAttribute('href'); a.textContent = (src.textContent || '').trim(); li.appendChild(a); ml.appendChild(li); })();
