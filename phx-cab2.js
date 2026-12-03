@@ -1805,6 +1805,7 @@
         var pc = D.nx.items.length ? Math.min.apply(null, D.nx.items.map(function (x) { return x.n ? Math.min(100, x.v / x.n * 100) : 100; })) : 0;
         h += '<i class="ar">→</i><span class="a nx">' + (D.nx.ic ? '<img src="' + ex(D.nx.ic) + '" alt="">' : '') + '<b>' + ex(D.nx.n) + '</b></span><em>' + Math.floor(pc) + '%</em></div>';
         D.nx.items.forEach(function (x, i) {
+          if (/депозит|deposit/i.test(x.l || (i ? '' : 'deposit'))) return; /* the personal-deposit line is not shown in this card */
           var p = x.n ? Math.min(100, x.v / x.n * 100) : 100, ok = p >= 100;
           h += '<div class="pb' + (ok ? ' ok' : '') + '"><div class="t"><span>' + ex(x.l || (i ? (RU ? 'Оборот структуры' : 'Structure turnover') : (RU ? 'Личный депозит' : 'Personal deposit'))) + '</span><b>' + (ok ? '✓' : usd(x.v) + ' / ' + usd(x.n)) + '</b></div><i><s style="width:' + p.toFixed(1) + '%"></s></i>' +
             (ok ? '' : '<small>' + (RU ? 'Осталось ' : 'Left ') + usd(x.n - x.v) + '</small>') + '</div>';
