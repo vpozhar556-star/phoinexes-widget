@@ -261,3 +261,65 @@
   };
   go(); setTimeout(go, 1200);
 })();
+
+/* «Инвесторам» / main page, Medium tab (public, test mode): the same one-plan-at-a-time look as Pulse + / Pulse Pro, with Medium's own
+   pictures; the numbers come from the site's own Medium calculator (kept hidden, the amount is passed to it and its results are read back) */
+(function () {
+  'use strict';
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var L = RU ? { bad: 'Сумма вне лимитов плана', inv: 'Инвестировать' } : { bad: 'Amount is outside the plan limits', inv: 'Invest' };
+  var tx = function (e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var num = function (s) { return parseFloat(String(s || '').replace(/,/g, '').replace(/[^\d.]/g, '')) || 0; };
+  var el = function (t, c, s) { var e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
+  var setV = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+  var go = function () {
+    var sw = document.querySelector('#plans-medium .tabsPlanSlider'); if (!sw || sw.__phxPs || sw.closest('.cabContent')) return;
+    var S = [].filter.call(sw.querySelectorAll('.swiper-slide'), function (s) { return !s.classList.contains('swiper-slide-duplicate') && s.querySelector('.cardResult') && s.querySelector('input[type=number]'); });
+    if (!S.length) return; sw.__phxPs = 1;
+    var w = el('div', 'phx-ps phx-psM');
+    w.innerHTML = '<button type="button" class="ar l" aria-label="‹"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<div class="sl"><div class="im"><img alt=""></div>' +
+      '<div class="in"><div class="nm"><b></b><span></span></div><div class="rws"></div>' +
+      '<div class="amt"><label></label><div class="ip"><input type="text" inputmode="decimal" autocomplete="off"><span>USDT</span></div><small></small></div></div>' +
+      '<div class="rs"><div class="res"></div><a class="go"></a></div></div>' +
+      '<button type="button" class="ar r" aria-label="›"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="dots"></div>';
+    var q = function (s) { return w.querySelector(s); }, cur = 0, inp = q('.ip input'), lim = [0, 0];
+    S.forEach(function (_, i) { var b = document.createElement('button'); b.type = 'button'; b.addEventListener('click', function () { show(i); }); q('.dots').appendChild(b); });
+    var read = function () {
+      var s = S[cur], res = q('.res'); res.textContent = '';
+      [].forEach.call(s.querySelectorAll('.calcResultLine'), function (ln) { var d = el('div'); d.appendChild(el('span', '', tx(ln.querySelector('.itemLabel')))); d.appendChild(el('b', '', tx(ln.querySelector('.value')))); res.appendChild(d); });
+      var a = num(inp.value), ok = a >= lim[0] && (!lim[1] || a <= lim[1]), sm = q('.amt small'); sm.textContent = '';
+      if (ok) { sm.appendChild(document.createTextNode(tx(s.querySelector('.formNote .caption')).replace(/:?$/, ': '))); sm.appendChild(el('b', '', tx(s.querySelector('.formNote .values')))); }
+      else sm.appendChild(el('em', '', L.bad + ': ' + tx(s.querySelector('.formNote .values'))));
+      w.classList.toggle('bad', !ok);
+    };
+    var calc = function () {
+      var ni = S[cur].querySelector('input[type=number]'), v = String(num(inp.value) || '');
+      setV.call(ni, v); ['input', 'keyup', 'change'].forEach(function (t) { ni.dispatchEvent(new Event(t, { bubbles: true })); });
+      read(); setTimeout(read, 80);
+    };
+    var show = function (i) {
+      cur = (i + S.length) % S.length; var s = S[cur], im = s.querySelector('.imageContainer img'), a = s.querySelector('.cardResult a[href]');
+      q('.im img').src = im ? (im.currentSrc || im.src) : ''; q('.im img').alt = tx(s.querySelector('.planHead .name'));
+      q('.nm b').textContent = tx(s.querySelector('.planHead .name')); q('.nm span').textContent = tx(s.querySelector('.planHead .profit'));
+      var rws = q('.rws'); rws.textContent = '';
+      [].forEach.call(s.querySelectorAll('.planCharItem'), function (it) {
+        var r = el('div', 'rw' + (it.querySelector('.accent') ? ' ac' : '')), ic = it.querySelector('i'), d = el('div');
+        r.appendChild(el('i', ic ? ic.className : 'themeIcon')); d.appendChild(el('span', '', tx(it.querySelector('.caption')))); d.appendChild(el('b', '', tx(it.querySelector('.value')))); r.appendChild(d); rws.appendChild(r);
+      });
+      q('.amt label').textContent = tx(s.querySelector('.formItem .itemLabel'));
+      var vs = tx(s.querySelector('.formNote .values')).split(/\s+-\s+/); lim = [num(vs[0]), num(vs[1])];
+      var g = q('.go'); g.href = a ? a.getAttribute('href') : '/account/'; g.textContent = a ? tx(a) || L.inv : L.inv;
+      inp.value = String(lim[0] || num(s.querySelector('input[type=number]').value) || ''); calc();
+      [].forEach.call(q('.dots').children, function (d, k) { d.classList.toggle('on', k === cur); });
+      var sl = q('.sl'); sl.classList.remove('fx'); void sl.offsetWidth; sl.classList.add('fx');
+    };
+    q('.ar.l').addEventListener('click', function () { show(cur - 1); }); q('.ar.r').addEventListener('click', function () { show(cur + 1); });
+    inp.addEventListener('input', function () { inp.value = inp.value.replace(/[^\d.,]/g, ''); calc(); });
+    var x0 = null; w.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    w.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50 && !(e.target && e.target.tagName === 'INPUT')) show(cur + (dx < 0 ? 1 : -1)); });
+    sw.parentNode.insertBefore(w, sw); sw.classList.add('phx-psH');
+    show(0); setTimeout(function () { show(cur); }, 1800);
+  };
+  go(); setTimeout(go, 1200);
+})();
