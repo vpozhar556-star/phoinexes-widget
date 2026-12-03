@@ -1089,7 +1089,7 @@ html.phx-tx .pagination li.active a{background:linear-gradient(135deg,rgba(253,1
 @media (max-width:900px){html.phx-tx .phx-ti .operationLine{grid-template-columns:34px minmax(0,1fr) auto!important;padding-right:64px!important;column-gap:10px}html.phx-tx .phx-ic{width:34px;height:34px;font-size:15px}html.phx-tx .it-op .cabValue{font-size:13px;overflow-wrap:anywhere;line-height:1.2}html.phx-tx .it-dt .cabValue{font-size:11px}html.phx-tx .it-sum .sum{font-size:15px!important}html.phx-tx .phx-tch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px 0;padding-bottom:2px}html.phx-tx .phx-tch::-webkit-scrollbar{display:none}html.phx-tx .phx-tch a{flex:none;height:30px;padding:0 11px;font-size:11px}}
 html.phx-tx .it-op .cabValue,html.phx-tx .it-op .cabValue span{white-space:normal!important}
 html.phx-inv .phx-cur .phx-ctg{display:none}
-@media (max-width:700px){html.phx-inv .phx-cur{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.phx-inv .phx-cur .phx-ctg{display:flex;align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:1px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#c9c9d1;font:700 12px Arial,sans-serif;cursor:pointer}html.phx-inv .phx-cur:not(.open) button:not(.on):not(.phx-ctg){display:none!important}}
+@media (max-width:700px){html.phx-inv .phx-cur{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.phx-inv .phx-cur .phx-ctg{display:flex;align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:1px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#c9c9d1;font:700 12px Arial,sans-serif;cursor:pointer}html.phx-inv .phx-cur:not(.open)>button.phx-mh{display:none!important}}
 html.phx-inv .planTabs>.tabsList a.phx-gl{height:118px!important;justify-content:center!important;padding:16px 26px!important}
 html.phx-inv .planTabs>.tabsList a.phx-gl .phx-gi{display:none!important}
 html.phx-inv .planTabs>.tabsList a.phx-gl .linkInner{font-size:42px!important;line-height:1.05;letter-spacing:.02em;background:linear-gradient(100deg,#fff 0%,#fff 35%,var(--gc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 4px 18px color-mix(in srgb,var(--gc) 35%,transparent));opacity:.55;transition:opacity .25s}
@@ -1839,7 +1839,7 @@ html.phx-wdr .phx-memo .mi span{display:block;font:12px/1.45 Arial,sans-serif;co
 html.phx-wdr .phx-memo .mi.a span{color:#34d399;font-weight:700}html.phx-wdr .phx-memo .mi.a.bad span{color:#f87171}
 @media (max-width:700px){html.phx-wdr .phx-memo{grid-template-columns:1fr}}
 /* ===== «Инвестировать» extras (02.12) ===== */
-html.phx-inv .phx-cur.phx-fz:not(.open)>button.phx-zero:not(.on){display:none!important}
+html.phx-inv .phx-cur.phx-fz:not(.open)>button.phx-mh{display:none!important}
 html.phx-inv .phx-cur.phx-fz>.phx-cgh.phx-hz{display:none!important}
 html.phx-inv .phx-cur.phx-fz .phx-ctg{display:flex;grid-column:1/-1;align-items:center;justify-content:center;order:999;padding:9px 10px;border-radius:12px;border:1px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03);color:#ff9a66;font:700 12px Arial,sans-serif;cursor:pointer}
 html.phx-inv .phx-cur.phx-fz .phx-ctg:hover{border-color:rgba(253,75,3,.6);background:rgba(253,75,3,.08)}
@@ -2490,3 +2490,16 @@ html.phx-cab2 .settingsTabs .itemLabel,html.phx-cab2 .settingsTabs .formLabel{pa
 @media (max-width:760px){html.phx-cab2 .settingsTabs .tabsList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}html.phx-cab2 .settingsTabs .tabsList li a{height:44px!important;font-size:11.5px!important;line-height:1.15;text-align:center;white-space:normal}}
 @media (max-width:760px){html.phx-cab2 .settingsTabs .tabsList li{min-width:0;width:100%!important;max-width:none!important;justify-self:stretch}html.phx-cab2 .settingsTabs .tabsList li a{width:100%!important;box-sizing:border-box;padding:0 6px!important;justify-content:center!important}}
 html.phx-cab2 .settingsTabs .passwordPanel .textTitle{display:block;text-align:left!important;margin-bottom:10px}
+/* QR window on «Мой офис»: link on top, caption under the code */
+.linkInfo .qrTooltip .phx-qrl{max-width:calc(100% - 56px);margin:0 auto 14px;padding:7px 12px;border-radius:10px;background:rgba(253,75,3,.08);border:1px solid rgba(253,75,3,.3);color:#ff9a66;font:700 12px/1.35 Arial,sans-serif;text-align:center;word-break:break-all}
+.linkInfo .qrTooltip .phx-qrcap{display:flex;flex-direction:column;gap:4px;margin-top:14px;text-align:center;max-width:250px}
+.linkInfo .qrTooltip .phx-qrcap b{color:#fff;font:700 13px Arial,sans-serif}
+.linkInfo .qrTooltip .phx-qrcap span{color:#a9a9b4;font:12px/1.4 Arial,sans-serif}
+/* «Депозит успешно открыт»: centred and only as tall as its content, like the confirm window */
+.phx-sxm{align-items:center!important;justify-content:center!important}
+.phx-sxb{height:auto!important;min-height:0!important;max-height:calc(100vh - 40px)!important;overflow-y:auto!important;margin:auto!important}
+.phx-sxb.phx-sxm{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;z-index:10000!important}
+@media (max-width:520px){.phx-sxb.phx-sxm{top:auto!important;bottom:0!important;transform:translateX(-50%)!important}}
+/* success window: only the first accrual date and one orange «Мои планы» button */
+.phx-sx .bt .more,.phx-sx .bt .ref,.phx-sx .fa .cd,.phx-sx .pg{display:none!important}
+.phx-sx .bt{grid-template-columns:1fr!important}
