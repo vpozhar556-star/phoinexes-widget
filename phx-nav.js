@@ -27,10 +27,26 @@
       [].forEach.call(document.querySelectorAll('section.padSection .layoutItem'), function (e) {
         if (e.querySelector('.layoutItem') || /url\(/.test(getComputedStyle(e).backgroundImage) || e.querySelector(':scope > img')) return;
         if (e.innerText.replace(/\s+/g, '').length > 20) e.classList.add('phx-tx');
+        /* empty grey filler tiles disappear */
+        else if (!e.innerText.trim() && !e.querySelector('img, video, svg, canvas, iframe, a, button, input')) e.classList.add('phx-emp');
       });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
     setTimeout(mk, 1500);
+  })();
+  /* main page calculator: big numbers with thousands commas (200,000.00) */
+  (function () {
+    if (location.pathname !== '/') return;
+    var fmt = function (s) { return s.replace(/(^|[^\d,.])(\d{4,})(?=(\.\d+)?(?!\d))/g, function (m, p, d) { return p + d.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }); };
+    var run = function () {
+      [].forEach.call(document.querySelectorAll('.calcSection'), function (c) {
+        var w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n;
+        while ((n = w.nextNode())) { if (/\d{4,}/.test(n.nodeValue) && !(n.parentNode && n.parentNode.closest && n.parentNode.closest('.phx-gen, script, style'))) { var t = fmt(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } }
+      });
+    };
+    var go = function () { run(); [].forEach.call(document.querySelectorAll('.calcSection'), function (c) { var tm; new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(run, 30); }).observe(c, { childList: true, subtree: true, characterData: true }); }); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    setTimeout(run, 1500);
   })();
   var RU = /^ru/i.test(document.documentElement.lang || '') || /\bru\b/i.test(((H.querySelector('.langHead') || {}).textContent || '').trim());
   var T = RU ? {
