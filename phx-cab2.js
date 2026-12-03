@@ -3339,13 +3339,17 @@
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
   (function () {
-    var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss10', day = false, b = null;
+    var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss11', day = false, b = null;
     try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
     var cl = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
     var hsl = function (r, g, bb) {
       r /= 255; g /= 255; bb /= 255; var mx = Math.max(r, g, bb), mn = Math.min(r, g, bb), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
       if (d) { s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - bb) / d + (g < bb ? 6 : 0) : mx === g ? (bb - r) / d + 2 : (r - g) / d + 4; h *= 60; }
       return [h, s, l];
+    };
+    var lum = function (h, s, l) { /* relative luminance of an hsl colour */
+      var q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, f = function (t) { t = (t + 1) % 1; var v = t < 1 / 6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      var x = h / 360; return 0.2126 * f(x + 1 / 3) + 0.7152 * f(x) + 0.0722 * f(x - 1 / 3);
     };
     var out = function (h, s, l, a) { return 'hsla(' + Math.round(h) + ',' + Math.round(s * 100) + '%,' + Math.round(l * 1000) / 10 + '%,' + Math.round(a * 1000) / 1000 + ')'; };
     var NM = { white: [255, 255, 255, 1], black: [0, 0, 0, 1] };
@@ -3355,9 +3359,14 @@
       var t = hsl(r, g, bb), h = t[0], s = t[1], l = t[2], acc = s > 0.3 && l > 0.2 && l < 0.86;
       if (k === 'sh') { if (acc) return out(h, s, l, a * 0.55); if (l < 0.5) return out(h, s * 0.3, cl(l, 0, 0.3), a * 0.3); return null; }
       if (k === 'tx') {
-        if (acc) return l > 0.5 ? out(h, s, Math.max(0.36, l - 0.19), a) : null;
+        if (acc) { /* coloured text: darken until it reads on a light card (yellows and greens need the most) */
+          var l2 = l > 0.5 ? Math.max(0.36, l - 0.19) : l, l0 = l2;
+          while (l2 > 0.22 && lum(h, s, l2) > 0.24) l2 -= 0.02;
+          return l2 === l0 && l <= 0.5 ? null : out(h, s, l2, a);
+        }
         if (onAcc && l > 0.85) return null; /* white text on an orange button stays white */
-        return out(h, Math.min(s, 0.12), l > 0.9 ? 0.11 : cl(1.06 - l, 0.12, 0.78), a);
+        if (l < 0.3) return null; /* dark text sat on a light or orange surface already */
+        return out(h, Math.min(s, 0.12), l > 0.9 ? 0.11 : cl(1.06 - l, 0.12, 0.56), a);
       }
       if (k === 'bg' || k === 'bgf') {
         if (acc) return null;
@@ -3432,7 +3441,10 @@
       'html.phx-day ::selection{background:#fd4b03;color:#fff}html.phx-day .phx-d2 .hero{color:#fff}' +
       /* the tinted wallet cards and the SUPPORT button stay dark tiles — their text stays light */
       'html.phx-day .balanceCard .cabValue{color:#fff!important}html.phx-day .balanceCard .cabLabel{color:rgba(255,255,255,.62)!important}' +
-      'html.phx-day #phx-support-btn,html.phx-day #phx-support-btn *{color:#fff!important}';
+      'html.phx-day #phx-support-btn,html.phx-day #phx-support-btn *{color:#fff!important}' +
+      /* «send only USDT on BEP20» warning: dark red text on a soft red plate */
+      'html.phx-day .phx-net{color:#6e2408!important;background:#fff0e8!important;border-color:rgba(253,75,3,.6)!important}html.phx-day .phx-net b{color:#c23a00!important}html.phx-day .phx-net .phx-eta{color:#6b6b74!important}' +
+      'html.phx-day .phx-tc .tx a.go{color:#fff!important}';
     var tag = null;
     var apply = function (css) {
       if (!tag) { tag = document.createElement('style'); tag.id = 'phx-daycss'; }
