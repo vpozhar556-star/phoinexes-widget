@@ -1,4 +1,17 @@
 /* LIVE build 2026-12-03 (promoted from the test build). Its parts load from the frozen live-*.js / live-*.css copies (fixed version, browser-cached), so edits to the test files never reach visitors. */
+/* Blocked visitors: the site's own Cloudflare trace (same domain, no third party) gives the visitor IP; a listed IP gets a blank page, remembered in this browser. Checked once per browser session. */
+(function () {
+  var B = ['104.28.195.192'], R = document.documentElement;
+  var deny = function () { try { localStorage.setItem('phxBl', '1'); } catch (e) {} window.__phxBlocked = 1; try { R.style.setProperty('display', 'none', 'important'); } catch (e) {} location.replace('about:blank'); };
+  try { if (localStorage.getItem('phxBl') === '1') { deny(); return; } } catch (e) {}
+  try { if (sessionStorage.getItem('phxIpOk') === '1') return; } catch (e) {}
+  try {
+    fetch('/cdn-cgi/trace', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = /(?:^|\n)ip=([^\n]+)/.exec(t || ''), ip = m ? m[1].trim() : '';
+      if (ip && B.indexOf(ip) >= 0) deny(); else { try { sessionStorage.setItem('phxIpOk', '1'); } catch (e) {} }
+    }).catch(function () {});
+  } catch (e) {}
+})();
 /* No flash of the old design on reload: the page waits under a dark veil until the new design's styles are in (at most 1.5 s), then fades in */
 (function(){
   try {
