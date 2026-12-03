@@ -687,10 +687,10 @@
       '.phx-cs .csLogo .ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:phxLogoGlow 1.2s ease-in-out infinite alternate}' +
       '.phx-cs .csLogo.pr .ic{background:radial-gradient(circle at 35% 30%,#1d4636,#07130e 75%);box-shadow:0 0 0 2px rgba(52,211,153,.95),0 0 20px rgba(52,211,153,.75)}' +
       '.phx-cs .csLogo.pr svg{width:24px;height:24px;fill:#4ade80}' +
-      '.phx-cs .csLogo.cn .ic{background:radial-gradient(circle at 35% 30%,#fff1b8 0,#ffd04a 30%,#f2a21b 65%,#a8640a 100%);box-shadow:0 0 0 2px #ffe08a,inset 0 0 0 4px rgba(168,100,10,.35),0 0 22px rgba(255,190,40,.8)}' +
-      '.phx-cs .csLogo.cn .ic i{font:900 22px/1 Arial,sans-serif;font-style:normal;color:#7a4300;text-shadow:0 1px 0 rgba(255,240,190,.7)}' +
+      '.phx-cs .csLogo.cn{gap:5px;z-index:5}.phx-cs .csLogo.cn b{order:-1}.phx-cs .csLogo.cn .ic{position:relative;width:26px;height:26px;background:radial-gradient(circle at 34% 28%,#f0fdff 0,#67e8f9 22%,#3b82f6 60%,#3730a3 100%);box-shadow:0 0 0 1.5px rgba(165,243,252,.9),0 0 12px rgba(56,189,248,.65);animation:phxCoinFlip 2.4s ease-in-out infinite}.phx-cs .csLogo.cn .ic::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(165,243,252,.6);border-left-color:transparent;border-right-color:transparent;animation:phxCoinOrb 1.4s linear infinite}@keyframes phxCoinFlip{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}@keyframes phxCoinOrb{to{transform:rotate(360deg)}}' +
+      '.phx-cs .csLogo.cn .ic i{font:900 14px/1 Arial,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 6px rgba(15,23,80,.9)}' +
       '.phx-cs .csLogo b{font:700 12px/1.2 Arial,sans-serif;color:#4ade80;background:rgba(5,6,9,.9);padding:2px 8px;border-radius:8px;white-space:nowrap}' +
-      '.phx-cs .csLogo.cn b{color:#ffd04a}' +
+      '.phx-cs .csLogo.cn b{color:#a5f3fc;background:rgba(5,8,18,.96);border:1px solid rgba(56,189,248,.55);box-shadow:0 0 10px rgba(56,189,248,.35)}' +
       '.phx-cs .csLogo.out{opacity:0;transform:translateX(-50%) translateY(-12px)}' +
       '@keyframes phxLogoIn{0%{opacity:0;transform:translateX(-50%) translateY(16px) scale(.4)}100%{opacity:1;transform:translateX(-50%)}}' +
       '@keyframes phxLogoGlow{to{filter:brightness(1.25)}}' +
@@ -881,7 +881,7 @@
       }
       var k = (now - f.t0) / f.seg, i = Math.floor(k), t = k - i, og = f.kind === 'dep';
       if (i >= f.ch.length - 1) {
-        var rpp = P[root.id]; if (rpp) { flash(rpp, 1, og, 2.4); bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), bubHtml('▲', f.b, f.s), og ? 'o' : ''); }
+        var rpp = P[root.id]; if (rpp) { flash(rpp, 1, og, og ? 1.3 : 2.4); bubble(rpp.X, rpp.Y - 30 * Math.max(.6, rpp.f * zoom), bubHtml('▲', f.b, f.s), og ? 'o' : ''); }
         return false;
       }
       var B = P[f.ch[i].id], A = P[f.ch[i + 1].id]; if (!A || !B) return true;
