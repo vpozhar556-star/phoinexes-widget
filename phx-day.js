@@ -153,7 +153,7 @@
     var IB = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-', BGL = null;
     var RX = /\/img\/([\w-]+)\.(?:jpe?g|png|webp)/;
     var pics = function () {
-      var v = day ? 'd' : 'n', url = function (k) { return IMG[k] === '*' ? IB + 's-' + k + '.webp?v=3' : IB + v + '-' + IMG[k] + '.webp'; };
+      var v = day ? 'd' : 'n', url = function (k) { return IMG[k] === '*' ? IB + 's-' + k + '.webp?v=4' : IB + v + '-' + IMG[k] + '.webp'; };
       [].forEach.call(document.querySelectorAll('img'), function (im) {
         var o = im.dataset.phxO || im.getAttribute('src') || '', m = RX.exec(o); if (!m || !IMG[m[1]]) return;
         im.dataset.phxO = o; im.removeAttribute('srcset'); var u = url(m[1]); if (im.getAttribute('src') !== u) im.src = u;
