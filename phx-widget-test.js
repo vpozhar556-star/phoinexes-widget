@@ -1172,7 +1172,7 @@ window.__phxTestFile = true;
     var phxMiCss = document.createElement('style');
     phxMiCss.textContent = '.phx-mi{white-space:nowrap}' +
       '.phx-mi i{font-style:normal;display:inline-block;text-align:center;transition:color .35s,text-shadow .6s,transform .4s,opacity .35s}' +
-      '.phx-mi i.w{opacity:0;transform:translateY(5px)}' +
+      '.phx-mi i.w{opacity:0;transform:translateY(5px)}\n.menuList .phx-mi i.w{opacity:.35;transform:none}' +
       '.phx-mi i.c{opacity:1;color:#FD4B03 !important;-webkit-text-fill-color:#FD4B03;text-shadow:0 0 8px rgba(253,75,3,.75);transform:translateY(-1px)}' +
       '.phx-mi i.k{opacity:1;transform:none;text-shadow:0 0 12px rgba(253,75,3,.9),0 0 2px rgba(255,255,255,.9)}';
     document.head.appendChild(phxMiCss);
@@ -1296,6 +1296,8 @@ window.__phxTestFile = true;
       window.__phxIntro = 1; try { document.dispatchEvent(new Event('phx-intro')); } catch (e) {}
       try {
         if (innerWidth > 991) { var ml = phxQ('.menuList > li > a'); if (ml.length) phxCompute(ml, { step: 0.7, scr: 4, lap: 0.25, ms: 30, done: phxPulse }); else phxPulse(); }
+        /* the menu never stays half-drawn after a refresh: anything not lit after 2.5 s simply shows */
+        setTimeout(function(){ [].forEach.call(document.querySelectorAll('.menuList .phx-mi i.w, .menuList .phx-mi i.c'), function(i){ i.className = 'k'; }); }, 2500);
         var btn = phxQ('.themeBtn').filter(function(b){ return /start/i.test(b.textContent); }).slice(0, 1);
         phxCompute(btn.concat(phxQ('.heroContent .bulletText p'), phxQ('.heroContent .heroTitle')), { step: 0.9, scr: 8, lap: 0.35, ms: 50, delay: 6 });
         phxCompute(phxQ('.heroBonus .value'), { step: 1.1, scr: 8, lap: 0.45, ms: 50, delay: 14 });
