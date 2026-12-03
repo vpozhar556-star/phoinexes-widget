@@ -905,7 +905,7 @@
         var btn = qi.querySelector('.qrBtn'), tip = qi.querySelector('.qrTooltip'), cl = tip && tip.querySelector('.closeBtn');
         if (!tip) return;
         /* inside the QR window: the referral link on top, a clear caption under the code */
-        var rin = li.querySelector('input'), ru = rin ? (rin.value || '').trim() : '', qim = tip.querySelector('.qrImage');
+        var rin = li.querySelector('input, .inputText'), ru = rin ? (rin.value || rin.textContent || '').trim() : '', qim = tip.querySelector('.qrImage');
         if (ru && !tip.querySelector('.phx-qrl')) { var ql = document.createElement('div'); ql.className = 'phx-qrl'; ql.textContent = ru.replace(/^https?:\/\//, ''); tip.insertBefore(ql, tip.firstChild); }
         if (qim && !tip.querySelector('.phx-qrcap')) { var qc = document.createElement('div'); qc.className = 'phx-qrcap'; qc.innerHTML = '<b>' + (RU ? 'QR-код вашей реферальной ссылки' : 'QR code of your referral link') + '</b><span>' + (RU ? 'Наведите камеру телефона — откроется регистрация в вашу команду' : 'Point a phone camera at it — sign-up into your team opens') + '</span>'; tip.insertBefore(qc, qim.nextSibling); }
         btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); tip.classList.toggle('active'); });
