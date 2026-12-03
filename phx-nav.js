@@ -355,3 +355,35 @@
   var go = function () { [].forEach.call(document.querySelectorAll('.textItem .textValue'), function (p) { if (/^\s*\d{2}\.\d{2}\.\d{4}\s*$/.test(p.textContent)) p.style.display = 'none'; }); };
   go(); setTimeout(go, 1500);
 })();
+
+/* header on computers: if the menu words (any language) do not fit, step down — icons aside, tighter, smaller, then scale — so nothing overlaps */
+(function () {
+  var H = document.querySelector('.siteHeader'); if (!H) return;
+  var R = document.documentElement, ST = ['phx-mt1', 'phx-mt2', 'phx-mt3'];
+  var fit = function () {
+    var ml = H.querySelector('.menuList'), mc = H.querySelector('.menuContainer'); if (!ml || !mc) return;
+    ST.forEach(function (c) { R.classList.remove(c); }); ml.style.zoom = '';
+    if (innerWidth < 992) return;
+    for (var i = 0; i < ST.length && ml.scrollWidth > mc.clientWidth + 1; i++) R.classList.add(ST[i]);
+    if (ml.scrollWidth > mc.clientWidth + 1) ml.style.zoom = Math.max(.7, (mc.clientWidth - 2) / ml.scrollWidth).toFixed(3);
+  };
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
+  fit(); setTimeout(fit, 600); setTimeout(fit, 2000);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+/* no grey «graffiti» glyph layers on any page: they lay over the pictures like a grey pixel fog; picture cells lose their grey frame */
+(function () {
+  var go = function () {
+    [].forEach.call(document.querySelectorAll('.pageWrapper section, .pageWrapper section div, .pageWrapper > div, footer, footer div'), function (e) {
+      var b = getComputedStyle(e).backgroundImage;
+      if (b && b.indexOf('graffiti') > -1) {
+        var keep = b.split(/,(?=\s*(?:url|linear|radial))/).filter(function (x) { return x.indexOf('graffiti') < 0; }).join(',');
+        e.style.setProperty('background-image', keep || 'none', 'important');
+      }
+      if (e.classList.contains('layoutItem') && (e.querySelector(':scope > .sectionBack') || /url\(/.test(b || ''))) e.classList.add('phx-hasimg');
+    });
+    [].forEach.call(document.querySelectorAll('img[src*="graffiti"]'), function (i) { i.style.display = 'none'; });
+  };
+  go(); setTimeout(go, 1500); setTimeout(go, 4000);
+})();
