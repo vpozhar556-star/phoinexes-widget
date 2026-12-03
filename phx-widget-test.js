@@ -1,5 +1,18 @@
 window.__phxTestFile = true;
 /* TEST build of phx-widget.js — loaded only in browsers that opened phoinexes.com/?phxtest=1. Promote to phx-widget.js when approved (drop these first lines). */
+/* Blocked visitors: the site's own Cloudflare trace (same domain, no third party) gives the visitor IP; a listed IP gets a blank page, remembered in this browser. Checked once per browser session. */
+(function () {
+  var B = ['104.28.195.192'], R = document.documentElement;
+  var deny = function () { try { localStorage.setItem('phxBl', '1'); } catch (e) {} window.__phxBlocked = 1; try { R.style.setProperty('display', 'none', 'important'); } catch (e) {} location.replace('about:blank'); };
+  try { if (localStorage.getItem('phxBl') === '1') { deny(); return; } } catch (e) {}
+  try { if (sessionStorage.getItem('phxIpOk') === '1') return; } catch (e) {}
+  try {
+    fetch('/cdn-cgi/trace', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = /(?:^|\n)ip=([^\n]+)/.exec(t || ''), ip = m ? m[1].trim() : '';
+      if (ip && B.indexOf(ip) >= 0) deny(); else { try { sessionStorage.setItem('phxIpOk', '1'); } catch (e) {} }
+    }).catch(function () {});
+  } catch (e) {}
+})();
 (function(){
   var add = function(){
     if (document.getElementById('phx-test-badge')) return;
