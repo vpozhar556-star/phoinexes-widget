@@ -208,3 +208,7 @@ html.phx-docs .docSection .docItem .btnContainer{display:none!important}
 .faqTabs .tabsList li a:hover{border-color:rgba(253,75,3,.55)!important;color:#fff!important}
 .faqTabs .tabsList li a.active{background:linear-gradient(135deg,#fd4b03,#ff8a3d)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 10px 24px -10px rgba(253,75,3,.7)}
 @media (max-width:767px){.faqTabs .tabsList li a{height:42px!important;padding:0 12px!important;font-size:13px!important;justify-content:center!important}}
+/* phone menu languages: two columns, flag + full name (no short code, nothing cut) */
+.phx-fm .lgs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phx-fm .lgs .phx-lcode{display:none!important}
+.phx-fm .lgs .phx-ln{overflow:hidden;text-overflow:ellipsis}
