@@ -2395,7 +2395,7 @@ html.phx-day.phx-day .phx-tm .cd{background:linear-gradient(135deg,rgba(var(--ac
 .phx-tm .th .tga:hover{transform:translateY(-1px);box-shadow:0 10px 26px -8px rgba(253,75,3,1)}
 .phx-tm .th .tga i{display:inline-flex;width:14px;height:14px;transition:transform .25s}.phx-tm .th .tga svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .phx-tm:not(.phx-tmcl) .th .tga i{transform:rotate(180deg)}
-.phx-tm.phx-tmcl .g2{max-height:300px;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent);mask-image:linear-gradient(to bottom,#000 45%,transparent)}@media(max-width:760px){.phx-tm.phx-tmcl .g2{max-height:340px}}
+.phx-tm.phx-tmcl .g2{max-height:300px;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent);mask-image:linear-gradient(to bottom,#000 45%,transparent)}@media(max-width:760px){.phx-tm.phx-tmcl .g2{max-height:340px}}.phx-tm.phx-tmcl .g2~.g2{display:none!important}
 .phx-tm:not(.phx-tmcl) .g2{animation:phxWpIn .35s ease both}
 /* «Последние 10 в структуре»: 2 rows shown, the rest under a button */
 .structureLatest.phx-l2:not(.phx-l2o) .phx-l10 .rw:nth-child(n+3){display:none!important}
