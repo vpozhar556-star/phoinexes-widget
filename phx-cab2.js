@@ -3883,4 +3883,28 @@
       var lc = lv.querySelector('.lc'); lv.insertBefore(g, lc ? lc.nextSibling : null); lv.classList.add('phx-lg2');
     });
   })();
+  /* currency cards (wallets, withdraw, invest): for plain coins the network line repeats the name (BTC / BTC) — the copy is hidden */
+  (function () {
+    var run = function () { [].forEach.call(document.querySelectorAll('.currencyLabel .name'), function (n) { var x = n.nextElementSibling; if (x && x.tagName === 'SPAN' && !x.className && x.textContent.trim() === n.textContent.trim()) x.style.display = 'none'; }); };
+    run(); setTimeout(run, 1200); setTimeout(run, 3500);
+  })();
+  /* «Моя команда»: the referral link card fills its height — the QR code right in the card and share buttons under the link */
+  (function () {
+    if (location.pathname.indexOf('/partner/') !== 0) return;
+    var n = 0;
+    (function go() {
+      var li = document.querySelector('.cabContent .linkInfo.qrPanel'), im = li && li.querySelector('.qrItem img, .qrImage img');
+      if (!li || !im || !im.getAttribute('src')) { if (++n < 20) setTimeout(go, 500); return; }
+      if (li.querySelector('.phx-lqr')) return;
+      var inp = li.querySelector('input'), url = inp ? inp.value : '', tx = RU ? 'Присоединяйся к PHOINEXES' : 'Join PHOINEXES';
+      var w = document.createElement('div'); w.className = 'phx-lqr';
+      w.innerHTML = '<div class="q"><img alt="QR"></div><small></small><div class="sh"><a class="tg" target="_blank" rel="noopener">Telegram</a><a class="wa" target="_blank" rel="noopener">WhatsApp</a></div>';
+      w.querySelector('img').src = im.getAttribute('src');
+      w.querySelector('small').textContent = RU ? 'Отсканируйте камерой телефона — откроется ваша ссылка' : 'Scan with a phone camera to open your link';
+      if (url) { w.querySelector('.tg').href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(tx); w.querySelector('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(tx + ' ' + url); }
+      else w.querySelector('.sh').remove();
+      var fi = li.querySelector('.formItem'); li.insertBefore(w, fi && fi.parentNode === li ? fi.nextSibling : null);
+      li.classList.add('phx-lqrOn');
+    })();
+  })();
 })();
