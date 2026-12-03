@@ -10,8 +10,9 @@
     if (/^\/(account|wallets|withdraw|invest|deposits|partner|transactions|payments|settings)(\/|$)/.test(location.pathname)) R.classList.add('phx-cab2');
     var done = false, show = function(){ if (done) return; done = true; R.classList.add('phx-unveil'); R.classList.remove('phx-veil'); setTimeout(function(){ R.classList.remove('phx-unveil'); }, 400); };
     window.__phxUnveil = show; window.__phxStyleIn = function(el){ window.__phxPend++; var f = function(){ el.onload = el.onerror = null; if (--window.__phxPend <= 0) setTimeout(show, 40); }; el.onload = el.onerror = f; };
-    setTimeout(show, 900);
-    var idle = function(){ setTimeout(function(){ if (!window.__phxPend) show(); }, 120); };
+    setTimeout(show, 2000);
+    /* once the page is parsed the veil waits at most 0.45 s more (sooner when the design's files are in) */
+    var idle = function(){ setTimeout(function(){ if (!window.__phxPend) show(); }, 120); setTimeout(show, 450); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', idle); else idle();
   } catch (e) { try { document.documentElement.classList.remove('phx-veil'); } catch (x) {} }
 })();
