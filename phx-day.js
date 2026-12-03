@@ -153,13 +153,13 @@
     var IB = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-', BGL = null;
     var RX = /\/img\/([\w-]+)\.(?:jpe?g|png|webp)/;
     var pics = function () {
-      var v = day ? 'd' : 'n', url = function (k) { return IMG[k] === '*' ? IB + 's-' + k + '.webp' : IB + v + '-' + IMG[k] + '.webp'; };
+      var v = day ? 'd' : 'n', url = function (k) { return IMG[k] === '*' ? IB + 's-' + k + '.webp?v=3' : IB + v + '-' + IMG[k] + '.webp'; };
       [].forEach.call(document.querySelectorAll('img'), function (im) {
         var o = im.dataset.phxO || im.getAttribute('src') || '', m = RX.exec(o); if (!m || !IMG[m[1]]) return;
         im.dataset.phxO = o; im.removeAttribute('srcset'); var u = url(m[1]); if (im.getAttribute('src') !== u) im.src = u;
       });
       if (!BGL) { BGL = []; [].forEach.call(document.querySelectorAll('.pageWrapper section, .pageWrapper section div, .pageWrapper section a, [class*=Section], [class*=Section] div, .sectionBack, footer, footer div'), function (e) { var m = RX.exec(getComputedStyle(e).backgroundImage || ''); if (m && IMG[m[1]]) BGL.push([e, m[1]]); }); }
-      BGL.forEach(function (x) { x[0].style.setProperty('background-image', 'url("' + url(x[1]) + '")', 'important'); });
+      BGL.forEach(function (x) { x[0].style.setProperty('background-image', 'url("' + url(x[1]) + '")', 'important'); if (x[1] === 'hero-investors') x[0].style.setProperty('background-position', 'center 18%', 'important'); });
     };
     var set = function (v) {
       if (v) { freeze(); mark(); }
