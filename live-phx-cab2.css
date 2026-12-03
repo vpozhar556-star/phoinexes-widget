@@ -2513,3 +2513,5 @@ html.phx-cab2 .cabRightContent .balanceContainer{display:none!important}
 html.phx-cab2 .cabRightContent .balanceInnerHead:not(.phx-bio){display:none!important}
 html.phx-cab2 .cabRightContent .phx-bihb{display:flex;align-items:center;justify-content:center;width:100%;height:36px;margin:0 0 10px;padding:0 12px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);color:#ff9a66;font:700 12px Arial,sans-serif;cursor:pointer}
 html.phx-cab2 .cabRightContent .phx-bihb:hover{border-color:rgba(253,75,3,.6);background:rgba(253,75,3,.08)}
+/* cabinet header: the language list opens above the stat cards, never under them */
+.cabHeadContent .langContainer{z-index:200!important}.cabHeadContent .langContainer .langMenu{z-index:200!important}
