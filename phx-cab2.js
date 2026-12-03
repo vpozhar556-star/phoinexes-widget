@@ -2444,7 +2444,11 @@
       /* % a day from the plan's figures, then the example: a day, for the whole term, and the total back */
       var pd = 0; [].some.call(fm.querySelectorAll('.planCharItem .value'), function (x) { var m = /([\d.,]+)\s*%/.exec(tx(x)); if (m) { pd = parseFloat(m[1].replace(',', '.')) || 0; return true; } return false; });
       if (!pd) { var mh = /([\d.,]+)\s*%/.exec(tx(fm.querySelector('.planHead .profit'))); if (mh) pd = (parseFloat(mh[1].replace(',', '.')) || 0) / (/total|всего|итого/i.test(tx(fm.querySelector('.planHead .profit'))) && t ? t.n : 1); }
+      /* plans with a range (Nova 0.7-2.2% a day …): show the whole range, not only the lowest figure */
+      var rg = /([\d.,]+)\s*%?\s*[-–—]\s*([\d.,]+)\s*%/.exec(tx(fm.querySelector('.planHead .profit'))), pd2 = 0;
+      if (rg) { pd = parseFloat(rg[1].replace(',', '.')) || pd; pd2 = parseFloat(rg[2].replace(',', '.')) || 0; }
       var day = v * pd / 100, all = t ? day * t.n : 0, back = inc ? all : all + v;
+      var day2 = v * pd2 / 100, all2 = t ? day2 * t.n : 0, back2 = inc ? all2 : all2 + v;
       var so = selOf(fm), oo = so && so.options[so.selectedIndex], net = oo ? tx(oo).replace(c, '').replace(/[\d.,\s]+$/, '').trim() : '';
       /* first accrual: in 24 h, Monday if that falls on a weekend; times shown in the visitor's own clock */
       var lon = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
@@ -2456,13 +2460,13 @@
       var pic = bx.querySelector('.pic'); if (src) pic.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; if (im && /plan-alfa/.test(src)) pic.classList.add('alfa');
       bx.querySelector('.pt small').textContent = RU ? 'Подтвердите инвестицию' : 'Confirm the investment';
       bx.querySelector('.pt b').textContent = nameOf(fm);
-      bx.querySelector('.pt span').textContent = (pd ? pd + (RU ? '% в день' : '% a day') : '') + (t ? ' · ' + dW(t) : '');
+      bx.querySelector('.pt span').textContent = (pd ? (pd2 ? pd + '–' + pd2 : pd) + (RU ? '% в день' : '% a day') : '') + (t ? ' · ' + dW(t) : '');
       var rw = bx.querySelector('.rw'); rw.innerHTML = '';
       var am = document.createElement('div'); am.className = 'am'; am.innerHTML = '<span></span><b></b><em></em>';
       am.querySelector('span').textContent = RU ? 'Сумма инвестиции' : 'Investment amount'; am.querySelector('b').textContent = F(v, c) + ' ' + c; am.querySelector('em').textContent = net ? (RU ? 'с баланса ' : 'from ') + c + ' ' + net : '';
       rw.appendChild(am);
       var tl = document.createElement('div'); tl.className = 'tl3';
-      [[RU ? 'В день' : 'A day', '+' + F(day, c)], [RU ? 'За весь период' : 'For the whole period', '+' + F(all, c)], [inc ? (RU ? 'Итог' : 'Total') : (RU ? 'Итог с капиталом' : 'Total with capital'), F(back, c)]].forEach(function (x, i) { var e = document.createElement('div'); if (i === 2) e.className = 'hi'; e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = x[0]; e.querySelector('b').textContent = x[1] + ' ' + c; tl.appendChild(e); });
+      [[RU ? 'В день' : 'A day', '+' + F(day, c) + (pd2 ? ' – ' + F(day2, c) : '')], [RU ? 'За весь период' : 'For the whole period', '+' + F(all, c) + (pd2 ? ' – ' + F(all2, c) : '')], [inc ? (RU ? 'Итог' : 'Total') : (RU ? 'Итог с капиталом' : 'Total with capital'), F(back, c) + (pd2 ? ' – ' + F(back2, c) : '')]].forEach(function (x, i) { var e = document.createElement('div'); if (i === 2) e.className = 'hi'; e.innerHTML = '<span></span><b></b>'; e.querySelector('span').textContent = x[0]; e.querySelector('b').textContent = x[1] + ' ' + c; tl.appendChild(e); });
       rw.appendChild(tl);
       var ln = document.createElement('div'); ln.className = 'tln';
       ln.innerHTML = '<div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div>';
@@ -3348,6 +3352,7 @@
       var st = get(/статус|status/i), tm = get(/время|time|дата|date/i), ps = get(/платеж|payment|систем|network|сеть/i), am = get(/сумм|amount/i), pl = get(/план|plan/i), ac = get(/начисл|accrual/i);
       var title = tx2([].filter.call(M.querySelectorAll('*'), function (e) { return /успешно|success/i.test(e.textContent) && e.children.length < 3 && tx2(e).length < 80; }).pop()) || (RU ? 'Депозит успешно открыт' : 'The deposit has been opened');
       var pn = (pl.split('(')[0] || '').trim(), pm = /([\d.,]+)\s*%/.exec(pl), pd = pm ? parseFloat(pm[1].replace(',', '.')) : 0;
+      var pr2 = /([\d.,]+)\s*%?\s*[-–—]\s*([\d.,]+)\s*%/.exec(pl), pd2 = 0; if (pr2) { pd = parseFloat(pr2[1].replace(',', '.')) || pd; pd2 = parseFloat(pr2[2].replace(',', '.')) || 0; }
       var amv = parseFloat(am.replace(/,/g, '').replace(/[^\d.]/g, '')) || 0, cur = (am.match(/[A-Z]{2,6}\s*$/) || ['USDT'])[0].trim();
       var acm = /(\d+)\s*\/\s*(\d+)/.exec(ac), aD = acm ? +acm[1] : 0, aN = acm ? +acm[2] : 0;
       /* the plan's card on the page: picture and whether the deposit is inside the accruals */
@@ -3355,6 +3360,7 @@
       var img = card && card.querySelector('.imageContainer img, img'), src = img ? (img.currentSrc || img.src) : '';
       var inc = false; if (card) [].forEach.call(card.querySelectorAll('.planCharItem'), function (it) { if (it.querySelector('.icon-refresh') && /includ|включ|входит/i.test(tx2(it.querySelector('.value')))) inc = true; });
       var day = amv * pd / 100, all = day * aN, back = inc ? all : all + amv;
+      var day2 = amv * pd2 / 100, all2 = day2 * aN, back2 = inc ? all2 : all2 + amv;
       /* first accrual: open time (London) + 24 h, Monday if that is a weekend */
       var tmm = /(\d{2})\.(\d{2})\.(\d{4})\s+(\d{1,2}):(\d{2})/.exec(tm), t0 = tmm ? Date.UTC(+tmm[3], +tmm[2] - 1, +tmm[1], +tmm[4], +tmm[5]) : lonNow();
       var fa = t0 + 864e5, w = new Date(fa).getUTCDay(); if (w === 6) fa += 2 * 864e5; else if (w === 0) fa += 864e5;
@@ -3375,11 +3381,11 @@
       var q = function (s) { return S.querySelector(s); };
       q('h3').textContent = title.replace(/\s+/g, ' ');
       var pic = q('.pic'); if (src) pic.style.backgroundImage = 'url("' + src.replace(/"/g, '%22') + '")'; if (/plan-alfa/.test(src)) pic.classList.add('alfa');
-      q('.pt b').textContent = pn || pl; q('.pt span').textContent = pd ? pd + (RU ? '% в день' : '% a day') : '';
+      q('.pt b').textContent = pn || pl; q('.pt span').textContent = pd ? (pd2 ? pd + '–' + pd2 : pd) + (RU ? '% в день' : '% a day') : '';
       q('.st').textContent = '● ' + (st || (RU ? 'Активный' : 'Active'));
       q('.am span').textContent = RU ? 'Сумма депозита' : 'Deposit amount'; q('.am b').textContent = am; q('.am small').textContent = [ps, tm ? (RU ? 'открыт ' : 'opened ') + tm : ''].filter(Boolean).join(' · ');
       var T3 = S.querySelectorAll('.tl3 > div');
-      [[RU ? 'В день' : 'A day', '+' + f2(day) + ' ' + cur], [RU ? 'За весь период' : 'For the whole period', '+' + f2(all) + ' ' + cur], [inc ? (RU ? 'Итог' : 'Total') : (RU ? 'Итог с капиталом' : 'Total with capital'), f2(back) + ' ' + cur]].forEach(function (x, i) { T3[i].querySelector('span').textContent = x[0]; T3[i].querySelector('b').textContent = x[1]; });
+      [[RU ? 'В день' : 'A day', '+' + f2(day) + (pd2 ? ' – ' + f2(day2) : '') + ' ' + cur], [RU ? 'За весь период' : 'For the whole period', '+' + f2(all) + (pd2 ? ' – ' + f2(all2) : '') + ' ' + cur], [inc ? (RU ? 'Итог' : 'Total') : (RU ? 'Итог с капиталом' : 'Total with capital'), f2(back) + (pd2 ? ' – ' + f2(back2) : '') + ' ' + cur]].forEach(function (x, i) { T3[i].querySelector('span').textContent = x[0]; T3[i].querySelector('b').textContent = x[1]; });
       if (!pd) q('.tl3').style.display = 'none';
       q('.fa > div:first-child span').textContent = RU ? 'Первое начисление' : 'First accrual'; q('.fa > div:first-child b').textContent = '≈ ' + faS;
       q('.fa .cd span').textContent = RU ? 'Осталось' : 'In';
