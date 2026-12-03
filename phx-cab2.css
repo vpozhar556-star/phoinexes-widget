@@ -2464,3 +2464,25 @@ html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr small{grid-area:s;text-align:left;fon
 html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr .sh{grid-area:b}
 html.phx-cab2 .linkInfo.phx-lqrOn .phx-lqr .sh a{height:38px;padding:0 20px;font-size:13px}
 }
+
+/* «Настройки»: new look — segmented tabs, two-column form, dark rounded fields, orange save button */
+html.phx-cab2 .settingsTabs .tabsList{display:flex!important;flex-wrap:wrap;gap:6px;width:max-content;max-width:100%;padding:4px!important;margin:0 0 18px!important;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06)}
+html.phx-cab2 .settingsTabs .tabsList li{padding:0!important;margin:0!important;list-style:none}
+html.phx-cab2 .settingsTabs .tabsList li .decor{display:none!important}
+html.phx-cab2 .settingsTabs .tabsList li a{clip-path:none!important;-webkit-clip-path:none!important;border:0!important;border-radius:12px!important;background:none!important;color:#c9c9d1!important;height:40px!important;padding:0 18px!important;font-weight:600;display:flex!important;align-items:center;transition:background .2s,color .2s}
+html.phx-cab2 .settingsTabs .tabsList li a::before,html.phx-cab2 .settingsTabs .tabsList li a::after{display:none!important}
+html.phx-cab2 .settingsTabs .tabsList li a:hover{background:rgba(255,255,255,.05)!important;color:#fff!important}
+html.phx-cab2 .settingsTabs .tabsList li a.active{background:linear-gradient(135deg,#fd4b03,#ff8a3d)!important;color:#fff!important;box-shadow:0 6px 18px rgba(253,75,3,.35)}
+html.phx-cab2 .settingsTabs .personalForm .formContent{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+html.phx-cab2 .settingsTabs .personalForm .formContent .formItem{margin:0!important;width:auto!important}
+html.phx-cab2 .settingsTabs .itemLabel,html.phx-cab2 .settingsTabs .formLabel{display:block;font-size:12px!important;color:#9a9aa6!important;margin:0 0 6px!important;letter-spacing:.02em}
+html.phx-cab2 .settingsTabs .form-control,html.phx-cab2 .settingsTabs .choices__inner{min-height:46px!important;height:46px;box-sizing:border-box;border-radius:12px!important;background:#16161b!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important;padding:0 14px!important;clip-path:none!important;box-shadow:none!important;display:flex;align-items:center}
+html.phx-cab2 .settingsTabs .form-control:focus{border-color:#fd4b03!important;box-shadow:0 0 0 3px rgba(253,75,3,.18)!important;outline:none}
+html.phx-cab2 .settingsTabs .form-control[disabled]{opacity:.6}
+html.phx-cab2 .settingsTabs .inputContainer{clip-path:none!important;background:none!important}
+html.phx-cab2 .settingsTabs .btnContainer{margin-top:20px!important}
+html.phx-cab2 .settingsTabs .btnContainer .themeBtn{clip-path:none!important;border:0!important;border-radius:12px!important;height:46px!important;padding:0 34px!important;background:linear-gradient(135deg,#fd4b03,#ff8a3d)!important;color:#fff!important;font-weight:700;box-shadow:0 10px 24px -10px rgba(253,75,3,.7)}
+html.phx-cab2 .settingsTabs .btnContainer .decor{display:none!important}
+html.phx-cab2 .settingsTabs table{border-collapse:separate!important;border-spacing:0 6px!important}
+html.phx-cab2 .settingsTabs table td,html.phx-cab2 .settingsTabs table th{background:rgba(255,255,255,.03)!important;border:0!important;padding:10px 14px!important}
+@media (max-width:760px){html.phx-cab2 .settingsTabs .personalForm .formContent{grid-template-columns:1fr}html.phx-cab2 .settingsTabs .tabsList{width:100%}html.phx-cab2 .settingsTabs .tabsList li{flex:1 1 auto}html.phx-cab2 .settingsTabs .tabsList li a{justify-content:center;padding:0 10px!important;font-size:12.5px}}
