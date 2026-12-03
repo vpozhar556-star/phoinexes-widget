@@ -6,6 +6,8 @@
     var st = document.createElement('style'); st.id = 'phx-veil-css';
     st.textContent = 'html.phx-veil{background:#0b0b0e!important}html.phx-veil body{opacity:0!important}html.phx-unveil body{transition:opacity .25s ease}';
     (document.head || R).appendChild(st); R.classList.add('phx-veil');
+    /* cabinet pages get their class right away, so cabinet styles linked in the site's <head> apply from the first paint */
+    if (/^\/(account|wallets|withdraw|invest|deposits|partner|transactions|payments|settings)(\/|$)/.test(location.pathname)) R.classList.add('phx-cab2');
     var done = false, show = function(){ if (done) return; done = true; R.classList.add('phx-unveil'); R.classList.remove('phx-veil'); setTimeout(function(){ R.classList.remove('phx-unveil'); }, 400); };
     window.__phxUnveil = show; window.__phxStyleIn = function(el){ window.__phxPend++; var f = function(){ el.onload = el.onerror = null; if (--window.__phxPend <= 0) setTimeout(show, 40); }; el.onload = el.onerror = f; };
     setTimeout(show, 1500);
