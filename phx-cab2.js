@@ -3444,7 +3444,10 @@
       'html.phx-day #phx-support-btn,html.phx-day #phx-support-btn *{color:#fff!important}' +
       /* «send only USDT on BEP20» warning: dark red text on a soft red plate */
       'html.phx-day .phx-net{color:#6e2408!important;background:#fff0e8!important;border-color:rgba(253,75,3,.6)!important}html.phx-day .phx-net b{color:#c23a00!important}html.phx-day .phx-net .phx-eta{color:#6b6b74!important}' +
-      'html.phx-day .phx-tc .tx a.go{color:#fff!important}';
+      'html.phx-day .phx-tc .tx a.go{color:#fff!important}' +
+      /* figures the converter can't reach (colours set through variables): darker shades that read on light cards */
+      'html.phx-day .calcResultLine .value span{color:#0f8a5f!important}html.phx-day .cardInfo .planCharItem .value.accent{color:#c25e00!important}' +
+      'html.phx-day .phx-tm .cd.tp .h b{color:#a66300!important}html.phx-day .phx-tm .cd.bn .h b{color:#0f8a5f!important}html.phx-day .phx-tm .cd.lv .h b{color:#2563eb!important}html.phx-day .phx-tm .cd.nw .h b{color:#c0267a!important}';
     var tag = null;
     var apply = function (css) {
       if (!tag) { tag = document.createElement('style'); tag.id = 'phx-daycss'; }
