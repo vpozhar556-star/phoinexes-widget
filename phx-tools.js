@@ -338,8 +338,9 @@
         c.strokeStyle = 'rgba(253,75,3,.18)'; c.lineWidth = 2; for (var r0 = 180; r0 < 640; r0 += 90) { c.beginPath(); c.arc(W / 2, 470, r0, 0, Math.PI * 2); c.stroke(); }
         c.strokeStyle = 'rgba(253,75,3,.7)'; c.lineWidth = 6; c.strokeRect(24, 24, W - 48, H - 48);
         var F = '"Arial Black",Arial,sans-serif';
-        if (I[1]) { var lh = 70, lw = I[1].width / I[1].height * lh || lh; c.drawImage(I[1], 70, 66, lw, lh); }
-        c.fillStyle = '#fff'; c.font = '800 40px ' + F; c.textAlign = 'left'; c.fillText('PHOINEXES', I[1] ? 70 + 90 : 70, 116);
+        /* logo: if the picture already carries the PHOINEXES word, no second word is written over it */
+        var lw = 0; if (I[1]) { var lh = 70; lw = I[1].width / I[1].height * lh || lh; c.drawImage(I[1], 70, 66, lw, lh); }
+        if (!I[1] || lw < 70 * 1.6) { c.fillStyle = '#fff'; c.font = '800 40px ' + F; c.textAlign = 'left'; c.fillText('PHOINEXES', I[1] ? 70 + lw + 18 : 70, 116); }
         if (I[2]) { c.save(); c.shadowColor = 'rgba(253,90,10,.9)'; c.shadowBlur = 60; c.drawImage(I[2], W / 2 - 170, 300, 340, 340); c.restore(); }
         c.textAlign = 'center'; c.fillStyle = '#ff8a3d'; c.font = '700 34px Arial,sans-serif'; c.fillText(T.cRank.toUpperCase(), W / 2, 700);
         c.fillStyle = '#fff'; c.font = '900 84px ' + F; c.fillText(rk ? rk.n : '', W / 2, 790);
