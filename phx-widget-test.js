@@ -16,13 +16,13 @@ window.__phxTestFile = true;
   try {
     var R = document.documentElement; if (window.__phxVeil) return; window.__phxVeil = 1; window.__phxPend = window.__phxPend || 0;
     var st = document.createElement('style'); st.id = 'phx-veil-css';
-    st.textContent = 'html.phx-veil{background:#0b0b0e!important}html.phx-veil body{opacity:0!important}html.phx-unveil body{transition:opacity .25s ease}';
+    st.textContent = 'html.phx-veil{background:#0b0b0e!important}html.phx-veil body{opacity:0!important}html.phx-unveil body{transition:opacity .15s ease}';
     (document.head || R).appendChild(st); R.classList.add('phx-veil');
     /* cabinet pages get their class right away, so cabinet styles linked in the site's <head> apply from the first paint */
     if (/^\/(account|wallets|withdraw|invest|deposits|partner|transactions|payments|settings)(\/|$)/.test(location.pathname)) R.classList.add('phx-cab2');
     var done = false, show = function(){ if (done) return; done = true; R.classList.add('phx-unveil'); R.classList.remove('phx-veil'); setTimeout(function(){ R.classList.remove('phx-unveil'); }, 400); };
     window.__phxUnveil = show; window.__phxStyleIn = function(el){ window.__phxPend++; var f = function(){ el.onload = el.onerror = null; if (--window.__phxPend <= 0) setTimeout(show, 40); }; el.onload = el.onerror = f; };
-    setTimeout(show, 1500);
+    setTimeout(show, 900);
     var idle = function(){ setTimeout(function(){ if (!window.__phxPend) show(); }, 120); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', idle); else idle();
   } catch (e) { try { document.documentElement.classList.remove('phx-veil'); } catch (x) {} }
@@ -1317,6 +1317,9 @@ window.__phxTestFile = true;
     var PHX_MENU = { step: 1.6, scr: 8, lap: 0.5, ms: 55 };
     var phxRun = function(){
       window.__phxIntro = 1; try { document.dispatchEvent(new Event('phx-intro')); } catch (e) {}
+      /* the letter-by-letter intro plays once per visit; on the next pages menu and texts show at once */
+      var seen = false; try { seen = sessionStorage.getItem('phxIntroSeen') === '1'; sessionStorage.setItem('phxIntroSeen', '1'); } catch (e) {}
+      if (seen) { phxWait.remove(); return; }
       try {
         if (innerWidth > 991) { var ml = phxQ('.menuList > li > a'); if (ml.length) phxCompute(ml, { step: 0.7, scr: 4, lap: 0.25, ms: 30, done: phxPulse }); else phxPulse(); }
         /* the menu never stays half-drawn after a refresh: anything not lit after 2.5 s simply shows */
@@ -1327,9 +1330,10 @@ window.__phxTestFile = true;
       } catch (e) {}
       phxWait.remove();
     };
-    var phxMiGo = function(){ if (phxMiGo.done) return; phxMiGo.done = 1; setTimeout(phxRun, 250); };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ if (document.readyState === 'complete') phxMiGo(); else window.addEventListener('load', phxMiGo); });
-    setTimeout(phxMiGo, 3000);
+    var phxMiGo = function(){ if (phxMiGo.done) return; phxMiGo.done = 1; setTimeout(phxRun, 60); };
+    /* start as soon as the fonts are in (not after every picture of the page has loaded) */
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(phxMiGo);
+    setTimeout(phxMiGo, 1200);
     if (innerWidth <= 991) {
       document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('.burger')) setTimeout(function(){ var mc = document.querySelector('.menuContainer'); if (mc && mc.classList.contains('active')) phxCompute(phxQ('.menuList > li > a'), PHX_MENU); }, 320); }, true);
     }
