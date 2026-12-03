@@ -2450,3 +2450,5 @@ html.phx-cab2 .linkInfo.phx-lqrOn .formItem{width:100%;max-width:440px}
 .phx-lqr .sh a{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;font:700 12px Arial,sans-serif;color:#fff!important;text-decoration:none}
 .phx-lqr .sh .tg{background:linear-gradient(135deg,#2aa3e0,#1f7fc4)}.phx-lqr .sh .wa{background:linear-gradient(135deg,#25d366,#128c4a)}
 @media (max-width:760px){.phx-lqr .q img{width:120px;height:120px}}
+/* laptop screens: the three partner counters on «Моя команда» fit their cards */
+@media (min-width:1025px) and (max-width:1419px){html.phx-cab2 .partnersInfo .infoItem .cabValue{font-size:20px!important}html.phx-cab2 .partnersInfo .infoItem .cabLabel{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.phx-cab2 .partnersInfo .infoItem{column-gap:8px!important;padding-left:10px!important;padding-right:10px!important}html.phx-cab2 .partnersInfo .infoItem>i,html.phx-cab2 .partnersInfo .infoItem .cabIcon{width:30px!important;height:30px!important}}
