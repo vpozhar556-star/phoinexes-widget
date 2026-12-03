@@ -184,4 +184,4 @@ html.phx-docs .docSection .phx-dcap span{font-size:10px;letter-spacing:.14em;col
 .calcSection .resultItem{background-image:radial-gradient(70% 90% at 50% 120%,rgba(253,75,3,.22),rgba(253,75,3,0) 70%),linear-gradient(165deg,#16161b,#0d0d11)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 /* section pictures placed so their subject is whole: «03» bull without the logo under the number; on wide screens the step and office pictures fill only the open window */
 .phx-bg-back-management-3{background-position:20% center!important}
-@media (min-width:1800px){.phx-bg-back-step-2,.phx-bg-back-about{top:0!important}.phx-bg-back-step-2{background-position:center 60%!important}.phx-bg-back-about{background-position:center!important;background-size:cover!important}}
+@media (min-width:1800px){.phx-bg-back-step-2{top:0!important;background-position:center 60%!important}.phx-bg-back-about{left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;background-position:center!important;background-size:cover!important}}
