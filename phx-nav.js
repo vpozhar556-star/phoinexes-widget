@@ -5,6 +5,19 @@
   var H = document.querySelector('header.siteHeader');
   if (!H || document.documentElement.classList.contains('phx-nav')) return;
   document.documentElement.classList.add('phx-nav');
+  /* main page in the cabinet's style (test build): rounded panels with gaps between them, text panels as dark glass cards */
+  (function () {
+    if (location.pathname !== '/') return;
+    document.documentElement.classList.add('phx-home');
+    var mk = function () {
+      [].forEach.call(document.querySelectorAll('section.padSection .layoutItem'), function (e) {
+        if (e.querySelector('.layoutItem') || /url\(/.test(getComputedStyle(e).backgroundImage) || e.querySelector(':scope > img')) return;
+        if (e.innerText.replace(/\s+/g, '').length > 20) e.classList.add('phx-tx');
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
+    setTimeout(mk, 1500);
+  })();
   var RU = /^ru/i.test(document.documentElement.lang || '') || /\bru\b/i.test(((H.querySelector('.langHead') || {}).textContent || '').trim());
   var T = RU ? {
     inv: 'Планы с ежедневными начислениями, калькулятор дохода и вывод в USDT и криптовалюте.', invB: 'Смотреть планы',
