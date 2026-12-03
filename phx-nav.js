@@ -5,6 +5,8 @@
   var H = document.querySelector('header.siteHeader');
   if (!H || document.documentElement.classList.contains('phx-nav')) return;
   document.documentElement.classList.add('phx-nav');
+  /* «Соглашение» in the top menu too (the same link as in the footer menu) */
+  (function () { var ml = H.querySelector('.menuList'); if (!ml || ml.querySelector('a[href*="agreement"]')) return; var src = document.querySelector('a[href*="/agreements"]'); if (!src) return; var li = document.createElement('li'), a = document.createElement('a'); a.href = src.getAttribute('href'); a.textContent = (src.textContent || '').trim(); li.appendChild(a); ml.appendChild(li); })();
   /* «О нас» · company documents: cards in the cabinet's style, a caption under each document */
   (function () {
     var ds = document.querySelector('.docSection'); if (!ds) return;
@@ -52,6 +54,7 @@
     game: SV('<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4M15.5 12.5h.01M18 14.5h.01"/>'),
     faq: SV('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.4V14M12 17h.01"/>'),
     contacts: SV('<path d="M4 5h16v11H9l-5 4z"/>'),
+    agr: SV('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>'),
     home: SV('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),
     tg: SV('<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l9-7"/>'),
     sup: SV('<path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19c0 1.5-2 2-5 2"/>')
@@ -66,6 +69,7 @@
     if (/^\/partners/.test(p)) return 'partners';
     if (/^\/faq/.test(p)) return 'faq';
     if (/^\/contacts/.test(p)) return 'contacts';
+    if (/^\/agreement/.test(p)) return 'agr';
     if (p === '/') return 'home';
     return '';
   };
