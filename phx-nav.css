@@ -212,3 +212,30 @@ html.phx-docs .docSection .docItem .btnContainer{display:none!important}
 .phx-fm .lgs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .phx-fm .lgs .phx-lcode{display:none!important}
 .phx-fm .lgs .phx-ln{overflow:hidden;text-overflow:ellipsis}
+/* header on computers: one continuous bar — the menu takes the room it needs, the right buttons only their own width; nothing slides under the right part in any language */
+@media (min-width:992px){
+html.phx-nav .siteHeader .headerInner{display:flex!important;gap:0!important}
+html.phx-nav .siteHeader .headerInner>.layoutItem{margin:0!important;border-radius:0!important}
+html.phx-nav .siteHeader .headerInner>.layoutItem.mainItem{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important}
+html.phx-nav .siteHeader .headerInner>.layoutItem:not(.mainItem){flex:0 0 auto!important;width:auto!important;max-width:none!important;padding-left:18px!important}
+html.phx-nav .siteHeader .menuContainer{min-width:0;flex:1 1 auto}
+html.phx-nav .siteHeader .menuList{flex-wrap:nowrap!important;white-space:nowrap}
+html.phx-nav.phx-mt1 .siteHeader .menuList a.phx-nl .phx-ni{display:none!important}
+html.phx-nav.phx-mt2 .siteHeader .menuList a.phx-nl{padding:5px 6px!important;font-size:12px!important;letter-spacing:.02em}
+html.phx-nav.phx-mt3 .siteHeader .menuList a.phx-nl{padding:4px 4px!important;font-size:11px!important;letter-spacing:0}
+html.phx-nav.phx-mt3 .siteHeader .menuList li{margin:0 1px!important}
+}
+/* no divider lines: the header parts and the picture cells keep only the orange bottom line, not a grey frame between them */
+html.phx-nav .siteHeader .headerInner>.layoutItem,html.phx-nav .siteHeader .logoContainer{box-shadow:inset 0 -1px 0 rgba(253,75,3,.75),inset 0 -14px 18px -16px rgba(253,75,3,.55)!important}
+html.phx-nav .siteHeader.phx-hfix .headerInner>.layoutItem,html.phx-nav .siteHeader.phx-hfix .logoContainer{background:linear-gradient(180deg,rgba(14,11,11,.95),rgba(8,8,10,.97))!important}
+html.phx-nav .pageWrapper .stubItem,html.phx-nav .pageWrapper .backItem,html.phx-nav .pageWrapper .layoutItem.phx-hasimg{box-shadow:none!important}
+html.phx-nav .pageWrapper .imageItem>.layoutItem{background-color:transparent!important}
+/* computers: the content no longer sticks to the right edge of the screen */
+@media (min-width:1400px){html.phx-nav .pageWrapper .container,html.phx-nav .siteHeader .container{padding-right:clamp(16px,2.6vw,72px)!important;box-sizing:border-box}}
+/* «Контакты» address card: no location icon, label and address together at the bottom */
+html.phx-nav .contactsLocation .addressCard{justify-content:flex-end!important;gap:6px!important}
+html.phx-nav .contactsLocation .addressCard .themeIcon,html.phx-nav .contactsLocation .addressCard .socIcon{display:none!important}
+html.phx-nav .contactsLocation .addressCard .itemLabel{margin:0!important}
+html.phx-nav .contactsLocation .addressCard .itemLabel+*{margin-top:4px!important}
+html.phx-nav .contactsLocation .addressContent{gap:4px;margin:0!important}
+html.phx-nav .contactsLocation .addressContent>*{margin-top:0!important;margin-bottom:0!important}
