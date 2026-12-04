@@ -131,12 +131,15 @@
       });
     };
     setTimeout(addMenu, 0);
-    if (!cur) return;
-    window.__phxLang = cur;
+    /* 04.12.2026: server-native vi / ms / th — the server translates its own pages, our cabinet components are in English: load i18n-vi/ms/th.json for them */
+    var NAT = !cur && /^(vi|ms|th)$/.test(srv) ? srv : null;
+    if (!cur && !NAT) return;
+    var lc = cur || NAT;
+    window.__phxLang = lc;
     var H = document.documentElement;
-    H.lang = cur;
-    if (LBY[cur][3] === 'rtl') H.classList.add('phx-rtl');
-    var CK = 'phxI18n:' + cur, raw = null;
+    if (cur) H.lang = cur;
+    if (cur && LBY[cur][3] === 'rtl') H.classList.add('phx-rtl');
+    var CK = 'phxI18n:' + lc, raw = null;
     try { raw = localStorage.getItem(CK); } catch (e) {}
     var started = false;
     var start = function(J){
@@ -199,7 +202,7 @@
     if (J && J.D) start(J);
     else { H.classList.add('phx-i18n-wait'); setTimeout(function(){ H.classList.remove('phx-i18n-wait'); }, 2500); }
     /* refresh the cached dictionary (used now if nothing was cached, otherwise from the next page) */
-    fetch(GHI + 'i18n-' + cur + '.json?v=' + Math.floor(Date.now() / 36e5), { cache: 'no-cache' }).then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
+    fetch(GHI + 'i18n-' + lc + '.json?v=' + Math.floor(Date.now() / 36e5), { cache: 'no-cache' }).then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
       if (!t) { H.classList.remove('phx-i18n-wait'); return; }
       try {
         var j = JSON.parse(t);
