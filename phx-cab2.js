@@ -4212,7 +4212,7 @@
   if (location.pathname.indexOf('/transactions/') === 0) {
     var run = function () {
       [].forEach.call(document.querySelectorAll('.historyTable .accordItem'), function (it) {
-        if (it.__phxWst) return; var op = it.querySelector('.accordTitle .accentItem .cabValue, .accordTitle .item:nth-child(2) .cabValue');
+        if (it.__phxWst) return; var op = it.querySelector('.accordTitle .accentItem .cabValue') || it.querySelector('.accordTitle .item:nth-child(2) .cabValue');
         if (!op || !/вывод|withdraw/i.test(op.textContent)) return; it.__phxWst = 1;
         var ac = it.querySelector('.accordContent'); if (ac) ac.insertBefore(window.__phxWst(it), ac.firstChild);
       });
