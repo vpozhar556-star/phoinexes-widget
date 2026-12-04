@@ -4220,3 +4220,77 @@
     run(); setInterval(run, 1500);
   }
 })();
+
+/* ---------- First steps for a newcomer on «Мой офис»: a short 3-step tour — top up → choose a plan → invite a partner.
+   Shown only to accounts without any deposit yet (read from «Мои активы»), once per browser; «Пропустить» or the last step closes it for good.
+   ?phxtour=1 opens it again for anyone. Only highlights the site's own buttons; nothing is changed on the account. ---------- */
+(function () {
+  if (window.__phxTour || !/^\/account\/?$/.test(location.pathname) || !document.querySelector('.cabWrapper')) return;
+  window.__phxTour = 1;
+  var force = /[?&]phxtour=1/.test(location.search);
+  try { if (!force && localStorage.getItem('phxTour') === 'done') return; } catch (e) {}
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var T = RU ? { h: 'Первые шаги', of: 'из', skip: 'Пропустить', next: 'Далее →', back: '← Назад', done: 'Понятно ✓', go: ['Пополнить →', 'К планам →', 'Скопировать ссылку'],
+      s: [['Пополните баланс', 'Откройте «Пополнение», выберите валюту и скопируйте свой адрес — отправьте на него средства, и баланс зачислится автоматически.'],
+          ['Выберите план', 'В разделе «Инвестировать» выберите план и сумму — калькулятор сразу покажет начисления и дату возврата капитала. Начисления идут по рабочим дням.'],
+          ['Пригласите партнёра', 'Скопируйте свою реферальную ссылку и отправьте её друзьям — когда они зарегистрируются по ней, они появятся в вашей команде.']], cp: 'Ссылка скопирована ✓' }
+    : { h: 'First steps', of: 'of', skip: 'Skip', next: 'Next →', back: '← Back', done: 'Got it ✓', go: ['Top up →', 'See the plans →', 'Copy the link'],
+      s: [['Top up your balance', 'Open «Top up», choose a currency and copy your address — send funds to it and your balance is credited automatically.'],
+          ['Choose a plan', 'In «Invest» pick a plan and an amount — the calculator shows the accruals and the capital return date at once. Accruals come on working days.'],
+          ['Invite a partner', 'Copy your referral link and send it to friends — when they sign up with it, they appear in your team.']], cp: 'Link copied ✓' };
+  var vis = function (el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  var pick = function (list) { for (var i = 0; i < list.length; i++) { var e = list[i]; if (typeof e === 'string') { var all = document.querySelectorAll(e); for (var j = 0; j < all.length; j++) if (vis(all[j])) return all[j]; } else if (vis(e)) return e; } return null; };
+  var refBox = function () { var t = [].filter.call(document.querySelectorAll('.cabContent b, .cabContent span, .cabContent div'), function (e) { return !e.children.length && /^(моя реферальная ссылка|my referral link)$/i.test(e.textContent.trim()); })[0]; return t ? (t.closest('.phx-refl, .cabPanel, section') || t.parentNode) : null; };
+  var refLink = function () { var i = document.querySelector('.cabContent input[value*="?user="]'); if (i) return i.value; var e = [].filter.call(document.querySelectorAll('.cabContent *'), function (x) { return !x.children.length && /\?user=/.test(x.textContent); })[0]; return e ? e.textContent.trim() : ''; };
+  var TG = [
+    function () { return pick(['.cabContent a[href="/wallets/"]', '.cabLeftContent a[href="/wallets/"]']); },
+    function () { return pick(['.cabContent a[href="/invest/"]', '.cabLeftContent a[href="/invest/"]']); },
+    function () { return pick([refBox(), '.cabLeftContent a[href="/partner/"]']); }
+  ];
+  var GO = ['/wallets/', '/invest/', null];
+
+  var start = function () {
+    var css = document.createElement('style');
+    css.textContent = '.phx-tring{position:fixed;z-index:2147482990;border-radius:14px;box-shadow:0 0 0 3px #fd4b03,0 0 22px 6px rgba(253,75,3,.55),0 0 0 9999px rgba(5,5,8,.62);pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}'
+      + '.phx-tcard{position:fixed;z-index:2147482995;left:50%;bottom:24px;transform:translateX(-50%);width:min(440px,calc(100vw - 28px));box-sizing:border-box;padding:18px 18px 14px;border-radius:18px;background:linear-gradient(160deg,rgba(30,22,17,.98),rgba(12,12,15,.98));border:1px solid rgba(253,75,3,.55);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px rgba(253,75,3,.2);color:#e9e9ec;font:400 13.5px/1.45 Inter,system-ui,sans-serif;animation:phxTin .35s ease-out}'
+      + '@keyframes phxTin{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}'
+      + '.phx-tcard .tp{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ff8a4c}.phx-tcard .tp .dots{display:flex;gap:5px;margin-left:auto}.phx-tcard .tp .dots i{width:22px;height:4px;border-radius:3px;background:rgba(255,255,255,.14)}.phx-tcard .tp .dots i.on{background:#fd4b03}'
+      + '.phx-tcard h4{margin:0 0 6px;font:700 18px/1.25 Inter,sans-serif;color:#fff}.phx-tcard p{margin:0 0 14px;color:#b9b9c3}'
+      + '.phx-tcard .bt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.phx-tcard button,.phx-tcard a{font:600 13px/1 Inter,sans-serif;border-radius:11px;padding:10px 14px;cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e9e9ec}'
+      + '.phx-tcard .pr{background:linear-gradient(90deg,#fd4b03,#ff8a4c);border-color:transparent;color:#fff}.phx-tcard .sk{background:none;border:none;color:#8d8d97;padding:10px 4px;margin-right:auto}.phx-tcard .sk:hover{color:#fff}';
+    document.head.appendChild(css);
+    var ring = document.createElement('div'); ring.className = 'phx-tring'; document.body.appendChild(ring);
+    var card = document.createElement('div'); card.className = 'phx-tcard'; card.setAttribute('role', 'dialog'); document.body.appendChild(card);
+    var i = 0, tgt = null;
+    var place = function () {
+      if (!tgt || !vis(tgt)) { ring.style.opacity = '0'; return; }
+      var r = tgt.getBoundingClientRect(), p = 6; ring.style.opacity = '1';
+      ring.style.left = (r.left - p) + 'px'; ring.style.top = (r.top - p) + 'px'; ring.style.width = (r.width + p * 2) + 'px'; ring.style.height = (r.height + p * 2) + 'px';
+      var cr = card.getBoundingClientRect(); card.style.bottom = (r.bottom > innerHeight - cr.height - 40) && r.top > cr.height + 40 ? '' : '24px'; card.style.top = card.style.bottom ? '' : '24px';
+    };
+    var end = function () { try { localStorage.setItem('phxTour', 'done'); } catch (e) {} ring.remove(); card.remove(); removeEventListener('scroll', place, true); removeEventListener('resize', place); };
+    var draw = function () {
+      tgt = TG[i](); if (tgt) tgt.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var s = T.s[i];
+      card.innerHTML = '<div class="tp"><span>' + T.h + ' · ' + (i + 1) + ' ' + T.of + ' 3</span><span class="dots"><i></i><i></i><i></i></span></div><h4></h4><p></p><div class="bt"><button type="button" class="sk"></button></div>';
+      [].forEach.call(card.querySelectorAll('.dots i'), function (d, k) { if (k <= i) d.classList.add('on'); });
+      card.querySelector('h4').textContent = s[0]; card.querySelector('p').textContent = s[1];
+      var bt = card.querySelector('.bt'), sk = bt.querySelector('.sk'); sk.textContent = T.skip; sk.onclick = end;
+      if (i > 0) { var b0 = document.createElement('button'); b0.type = 'button'; b0.textContent = T.back; b0.onclick = function () { i--; draw(); }; bt.appendChild(b0); }
+      if (GO[i]) { var a = document.createElement('a'); a.href = GO[i]; a.textContent = T.go[i]; a.onclick = function () { if (i === 2) end(); }; bt.appendChild(a); }
+      else { var lk = refLink(); if (lk) { var c = document.createElement('button'); c.type = 'button'; c.textContent = T.go[2]; c.onclick = function () { try { navigator.clipboard.writeText(lk); } catch (e) {} c.textContent = T.cp; }; bt.appendChild(c); } }
+      var n = document.createElement('button'); n.type = 'button'; n.className = 'pr'; n.textContent = i < 2 ? T.next : T.done; n.onclick = function () { if (i < 2) { i++; draw(); } else end(); }; bt.appendChild(n);
+      setTimeout(place, 60); setTimeout(place, 450);
+    };
+    addEventListener('scroll', place, true); addEventListener('resize', place);
+    draw();
+  };
+
+  if (force) { setTimeout(start, 1800); return; }
+  /* newcomers only: no deposit at all yet */
+  fetch('/deposits/', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (h) {
+    if (!h) return; var d = new DOMParser().parseFromString(h, 'text/html');
+    if (d.querySelectorAll('.assetsCard').length) { try { localStorage.setItem('phxTour', 'done'); } catch (e) {} return; }
+    setTimeout(start, 1500);
+  }).catch(function () {});
+})();
