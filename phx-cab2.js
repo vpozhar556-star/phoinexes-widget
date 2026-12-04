@@ -4,6 +4,17 @@
   if (window.__phxCab2js) return; window.__phxCab2js = true;
   if (!document.querySelector('.cabWrapper')) return;
   var RU = /^ru/i.test(document.documentElement.lang || '');
+  /* 04.12.2026: no double sending — a second real click / Enter on the same form within 8 s is ignored
+     (one click on «Вывести» created two withdrawals). Programmatic re-sends of the site itself are not touched. */
+  document.addEventListener('submit', function (e) {
+    var fm = e.target; if (!fm || fm.tagName !== 'FORM' || !e.isTrusted) return;
+    var now = Date.now();
+    if (fm.__phxSendT && now - fm.__phxSendT < 8000) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); return; }
+    fm.__phxSendT = now;
+    var b = fm.querySelector('button[type=submit]'); if (b) { b.classList.add('phx-sending'); setTimeout(function () { b.classList.remove('phx-sending'); }, 8000); }
+  }, true);
+  document.addEventListener('dblclick', function (e) { var b = e.target && e.target.closest && e.target.closest('button[type=submit]'); if (b) e.preventDefault(); }, true);
+  (function () { var st = document.createElement('style'); st.textContent = 'button[type=submit].phx-sending{pointer-events:none!important;opacity:.6!important;filter:grayscale(.3)}'; document.head.appendChild(st); })();
   /* real Excel files (.xlsx) for the downloads: bold orange header, column widths, frozen header row, filter, numbers as numbers, coloured status */
   /* Telegram share icons everywhere lead to the company Telegram group; WhatsApp buttons are not shown */
   (function () {
@@ -2226,7 +2237,9 @@
       else if (mx && v > mx) { st = (RU ? 'Больше максимума ' : 'Above the maximum ') + mx.toLocaleString('en-US') + ' ' + unit; cls = 'bad'; }
       else { st = '✓ ' + (RU ? 'Можно выводить' : 'Ready to withdraw'); cls = 'ok'; ok = true; }
       var sig = st + '|' + cls; if (sig !== last) { last = sig; hint.className = 'phx-hint ' + cls; hint.textContent = st; }
-      if (sb) { sb.disabled = !ok; sb.classList.toggle('phx-off2', !ok); }
+      var sending = f.__phxSendT && Date.now() - f.__phxSendT < 8000;
+      f.__phxOkW = ok;
+      if (sb) { sb.disabled = !ok || !!sending; sb.classList.toggle('phx-off2', !ok); }
       /* 8 · steps ticked as they are done */
       var hs = f.querySelectorAll('.stepHead'); if (hs[0]) hs[0].classList.toggle('phx-done', !!c && b > 0); if (hs[1]) hs[1].classList.toggle('phx-done', ok && codeOk()); if (hs[2]) hs[2].classList.toggle('phx-done', ok && codeOk());
       f.classList.toggle('phx-ready', ok && codeOk());
@@ -2237,7 +2250,7 @@
     f.addEventListener('input', function (e) { if (e.target && e.target.closest && e.target.closest('.codeInput')) check(); });
     setInterval(check, 700); check();
     /* the site's own check still runs; this one only stops an obviously wrong amount from being sent */
-    f.addEventListener('submit', function (e) { check(); if (sb && sb.disabled) { e.preventDefault(); e.stopPropagation(); amt && amt.focus(); } }, true);
+    f.addEventListener('submit', function (e) { check(); if (sb && f.__phxOkW === false) { e.preventDefault(); e.stopPropagation(); amt && amt.focus(); } }, true);
 
     /* 5 · where the money goes: the address from «Платёжные данные» for this network */
     var dst = document.createElement('div'); dst.className = 'phx-dst'; var rl = f.querySelector('.resultList'); if (rl) rl.parentNode.insertBefore(dst, rl.nextSibling);
