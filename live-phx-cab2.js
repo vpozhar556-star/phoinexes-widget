@@ -4307,7 +4307,7 @@
   var f = document.getElementById('withdraw-form'); if (!f || f.__phxWdMin) return; f.__phxWdMin = true;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   var css = document.createElement('style');
-  css.textContent = '.phx-wmin{display:block;margin-top:3px;font:700 10px/1.1 Arial,sans-serif;letter-spacing:.2px;color:#ff9a5c;white-space:nowrap}.phx-wmin.lo{color:#3ddc97}'
+  css.textContent = '#withdraw-form .currencyBtn,#withdraw-form .currencyBtn label.currencyLabel{height:auto!important;min-height:66px}#withdraw-form .currenciesList{align-items:stretch!important}#withdraw-form .currencyBtn{display:flex!important}#withdraw-form .currencyBtn label.currencyLabel{flex:1 1 auto;width:100%}#withdraw-form .currencyBtn label.currencyLabel{justify-content:center;padding-top:9px!important;padding-bottom:9px!important}.phx-wmin{display:inline-block;align-self:flex-start;margin-top:5px;padding:2px 7px;border-radius:6px;font:700 10px/1.3 Arial,sans-serif;letter-spacing:.2px;color:#ffb27a;background:rgba(255,122,46,.12);border:1px solid rgba(255,122,46,.35);white-space:nowrap}.phx-wmin.lo{color:#3ddc97;background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.35)}.phx-wmin.cr{color:#e2c48e;background:rgba(226,196,142,.08);border-color:rgba(226,196,142,.3)}.phx-wminusd{margin-left:6px;font:700 12px/1 Arial,sans-serif;color:#9a9aa5}'
     + '.phx-wmh{display:flex;gap:10px;align-items:flex-start;margin:10px 0 2px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,140,60,.55);background:rgba(253,75,3,.08);color:#ffd9bf;font:600 12.5px/1.45 Arial,sans-serif}'
     + '.phx-wmh i{flex:none;font-style:normal;width:20px;height:20px;border-radius:50%;background:#ff7a2e;color:#1a0b03;display:flex;align-items:center;justify-content:center;font:900 12px/1 Arial,sans-serif;margin-top:1px}.phx-wmh b{color:#fff}.phx-wmh b.g{color:#3ddc97}';
   document.head.appendChild(css);
@@ -4318,15 +4318,26 @@
   var fmt = function (n) { return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
   /* tile labels */
   var low = {};
+  /* 04.12.2026: crypto too — the minimum in the coin and ≈ $ by the site's own rate (data-currs) */
+  var fmtC = function (v) { return v >= 1 ? v.toLocaleString('en-US', { maximumFractionDigits: 4 }) : String(+v.toFixed(8)); };
+  var fmtU = function (v) { return v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2); };
   radios.forEach(function (r) {
-    if (!stable(r)) return;
     var mn = num(r.dataset.min), n = net(r), c = (r.dataset.currency || '').toUpperCase(); if (mn === null) return;
-    if (n === 'BEP20') low[c] = mn;
     var lb = r.parentElement && r.parentElement.querySelector('label'); if (!lb || lb.querySelector('.phx-wmin')) return;
-    var s = document.createElement('span'); s.className = 'phx-wmin'; s.textContent = (RU ? 'мин. ' : 'min ') + fmt(mn) + ' $';
+    var s = document.createElement('span'); s.className = 'phx-wmin';
+    if (stable(r)) {
+      if (n === 'BEP20') low[c] = mn;
+      s.textContent = (RU ? 'мин. ' : 'min ') + fmt(mn) + ' $';
+    } else {
+      var rate = num(r.dataset.currs);
+      var u = rate && rate > 0 ? mn * rate : 0;
+      s.textContent = (RU ? 'мин. ' : 'min ') + (u ? '≈ $' + (u >= 10 ? Math.round(u) : u.toFixed(2)) : fmtC(mn) + ' ' + c);
+      s.title = (RU ? 'Минимальный вывод: ' : 'Minimum withdrawal: ') + fmtC(mn) + ' ' + c + (u ? ' ≈ $' + fmtU(u) : '');
+      s.classList.add('cr');
+    }
     lb.appendChild(s); r.__phxMin = s;
   });
-  radios.forEach(function (r) { if (r.__phxMin) { var c = (r.dataset.currency || '').toUpperCase(), mn = num(r.dataset.min); if (low[c] !== undefined && mn <= low[c]) r.__phxMin.classList.add('lo'); } });
+  radios.forEach(function (r) { if (r.__phxMin && stable(r)) { var c = (r.dataset.currency || '').toUpperCase(), mn = num(r.dataset.min); if (low[c] !== undefined && mn <= low[c]) r.__phxMin.classList.add('lo'); } });
   /* hint under the min / max boxes */
   var mb = document.getElementById('withdraw_min'), lim = mb && mb.closest('.limit'), row = lim && lim.parentElement;
   if (!row) return;
@@ -4346,9 +4357,11 @@
   var gr3 = function (d) { var o = ''; while (d.length > 3) { o = ',' + d.slice(-3) + o; d = d.slice(0, -3); } return d + o; };
   var fm3 = function (v) { var t = String(v), i = t.indexOf('.'); return i < 0 ? gr3(t) : gr3(t.slice(0, i)) + t.slice(i); };
   var mxb = document.getElementById('withdraw_max');
+  var mU = document.createElement('span'); mU.className = 'phx-wminusd'; if (mb.parentNode) mb.parentNode.insertBefore(mU, mb.nextSibling);
   var sync = function () {
     var r = f.querySelector('input[name="WithdrawForm[id_wallet]"]:checked'); if (!r) return;
     var c = (r.dataset.currency || '').trim();
+    var rt = num(r.dataset.currs), m0 = num(r.dataset.min); mU.textContent = !stable(r) && rt && m0 ? '≈ $' + fmtU(m0 * rt) : '';
     [[mb, r.dataset.min], [mxb, r.dataset.max]].forEach(function (p) {
       if (!p[0] || p[1] === undefined || p[1] === '') return; var want = parseFloat(p[1]), have = parseFloat(String(p[0].textContent).replace(/[^0-9.]/g, ''));
       if (!isNaN(want) && want !== have) p[0].textContent = fm3(p[1]) + (c ? ' ' + c : '');
