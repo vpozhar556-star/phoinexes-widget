@@ -103,7 +103,8 @@
       var ms = START - Date.now();
       if (ms <= 0) { cd.className = 'cd lv'; cd.textContent = S[6]; return; }
       var m = Math.floor(ms / 60000), h = Math.floor(m / 60);
-      cd.textContent = S[5] + ' ' + (h ? h + 'h ' : '') + (m % 60) + 'm';
+      var u = function(v, k){ try { return new Intl.NumberFormat(L === 'fil' ? 'en-PH' : L, { style: 'unit', unit: k, unitDisplay: 'short' }).format(v); } catch (e) { return v + (k === 'hour' ? 'h' : 'm'); } };
+      cd.textContent = S[5] + ' ' + (h ? u(h, 'hour') + ' ' : '') + u(m % 60, 'minute');
     };
     tick(); var tiv = setInterval(tick, 20000);
     var root = document.documentElement, prevOv = root.style.overflow;
