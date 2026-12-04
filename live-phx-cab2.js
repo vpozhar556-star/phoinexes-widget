@@ -4149,7 +4149,7 @@
   if (['kim789', 'broudygold'].indexOf(login.toLowerCase()) < 0) return;
   window.__phxNpSnd = 1;
   var RU = /^ru/i.test(document.documentElement.lang || '');
-  var KS = 'phxNpSeen:' + login, KL = 'phxNpLock', KON = 'phxRefSnd';
+  var KS = 'phxNpSeen2:' + login, KL = 'phxNpLock', KON = 'phxRefSnd';
   var on = function () { try { return localStorage.getItem(KON) !== '0'; } catch (e) { return true; } };
   var AU = null; try { AU = new Audio('https://vpozhar556-star.github.io/phoinexes-widget/newpartner.mp3'); AU.preload = 'auto'; } catch (e) {}
   var play = function () { if (!AU || !on()) return; try { AU.currentTime = 0; var p = AU.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
@@ -4169,16 +4169,16 @@
       var d = new DOMParser().parseFromString(h, 'text/html'), now = {};
       [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) {
         var m = /(\d+)/.exec(li.dataset.careerSearchLevel || ''), l = m ? +m[1] : 0;
-        if ((l === 1 || l === 2) && li.dataset.name) now[li.dataset.name] = l;
+        if (l >= 1 && li.dataset.name) now[li.dataset.name] = l; /* 04.12.2026: every line, not only 1–2 */
       });
       var names = Object.keys(now);
       /* ?phxnptest=1 — sound check: shows how many line-1 / line-2 partners the script sees and plays the sound */
-      if (/phxnptest=1/.test(location.search)) { var c1 = 0, c2 = 0; names.forEach(function (n) { if (now[n] === 1) c1++; else c2++; }); toast((RU ? 'Проверка звука: ' : 'Sound test: ') + login, (RU ? '1 линия: ' : 'line 1: ') + c1 + ' · ' + (RU ? '2 линия: ' : 'line 2: ') + c2); play(); }
+      if (/phxnptest=1/.test(location.search)) { var c1 = 0, c2 = 0; names.forEach(function (n) { if (now[n] === 1) c1++; else c2++; }); toast((RU ? 'Проверка звука: ' : 'Sound test: ') + login, (RU ? '1 линия: ' : 'line 1: ') + c1 + ' · ' + (RU ? 'глубже: ' : 'deeper: ') + c2 + ' · ' + (RU ? 'всего: ' : 'total: ') + names.length); play(); }
       if (!names.length) return;
       var seen = null; try { seen = JSON.parse(localStorage.getItem(KS) || 'null'); } catch (e) {}
       try { localStorage.setItem(KS, JSON.stringify(names)); } catch (e) {}
       if (!seen) return;
-      var fresh = names.filter(function (n) { return seen.indexOf(n) < 0; });
+      var sm = {}; seen.forEach(function (n) { sm[n] = 1; }); var fresh = names.filter(function (n) { return !sm[n]; });
       if (!fresh.length) return;
       var ln = function (l) { return RU ? l + ' линия' : 'line ' + l; };
       if (fresh.length === 1) toast((RU ? 'Новый партнёр: ' : 'New partner: ') + fresh[0], ln(now[fresh[0]]));
