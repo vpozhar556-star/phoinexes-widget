@@ -31,13 +31,13 @@
   };
   /* time by country: [flag, country RU, country EN, IANA zone] */
   var Z = [
-    ['🇲🇽', 'Мексика', 'Mexico City', 'America/Mexico_City'], ['🇺🇸', 'Нью-Йорк', 'New York', 'America/New_York'], ['🇨🇦', 'Торонто', 'Toronto', 'America/Toronto'],
-    ['🇬🇭', 'Гана', 'Ghana', 'Africa/Accra'], ['🇬🇧', 'Великобритания', 'United Kingdom', 'Europe/London'], ['🇳🇬', 'Нигерия', 'Nigeria', 'Africa/Lagos'],
-    ['🇨🇲', 'Камерун', 'Cameroon', 'Africa/Douala'], ['🇩🇪', 'Германия', 'Germany', 'Europe/Berlin'], ['🇺🇦', 'Украина', 'Ukraine', 'Europe/Kyiv'],
-    ['🇿🇼', 'Зимбабве', 'Zimbabwe', 'Africa/Harare'], ['🇿🇦', 'ЮАР', 'South Africa', 'Africa/Johannesburg'], ['🇧🇼', 'Ботсвана', 'Botswana', 'Africa/Gaborone'],
-    ['🇿🇲', 'Замбия', 'Zambia', 'Africa/Lusaka'], ['🇱🇸', 'Лесото', 'Lesotho', 'Africa/Maseru'], ['🇷🇺', 'Москва', 'Moscow', 'Europe/Moscow'],
-    ['🇰🇪', 'Кения', 'Kenya', 'Africa/Nairobi'], ['🇺🇬', 'Уганда', 'Uganda', 'Africa/Kampala'], ['🇹🇲', 'Туркменистан', 'Turkmenistan', 'Asia/Ashgabat'],
-    ['🇮🇳', 'Индия', 'India', 'Asia/Kolkata'], ['🇹🇭', 'Таиланд', 'Thailand', 'Asia/Bangkok'], ['🇵🇭', 'Филиппины', 'Philippines', 'Asia/Manila']
+    ['🇲🇽', 'Мексика', 'Mexico City', 'America/Mexico_City', 'mx'], ['🇺🇸', 'Нью-Йорк', 'New York', 'America/New_York', 'us'], ['🇨🇦', 'Торонто', 'Toronto', 'America/Toronto', 'ca'],
+    ['🇬🇭', 'Гана', 'Ghana', 'Africa/Accra', 'gh'], ['🇬🇧', 'Великобритания', 'United Kingdom', 'Europe/London', 'gb'], ['🇳🇬', 'Нигерия', 'Nigeria', 'Africa/Lagos', 'ng'],
+    ['🇨🇲', 'Камерун', 'Cameroon', 'Africa/Douala', 'cm'], ['🇩🇪', 'Германия', 'Germany', 'Europe/Berlin', 'de'], ['🇺🇦', 'Украина', 'Ukraine', 'Europe/Kyiv', 'ua'],
+    ['🇿🇼', 'Зимбабве', 'Zimbabwe', 'Africa/Harare', 'zw'], ['🇿🇦', 'ЮАР', 'South Africa', 'Africa/Johannesburg', 'za'], ['🇧🇼', 'Ботсвана', 'Botswana', 'Africa/Gaborone', 'bw'],
+    ['🇿🇲', 'Замбия', 'Zambia', 'Africa/Lusaka', 'zm'], ['🇱🇸', 'Лесото', 'Lesotho', 'Africa/Maseru', 'ls'], ['🇷🇺', 'Москва', 'Moscow', 'Europe/Moscow', 'ru'],
+    ['🇰🇪', 'Кения', 'Kenya', 'Africa/Nairobi', 'ke'], ['🇺🇬', 'Уганда', 'Uganda', 'Africa/Kampala', 'ug'], ['🇹🇲', 'Туркменистан', 'Turkmenistan', 'Asia/Ashgabat', 'tm'],
+    ['🇮🇳', 'Индия', 'India', 'Asia/Kolkata', 'in'], ['🇹🇭', 'Таиланд', 'Thailand', 'Asia/Bangkok', 'th'], ['🇵🇭', 'Филиппины', 'Philippines', 'Asia/Manila', 'ph']
   ];
   var LOC = RU ? 'ru-RU' : 'en-GB';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -78,7 +78,7 @@
   '#phx-zh .idl button{height:30px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,140,60,.55);background:transparent;color:#ffb27a;font:700 12px/1 Arial,sans-serif;cursor:pointer}#phx-zh .idl button:hover{background:rgba(253,75,3,.18)}' +
   '#phx-zh .zn{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}' +
   '#phx-zh .zn div{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);font-size:13px;color:#d0d0d8}' +
-  '#phx-zh .zn div.me{border-color:rgba(61,220,151,.55);background:rgba(61,220,151,.07)}#phx-zh .zn .f{font-size:18px;line-height:1}#phx-zh .zn .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+  '#phx-zh .zn div.me{border-color:rgba(61,220,151,.55);background:rgba(61,220,151,.07)}#phx-zh .zn .f{flex:none;width:22px;height:16px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.15)}#phx-zh .zn .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
   '#phx-zh .zn b{color:#fff;font:700 14px/1 "Nasalization Rg",Arial,sans-serif;font-variant-numeric:tabular-nums}#phx-zh .zn sup{color:#ffb27a;font-size:10px;margin-left:2px}' +
   '#phx-zh .rc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}#phx-zh .rc .v{border-radius:14px;overflow:hidden;border:1px solid rgba(255,140,60,.25);background:#0c0806}' +
   '#phx-zh .rc .th{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}' +
@@ -124,6 +124,12 @@
       dots.push(a.querySelector('.phx-zdot'));
     });
   };
+  var fixIcons = function () {
+    [].forEach.call(document.querySelectorAll('.phx-zhl'), function (a) {
+      if (a.querySelector('.phx-ni')) return; var ul = a.closest('ul'), c = ul && ul.querySelector('a[href="/contacts/"]');
+      if (c && c.querySelector('.phx-ni')) { var i = document.createElement('i'); i.className = 'phx-ni'; i.innerHTML = CAM; a.insertBefore(i, a.firstChild); if (c.className.trim() && a.className.indexOf(c.className.trim()) < 0) a.className = c.className.trim() + ' phx-zhl'; }
+    });
+  };
   var markDots = function () {
     load(function (d) {
       var p = pick(d), now = Date.now();
@@ -162,7 +168,7 @@
         '<div class="nx' + (isLive && yt ? ' has-yt' : '') + '">' +
         (isLive && yt ? '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0" title="' + esc(T.lt) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
           : (m.poster ? '<div class="po"><img src="' + B + esc(m.poster) + '" alt="' + esc(m.title) + '" loading="lazy"></div>' : '')) +
-        '<div class="in"><h3>' + esc(m.title) + '</h3>' + (m.sub ? '<p class="s">' + esc(m.sub) + '</p>' : '') + (m.about ? '<p class="ab">' + esc(m.about) + '</p>' : '') +
+        '<div class="in"><h3>' + esc(m.title) + '</h3>' + ((RU && m.sub_ru) || m.sub ? '<p class="s">' + esc((RU && m.sub_ru) || m.sub) + '</p>' : '') + ((RU && m.about_ru) || m.about ? '<p class="ab">' + esc((RU && m.about_ru) || m.about) + '</p>' : '') +
         '<div class="tm"><span>' + T.yours + ': <b class="lt"></b></span><span>London: <b>' + tm(p.s, 'Europe/London') + '</b></span><span>New York: <b>' + tm(p.s, 'America/New_York') + '</b></span></div>' +
         '<div class="cd' + (isLive ? ' lv' : '') + '"><span class="l">' + (isLive ? '' : T.starts) + '</span><div class="dg"></div></div>' +
         '<div class="bt"><a class="j" href="' + esc(m.link) + '" target="_blank" rel="noopener">' + CAM + '<span>' + T.join + '</span></a>' +
@@ -170,10 +176,10 @@
         (m.id ? '<div class="idl">' + T.id + ': <b>' + esc(m.id) + '</b><button type="button" data-c="' + esc(m.id.replace(/\s/g, '')) + '">' + T.copy + '</button></div>' : '') +
         '</div></div></div>';
       /* 2. time by country */
-      var myTz = ''; try { myTz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+      var myTz = ''; try { myTz = Intl.DateTimeFormat().resolvedOptions().timeZone.replace('Europe/Kiev', 'Europe/Kyiv'); } catch (e) {}
       h += '<div class="card"><div class="ct">' + T.zones + '</div><div class="zn">' + Z.map(function (z) {
         var dd = dayDiff(p.s, z[3]);
-        return '<div' + (z[3] === myTz ? ' class="me"' : '') + '><span class="f">' + z[0] + '</span><span class="n">' + esc(RU ? z[1] : z[2]) + '</span><b>' + tm(p.s, z[3]) + '</b>' + (dd ? '<sup>' + (dd > 0 ? '+1' : '−1') + T.d + '</sup>' : '') + '</div>';
+        return '<div' + (z[3] === myTz ? ' class="me"' : '') + '><img class="f" src="https://flagcdn.com/w40/' + z[4] + '.png" alt="" width="22" height="16" loading="lazy"><span class="n">' + esc(RU ? z[1] : z[2]) + '</span><b>' + tm(p.s, z[3]) + '</b>' + (dd ? '<sup>' + (dd > 0 ? '+1' : '−1') + T.d + '</sup>' : '') + '</div>';
       }).join('') + '</div></div>';
     } else {
       h += '<div class="card"><div class="ct">' + T.next + '</div><div class="em">' + T.none + '</div></div>';
@@ -209,8 +215,8 @@
   };
 
   var boot = function () {
-    addNav(); markDots(); setInterval(markDots, 60000);
-    var dt = 0; new MutationObserver(function () { clearTimeout(dt); dt = setTimeout(function () { var n = dots.length; addNav(); if (dots.length > n) markDots(); }, 400); }).observe(document.body, { childList: true, subtree: true });
+    addNav(); fixIcons(); markDots(); setInterval(markDots, 60000); setTimeout(fixIcons, 1500); setTimeout(fixIcons, 4000);
+    var dt = 0; new MutationObserver(function () { clearTimeout(dt); dt = setTimeout(function () { var n = dots.length; addNav(); fixIcons(); if (dots.length > n) markDots(); }, 400); }).observe(document.body, { childList: true, subtree: true });
     if (location.hash === '#zoom') setTimeout(open, 600);
     window.addEventListener('hashchange', function () { if (location.hash === '#zoom') open(); });
     window.phxZoomHubOpen = open;
