@@ -4123,3 +4123,52 @@
     }).catch(function () {});
   });
 })();
+
+/* ---------- New partner sound: when someone registers under the person in line 1 or 2, a voice clip plays and a toast names them.
+   Only for the accounts listed below, only in their own browser; the bell in «Сегодня» turns it off together with the referral sound.
+   The first visit only remembers the current line 1–2 (no sound); /partner/ is read every 3 minutes while the tab is open. ---------- */
+(function () {
+  if (window.__phxNpSnd || !document.querySelector('.cabWrapper')) return;
+  var login = '';
+  try { var wn = document.querySelector('.cabLeftContent .welcomePanel .welcomeItem .cabValue, .cabLeftContent .welcomePanel .welcomeItem'); login = ((wn && wn.textContent) || '').replace(/\s+/g, ' ').trim().split(' ').pop() || ''; } catch (e) {}
+  if (['kim789', 'broudygold'].indexOf(login.toLowerCase()) < 0) return;
+  window.__phxNpSnd = 1;
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var KS = 'phxNpSeen:' + login, KL = 'phxNpLock', KON = 'phxRefSnd';
+  var on = function () { try { return localStorage.getItem(KON) !== '0'; } catch (e) { return true; } };
+  var AU = null; try { AU = new Audio('https://vpozhar556-star.github.io/phoinexes-widget/newpartner.mp3'); AU.preload = 'auto'; } catch (e) {}
+  var play = function () { if (!AU || !on()) return; try { AU.currentTime = 0; var p = AU.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
+  var tT;
+  var toast = function (big, sub) {
+    var el = document.querySelector('.phx-rsn.phx-np');
+    if (!el) { el = document.createElement('div'); el.className = 'phx-rsn phx-np'; el.style.bottom = '160px'; el.innerHTML = '<span class="c" style="background:radial-gradient(circle at 35% 30%,#a7f3d0,#34d399 60%,#0f766e);color:#053b2f">+</span><span><b style="color:#fff"></b><small></small></span>'; document.body.appendChild(el); el.addEventListener('click', function () { el.classList.remove('on'); }); }
+    el.querySelector('b').textContent = big; el.querySelector('small').textContent = sub || '';
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    clearTimeout(tT); tT = setTimeout(function () { el.classList.remove('on'); }, 9000);
+  };
+  var check = function () {
+    if (document.hidden) return;
+    try { var lk = +localStorage.getItem(KL) || 0; if (Date.now() - lk < 90e3) return; localStorage.setItem(KL, String(Date.now())); } catch (e) {}
+    fetch('/partner/', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (h) {
+      if (!h) return;
+      var d = new DOMParser().parseFromString(h, 'text/html'), now = {};
+      [].forEach.call(d.querySelectorAll('#modal-structure .structureList li[data-name]'), function (li) {
+        var m = /(\d+)/.exec(li.dataset.careerSearchLevel || ''), l = m ? +m[1] : 0;
+        if ((l === 1 || l === 2) && li.dataset.name) now[li.dataset.name] = l;
+      });
+      var names = Object.keys(now); if (!names.length) return;
+      var seen = null; try { seen = JSON.parse(localStorage.getItem(KS) || 'null'); } catch (e) {}
+      try { localStorage.setItem(KS, JSON.stringify(names)); } catch (e) {}
+      if (!seen) return;
+      var fresh = names.filter(function (n) { return seen.indexOf(n) < 0; });
+      if (!fresh.length) return;
+      var ln = function (l) { return RU ? l + ' линия' : 'line ' + l; };
+      if (fresh.length === 1) toast((RU ? 'Новый партнёр: ' : 'New partner: ') + fresh[0], ln(now[fresh[0]]));
+      else toast((RU ? 'Новых партнёров: ' : 'New partners: ') + fresh.length, fresh.slice(0, 3).join(', ') + (fresh.length > 3 ? '…' : ''));
+      play();
+    }).catch(function () {});
+  };
+  setTimeout(check, 6000);
+  setInterval(check, 180e3);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(check, 1500); });
+})();
