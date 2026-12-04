@@ -8,7 +8,7 @@
   R.classList.add('phx-su');
   var T = RU ? {
     s1: 'Личные данные', s2: 'Аккаунт', s3: 'Финансовый код', prog: 'Заполнено', of: 'из',
-    ok: '✓', need: 'Заполните поле', name: 'Только буквы, от 2 символов', mail: 'Проверьте e-mail — пример: name@mail.com', phone: 'Номер слишком короткий',
+    ok: '✓', need: 'Заполните поле', name: 'Только буквы, от 2 символов', mail: 'Проверьте e-mail — пример: name@mail.com', tmp: 'Одноразовая почта не принимается — укажите обычный e-mail', phone: 'Номер слишком короткий',
     user: 'Латиница, цифры, «_» и «-», от 3 до 30 символов', pw: ['Слишком короткий — от 6 символов', 'Слабый', 'Средний', 'Надёжный'], pwT: 'Надёжность пароля',
     rp: 'Пароли не совпадают', rpOk: 'Пароли совпадают', tg: 'Telegram — по желанию', tgOpt: ' (по желанию)', tgFix: 'исправлено на',
     sp: 'Вас пригласил', spNo: 'Кто вас пригласил? Введите логин спонсора', pin: 'Введите все 6 цифр', pinShow: 'Показать', pinHide: 'Скрыть',
@@ -18,7 +18,7 @@
     b4: 'Поддержка онлайн', b4t: 'Чат поддержки на сайте и Telegram-канал компании', tgc: 'Telegram-канал →', have: 'Уже есть аккаунт? Войти →'
   } : {
     s1: 'Personal details', s2: 'Account', s3: 'Financial code', prog: 'Filled', of: 'of',
-    ok: '✓', need: 'Fill in this field', name: 'Letters only, at least 2', mail: 'Check the e-mail — e.g. name@mail.com', phone: 'The number is too short',
+    ok: '✓', need: 'Fill in this field', name: 'Letters only, at least 2', mail: 'Check the e-mail — e.g. name@mail.com', tmp: 'Temporary e-mail addresses are not accepted — use a regular one', phone: 'The number is too short',
     user: 'Latin letters, digits, «_» and «-», 3 to 30 characters', pw: ['Too short — at least 6 characters', 'Weak', 'Medium', 'Strong'], pwT: 'Password strength',
     rp: 'Passwords do not match', rpOk: 'Passwords match', tg: 'Telegram — optional', tgOpt: ' (optional)', tgFix: 'changed to',
     sp: 'Invited by', spNo: 'Who invited you? Enter your sponsor login', pin: 'Enter all 6 digits', pinShow: 'Show', pinHide: 'Hide',
@@ -120,7 +120,9 @@
     var one = function (k, inp, ok, bad, okTxt) { if (!inp) return; all++; var v = String(inp.value || '').trim(); if (v) fill++; var st = !v ? '' : ok(v) ? 'ok' : 'bad'; if (!v) { if (touched[k]) { put(inp, 'bad', T.need); probs.push([inp, T.need]); } else put(inp, '', ''); if (!touched[k]) probs.push([inp, T.need]); return; } put(inp, st, st === 'ok' ? (okTxt || T.ok) : bad); if (st === 'bad') probs.push([inp, bad]); };
     one('first_name', F.first_name, function (v) { return v.length > 0; }, T.need);
     one('last_name', F.last_name, function (v) { return v.length > 0; }, T.need);
-    one('email', F.email, function (v) { return RX.mail.test(v); }, T.mail);
+    /* 04.12.2026: throwaway mailboxes (used for fake sign-ups) are refused */
+    var TMP = /@(?:[\w-]+\.)*(?:euploading\.com|eupladdaoading\.com|mailinator\.com|guerrillamail\.(?:com|net|org|info|biz|de)|sharklasers\.com|grr\.la|10minutemail\.(?:com|net)|temp-mail\.(?:org|io)|tempmail\.(?:com|net|plus|dev)|tempmailo\.com|tempail\.com|tempr\.email|yopmail\.(?:com|net|fr)|trashmail\.(?:com|de|net)|getnada\.com|nada\.email|dispostable\.com|maildrop\.cc|mohmal\.com|emailondeck\.com|fakeinbox\.com|throwawaymail\.com|mintemail\.com|mail\.tm|1secmail\.(?:com|org|net)|moakt\.com|discard\.email|spamgourmet\.com|burnermail\.io|mailnesia\.com|mytemp\.email|tmpmail\.(?:org|net)|minuteinbox\.com|emailfake\.com|tmail\.ws|inboxkitten\.com|33mail\.com|guerrillamailblock\.com|spambox\.us|mailpoof\.com|linshiyouxiang\.net|tempinbox\.com)$/i;
+    one('email', F.email, function (v) { return RX.mail.test(v) && !TMP.test(v); }, TMP.test(String((F.email && F.email.value) || '').trim()) ? T.tmp : T.mail);
     one('phone', F.phone, function (v) { return /\d/.test(v); }, T.phone);
     one('username', F.username, function (v) { return v.length > 0; }, T.need);
     if (F.password) {
