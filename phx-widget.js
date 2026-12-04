@@ -287,14 +287,14 @@
       var q = location.search;
       /* 02.12.2026: the Challenge poster is replaced by the Zoom poster (CEO Sergey Bogdanov · Thu Dec 3) — phx-zoomad.js;
          ?phxzm=1 show again, ?phxzm=0 hide in this browser; auto-off after Dec 3 2026 23:59 London; once per visit */
-      if (/[?&]phxzm=1/.test(q)) { localStorage.removeItem('phxZmOff'); sessionStorage.removeItem('phxZmSeen'); }
-      if (/[?&]phxzm=0/.test(q)) localStorage.setItem('phxZmOff', '1');
-      if (localStorage.getItem('phxZmOff') === '1') return;
-      return; /* 04.12.2026: the Zoom poster is turned off for everyone (the meeting is over) */
-      if (Date.now() > Date.UTC(2026, 11, 3, 23, 59, 59)) return;
-      if (sessionStorage.getItem('phxZmSeen')) return;
+      /* 04.12.2026: new poster — PHOINEXES SPECIAL ZOOM MEETING, Fri Dec 4, 2:00 PM New York / 7:00 PM London; auto-off at 21:30 London */
+      if (/[?&]phxzm=1/.test(q)) { localStorage.removeItem('phxZm4Off'); sessionStorage.removeItem('phxZm4Seen'); }
+      if (/[?&]phxzm=0/.test(q)) localStorage.setItem('phxZm4Off', '1');
+      if (localStorage.getItem('phxZm4Off') === '1') return;
+      if (Date.now() > Date.UTC(2026, 11, 4, 21, 30, 0)) return;
+      if (sessionStorage.getItem('phxZm4Seen')) return;
       var s = document.createElement('script');
-      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomad.js?v=1';
+      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomad.js?v=4';
       s.async = true; document.head.appendChild(s);
     } catch (e) {}
   })();
