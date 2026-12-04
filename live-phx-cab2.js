@@ -9,6 +9,7 @@
   document.addEventListener('submit', function (e) {
     var fm = e.target; if (!fm || fm.tagName !== 'FORM' || !e.isTrusted) return;
     var now = Date.now();
+    if (fm.__phxProg) { fm.__phxSendT = now; return; } /* the confirmed sending from our own «Подтвердить» — always goes through */
     if (fm.__phxSendT && now - fm.__phxSendT < 8000) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); return; }
     fm.__phxSendT = now;
     var b = fm.querySelector('button[type=submit]'); if (b) { b.classList.add('phx-sending'); setTimeout(function () { b.classList.remove('phx-sending'); }, 8000); }
@@ -2455,7 +2456,7 @@
           f.__phxOk = true; var b = f.querySelector('button[type=submit]');
           /* 04.12.2026: the 8-s «no second sending» window starts from the confirmation — a new click right after it is ignored (no double deposit) */
           f.__phxSendT = Date.now(); if (b) { b.classList.add('phx-sending'); setTimeout(function () { b.classList.remove('phx-sending'); }, 8000); }
-          try { f.requestSubmit ? f.requestSubmit(b || undefined) : (b ? b.click() : f.submit()); } catch (e) { b ? b.click() : f.submit(); }
+          f.__phxProg = true; try { f.requestSubmit ? f.requestSubmit(b || undefined) : (b ? b.click() : f.submit()); } catch (e) { b ? b.click() : f.submit(); } f.__phxProg = false;
           setTimeout(function () { f.__phxOk = false; }, 8000);
         });
       }
@@ -3243,7 +3244,7 @@
       if (!ov) {
         ov = document.createElement('div'); ov.className = 'phx-iok phx-pyok'; ov.innerHTML = '<div class="bx"><div class="hd"></div><div class="rw"></div><div class="bt"><button type="button" class="no"></button><button type="button" class="yes"></button></div></div>'; document.body.appendChild(ov);
         ov.addEventListener('click', function (k) { if (k.target === ov || k.target.classList.contains('no')) ov.classList.remove('on'); });
-        ov.querySelector('.yes').addEventListener('click', function () { ov.classList.remove('on'); fm.__phxOk = true; var b = fm.querySelector('button[type=submit]'); try { fm.requestSubmit ? fm.requestSubmit(b || undefined) : (b ? b.click() : fm.submit()); } catch (x) { b ? b.click() : fm.submit(); } setTimeout(function () { fm.__phxOk = false; }, 8000); });
+        ov.querySelector('.yes').addEventListener('click', function () { ov.classList.remove('on'); fm.__phxOk = true; var b = fm.querySelector('button[type=submit]'); fm.__phxProg = true; try { fm.requestSubmit ? fm.requestSubmit(b || undefined) : (b ? b.click() : fm.submit()); } catch (x) { b ? b.click() : fm.submit(); } fm.__phxProg = false; setTimeout(function () { fm.__phxOk = false; }, 8000); });
       }
       ov.querySelector('.hd').textContent = T.cf; ov.querySelector('.no').textContent = T.no; ov.querySelector('.yes').textContent = T.yes + ' →';
       var rw = ov.querySelector('.rw'); rw.innerHTML = '';
