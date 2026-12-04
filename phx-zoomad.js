@@ -1,34 +1,35 @@
-/* PHOINEXES — Zoom meeting poster (CEO Sergey Bogdanov · Thursday, December 3). Loaded on demand by phx-widget.js
-   instead of the Challenge poster. Shows once per visit; auto-off after Dec 3 2026 23:59 London.
-   Buttons: company channel + company group in Telegram; Close / × / Esc / click outside -> hide. */
+/* PHOINEXES — Zoom poster: PHOINEXES SPECIAL ZOOM MEETING · Friday, December 4, 2026 · 2:00 PM New York / 7:00 PM London.
+   Loaded on demand by phx-widget.js. Shows once per visit; auto-off 2.5 h after the start.
+   Buttons: Join Zoom (main) + company channel + company group in Telegram; the start time in the visitor's own time zone and a countdown. */
 (function(){
   if (window.__phxZm) return; window.__phxZm = true;
-  var END = Date.UTC(2026, 11, 3, 23, 59, 59);
+  var START = Date.UTC(2026, 11, 4, 19, 0, 0), END = START + 150 * 60000;
+  var ZOOM = 'https://us06web.zoom.us/j/86797423679?pwd=QwduA2KUP9NS9a64OK73BwO5LvbHAf.1';
   if (Date.now() > END) return;
   var CH = 'https://t.me/phoinexesofficial', GR = 'https://t.me/phoinexesgroup';
   var B = 'https://vpozhar556-star.github.io/phoinexes-widget/';
 
   /* [channel, group, close, dialog label] */
   var T = {
-    en: ['Company channel', 'Company group', 'Close', 'Zoom meeting · Thursday, December 3'],
-    ru: ['Канал компании', 'Группа компании', 'Закрыть', 'Zoom-встреча · четверг, 3 декабря'],
-    vi: ['Kênh công ty', 'Nhóm công ty', 'Đóng', 'Họp Zoom · Thứ Năm, 3 tháng 12'],
-    ms: ['Saluran syarikat', 'Kumpulan syarikat', 'Tutup', 'Mesyuarat Zoom · Khamis, 3 Disember'],
-    th: ['ช่องของบริษัท', 'กลุ่มของบริษัท', 'ปิด', 'ประชุม Zoom · วันพฤหัสบดีที่ 3 ธันวาคม'],
-    pl: ['Kanał firmy', 'Grupa firmy', 'Zamknij', 'Spotkanie Zoom · czwartek, 3 grudnia'],
-    de: ['Kanal des Unternehmens', 'Gruppe des Unternehmens', 'Schließen', 'Zoom-Meeting · Donnerstag, 3. Dezember'],
-    es: ['Canal de la empresa', 'Grupo de la empresa', 'Cerrar', 'Reunión de Zoom · jueves, 3 de diciembre'],
-    fr: ['Chaîne de l’entreprise', 'Groupe de l’entreprise', 'Fermer', 'Réunion Zoom · jeudi 3 décembre'],
-    it: ['Canale dell’azienda', 'Gruppo dell’azienda', 'Chiudi', 'Riunione Zoom · giovedì 3 dicembre'],
-    pt: ['Canal da empresa', 'Grupo da empresa', 'Fechar', 'Reunião no Zoom · quinta-feira, 3 de dezembro'],
-    ar: ['قناة الشركة', 'مجموعة الشركة', 'إغلاق', 'اجتماع Zoom · الخميس 3 ديسمبر'],
-    fa: ['کانال شرکت', 'گروه شرکت', 'بستن', 'جلسه Zoom · پنجشنبه ۳ دسامبر'],
-    hi: ['कंपनी चैनल', 'कंपनी ग्रुप', 'बंद करें', 'Zoom मीटिंग · गुरुवार, 3 दिसंबर'],
-    ja: ['会社のチャンネル', '会社のグループ', '閉じる', 'Zoomミーティング · 12月3日（木）'],
-    ko: ['회사 채널', '회사 그룹', '닫기', 'Zoom 미팅 · 12월 3일 목요일'],
-    fil: ['Channel ng kumpanya', 'Grupo ng kumpanya', 'Isara', 'Zoom meeting · Huwebes, Disyembre 3'],
-    ka: ['კომპანიის არხი', 'კომპანიის ჯგუფი', 'დახურვა', 'Zoom შეხვედრა · ხუთშაბათი, 3 დეკემბერი'],
-    am: ['የኩባንያው ቻናል', 'የኩባንያው ቡድን', 'ዝጋ', 'የZoom ስብሰባ · ሐሙስ፣ ዲሴምበር 3']
+    en: ["Company channel", "Company group", "Close", "PHOINEXES Special Zoom Meeting · Friday, December 4", "Join Zoom", "Starts in", "LIVE NOW · join", "Your time"],
+    ru: ["Канал компании", "Группа компании", "Закрыть", "PHOINEXES Special Zoom Meeting · пятница, 4 декабря", "Войти в Zoom", "Начало через", "СЕЙЧАС В ЭФИРЕ · заходите", "Ваше время"],
+    vi: ["Kênh công ty", "Nhóm công ty", "Đóng", "PHOINEXES Special Zoom Meeting · Thứ Sáu, 4 tháng 12", "Vào Zoom", "Bắt đầu sau", "ĐANG DIỄN RA · tham gia", "Giờ của bạn"],
+    ms: ["Saluran syarikat", "Kumpulan syarikat", "Tutup", "PHOINEXES Special Zoom Meeting · Jumaat, 4 Disember", "Sertai Zoom", "Bermula dalam", "SEDANG BERLANGSUNG · sertai", "Waktu anda"],
+    th: ["ช่องของบริษัท", "กลุ่มของบริษัท", "ปิด", "PHOINEXES Special Zoom Meeting · วันศุกร์ที่ 4 ธันวาคม", "เข้าร่วม Zoom", "เริ่มในอีก", "กำลังถ่ายทอดสด · เข้าร่วม", "เวลาของคุณ"],
+    pl: ["Kanał firmy", "Grupa firmy", "Zamknij", "PHOINEXES Special Zoom Meeting · piątek, 4 grudnia", "Dołącz do Zoom", "Start za", "NA ŻYWO · dołącz", "Twój czas"],
+    de: ["Kanal des Unternehmens", "Gruppe des Unternehmens", "Schließen", "PHOINEXES Special Zoom Meeting · Freitag, 4. Dezember", "Zoom beitreten", "Beginn in", "JETZT LIVE · beitreten", "Deine Zeit"],
+    es: ["Canal de la empresa", "Grupo de la empresa", "Cerrar", "PHOINEXES Special Zoom Meeting · viernes, 4 de diciembre", "Entrar a Zoom", "Empieza en", "EN VIVO · entra", "Tu hora"],
+    fr: ["Chaîne de l’entreprise", "Groupe de l’entreprise", "Fermer", "PHOINEXES Special Zoom Meeting · vendredi 4 décembre", "Rejoindre Zoom", "Début dans", "EN DIRECT · rejoindre", "Votre heure"],
+    it: ["Canale dell’azienda", "Gruppo dell’azienda", "Chiudi", "PHOINEXES Special Zoom Meeting · venerdì 4 dicembre", "Entra su Zoom", "Inizia tra", "IN DIRETTA · entra", "La tua ora"],
+    pt: ["Canal da empresa", "Grupo da empresa", "Fechar", "PHOINEXES Special Zoom Meeting · sexta-feira, 4 de dezembro", "Entrar no Zoom", "Começa em", "AO VIVO · entre", "Seu horário"],
+    ar: ["قناة الشركة", "مجموعة الشركة", "إغلاق", "PHOINEXES Special Zoom Meeting · الجمعة 4 ديسمبر", "انضم إلى Zoom", "يبدأ بعد", "مباشر الآن · انضم", "توقيتك"],
+    fa: ["کانال شرکت", "گروه شرکت", "بستن", "PHOINEXES Special Zoom Meeting · جمعه ۴ دسامبر", "ورود به Zoom", "شروع تا", "پخش زنده · وارد شوید", "وقت شما"],
+    hi: ["कंपनी चैनल", "कंपनी ग्रुप", "बंद करें", "PHOINEXES Special Zoom Meeting · शुक्रवार, 4 दिसंबर", "Zoom से जुड़ें", "शुरू होने में", "अभी लाइव · जुड़ें", "आपका समय"],
+    ja: ["会社のチャンネル", "会社のグループ", "閉じる", "PHOINEXES Special Zoom Meeting · 12月4日（金）", "Zoomに参加", "開始まで", "ライブ中 · 参加", "あなたの時刻"],
+    ko: ["회사 채널", "회사 그룹", "닫기", "PHOINEXES Special Zoom Meeting · 12월 4일 금요일", "Zoom 참여", "시작까지", "지금 라이브 · 참여", "내 시간"],
+    fil: ["Channel ng kumpanya", "Grupo ng kumpanya", "Isara", "PHOINEXES Special Zoom Meeting · Biyernes, Disyembre 4", "Sumali sa Zoom", "Magsisimula sa", "LIVE NA · sumali", "Oras mo"],
+    ka: ["კომპანიის არხი", "კომპანიის ჯგუფი", "დახურვა", "PHOINEXES Special Zoom Meeting · პარასკევი, 4 დეკემბერი", "Zoom-ში შესვლა", "დაწყებამდე", "ახლა პირდაპირ · შემოგვიერთდით", "თქვენი დრო"],
+    am: ["የኩባንያው ቻናል", "የኩባንያው ቡድን", "ዝጋ", "PHOINEXES Special Zoom Meeting · ዓርብ፣ ዲሴምበር 4", "Zoom ይቀላቀሉ", "የሚጀምረው በ", "አሁን በቀጥታ · ይቀላቀሉ", "የእርስዎ ሰዓት"]
   };
   var pick = function(){
     var c = null; try { c = localStorage.getItem('phxLang'); } catch (e) {}
@@ -46,6 +47,7 @@
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
   var TG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.2zM8.4 13.6l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.8-4.6z"/></svg>';
 
+  var ZI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h8A2.5 2.5 0 0 1 16 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 3 16.5zM17 9.8l3.4-2.3c.7-.5 1.6 0 1.6.8v7.4c0 .8-.9 1.3-1.6.8L17 14.2z"/></svg>';
   var css = '' +
   '#phx-zm{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;font-family:"Nasalization Rg","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",Arial,sans-serif}' +
   '#phx-zm *{box-sizing:border-box}html.phx-zm-on jdiv{visibility:hidden!important}' +
@@ -55,17 +57,22 @@
   '#phx-zm .zC img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#0a0503}' +
   '#phx-zm .zC::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,230,190,.16) 50%,transparent 60%);background-size:250% 100%;animation:phxZmSheen 5s ease-in-out 1.2s infinite}' +
   '#phx-zm .zBt{display:flex;gap:10px;margin-top:12px}' +
-  '#phx-zm .zBt a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 12px;border-radius:14px;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .2s,filter .2s,background .2s,border-color .2s}' +
+  '#phx-zm .zBt a,#phx-zm a.zJn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 12px;border-radius:14px;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .2s,filter .2s,background .2s,border-color .2s}' +
   '#phx-zm .zBt a span{overflow:hidden;text-overflow:ellipsis}' +
   '#phx-zm .zBt svg{flex:none;width:20px;height:20px;fill:currentColor}' +
   '#phx-zm .zBt .c1{color:#fff;border:1px solid #ffb27a;background:linear-gradient(180deg,#ff8b40,#e8420a 60%,#a82200);box-shadow:0 0 22px rgba(255,90,0,.55),inset 0 1px 0 rgba(255,220,180,.45);animation:phxZmPulse 2.4s ease-in-out 1s infinite}' +
   '#phx-zm .zBt .c2{color:#fff;border:1px solid rgba(255,140,60,.75);background:rgba(15,8,4,.85)}' +
-  '#phx-zm .zBt a:hover{transform:translateY(-2px);filter:brightness(1.12)}#phx-zm .zBt .c2:hover{background:rgba(253,75,3,.22)}' +
+  '#phx-zm .zBt a:hover,#phx-zm a.zJn:hover{transform:translateY(-2px);filter:brightness(1.12)}#phx-zm .zBt .c2:hover{background:rgba(253,75,3,.22)}' +
   '#phx-zm .zCl{display:block;margin:10px auto 0;padding:8px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.45);color:#d8d8de;font:600 13px/1 Arial,sans-serif;cursor:pointer}' +
   '#phx-zm .zCl:hover{color:#fff;border-color:rgba(255,140,60,.7)}' +
   '#phx-zm .zX{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,140,60,.65);background:rgba(0,0,0,.55);color:#fff;font:400 24px/1 Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}' +
   '#phx-zm .zX:hover{background:rgba(255,90,0,.6)}' +
   '#phx-zm.out .zW{animation:phxZmOut .35s ease both}#phx-zm.out .zBd{animation:phxZmFadeOut .35s ease both}' +
+  '#phx-zm .zTm{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,140,60,.4);background:rgba(15,8,4,.85);color:#ffd9bf;font:600 13.5px/1.3 Arial,sans-serif;text-align:center}' +
+  '#phx-zm .zTm b{color:#fff;font-size:15px}#phx-zm .zTm .cd{color:#ff9a5c}#phx-zm .zTm .cd.lv{color:#3ddc97;animation:phxZmBlink 1.2s ease-in-out infinite}' +
+  '#phx-zm .zJn{display:flex!important;width:100%;margin-top:10px;height:56px!important;font-size:17px!important;color:#fff;border:1px solid #ffb27a;background:linear-gradient(180deg,#ff8b40,#e8420a 60%,#a82200);box-shadow:0 0 22px rgba(255,90,0,.55),inset 0 1px 0 rgba(255,220,180,.45);animation:phxZmPulse 2.4s ease-in-out 1s infinite}' +
+  '#phx-zm .zJn svg{width:24px!important;height:24px!important}#phx-zm .zBt .c1{animation:none;background:rgba(15,8,4,.85);border-color:rgba(255,140,60,.75);box-shadow:none}' +
+  '@keyframes phxZmBlink{50%{opacity:.45}}' +
   '@keyframes phxZmFade{from{opacity:0}to{opacity:1}}@keyframes phxZmFadeOut{to{opacity:0}}' +
   '@keyframes phxZmIn{0%{opacity:0;transform:translateY(24px) scale(.94);filter:brightness(1.8) blur(4px)}100%{opacity:1;transform:none;filter:none}}' +
   '@keyframes phxZmOut{to{opacity:0;transform:scale(.94)}}' +
@@ -76,26 +83,36 @@
 
   var open = function(){
     if (document.getElementById('phx-zm')) return;
-    try { sessionStorage.setItem('phxZmSeen', '1'); } catch (e) {}
+    try { sessionStorage.setItem('phxZm4Seen', '1'); } catch (e) {}
     var st = document.createElement('style'); st.id = 'phx-zm-css'; st.textContent = css; document.head.appendChild(st);
     var d = document.createElement('div');
     d.id = 'phx-zm'; d.className = 'phx-xl'; d.setAttribute('translate', 'no');
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', S[3]);
     var dir = RTL ? ' dir="rtl"' : '';
     d.innerHTML = '<div class="zBd"></div><div class="zW">' +
-      '<div class="zC"><img alt="' + esc(S[3]) + '" src="' + B + 'zoom-dec3.webp" srcset="' + B + 'zoom-dec3-m.webp 720w, ' + B + 'zoom-dec3.webp 1080w" sizes="(max-width:560px) 100vw, 520px">' +
+      '<div class="zC"><img alt="' + esc(S[3]) + '" src="' + B + 'zoom-dec4.webp" srcset="' + B + 'zoom-dec4-m.webp 720w, ' + B + 'zoom-dec4.webp 1080w" sizes="(max-width:560px) 100vw, 520px">' +
       '<button type="button" class="zX" aria-label="' + esc(S[2]) + '">×</button></div>' +
+      '<div class="zTm"' + dir + '><span>' + esc(S[7]) + ': <b class="lt"></b></span><span class="cd"></span></div>' +
+      '<a class="zJn" href="' + ZOOM + '" target="_blank" rel="noopener">' + ZI + '<span>' + esc(S[4]) + '</span></a>' +
       '<div class="zBt"' + dir + '><a class="c1" href="' + CH + '" target="_blank" rel="noopener">' + TG + '<span>' + esc(S[0]) + '</span></a>' +
       '<a class="c2" href="' + GR + '" target="_blank" rel="noopener">' + TG + '<span>' + esc(S[1]) + '</span></a></div>' +
       '<button type="button" class="zCl"' + dir + '>' + esc(S[2]) + '</button></div>';
     document.body.appendChild(d);
+    try { d.querySelector('.lt').textContent = new Date(START).toLocaleString(L === 'fil' ? 'en-PH' : L, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { d.querySelector('.lt').textContent = new Date(START).toLocaleString(); }
+    var cd = d.querySelector('.cd'), tick = function(){
+      var ms = START - Date.now();
+      if (ms <= 0) { cd.className = 'cd lv'; cd.textContent = S[6]; return; }
+      var m = Math.floor(ms / 60000), h = Math.floor(m / 60);
+      cd.textContent = S[5] + ' ' + (h ? h + 'h ' : '') + (m % 60) + 'm';
+    };
+    tick(); var tiv = setInterval(tick, 20000);
     var root = document.documentElement, prevOv = root.style.overflow;
     root.style.overflow = 'hidden'; root.classList.add('phx-zm-on');
     var closed = false;
     var close = function(){
       if (closed) return; closed = true;
       d.classList.add('out'); document.removeEventListener('keydown', onKey);
-      setTimeout(function(){ root.style.overflow = prevOv; root.classList.remove('phx-zm-on'); if (d.parentNode) d.parentNode.removeChild(d); if (st.parentNode) st.parentNode.removeChild(st); }, 380);
+      setTimeout(function(){ root.style.overflow = prevOv; root.classList.remove('phx-zm-on'); if (d.parentNode) d.parentNode.removeChild(d); if (st.parentNode) st.parentNode.removeChild(st); clearInterval(tiv); }, 380);
     };
     var onKey = function(e){ if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey);
