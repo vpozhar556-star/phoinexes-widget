@@ -4107,3 +4107,19 @@
   setInterval(check, 60e3);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(check, 800); });
 })();
+
+/* ---------- «Вывод»: ≈ $ value under each coin that has something on it (the same as on «Пополнение») ---------- */
+(function () {
+  if (location.pathname.indexOf('/withdraw/') !== 0) return;
+  var f = document.getElementById('withdraw-form'); if (!f || f.__phxWdUsd) return; f.__phxWdUsd = true;
+  var tx = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var nm = function (s) { return parseFloat(String(s || '').replace(/[^0-9.]/g, '')) || 0; };
+  var SY = { BNB: 'BNBUSDT', BTC: 'BTCUSDT', ETH: 'ETHUSDT', TRX: 'TRXUSDT', LTC: 'LTCUSDT', XRP: 'XRPUSDT', DASH: 'DASHUSDT', SOL: 'SOLUSDT', TON: 'TONUSDT', DOGE: 'DOGEUSDT' };
+  [].forEach.call(f.querySelectorAll('.currencyLabel'), function (l) {
+    var c = tx(l.querySelector('.name')).toUpperCase(), s = l.querySelector('.sum'), a = nm(s && s.textContent); if (!SY[c] || !(a > 0) || l.querySelector('.phx-usd')) return;
+    fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=' + SY[c]).then(function (r) { return r.json(); }).then(function (j) {
+      var p = parseFloat(j && j.price); if (!(p > 0)) return; var v = a * p, e = document.createElement('em'); e.className = 'phx-usd';
+      e.textContent = '≈ $' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)); s.parentNode.insertBefore(e, s.nextSibling);
+    }).catch(function () {});
+  });
+})();
