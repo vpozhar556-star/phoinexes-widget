@@ -143,12 +143,15 @@ window.__phxTestFile = true;
       });
     };
     setTimeout(addMenu, 0);
-    if (!cur) return;
-    window.__phxLang = cur;
+    /* 04.12.2026: server-native vi / ms / th — the server translates its own pages, our cabinet components are in English: load i18n-vi/ms/th.json for them */
+    var NAT = !cur && /^(vi|ms|th)$/.test(srv) ? srv : null;
+    if (!cur && !NAT) return;
+    var lc = cur || NAT;
+    window.__phxLang = lc;
     var H = document.documentElement;
-    H.lang = cur;
-    if (LBY[cur][3] === 'rtl') H.classList.add('phx-rtl');
-    var CK = 'phxI18n:' + cur, raw = null;
+    if (cur) H.lang = cur;
+    if (cur && LBY[cur][3] === 'rtl') H.classList.add('phx-rtl');
+    var CK = 'phxI18n:' + lc, raw = null;
     try { raw = localStorage.getItem(CK); } catch (e) {}
     var started = false;
     var start = function(J){
@@ -211,7 +214,7 @@ window.__phxTestFile = true;
     if (J && J.D) start(J);
     else { H.classList.add('phx-i18n-wait'); setTimeout(function(){ H.classList.remove('phx-i18n-wait'); }, 2500); }
     /* refresh the cached dictionary (used now if nothing was cached, otherwise from the next page) */
-    fetch(GHI + 'i18n-' + cur + '.json?v=' + Math.floor(Date.now() / 36e5), { cache: 'no-cache' }).then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
+    fetch(GHI + 'i18n-' + lc + '.json?v=' + Math.floor(Date.now() / 36e5), { cache: 'no-cache' }).then(function(r){ return r.ok ? r.text() : null; }).then(function(t){
       if (!t) { H.classList.remove('phx-i18n-wait'); return; }
       try {
         var j = JSON.parse(t);
@@ -299,14 +302,14 @@ window.__phxTestFile = true;
       var q = location.search;
       /* 02.12.2026: the Challenge poster is replaced by the Zoom poster (CEO Sergey Bogdanov · Thu Dec 3) — phx-zoomad.js;
          ?phxzm=1 show again, ?phxzm=0 hide in this browser; auto-off after Dec 3 2026 23:59 London; once per visit */
-      if (/[?&]phxzm=1/.test(q)) { localStorage.removeItem('phxZmOff'); sessionStorage.removeItem('phxZmSeen'); }
-      if (/[?&]phxzm=0/.test(q)) localStorage.setItem('phxZmOff', '1');
-      if (localStorage.getItem('phxZmOff') === '1') return;
-      return; /* 04.12.2026: the Zoom poster is turned off for everyone (the meeting is over) */
-      if (Date.now() > Date.UTC(2026, 11, 3, 23, 59, 59)) return;
-      if (sessionStorage.getItem('phxZmSeen')) return;
+      /* 04.12.2026: new poster — PHOINEXES SPECIAL ZOOM MEETING, Fri Dec 4, 2:00 PM New York / 7:00 PM London; auto-off at 21:30 London */
+      if (/[?&]phxzm=1/.test(q)) { localStorage.removeItem('phxZm4Off'); sessionStorage.removeItem('phxZm4Seen'); }
+      if (/[?&]phxzm=0/.test(q)) localStorage.setItem('phxZm4Off', '1');
+      if (localStorage.getItem('phxZm4Off') === '1') return;
+      if (Date.now() > Date.UTC(2026, 11, 4, 21, 30, 0)) return;
+      if (sessionStorage.getItem('phxZm4Seen')) return;
       var s = document.createElement('script');
-      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomad.js?v=1';
+      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomad.js?v=4';
       s.async = true; document.head.appendChild(s);
     } catch (e) {}
   })();
