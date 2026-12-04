@@ -2212,9 +2212,11 @@
     var check = function () {
       if (!amt) return;
       /* the amount can't go above the maximum (99,999): anything bigger is cut down to it */
-      var mx0 = nm(tx(document.getElementById('withdraw_max'))), v0 = parseFloat(String(amt.value).replace(',', '.')) || 0;
+      /* 04.12.2026: min / max come from the picked wallet itself (data-min / data-max) — the text under the field could still show another wallet's limit (USDT BEP20 showed 50 instead of 1) */
+      var rw = cur(), dmn = rw && rw.dataset && rw.dataset.min !== undefined && rw.dataset.min !== '' ? parseFloat(rw.dataset.min) : NaN, dmx = rw && rw.dataset && rw.dataset.max !== undefined && rw.dataset.max !== '' ? parseFloat(rw.dataset.max) : NaN;
+      var mx0 = !isNaN(dmx) ? dmx : nm(tx(document.getElementById('withdraw_max'))), v0 = parseFloat(String(amt.value).replace(',', '.')) || 0;
       if (mx0 && v0 > mx0) { amt.value = String(mx0); amt.dispatchEvent(new Event('input', { bubbles: true })); amt.dispatchEvent(new Event('change', { bubbles: true })); return; }
-      var v = parseFloat(String(amt.value).replace(',', '.')) || 0, mn = nm(tx(document.getElementById('withdraw_min'))), mx = nm(tx(document.getElementById('withdraw_max'))), b = bal();
+      var v = parseFloat(String(amt.value).replace(',', '.')) || 0, mn = !isNaN(dmn) ? dmn : nm(tx(document.getElementById('withdraw_min'))), mx = !isNaN(dmx) ? dmx : nm(tx(document.getElementById('withdraw_max'))), b = bal();
       var c = cur(), k = keyOf(lab(c)), unit = tx(f.querySelector('.phx-cur')) || k.split('_')[0];
       var st = '', cls = '', ok = false;
       if (!amt.value) st = '';
@@ -4340,8 +4342,26 @@
       : 'The minimum on ' + n + ' is <b>' + fmt(mn) + ' ' + c + '</b>. On BEP20 the minimum is <b class="g">' + fmt(lo) + ' ' + c + '</b> — for small amounts, top up via BEP20.') + '</span>';
     h.style.display = '';
   };
-  f.addEventListener('change', function () { setTimeout(upd, 30); });
-  f.addEventListener('click', function () { setTimeout(upd, 60); });
-  new MutationObserver(upd).observe(mb, { childList: true, characterData: true, subtree: true });
-  upd();
+  /* the min / max text always matches the picked wallet (data-min / data-max) */
+  var gr3 = function (d) { var o = ''; while (d.length > 3) { o = ',' + d.slice(-3) + o; d = d.slice(0, -3); } return d + o; };
+  var fm3 = function (v) { var t = String(v), i = t.indexOf('.'); return i < 0 ? gr3(t) : gr3(t.slice(0, i)) + t.slice(i); };
+  var mxb = document.getElementById('withdraw_max');
+  var sync = function () {
+    var r = f.querySelector('input[name="WithdrawForm[id_wallet]"]:checked'); if (!r) return;
+    var c = (r.dataset.currency || '').trim();
+    [[mb, r.dataset.min], [mxb, r.dataset.max]].forEach(function (p) {
+      if (!p[0] || p[1] === undefined || p[1] === '') return; var want = parseFloat(p[1]), have = parseFloat(String(p[0].textContent).replace(/[^0-9.]/g, ''));
+      if (!isNaN(want) && want !== have) p[0].textContent = fm3(p[1]) + (c ? ' ' + c : '');
+    });
+  };
+  /* BNB: show its network (BNB Smart Chain · BEP20) on the tile */
+  radios.forEach(function (r) {
+    if (!/^BNB$/i.test(r.dataset.currency || '')) return; var lb = r.parentElement && r.parentElement.querySelector('label'); if (!lb || lb.querySelector('.phx-bnbn')) return;
+    var nmEl = lb.querySelector('.name'); var sp = document.createElement('span'); sp.className = 'phx-bnbn'; sp.textContent = 'BEP20';
+    if (nmEl && nmEl.nextSibling) nmEl.parentNode.insertBefore(sp, nmEl.nextSibling); else lb.appendChild(sp);
+  });
+  f.addEventListener('change', function () { setTimeout(function () { sync(); upd(); }, 30); });
+  f.addEventListener('click', function () { setTimeout(function () { sync(); upd(); }, 60); });
+  new MutationObserver(function () { setTimeout(sync, 0); upd(); }).observe(mb, { childList: true, characterData: true, subtree: true });
+  sync(); upd();
 })();

@@ -94,8 +94,8 @@
   var spP = document.createElement('div'); spP.className = 'phx-spn';
   if (F.referral) F.referral.closest('.formItem').insertBefore(spP, F.referral.closest('.formItem').firstChild);
 
-  /* Telegram: links and names become @username */
-  var tgClean = function (v) { v = String(v || '').trim(); var m = /(?:t\.me|telegram\.me)\/([A-Za-z0-9_]{3,})/i.exec(v); if (m) v = m[1]; v = v.replace(/^@+/, '').replace(/\s+/g, ''); return v ? '@' + v : ''; };
+  /* Telegram: links and «@name» become a plain username (04.12.2026: the site rejected the «@» — so it is removed) */
+  var tgClean = function (v) { v = String(v || '').trim(); var m = /(?:t\.me|telegram\.me)\/([A-Za-z0-9_]{3,})/i.exec(v); if (m) v = m[1]; v = v.replace(/@/g, '').replace(/\s+/g, ''); return v; };
   if (F.telegram) F.telegram.addEventListener('blur', function () { var a = F.telegram.value, b = tgClean(a); if (a && b !== a) { F.telegram.value = b; F.telegram.dispatchEvent(new Event('input', { bubbles: true })); F.telegram.dispatchEvent(new Event('change', { bubbles: true })); } });
 
   /* financial code: auto-advance, back on Backspace, paste of 6 digits, show / hide, «saved it» tick */
@@ -156,7 +156,7 @@
   /* the button: when something is missing it lists it and goes to the first one (the site's own checks still run after) */
   var box = document.createElement('div'); box.className = 'phx-sum'; if (sb) sb.parentNode.insertBefore(box, sb);
   document.addEventListener('submit', function (e) {
-    if (e.target !== fm) return; Object.keys(F).forEach(function (k) { touched[k] = true; }); check();
+    if (e.target !== fm) return; if (F.telegram && /@|\s|t\.me/i.test(F.telegram.value)) F.telegram.value = tgClean(F.telegram.value); Object.keys(F).forEach(function (k) { touched[k] = true; }); check();
     if (!probs.length) { box.innerHTML = ''; return; }
     e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     var seen = [], L = probs.filter(function (p) { if (seen.indexOf(p[0]) >= 0) return false; seen.push(p[0]); return true; });
