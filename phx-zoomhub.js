@@ -119,7 +119,7 @@
   var fixIcons = function () {
     [].forEach.call(document.querySelectorAll('.phx-zhl'), function (a) {
       if (a.querySelector('.phx-ni')) return; var ul = a.closest('ul'), c = ul && ul.querySelector('a[href="/contacts/"]');
-      if (c && c.querySelector('.phx-ni')) { var i = document.createElement('i'); i.className = 'phx-ni'; i.innerHTML = CAM; a.insertBefore(i, a.firstChild); if (c.className.trim() && a.className.indexOf(c.className.trim()) < 0) a.className = c.className.trim() + ' phx-zhl'; }
+      if (c && c.querySelector('.phx-ni')) { var i = document.createElement('i'); i.className = 'phx-ni'; i.innerHTML = CAM; a.insertBefore(i, a.firstChild); c.className.trim().split(/\s+/).forEach(function (k) { if (k) a.classList.add(k); }); }
     });
   };
   /* re-check exactly when the entry opens (1 h before) and when the meeting starts */
