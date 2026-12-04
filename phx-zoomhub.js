@@ -16,7 +16,7 @@
   var Z = [
     ['🇲🇽', 'Мексика', 'Mexico City', 'America/Mexico_City', 'mx'], ['🇺🇸', 'Нью-Йорк', 'New York', 'America/New_York', 'us'], ['🇨🇦', 'Торонто', 'Toronto', 'America/Toronto', 'ca'],
     ['🇬🇭', 'Гана', 'Ghana', 'Africa/Accra', 'gh'], ['🇬🇧', 'Великобритания', 'United Kingdom', 'Europe/London', 'gb'], ['🇳🇬', 'Нигерия', 'Nigeria', 'Africa/Lagos', 'ng'],
-    ['🇨🇲', 'Камерун', 'Cameroon', 'Africa/Douala', 'cm'], ['🇩🇪', 'Германия', 'Germany', 'Europe/Berlin', 'de'], ['🇺🇦', 'Украина', 'Ukraine', 'Europe/Kyiv', 'ua'],
+    ['🇨🇲', 'Камерун', 'Cameroon', 'Africa/Douala', 'cm'], ['🇩🇪', 'Германия', 'Germany', 'Europe/Berlin', 'de'],
     ['🇿🇼', 'Зимбабве', 'Zimbabwe', 'Africa/Harare', 'zw'], ['🇿🇦', 'ЮАР', 'South Africa', 'Africa/Johannesburg', 'za'], ['🇧🇼', 'Ботсвана', 'Botswana', 'Africa/Gaborone', 'bw'],
     ['🇿🇲', 'Замбия', 'Zambia', 'Africa/Lusaka', 'zm'], ['🇱🇸', 'Лесото', 'Lesotho', 'Africa/Maseru', 'ls'], ['🇷🇺', 'Москва', 'Moscow', 'Europe/Moscow', 'ru'],
     ['🇰🇪', 'Кения', 'Kenya', 'Africa/Nairobi', 'ke'], ['🇺🇬', 'Уганда', 'Uganda', 'Africa/Kampala', 'ug'], ['🇹🇲', 'Туркменистан', 'Turkmenistan', 'Asia/Ashgabat', 'tm'],
@@ -161,7 +161,7 @@
         (m.id ? '<div class="idl">' + T.id + ': <b>' + esc(m.id) + '</b><button type="button" data-c="' + esc(m.id.replace(/\s/g, '')) + '">' + T.copy + '</button></div>' : '') +
         '</div></div></div>';
       /* 2. time by country */
-      var myTz = ''; try { myTz = Intl.DateTimeFormat().resolvedOptions().timeZone.replace('Europe/Kiev', 'Europe/Kyiv'); } catch (e) {}
+      var myTz = ''; try { myTz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
       h += '<div class="card"><div class="ct">' + T.zones + '</div><div class="zn">' + Z.map(function (z) {
         var dd = dayDiff(p.s, z[3]);
         return '<div' + (z[3] === myTz ? ' class="me"' : '') + '><img class="f" src="https://flagcdn.com/w40/' + z[4] + '.png" alt="" width="22" height="16" loading="lazy"><span class="n">' + esc(cname(z)) + '</span><b>' + tm(p.s, z[3]) + '</b>' + (dd ? '<sup>' + (dd > 0 ? '+1' : '−1') + T.d + '</sup>' : '') + '</div>';
