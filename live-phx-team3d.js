@@ -690,7 +690,7 @@
       '.phx-cs .csLogo.pr .ic{background:radial-gradient(circle at 35% 30%,#1d4636,#07130e 75%);box-shadow:0 0 0 2px rgba(52,211,153,.95),0 0 20px rgba(52,211,153,.75)}' +
       '.phx-cs .csLogo.pr svg{width:24px;height:24px;fill:#4ade80}' +
       '.phx-cs .csLogo.cn{gap:5px;z-index:5}.phx-cs .csLogo.cn b{order:-1}.phx-cs .csLogo.cn .ic{position:relative;width:26px;height:26px;background:radial-gradient(circle at 34% 28%,#f0fdff 0,#67e8f9 22%,#3b82f6 60%,#3730a3 100%);box-shadow:0 0 0 1.5px rgba(165,243,252,.9),0 0 12px rgba(56,189,248,.65);animation:phxCoinFlip 2.4s ease-in-out infinite}.phx-cs .csLogo.cn .ic::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(165,243,252,.6);border-left-color:transparent;border-right-color:transparent;animation:phxCoinOrb 1.4s linear infinite}@keyframes phxCoinFlip{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}@keyframes phxCoinOrb{to{transform:rotate(360deg)}}' +
-      '.phx-cs .csLogo.cn .ic i{font:900 14px/1 Arial,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 6px rgba(15,23,80,.9)}' +
+      '.phx-cs .csLogo.cn .ic em{font:900 14px/1 Arial,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 6px rgba(15,23,80,.9)}' +
       '.phx-cs .csLogo b{font:700 12px/1.2 Arial,sans-serif;color:#4ade80;background:rgba(5,6,9,.9);padding:2px 8px;border-radius:8px;white-space:nowrap}' +
       '.phx-cs .csLogo.cn b{color:#a5f3fc;background:rgba(5,8,18,.96);border:1px solid rgba(56,189,248,.55);box-shadow:0 0 10px rgba(56,189,248,.35)}' +
       '.phx-cs .csLogo.out{opacity:0;transform:translateX(-50%) translateY(-12px)}' +
@@ -705,7 +705,7 @@
       /* icon by meaning: deposit accrual / partner deposit -> a coin, referral payout -> a partner silhouette */
       var coin = cls === 'o' || cls === undefined; /* accrual pop-ups come without a class, referral ones with '' */
       var d = document.createElement('div'); d.className = 'csLogo ' + (coin ? 'cn' : 'pr');
-      d.innerHTML = '<span class="ic">' + (coin ? '<i>$</i>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.4 8.2-7.4s7.6 2.8 8.2 7.4z"/></svg>') + '</span><b></b>'; d.querySelector('b').textContent = amt;
+      d.innerHTML = '<span class="ic">' + (coin ? '<em class="cs-d">$</em>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.6 4-7.4 8.2-7.4s7.6 2.8 8.2 7.4z"/></svg>') + '</span><b></b>'; d.querySelector('b').textContent = amt;
       el.insertBefore(d, el.firstChild.nextSibling); el.classList.add('bdg');
       clearTimeout(rootBadge.t); rootBadge.t = setTimeout(function () { d.classList.add('out'); setTimeout(function () { d.remove(); if (!el.querySelector('.csLogo')) el.classList.remove('bdg'); }, 460); }, 3400);
     };
