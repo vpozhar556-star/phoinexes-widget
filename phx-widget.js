@@ -59,7 +59,7 @@
   var CONFIG = {
     jivoWidgetId: "WLWwgYq30l",
     zoom: {
-      enabled: true,                          // true = show countdown, false = hide
+      enabled: false,                         // true = show countdown, false = hide
       start: "2026-11-20T20:00:00+01:00",     // meeting start (20:00 Paris / 19:00 London)
       link:  "https://us06web.zoom.us/j/85814471659?pwd=mzPpdRAUkPXavA0SQRLyGEYSxPYa7I.1",
       title: "Live: How PHOINEXES makes profit",
@@ -277,6 +277,7 @@
       if (/[?&]phxzm=1/.test(q)) { localStorage.removeItem('phxZmOff'); sessionStorage.removeItem('phxZmSeen'); }
       if (/[?&]phxzm=0/.test(q)) localStorage.setItem('phxZmOff', '1');
       if (localStorage.getItem('phxZmOff') === '1') return;
+      return; /* 04.12.2026: the Zoom poster is turned off for everyone (the meeting is over) */
       if (Date.now() > Date.UTC(2026, 11, 3, 23, 59, 59)) return;
       if (sessionStorage.getItem('phxZmSeen')) return;
       var s = document.createElement('script');
