@@ -4148,7 +4148,7 @@
   };
   var check = function () {
     if (document.hidden) return;
-    try { var lk = +localStorage.getItem(KL) || 0; if (Date.now() - lk < 90e3) return; localStorage.setItem(KL, String(Date.now())); } catch (e) {}
+    try { var lk = +localStorage.getItem(KL) || 0; if (Date.now() - lk < 45e3 && !/phxnptest=1/.test(location.search)) return; localStorage.setItem(KL, String(Date.now())); } catch (e) {}
     fetch('/partner/', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (h) {
       if (!h) return;
       var d = new DOMParser().parseFromString(h, 'text/html'), now = {};
@@ -4156,7 +4156,10 @@
         var m = /(\d+)/.exec(li.dataset.careerSearchLevel || ''), l = m ? +m[1] : 0;
         if ((l === 1 || l === 2) && li.dataset.name) now[li.dataset.name] = l;
       });
-      var names = Object.keys(now); if (!names.length) return;
+      var names = Object.keys(now);
+      /* ?phxnptest=1 — sound check: shows how many line-1 / line-2 partners the script sees and plays the sound */
+      if (/phxnptest=1/.test(location.search)) { var c1 = 0, c2 = 0; names.forEach(function (n) { if (now[n] === 1) c1++; else c2++; }); toast((RU ? 'Проверка звука: ' : 'Sound test: ') + login, (RU ? '1 линия: ' : 'line 1: ') + c1 + ' · ' + (RU ? '2 линия: ' : 'line 2: ') + c2); play(); }
+      if (!names.length) return;
       var seen = null; try { seen = JSON.parse(localStorage.getItem(KS) || 'null'); } catch (e) {}
       try { localStorage.setItem(KS, JSON.stringify(names)); } catch (e) {}
       if (!seen) return;
@@ -4168,8 +4171,8 @@
       play();
     }).catch(function () {});
   };
-  setTimeout(check, 6000);
-  setInterval(check, 180e3);
+  setTimeout(check, /phxnptest=1/.test(location.search) ? 1500 : 3000);
+  setInterval(check, 60e3); /* 04.12.2026: every minute (was 3 min) */
   document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(check, 1500); });
 })();
 
