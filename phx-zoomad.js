@@ -4,32 +4,32 @@
 (function(){
   if (window.__phxZm) return; window.__phxZm = true;
   var START = Date.UTC(2026, 11, 4, 19, 0, 0), END = START + 150 * 60000;
-  var ZOOM = 'https://us06web.zoom.us/j/86797423679?pwd=QwduA2KUP9NS9a64OK73BwO5LvbHAf.1';
+  var ZOOM = 'https://us06web.zoom.us/j/86797423679?pwd=QwduA2KUP9NS9a64OK73BwO5LvbHAf.1', ZWEB = 'https://app.zoom.us/wc/join/86797423679?pwd=QwduA2KUP9NS9a64OK73BwO5LvbHAf.1';
   if (Date.now() > END) return;
   var CH = 'https://t.me/phoinexesofficial', GR = 'https://t.me/phoinexesgroup';
   var B = 'https://vpozhar556-star.github.io/phoinexes-widget/';
 
   /* [channel, group, close, dialog label] */
   var T = {
-    en: ["Company channel", "Company group", "Close", "PHOINEXES Special Zoom Meeting · Friday, December 4", "Join Zoom", "Starts in", "LIVE NOW · join", "Your time"],
-    ru: ["Канал компании", "Группа компании", "Закрыть", "PHOINEXES Special Zoom Meeting · пятница, 4 декабря", "Войти в Zoom", "Начало через", "СЕЙЧАС В ЭФИРЕ · заходите", "Ваше время"],
-    vi: ["Kênh công ty", "Nhóm công ty", "Đóng", "PHOINEXES Special Zoom Meeting · Thứ Sáu, 4 tháng 12", "Vào Zoom", "Bắt đầu sau", "ĐANG DIỄN RA · tham gia", "Giờ của bạn"],
-    ms: ["Saluran syarikat", "Kumpulan syarikat", "Tutup", "PHOINEXES Special Zoom Meeting · Jumaat, 4 Disember", "Sertai Zoom", "Bermula dalam", "SEDANG BERLANGSUNG · sertai", "Waktu anda"],
-    th: ["ช่องของบริษัท", "กลุ่มของบริษัท", "ปิด", "PHOINEXES Special Zoom Meeting · วันศุกร์ที่ 4 ธันวาคม", "เข้าร่วม Zoom", "เริ่มในอีก", "กำลังถ่ายทอดสด · เข้าร่วม", "เวลาของคุณ"],
-    pl: ["Kanał firmy", "Grupa firmy", "Zamknij", "PHOINEXES Special Zoom Meeting · piątek, 4 grudnia", "Dołącz do Zoom", "Start za", "NA ŻYWO · dołącz", "Twój czas"],
-    de: ["Kanal des Unternehmens", "Gruppe des Unternehmens", "Schließen", "PHOINEXES Special Zoom Meeting · Freitag, 4. Dezember", "Zoom beitreten", "Beginn in", "JETZT LIVE · beitreten", "Deine Zeit"],
-    es: ["Canal de la empresa", "Grupo de la empresa", "Cerrar", "PHOINEXES Special Zoom Meeting · viernes, 4 de diciembre", "Entrar a Zoom", "Empieza en", "EN VIVO · entra", "Tu hora"],
-    fr: ["Chaîne de l’entreprise", "Groupe de l’entreprise", "Fermer", "PHOINEXES Special Zoom Meeting · vendredi 4 décembre", "Rejoindre Zoom", "Début dans", "EN DIRECT · rejoindre", "Votre heure"],
-    it: ["Canale dell’azienda", "Gruppo dell’azienda", "Chiudi", "PHOINEXES Special Zoom Meeting · venerdì 4 dicembre", "Entra su Zoom", "Inizia tra", "IN DIRETTA · entra", "La tua ora"],
-    pt: ["Canal da empresa", "Grupo da empresa", "Fechar", "PHOINEXES Special Zoom Meeting · sexta-feira, 4 de dezembro", "Entrar no Zoom", "Começa em", "AO VIVO · entre", "Seu horário"],
-    ar: ["قناة الشركة", "مجموعة الشركة", "إغلاق", "PHOINEXES Special Zoom Meeting · الجمعة 4 ديسمبر", "انضم إلى Zoom", "يبدأ بعد", "مباشر الآن · انضم", "توقيتك"],
-    fa: ["کانال شرکت", "گروه شرکت", "بستن", "PHOINEXES Special Zoom Meeting · جمعه ۴ دسامبر", "ورود به Zoom", "شروع تا", "پخش زنده · وارد شوید", "وقت شما"],
-    hi: ["कंपनी चैनल", "कंपनी ग्रुप", "बंद करें", "PHOINEXES Special Zoom Meeting · शुक्रवार, 4 दिसंबर", "Zoom से जुड़ें", "शुरू होने में", "अभी लाइव · जुड़ें", "आपका समय"],
-    ja: ["会社のチャンネル", "会社のグループ", "閉じる", "PHOINEXES Special Zoom Meeting · 12月4日（金）", "Zoomに参加", "開始まで", "ライブ中 · 参加", "あなたの時刻"],
-    ko: ["회사 채널", "회사 그룹", "닫기", "PHOINEXES Special Zoom Meeting · 12월 4일 금요일", "Zoom 참여", "시작까지", "지금 라이브 · 참여", "내 시간"],
-    fil: ["Channel ng kumpanya", "Grupo ng kumpanya", "Isara", "PHOINEXES Special Zoom Meeting · Biyernes, Disyembre 4", "Sumali sa Zoom", "Magsisimula sa", "LIVE NA · sumali", "Oras mo"],
-    ka: ["კომპანიის არხი", "კომპანიის ჯგუფი", "დახურვა", "PHOINEXES Special Zoom Meeting · პარასკევი, 4 დეკემბერი", "Zoom-ში შესვლა", "დაწყებამდე", "ახლა პირდაპირ · შემოგვიერთდით", "თქვენი დრო"],
-    am: ["የኩባንያው ቻናል", "የኩባንያው ቡድን", "ዝጋ", "PHOINEXES Special Zoom Meeting · ዓርብ፣ ዲሴምበር 4", "Zoom ይቀላቀሉ", "የሚጀምረው በ", "አሁን በቀጥታ · ይቀላቀሉ", "የእርስዎ ሰዓት"]
+    en: ["Company channel", "Company group", "Close", "PHOINEXES Special Zoom Meeting · Friday, December 4", "Join Zoom", "Starts in", "LIVE NOW · join", "Your time", "Join from browser — no app"],
+    ru: ["Канал компании", "Группа компании", "Закрыть", "PHOINEXES Special Zoom Meeting · пятница, 4 декабря", "Войти в Zoom", "Начало через", "СЕЙЧАС В ЭФИРЕ · заходите", "Ваше время", "Войти через браузер — без приложения"],
+    vi: ["Kênh công ty", "Nhóm công ty", "Đóng", "PHOINEXES Special Zoom Meeting · Thứ Sáu, 4 tháng 12", "Vào Zoom", "Bắt đầu sau", "ĐANG DIỄN RA · tham gia", "Giờ của bạn", "Vào bằng trình duyệt — không cần ứng dụng"],
+    ms: ["Saluran syarikat", "Kumpulan syarikat", "Tutup", "PHOINEXES Special Zoom Meeting · Jumaat, 4 Disember", "Sertai Zoom", "Bermula dalam", "SEDANG BERLANGSUNG · sertai", "Waktu anda", "Sertai melalui pelayar — tanpa aplikasi"],
+    th: ["ช่องของบริษัท", "กลุ่มของบริษัท", "ปิด", "PHOINEXES Special Zoom Meeting · วันศุกร์ที่ 4 ธันวาคม", "เข้าร่วม Zoom", "เริ่มในอีก", "กำลังถ่ายทอดสด · เข้าร่วม", "เวลาของคุณ", "เข้าผ่านเบราว์เซอร์ — ไม่ต้องใช้แอป"],
+    pl: ["Kanał firmy", "Grupa firmy", "Zamknij", "PHOINEXES Special Zoom Meeting · piątek, 4 grudnia", "Dołącz do Zoom", "Start za", "NA ŻYWO · dołącz", "Twój czas", "Dołącz w przeglądarce — bez aplikacji"],
+    de: ["Kanal des Unternehmens", "Gruppe des Unternehmens", "Schließen", "PHOINEXES Special Zoom Meeting · Freitag, 4. Dezember", "Zoom beitreten", "Beginn in", "JETZT LIVE · beitreten", "Deine Zeit", "Im Browser beitreten — ohne App"],
+    es: ["Canal de la empresa", "Grupo de la empresa", "Cerrar", "PHOINEXES Special Zoom Meeting · viernes, 4 de diciembre", "Entrar a Zoom", "Empieza en", "EN VIVO · entra", "Tu hora", "Entrar desde el navegador — sin app"],
+    fr: ["Chaîne de l’entreprise", "Groupe de l’entreprise", "Fermer", "PHOINEXES Special Zoom Meeting · vendredi 4 décembre", "Rejoindre Zoom", "Début dans", "EN DIRECT · rejoindre", "Votre heure", "Rejoindre dans le navigateur — sans appli"],
+    it: ["Canale dell’azienda", "Gruppo dell’azienda", "Chiudi", "PHOINEXES Special Zoom Meeting · venerdì 4 dicembre", "Entra su Zoom", "Inizia tra", "IN DIRETTA · entra", "La tua ora", "Entra dal browser — senza app"],
+    pt: ["Canal da empresa", "Grupo da empresa", "Fechar", "PHOINEXES Special Zoom Meeting · sexta-feira, 4 de dezembro", "Entrar no Zoom", "Começa em", "AO VIVO · entre", "Seu horário", "Entrar pelo navegador — sem app"],
+    ar: ["قناة الشركة", "مجموعة الشركة", "إغلاق", "PHOINEXES Special Zoom Meeting · الجمعة 4 ديسمبر", "انضم إلى Zoom", "يبدأ بعد", "مباشر الآن · انضم", "توقيتك", "انضم من المتصفح — بدون تطبيق"],
+    fa: ["کانال شرکت", "گروه شرکت", "بستن", "PHOINEXES Special Zoom Meeting · جمعه ۴ دسامبر", "ورود به Zoom", "شروع تا", "پخش زنده · وارد شوید", "وقت شما", "ورود از مرورگر — بدون برنامه"],
+    hi: ["कंपनी चैनल", "कंपनी ग्रुप", "बंद करें", "PHOINEXES Special Zoom Meeting · शुक्रवार, 4 दिसंबर", "Zoom से जुड़ें", "शुरू होने में", "अभी लाइव · जुड़ें", "आपका समय", "ब्राउज़र से जुड़ें — ऐप के बिना"],
+    ja: ["会社のチャンネル", "会社のグループ", "閉じる", "PHOINEXES Special Zoom Meeting · 12月4日（金）", "Zoomに参加", "開始まで", "ライブ中 · 参加", "あなたの時刻", "ブラウザで参加 — アプリ不要"],
+    ko: ["회사 채널", "회사 그룹", "닫기", "PHOINEXES Special Zoom Meeting · 12월 4일 금요일", "Zoom 참여", "시작까지", "지금 라이브 · 참여", "내 시간", "브라우저로 참여 — 앱 없이"],
+    fil: ["Channel ng kumpanya", "Grupo ng kumpanya", "Isara", "PHOINEXES Special Zoom Meeting · Biyernes, Disyembre 4", "Sumali sa Zoom", "Magsisimula sa", "LIVE NA · sumali", "Oras mo", "Sumali sa browser — walang app"],
+    ka: ["კომპანიის არხი", "კომპანიის ჯგუფი", "დახურვა", "PHOINEXES Special Zoom Meeting · პარასკევი, 4 დეკემბერი", "Zoom-ში შესვლა", "დაწყებამდე", "ახლა პირდაპირ · შემოგვიერთდით", "თქვენი დრო", "შესვლა ბრაუზერიდან — აპის გარეშე"],
+    am: ["የኩባንያው ቻናል", "የኩባንያው ቡድን", "ዝጋ", "PHOINEXES Special Zoom Meeting · ዓርብ፣ ዲሴምበር 4", "Zoom ይቀላቀሉ", "የሚጀምረው በ", "አሁን በቀጥታ · ይቀላቀሉ", "የእርስዎ ሰዓት", "በአሳሽ ይቀላቀሉ — ያለ መተግበሪያ"]
   };
   var pick = function(){
     var c = null; try { c = localStorage.getItem('phxLang'); } catch (e) {}
@@ -78,6 +78,7 @@
   '#phx-zm .zCd .dg b{min-width:1.45em;text-align:center;padding:4px 4px;border-radius:8px;background:linear-gradient(180deg,#2a1308,#120804);border:1px solid rgba(255,140,60,.45);font-variant-numeric:tabular-nums}' +
   '#phx-zm .zCd .dg i{font-style:normal;color:#ff8b40;animation:phxZmBlink 1s steps(1) infinite}' +
   '#phx-zm .zCd.lv .dg{font-size:clamp(18px,5vw,24px);color:#3ddc97;text-shadow:0 0 12px rgba(61,220,151,.8);animation:phxZmBlink 1.2s ease-in-out infinite}' +
+  '#phx-zm a.zWb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;height:42px;padding:0 10px;border-radius:12px;border:1px dashed rgba(255,140,60,.75);background:rgba(15,8,4,.85);color:#ffd9bf;text-decoration:none;font:700 13.5px/1 Arial,sans-serif;white-space:nowrap;overflow:hidden;transition:background .2s,color .2s}#phx-zm a.zWb:hover{background:rgba(253,75,3,.22);color:#fff}#phx-zm a.zWb svg{flex:none;width:18px;height:18px;fill:currentColor}#phx-zm a.zWb span{overflow:hidden;text-overflow:ellipsis}' +
   '@keyframes phxZmBlink{50%{opacity:.45}}' +
   '@keyframes phxZmFade{from{opacity:0}to{opacity:1}}@keyframes phxZmFadeOut{to{opacity:0}}' +
   '@keyframes phxZmIn{0%{opacity:0;transform:translateY(24px) scale(.94);filter:brightness(1.8) blur(4px)}100%{opacity:1;transform:none;filter:none}}' +
@@ -101,6 +102,7 @@
       '<button type="button" class="zX" aria-label="' + esc(S[2]) + '">×</button></div>' +
       '<div class="zTm"' + dir + '><span>' + esc(S[7]) + ': <b class="lt"></b></span></div>' +
       '<a class="zJn" href="' + ZOOM + '" target="_blank" rel="noopener">' + ZI + '<span>' + esc(S[4]) + '</span></a>' +
+      '<a class="zWb" href="' + ZWEB + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.1 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.9 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.1-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.9-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><span>' + esc(S[8]) + '</span></a>' +
       '<div class="zBt"' + dir + '><a class="c1" href="' + CH + '" target="_blank" rel="noopener">' + TG + '<span>' + esc(S[0]) + '</span></a>' +
       '<a class="c2" href="' + GR + '" target="_blank" rel="noopener">' + TG + '<span>' + esc(S[1]) + '</span></a></div>' +
       '<button type="button" class="zCl"' + dir + '>' + esc(S[2]) + '</button></div>';
