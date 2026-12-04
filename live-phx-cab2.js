@@ -4297,3 +4297,51 @@
     setTimeout(start, 1500);
   }).catch(function () {});
 })();
+
+/* ---------- «Вывод»: minimum withdrawal on every USDT / USDC tile (мин. 1 $ / мин. 50 $) + a hint when TRC20 / ERC20 is picked:
+   the minimum there is higher than on BEP20. 04.12.2026. Only reads the page. ---------- */
+(function () {
+  if (location.pathname.indexOf('/withdraw/') !== 0) return;
+  var f = document.getElementById('withdraw-form'); if (!f || f.__phxWdMin) return; f.__phxWdMin = true;
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var css = document.createElement('style');
+  css.textContent = '.phx-wmin{display:block;margin-top:3px;font:700 10px/1.1 Arial,sans-serif;letter-spacing:.2px;color:#ff9a5c;white-space:nowrap}.phx-wmin.lo{color:#3ddc97}'
+    + '.phx-wmh{display:flex;gap:10px;align-items:flex-start;margin:10px 0 2px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,140,60,.55);background:rgba(253,75,3,.08);color:#ffd9bf;font:600 12.5px/1.45 Arial,sans-serif}'
+    + '.phx-wmh i{flex:none;font-style:normal;width:20px;height:20px;border-radius:50%;background:#ff7a2e;color:#1a0b03;display:flex;align-items:center;justify-content:center;font:900 12px/1 Arial,sans-serif;margin-top:1px}.phx-wmh b{color:#fff}.phx-wmh b.g{color:#3ddc97}';
+  document.head.appendChild(css);
+  var radios = [].slice.call(f.querySelectorAll('input[name="WithdrawForm[id_wallet]"]'));
+  var stable = function (r) { return /^(USDT|USDC)$/i.test(r.dataset.currency || ''); };
+  var net = function (r) { var sp = r.parentElement && r.parentElement.querySelectorAll('label span'); var n = ''; [].forEach.call(sp || [], function (s) { if (/^(BEP20|TRC20|ERC20|TON|SOL|POLYGON|ARB\w*)$/i.test(s.textContent.trim())) n = s.textContent.trim().toUpperCase(); }); return n; };
+  var num = function (v) { var n = parseFloat(v); return isNaN(n) ? null : n; };
+  var fmt = function (n) { return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+  /* tile labels */
+  var low = {};
+  radios.forEach(function (r) {
+    if (!stable(r)) return;
+    var mn = num(r.dataset.min), n = net(r), c = (r.dataset.currency || '').toUpperCase(); if (mn === null) return;
+    if (n === 'BEP20') low[c] = mn;
+    var lb = r.parentElement && r.parentElement.querySelector('label'); if (!lb || lb.querySelector('.phx-wmin')) return;
+    var s = document.createElement('span'); s.className = 'phx-wmin'; s.textContent = (RU ? 'мин. ' : 'min ') + fmt(mn) + ' $';
+    lb.appendChild(s); r.__phxMin = s;
+  });
+  radios.forEach(function (r) { if (r.__phxMin) { var c = (r.dataset.currency || '').toUpperCase(), mn = num(r.dataset.min); if (low[c] !== undefined && mn <= low[c]) r.__phxMin.classList.add('lo'); } });
+  /* hint under the min / max boxes */
+  var mb = document.getElementById('withdraw_min'), lim = mb && mb.closest('.limit'), row = lim && lim.parentElement;
+  if (!row) return;
+  var h = document.createElement('div'); h.className = 'phx-wmh'; h.style.display = 'none';
+  row.parentNode.insertBefore(h, row.nextSibling);
+  var upd = function () {
+    var r = f.querySelector('input[name="WithdrawForm[id_wallet]"]:checked');
+    if (!r || !stable(r)) { h.style.display = 'none'; return; }
+    var c = (r.dataset.currency || '').toUpperCase(), mn = num(r.dataset.min), n = net(r), lo = low[c];
+    if (lo === undefined || mn === null || n === 'BEP20' || mn <= lo) { h.style.display = 'none'; return; }
+    h.innerHTML = '<i>i</i><span>' + (RU
+      ? 'Минимум в сети ' + n + ' — <b>' + fmt(mn) + ' ' + c + '</b>. В сети BEP20 минимум <b class="g">' + fmt(lo) + ' ' + c + '</b> — для небольших сумм пополняйте через BEP20.'
+      : 'The minimum on ' + n + ' is <b>' + fmt(mn) + ' ' + c + '</b>. On BEP20 the minimum is <b class="g">' + fmt(lo) + ' ' + c + '</b> — for small amounts, top up via BEP20.') + '</span>';
+    h.style.display = '';
+  };
+  f.addEventListener('change', function () { setTimeout(upd, 30); });
+  f.addEventListener('click', function () { setTimeout(upd, 60); });
+  new MutationObserver(upd).observe(mb, { childList: true, characterData: true, subtree: true });
+  upd();
+})();
