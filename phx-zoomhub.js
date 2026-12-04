@@ -86,7 +86,10 @@
     if (DATA) return cb(DATA);
     wait.push(cb); if (wait.length > 1) return;
     fetch(B + 'zoom.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) {
-      DATA = j || { meetings: [], records: [] }; var w = wait; wait = []; w.forEach(function (f) { f(DATA); });
+      DATA = j || { meetings: [], records: [] };
+      /* preview: ?phxzhstart=2026-12-04T19:00:00Z moves the first meeting to that time (only in this browser tab) */
+      var qs = /[?&]phxzhstart=([^&#]+)/.exec(location.search); if (qs && DATA.meetings && DATA.meetings[0]) DATA.meetings[0].start = decodeURIComponent(qs[1]);
+      var w = wait; wait = []; w.forEach(function (f) { f(DATA); });
     });
   };
   /* the meeting to show: live now, else the nearest upcoming one, else none */
