@@ -2411,7 +2411,7 @@
       if (t && btnP) btnP.parentNode.insertBefore(rt, btnP);
       var ret = function () {
         if (!t) return; var d = retDate(t);
-        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b></span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>' + (incOf(fm) ? '' : '<small style="flex-basis:100%;font-size:10.5px;line-height:1.35;color:#7d7d88">' + (RU ? 'Возврат может прийти в любой день, включая выходные' : 'The return can arrive on any day, including weekends') + '</small>');
+        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b></span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>' + (incOf(fm) ? '' : '<small style="flex-basis:100%;font-size:10.5px;line-height:1.35;color:#7d7d88">' + (RU ? 'Возврат капитала: В конце начислений' : 'Capital return: At the end of the accruals') + '</small>');
         if (rt.__h !== h) { rt.__h = h; rt.innerHTML = h; }
       };
 
