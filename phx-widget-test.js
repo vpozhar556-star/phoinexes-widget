@@ -101,6 +101,9 @@ window.__phxTestFile = true;
   };
   /* ================================================== */
 
+  /* 04.12.2026 (test build): «Zoom» tab in the menu — next meeting, live stream, time by country, recordings (phx-zoomhub.js + zoom.json) */
+  (function(){ try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomhub.js?v=' + Math.floor(Date.now() / 6e4); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+
   /* Multi-language layer: extra languages in the language menu; the site stays EN on the server, the widget loads i18n-<code>.json from GitHub Pages and swaps the texts */
   (function(){
     var GHI = 'https://vpozhar556-star.github.io/phoinexes-widget/';
