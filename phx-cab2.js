@@ -2453,6 +2453,8 @@
         ov.querySelector('.yes').addEventListener('click', function () {
           var f = askFor; ov.classList.remove('on'); askFor = null; if (!f) return;
           f.__phxOk = true; var b = f.querySelector('button[type=submit]');
+          /* 04.12.2026: the 8-s «no second sending» window starts from the confirmation — a new click right after it is ignored (no double deposit) */
+          f.__phxSendT = Date.now(); if (b) { b.classList.add('phx-sending'); setTimeout(function () { b.classList.remove('phx-sending'); }, 8000); }
           try { f.requestSubmit ? f.requestSubmit(b || undefined) : (b ? b.click() : f.submit()); } catch (e) { b ? b.click() : f.submit(); }
           setTimeout(function () { f.__phxOk = false; }, 8000);
         });
