@@ -4019,6 +4019,7 @@
              : { t: 'Referral payment', on: 'Referral sound: on', off: 'Referral sound: off', bell: 'Sound for referral payments', test: 'This is how a new referral payment sounds' };
   var login = '';
   try { var wn = document.querySelector('.cabLeftContent .welcomePanel .welcomeItem .cabValue, .cabLeftContent .welcomePanel .welcomeItem'); login = ((wn && wn.textContent) || '').replace(/\s+/g, ' ').trim().split(' ').pop() || ''; } catch (e) {}
+  if (['kim789', 'broudygold'].indexOf(login.toLowerCase()) < 0) return; /* 04.12.2026: only for these accounts */
   var KS = 'phxRefSeen:' + login, KON = 'phxRefSnd', KL = 'phxRefLock';
   var on = function () { try { return localStorage.getItem(KON) !== '0'; } catch (e) { return true; } };
 
@@ -4026,7 +4027,7 @@
   var AC = null;
   var unlock = function () { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} };
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, unlock, { passive: true, capture: true }); });
-  var ding = function () {
+  var chime = function () {
     try {
       unlock(); if (!AC) return;
       var t0 = AC.currentTime + 0.02, g = AC.createGain(); g.connect(AC.destination); g.gain.value = 0.9;
@@ -4040,6 +4041,9 @@
       });
     } catch (e) {}
   };
+  /* the «Капусточка!» voice clip; the synthesized chime is the fallback if it cannot play */
+  var KAP = null; try { KAP = new Audio('https://vpozhar556-star.github.io/phoinexes-widget/kapustochka.mp3'); KAP.preload = 'auto'; } catch (e) {}
+  var ding = function () { if (!KAP) return chime(); try { KAP.currentTime = 0; var p = KAP.play(); if (p && p.catch) p.catch(function () { chime(); }); } catch (e) { chime(); } };
 
   /* toast */
   var st = document.createElement('style');
