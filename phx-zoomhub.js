@@ -99,8 +99,8 @@
   var dots = [];
   var addNav = function () {
     [].forEach.call(document.querySelectorAll('ul.menuList'), function (ul) {
-      if (ul.querySelector('.phx-zhl')) return;
-      var c = ul.querySelector('a[href="/contacts/"]'); if (!c) return;
+      if (ul.querySelector(':scope > li > .phx-zhl')) return;
+      var c = ul.querySelector(':scope > li > a[href="/contacts/"]'); if (!c) return;
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = '#zoom'; a.className = (c.className || '').trim() + ' phx-zhl';
       a.innerHTML = (c.querySelector('.phx-ni') ? '<i class="phx-ni">' + CAM + '</i>' : '') + '<span>' + T.nav + '</span><em class="phx-zdot"></em>';
