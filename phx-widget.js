@@ -12,6 +12,19 @@
     }).catch(function () {});
   } catch (e) {}
 })();
+/* 04.12.2026: every plan accrues on working days only (no accruals on Sat/Sun). The server writes «N дней» / «N days» for some plans; show «N рабочих дней» / «N working days» everywhere. */
+(function () {
+  var fix = function () {
+    [].forEach.call(document.querySelectorAll('.planCharItem .value'), function (e) {
+      if (e.children.length) return;
+      var v = e.textContent, t = v.trim(), m;
+      if ((m = /^(\d+)\s*(дней|дня|день)$/i.exec(t))) e.textContent = v.replace(t, m[1] + ' рабочих дней');
+      else if ((m = /^(\d+)\s*days?$/i.exec(t))) e.textContent = v.replace(t, m[1] + ' working days');
+    });
+  };
+  var go = function () { fix(); [700, 2000, 5000].forEach(function (t) { setTimeout(fix, t); }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
 /* No flash of the old design on reload: the page waits under a dark veil until the new design's styles are in (at most 1.5 s), then fades in */
 (function(){
   try {
