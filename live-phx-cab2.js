@@ -2321,7 +2321,7 @@
     /* term → capital return date (working days skip Sat/Sun) */
     var termOf = function (fm) {
       var vs = [].map.call(fm.querySelectorAll('.planCharItem .value'), tx), t = null;
-      vs.some(function (v) { var m = /(\d+)\s*(\D{0,30})/.exec(v); if (m && /day|дн|дне|день|tag|día|dia|jour|gün|giorn|hari|ngày|วัน|天|日/i.test(m[2])) { t = { n: +m[1], w: /work|рабоч|arbeit|lab|ouvr|iş|lavor|kerja|làm|工作|営業/i.test(m[2]) }; return true; } return false; });
+      vs.some(function (v) { var m = /(\d+)\s*(\D{0,30})/.exec(v); if (m && /day|дн|дне|день|tag|día|dia|jour|gün|giorn|hari|ngày|วัน|天|日/i.test(m[2])) { t = { n: +m[1], w: true /* 04.12.2026: every plan accrues on working days only */ }; return true; } return false; });
       return t;
     };
     var retDate = function (t) {
