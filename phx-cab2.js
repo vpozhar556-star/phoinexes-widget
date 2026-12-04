@@ -2295,7 +2295,7 @@
         var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
         var st = v[5] || '', k = /complet|выполн|заверш|успеш/i.test(st) ? 'ok' : /cancel|отмен/i.test(st) ? 'no' : 'wt';
         var r = document.createElement('div'); r.className = 'hr ' + k; r.innerHTML = '<span class="dt"></span><b></b><i></i>';
-        r.querySelector('.dt').textContent = v[2] || ''; r.querySelector('b').textContent = '−' + (v[3] || ''); r.querySelector('i').textContent = st; hl.appendChild(r);
+        r.querySelector('.dt').textContent = v[2] || ''; r.querySelector('b').textContent = '−' + (v[3] || ''); r.querySelector('i').textContent = st; hl.appendChild(r); if (window.__phxWst) hl.appendChild(window.__phxWst(it));
       });
     }).catch(function () { hw.querySelector('.hl').innerHTML = '<div class="hm">—</div>'; });
   })();
@@ -4171,4 +4171,52 @@
   setTimeout(check, 6000);
   setInterval(check, 180e3);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(check, 1500); });
+})();
+
+/* ---------- Withdrawal status in steps: Created → Processing → Sent, plus a link to the transaction in a blockchain explorer once the site shows its hash.
+   Shown under each row of «Последние выводы» on «Вывод» and inside every withdrawal in «История». Only reads the page. ---------- */
+(function () {
+  if (window.__phxWst) return;
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var css = document.createElement('style');
+  css.textContent = '.phx-wst{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin:2px 0 10px;font:600 10.5px/1.2 Arial,sans-serif;color:#7d7d88}'
+    + '.phx-wst .s{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.phx-wst .s em{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.14);flex:none}'
+    + '.phx-wst .s.on{color:#3ddc97}.phx-wst .s.on em{background:#3ddc97;box-shadow:0 0 8px rgba(61,220,151,.55)}'
+    + '.phx-wst .s.now{color:#ffb020}.phx-wst .s.now em{background:#ffb020;box-shadow:0 0 8px rgba(255,176,32,.55);animation:phxWsP 1.2s ease-in-out infinite}'
+    + '.phx-wst>i{width:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.14);flex:none}.phx-wst>i.on{background:#3ddc97}'
+    + '.phx-wst .x{color:#ff6b6b}.phx-wst a{margin-left:auto;color:#ff8a4c!important;text-decoration:none;white-space:nowrap}.phx-wst a:hover{text-decoration:underline}'
+    + '.accordContent .phx-wst{margin:4px 0 12px;font-size:11.5px}@keyframes phxWsP{50%{opacity:.35}}';
+  document.head.appendChild(css);
+  var exp = function (h, c) {
+    if (/^0x[0-9a-f]{64}$/i.test(h)) return 'https://blockscan.com/tx/' + h;
+    var m = { BTC: 'https://mempool.space/tx/', LTC: 'https://blockchair.com/litecoin/transaction/', DOGE: 'https://blockchair.com/dogecoin/transaction/', DASH: 'https://blockchair.com/dash/transaction/', XRP: 'https://xrpscan.com/tx/', SOL: 'https://solscan.io/tx/', TON: 'https://tonviewer.com/transaction/' };
+    return (m[c] || 'https://tronscan.org/#/transaction/') + h;
+  };
+  window.__phxWst = function (it) {
+    var v = [].map.call(it.querySelectorAll('.accordTitle .item .cabValue'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); });
+    var s = v[5] || '', k = /complet|выполн|заверш|успеш/i.test(s) ? 3 : /cancel|отмен/i.test(s) ? -1 : /process|процесс|обработ/i.test(s) ? 2 : 1;
+    var hx = '';
+    [].forEach.call(it.querySelectorAll('.cabLabel'), function (l) { if (/транзакц|transac|hash|txid/i.test(l.textContent)) { var n = l.nextElementSibling; hx = n ? n.textContent.replace(/\s+/g, '') : ''; } });
+    if (!/^(0x)?[A-Za-z0-9]{40,}$/.test(hx)) hx = '';
+    var c = ((v[3] || '').split(' ').pop() || '').toUpperCase();
+    var el = document.createElement('div'); el.className = 'phx-wst';
+    if (k < 0) el.innerHTML = '<span class="x">✕ ' + (RU ? 'Вывод отменён' : 'Withdrawal canceled') + '</span>';
+    else {
+      var L = RU ? ['Создан', 'В обработке', 'Отправлен'] : ['Created', 'Processing', 'Sent'];
+      el.innerHTML = L.map(function (t, i) { return (i ? '<i' + (i < k ? ' class="on"' : '') + '></i>' : '') + '<span class="s' + (i < k ? ' on' : '') + (i === k - 1 && k < 3 ? ' now' : '') + '"><em></em>' + t + '</span>'; }).join('');
+    }
+    if (hx) { var a = document.createElement('a'); a.href = exp(hx, c); a.target = '_blank'; a.rel = 'noopener'; a.textContent = (RU ? 'Транзакция' : 'Transaction') + ' ↗'; el.appendChild(a); }
+    return el;
+  };
+  /* «История»: the steps go into the details of every withdrawal */
+  if (location.pathname.indexOf('/transactions/') === 0) {
+    var run = function () {
+      [].forEach.call(document.querySelectorAll('.historyTable .accordItem'), function (it) {
+        if (it.__phxWst) return; var op = it.querySelector('.accordTitle .accentItem .cabValue, .accordTitle .item:nth-child(2) .cabValue');
+        if (!op || !/вывод|withdraw/i.test(op.textContent)) return; it.__phxWst = 1;
+        var ac = it.querySelector('.accordContent'); if (ac) ac.insertBefore(window.__phxWst(it), ac.firstChild);
+      });
+    };
+    run(); setInterval(run, 1500);
+  }
 })();
