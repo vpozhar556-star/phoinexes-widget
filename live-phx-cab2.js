@@ -1551,8 +1551,8 @@
   /* ---------- «История»: open a Referral row → more about that partner (deposit, turnover, sponsor, everything they brought you) ---------- */
   (function () {
     var tb = document.querySelector('.cabContent .historyTable'); if (!tb || location.pathname.indexOf('/transactions') !== 0) return;
-    var T = RU ? { h: 'О партнёре', dep: 'Депозит партнёра', tov: 'Оборот его структуры', reg: 'Зарегистрирован', up: 'Спонсор', st: 'Статус', tot: 'Всего принёс вам', n: 'Начислений', avg: 'Средняя выплата', fl: 'Первое → последнее', go: 'Найти в структуре →', load: 'Загрузка…', none: 'Нет данных по партнёру' }
-      : { h: 'About this partner', dep: 'Partner deposit', tov: 'Their structure turnover', reg: 'Registered', up: 'Sponsor', st: 'Status', tot: 'Brought you in total', n: 'Payouts', avg: 'Average payout', fl: 'First → last', go: 'Find in structure →', load: 'Loading…', none: 'No data for this partner' };
+    var T = RU ? { h: 'О партнёре', dep: 'Депозит партнёра', tov: 'Оборот его структуры', reg: 'Зарегистрирован', up: 'Спонсор', st: 'Статус', tot: 'Всего принёс вам', n: 'Начислений', avg: 'Средняя выплата', fl: 'Первое → последнее', f1: 'Первое начисление', l1: 'Последнее начисление', one: 'Начисление', go: 'Найти в структуре →', load: 'Загрузка…', none: 'Нет данных по партнёру' }
+      : { h: 'About this partner', dep: 'Partner deposit', tov: 'Their structure turnover', reg: 'Registered', up: 'Sponsor', st: 'Status', tot: 'Brought you in total', n: 'Payouts', avg: 'Average payout', fl: 'First → last', f1: 'First payout', l1: 'Last payout', one: 'Payout', go: 'Find in structure →', load: 'Loading…', none: 'No data for this partner' };
     var st = document.createElement('style'); st.textContent =
       '.phx-rx{grid-column:1/-1;width:100%;margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(253,75,3,.08),rgba(255,255,255,.02));border:1px solid rgba(253,75,3,.25);box-sizing:border-box}' +
       '.phx-rx .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.phx-rx .rh b{color:#fff;font-size:14px;letter-spacing:.3px}.phx-rx .rh a{font:600 12px Arial,sans-serif;color:#ff8a4c!important;text-decoration:none}' +
@@ -1579,11 +1579,11 @@
       ac.appendChild(bx);
       Promise.all([partLoad(), refLoad().catch(function () { return []; })]).then(function (R) {
         var p = R[0][nm], rows = R[1].filter(function (r) { return r.user === nm; }), sum = 0, n = 0, ds = [];
-        rows.forEach(function (r) { var a = String(r.amt || '').trim().split(' '), cur = a.length > 1 ? a.pop() : 'USDT'; if (/^(USDT|USD|\$)$/i.test(cur)) { sum += parseFloat(String(a[0]).replace(/,/g, '')) || 0; n++; } var m = /^(\d{1,2}\.\d{1,2}\.\d{4})/.exec(r.date || ''); if (m) ds.push(m[1]); });
+        rows.forEach(function (r) { var a = String(r.amt || '').trim().split(' '), cur = a.length > 1 ? a.pop() : 'USDT'; if (/^(USDT|USD|\$)$/i.test(cur)) { sum += parseFloat(String(a[0]).replace(/,/g, '')) || 0; n++; } var m = /^(\d{1,2}\.\d{1,2}\.\d{4})(?:[\s,]+(\d{1,2}:\d{2}))?/.exec(String(r.date || '').trim()); if (m) ds.push(m[1] + (m[2] ? ' ' + m[2] : '')); });
         var cell = function (c, l, v) { return v === '' || v == null ? '' : '<div class="' + c + '"><span>' + esc(l) + '</span><b>' + esc(v) + '</b></div>'; };
         var html = '';
         if (p) html += cell('o', T.dep, money(p.dep)) + cell('', T.tov, money(p.tov)) + cell('', T.reg, p.reg) + cell('', T.up, p.up) + cell('', T.st, p.st);
-        if (rows.length) html += cell('g', T.tot, money(sum)) + cell('', T.n, String(rows.length)) + cell('', T.avg, n ? money(sum / n) : '') + cell('', T.fl, ds.length ? ds[ds.length - 1] + ' → ' + ds[0] : '');
+        if (rows.length) html += cell('g', T.tot, money(sum)) + cell('', T.n, String(rows.length)) + cell('', T.avg, n ? money(sum / n) : '') + (ds.length > 1 ? cell('', T.f1, ds[ds.length - 1]) + cell('', T.l1, ds[0]) : cell('', T.one, ds[0] || ''));
         var rm = bx.querySelector('.rm'); if (!html) { rm.textContent = T.none; return; }
         rm.remove(); var g = document.createElement('div'); g.className = 'rg'; g.innerHTML = html; bx.appendChild(g);
       });
