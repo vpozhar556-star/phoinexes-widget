@@ -1926,6 +1926,8 @@
 
   /* ---------- «Инвестировать»: the amount «types itself in» like a code — each new digit flickers through random digits, then locks in with a glow ---------- */
   (function () {
+    /* 06.12.2026: switched off — on some phones/browsers the real number showed through under the drawn one (doubled digits); the plain input is shown instead */
+    if (true) return;
     var ins = document.querySelectorAll('form.tarifCard input[name*="[amount]"]'); if (!ins.length) return;
     var SEP = (1.1).toLocaleString().charAt(1) || '.', RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     [].forEach.call(ins, function (inp) {
