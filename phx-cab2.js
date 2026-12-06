@@ -2202,16 +2202,6 @@
     var all = f.querySelector('.button_all');
     /* the site's «Всё» fills the amount without telling the form: recount «Вы получите» right after it */
     if (all && amt && !all.__phxAll) { all.__phxAll = 1; all.addEventListener('click', function () { setTimeout(function () { ['input', 'change', 'keyup'].forEach(function (e) { amt.dispatchEvent(new Event(e, { bubbles: true })); }); }, 30); }); }
-    if (all && !f.querySelector('.phx-pct')) {
-      var pw = document.createElement('div'); pw.className = 'phx-pct';
-      [25, 50, 75].forEach(function (p) {
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = p + '%';
-        b.addEventListener('click', function () { var k = keyOf(lab(cur())), d = stable(k) ? 100 : 1e6, v = Math.floor(bal() * p / 100 * d) / d; setAmt(v > 0 ? String(v) : ''); check(); });
-        pw.appendChild(b);
-      });
-      var lim = f.querySelector('.inputLimits'); if (lim) lim.parentNode.insertBefore(pw, lim); else all.parentNode.appendChild(pw);
-    }
-
     /* 4 · live check under the amount; the «Вывести» button works only for a valid amount */
     var hint = document.createElement('div'); hint.className = 'phx-hint'; var fi = amt && amt.closest('.formItem'); if (fi) fi.appendChild(hint);
     var PX = {}, price = function (k, cb) {
@@ -2385,11 +2375,11 @@
         tgS(); setTimeout(tgS, 1000); setTimeout(tgS, 2800);
       }
 
-      /* 2 · Мин / 25 % / 50 % / Макс */
+      /* 2 · Мин / Макс */
       var ac = cf.querySelector('.amountContainer');
       if (ac && !cf.querySelector('.phx-ipct')) {
         var pw = document.createElement('div'); pw.className = 'phx-ipct';
-        [['min', RU ? 'Мин' : 'Min'], [25, '25%'], [50, '50%'], ['max', RU ? 'Макс' : 'Max']].forEach(function (p) {
+        [['min', RU ? 'Мин' : 'Min'], ['max', RU ? 'Макс' : 'Max']].forEach(function (p) {
           var b = document.createElement('button'); b.type = 'button'; b.textContent = p[1]; if (p[0] === 'max') cf.__phxMx = b;
           b.addEventListener('click', function () {
             var L = lim(fm), bal = balOf(fm), c = curOf(fm), d = stable(c) ? 100 : 1e6, v;
