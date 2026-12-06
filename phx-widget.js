@@ -379,7 +379,9 @@
         '#phx-sup-menu .ar{color:#FD4B03;font-size:14px}' +
         '#phx-sup-menu .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2bd96b;margin-right:5px;box-shadow:0 0 6px #2bd96b;vertical-align:1px}' +
         '#phx-support-btn.act{filter:brightness(1.25)}' +
-        '@media (max-width:600px){#phx-sup-menu{right:12px;bottom:66px;width:min(250px,calc(100vw - 24px))}}';
+        '@media (max-width:600px){#phx-sup-menu{right:12px;bottom:66px;width:min(250px,calc(100vw - 24px))}}' +
+        /* 06.12.2026: on phones the SUPPORT button and its menu hide while a cabinet window is open (they covered the Confirm button) */
+        '@media (max-width:900px){html:has(.phx-iok.on) #phx-support-btn,html:has(.phx-iok.on) #phx-sup-menu,html:has(.phx-slm.on) #phx-support-btn,html:has(.phx-slm.on) #phx-sup-menu,html:has(.phx-qrz) #phx-support-btn,html:has(.phx-qrz) #phx-sup-menu,html.phx-noscroll #phx-support-btn,html.phx-noscroll #phx-sup-menu{display:none !important}}';
       document.head.appendChild(sc);
       var m = document.createElement('div');
       m.id = 'phx-sup-menu'; m.setAttribute('role', 'menu');
