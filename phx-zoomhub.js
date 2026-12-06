@@ -187,7 +187,7 @@
     /* 3. recordings */
     var rec = [], seen = {};
     (d.records || []).forEach(function (r) { if (r && (ytId(r.yt) || r.url)) { rec.push(r); if (r.start) seen[r.start] = 1; } });
-    (d.meetings || []).forEach(function (m) { var s = Date.parse(m.start), e = s + (m.minutes || 120) * 6e4; if (s && now > e && !seen[m.start]) rec.push({ title: m.title, start: m.start, poster: m.poster, yt: m.rec || m.yt || '', url: m.recUrl || '' }); });
+    (d.meetings || []).forEach(function (m) { var s = Date.parse(m.start), e = s + (m.minutes || 120) * 6e4; if (s && now > e && !seen[m.start] && (ytId(m.rec || m.yt) || m.recUrl)) rec.push({ title: m.title, start: m.start, poster: m.poster, yt: m.rec || m.yt || '', url: m.recUrl || '' }); });
     rec.sort(function (a, b) { return (Date.parse(b.start) || 0) - (Date.parse(a.start) || 0); });
     var dt = function (r) { if (r.date) return r.date; var s = Date.parse(r.start); if (!s) return ''; try { return new Date(s).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }); } catch (e) { return ''; } };
     h += '<div class="card"><div class="ct">' + T.rec + '</div>' + (rec.length ? '<div class="rc">' + rec.map(function (r) {
