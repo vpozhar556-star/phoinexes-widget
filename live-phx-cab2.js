@@ -5,7 +5,7 @@
   if (!document.querySelector('.cabWrapper')) return;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   /* 07.12.2026: day headers follow the SITE language, not the browser's */
-  /* 07.12.2026: lessons exist only for some plans (Medium). If /deposit-download/ answers with an error, hide that plan's "Download lesson" button */
+  /* 07.12.2026: lessons only for Medium-group plans (NOVA, HELIX, QUANTUM, TITAN, GENESIS, ELYSIUM). If /deposit-download/ answers with an error, hide that plan's "Download lesson" button */
   function phxDlCheck(h) {
     if (!h) return; var C = window.__phxDlC = window.__phxDlC || {};
     var hide = function () { [].forEach.call(document.querySelectorAll('a[href]'), function (x) { if (x.getAttribute('href') === h && (x.classList.contains('phx-dl') || x.closest('.btnContainer'))) x.style.setProperty('display', 'none', 'important'); }); };
@@ -1191,7 +1191,7 @@
         }
       }
       if (all) { q('.pl span').textContent = ai ? cap(tx(ai.querySelector('.caption'))) : ''; var bar = q('.bar i'); requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = pc + '%'; }); }); }
-      if (dl) { var a = document.createElement('a'); a.className = 'phx-dl'; a.href = dl.getAttribute('href'); a.innerHTML = IC.b + '<span></span>' + IC.d; a.querySelector('span').textContent = tx(dl) || T.dl; q('.ft').appendChild(a);  phxDlCheck(dl.getAttribute('href')); }
+      if (dl && /^(nova|helix|quantum|titan|genesis|elysium)$/i.test(tx(c.querySelector('.planHead .name')).trim())) { var a = document.createElement('a'); a.className = 'phx-dl'; a.href = dl.getAttribute('href'); a.innerHTML = IC.b + '<span></span>' + IC.d; a.querySelector('span').textContent = tx(dl) || T.dl; q('.ft').appendChild(a);  phxDlCheck(dl.getAttribute('href')); }
       /* data for sorting + «через N дн.» next to the closing date (≤ 7 days = highlighted) */
       var ce = pd(cl.v), dLeft = ce ? Math.ceil((ce - Date.now()) / 864e5) : null;
       c.setAttribute('data-phx-idx', IDX++); c.setAttribute('data-phx-end', ce || 9e15); c.setAttribute('data-phx-amt', num(dep.v)); c.setAttribute('data-phx-next', (timer && Date.parse(timer.getAttribute('data-end') || '')) || 9e15);
