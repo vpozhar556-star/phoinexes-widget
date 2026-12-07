@@ -66,12 +66,12 @@
   '#phx-ln .sw{display:inline-flex;padding:4px;border-radius:13px;border:1px solid rgba(255,140,60,.35);background:rgba(15,8,4,.85)}' +
   '#phx-ln .sw button{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:0;border-radius:10px;background:transparent;color:#d9d9e0;font:700 13.5px/1 Arial,sans-serif;cursor:pointer}#phx-ln .sw button svg{width:18px;height:18px}' +
   '#phx-ln .sw button.on{color:#fff;background:linear-gradient(180deg,#ff8b40,#e8420a 60%,#a82200);box-shadow:0 0 16px rgba(255,90,0,.45)}' +
-  '#phx-ln .lgs{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 14px;border-radius:13px;border:1px solid rgba(255,140,60,.35);background:rgba(15,8,4,.85);color:#ffb27a;font:700 12px/1 Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase}' +
+  '#phx-ln .lgs{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 14px;border-radius:13px;border:1px solid rgba(255,140,60,.35);background:rgba(15,8,4,.85);color:#ffb27a;font:700 12px/1 Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}' +
   '#phx-ln .lgs select{height:36px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,140,60,.45);background:#140a05;color:#fff;font:700 14px/1 Arial,sans-serif;cursor:pointer;text-transform:none}' +
   '#phx-ln .pl{border-radius:18px;border:1px solid rgba(255,140,60,.28);background:linear-gradient(180deg,rgba(28,14,8,.92),rgba(12,8,6,.92));padding:14px;margin-bottom:14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}' +
   '#phx-ln .pt{display:flex;align-items:center;gap:10px;margin:2px 2px 12px;font:700 15px/1.25 "Nasalization Rg",Arial,sans-serif;color:#fff}#phx-ln .pt b{flex:none;padding:5px 9px;border-radius:8px;background:rgba(255,122,46,.15);border:1px solid rgba(255,140,60,.5);color:#ffb27a;font:800 11px/1 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}' +
   '#phx-ln .vb{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,140,60,.35),0 0 40px rgba(255,90,0,.2)}' +
-  '#phx-ln .vb.m{aspect-ratio:9/16;width:auto;height:min(72vh,640px);max-width:100%;margin:0 auto}' +
+  '#phx-ln .vb.d{width:min(100%,calc((100vh - 330px) * 16 / 9));min-width:min(100%,520px);margin:0 auto}#phx-ln .vb.m{aspect-ratio:9/16;width:auto;height:min(72vh,640px);max-width:100%;margin:0 auto}' +
   '#phx-ln .vb iframe,#phx-ln .vb video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}' +
   '#phx-ln .yl{display:flex;justify-content:center;margin-top:10px}#phx-ln .yl a{display:inline-flex;align-items:center;gap:7px;color:#ffb27a;font:700 12.5px/1 Arial,sans-serif;text-decoration:none;opacity:.85}#phx-ln .yl a:hover{opacity:1;text-decoration:underline}' +
   '#phx-ln .ls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}' +
@@ -149,12 +149,17 @@
       '<label class="lgs">' + esc(T[4]) + '<select>' + VL.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === vlang ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select></label></div>';
     var title = T[5][cur], src;
     if (yt) src = '<iframe src="https://www.youtube.com/embed/' + YT[dev][cur] + '?rel=0&modestbranding=1&playsinline=1' + (auto ? '&autoplay=1' : '') + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-    else src = '<video controls playsinline preload="metadata"' + (auto ? ' autoplay' : '') + ' src="' + CDN + V[vlang][dev][cur] + '.mp4#t=0.1"></video>';
+    else src = '<video controls playsinline preload="metadata"' + (auto ? ' autoplay' : '') + ' src="' + CDN + V[vlang][dev][cur] + '.mp4"></video>';
     h += '<div class="pl"><div class="pt"><b>' + esc(T[7]) + ' ' + (cur + 1) + '</b>' + esc(title) + '</div><div class="vb ' + dev + '">' + src + '</div>' +
       (yt ? '<div class="yl"><a href="https://youtu.be/' + YT[dev][cur] + '" target="_blank" rel="noopener">▶ ' + esc(T[8]) + '</a></div>' : '') + '</div>';
     h += '<div class="ls">' + T[5].map(function (n, i) { return '<button type="button" data-i="' + i + '" class="' + (i === cur ? 'on' : '') + '"><i>' + ICO[i] + '</i><em>0' + (i + 1) + '</em><span>' + esc(n) + '</span></button>'; }).join('') + '</div>';
     h += '<div class="ft"><a href="' + CH + '" target="_blank" rel="noopener">' + TG + 'Telegram · PHOINEXES</a><a href="' + GR + '" target="_blank" rel="noopener">' + TG + 'Telegram · Group</a></div>';
     bd.innerHTML = h;
+    var vd = bd.querySelector('video');
+    if (vd && !auto) { /* show a bright frame instead of the dark first second, start from 0 on play */
+      vd.addEventListener('loadedmetadata', function () { try { if (vd.paused && vd.currentTime < 1) vd.currentTime = Math.min(2.2, (vd.duration || 4) / 3); } catch (e) {} }, { once: true });
+      vd.addEventListener('play', function () { try { if (!vd.__phx0) { vd.__phx0 = 1; vd.currentTime = 0; } } catch (e) {} });
+    }
     [].forEach.call(bd.querySelectorAll('.sw button'), function (b) { b.addEventListener('click', function () { if (dev === b.dataset.d) return; dev = b.dataset.d; ls('phxLearnD', dev); render(false); }); });
     bd.querySelector('select').addEventListener('change', function (e) { vlang = e.target.value; ls('phxLearnL', vlang); render(false); });
     [].forEach.call(bd.querySelectorAll('.ls button'), function (b) { b.addEventListener('click', function () { cur = +b.dataset.i; render(true); var p = bd.querySelector('.pl'); if (p && p.scrollIntoView) try { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }); });
