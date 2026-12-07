@@ -35,10 +35,18 @@
     th: ['สอนใช้งาน', 'วิดีโอสอนใช้งานเว็บไซต์ PHOINEXES ทีละขั้นตอน', 'คอมพิวเตอร์', 'โทรศัพท์', 'ภาษาของวิดีโอ', ['การลงทะเบียน', 'เพิ่มกระเป๋าเงิน', 'เติมยอดเงิน', 'การถอนเงิน', 'การเปิดเงินฝาก'], 'ปิด', 'บทเรียน', 'ดูบน YouTube', 'ดาวน์โหลดบทเรียน'],
     vi: ['Hướng dẫn', 'Video hướng dẫn từng bước trang PHOINEXES', 'Máy tính', 'Điện thoại', 'Ngôn ngữ video', ['Đăng ký', 'Thêm ví', 'Nạp số dư', 'Rút tiền', 'Mở khoản gửi'], 'Đóng', 'Bài', 'Xem trên YouTube', 'Tải bài học']
   };
-  var pickL = function () { var c = null; try { c = localStorage.getItem('phxLang'); } catch (e) {} if (c && TT[c]) return c; var h = (document.documentElement.lang || '').toLowerCase(); if (/^fil/.test(h)) return 'fil'; h = h.slice(0, 2); return TT[h] ? h : 'en'; };
+  /* the site language right now: our language layer (window.__phxLang) first, then the page language; read again every time the panel opens */
+  var pickL = function () {
+    var w = window.__phxLang; if (w && TT[w]) return w;
+    var h = (document.documentElement.lang || '').toLowerCase(); if (/^fil/.test(h)) return 'fil';
+    var h2 = h.slice(0, 2);
+    if (h2 === 'en' || !h2) { var c = null; try { c = localStorage.getItem('phxLang'); } catch (e) {} if (c && TT[c]) return c; }
+    return TT[h2] ? h2 : 'en';
+  };
   var LG = pickL(), T = TT[LG], RTL = LG === 'ar' || LG === 'fa';
   var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-  var vlang = ls('phxLearnL'); if (!V[vlang]) vlang = V[LG] ? LG : 'en';
+  var vlang = V[LG] ? LG : 'en';
+  var syncLang = function (vid) { var n = pickL(); if (n !== LG) { LG = n; T = TT[LG]; RTL = LG === 'ar' || LG === 'fa'; } if (vid) vlang = V[LG] ? LG : 'en'; [].forEach.call(document.querySelectorAll('.phx-lnl'), function (a) { var sp = a.querySelector('span:not(.cabIcon)'); if (sp && sp.textContent !== T[0]) sp.textContent = T[0]; }); };
   var dev = ls('phxLearnD'); if (dev !== 'd' && dev !== 'm') dev = (window.innerWidth || 1200) < 760 ? 'm' : 'd';
   var cur = 0;
   var EN = ['Registration', 'Wallet', 'Top-up', 'Withdrawal', 'Deposit'];
@@ -111,7 +119,7 @@
       var of = ul.querySelector('a[href="/account/"]'), ol = of && of.closest('li'); if (!ol) return;
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = '#learn'; a.className = 'phx-lnl';
-      a.innerHTML = '<span class="cabIcon phx-lnc">' + CAP + '</span> ' + esc(T[0]);
+      a.innerHTML = '<span class="cabIcon phx-lnc">' + CAP + '</span> <span>' + esc(T[0]) + '</span>';
       a.addEventListener('click', function (e) { e.preventDefault(); open(); });
       li.appendChild(a); ul.insertBefore(li, ol.nextSibling);
     });
@@ -133,7 +141,7 @@
   };
   var onKey = function (e) { if (e.key === 'Escape') close(); };
   var open = function () {
-    if (ov) return;
+    if (ov) return; syncLang(true);
     ov = document.createElement('div'); ov.id = 'phx-ln'; ov.className = 'phx-xl'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', T[0]); if (RTL) ov.setAttribute('dir', 'rtl');
     ov.innerHTML = '<div class="w"><button type="button" class="x" aria-label="' + esc(T[6]) + '">×</button>' +
       '<div class="hd"><div class="lg">' + CAP + '</div><div><h2>' + esc(T[0]) + '</h2><p>' + esc(T[1]) + '</p></div></div><div class="bd"></div></div>';
@@ -153,7 +161,7 @@
       '<button type="button" data-d="m" class="' + (dev === 'm' ? 'on' : '') + '">' + PH + esc(T[3]) + '</button></div>' +
       '<label class="lgs">' + esc(T[4]) + '<select>' + VL.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === vlang ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('') + '</select></label></div>';
     var title = T[5][cur], src;
-    if (yt) src = '<iframe src="https://www.youtube.com/embed/' + YT[dev][cur] + '?rel=0&modestbranding=1&playsinline=1' + (auto ? '&autoplay=1' : '') + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    if (yt) src = '<iframe src="https://www.youtube.com/embed/' + YT[dev][cur] + '?rel=0&modestbranding=1&playsinline=1&hl=' + LG + '&cc_lang_pref=' + LG + (auto ? '&autoplay=1' : '') + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     else src = '<video controls playsinline preload="metadata"' + (auto ? ' autoplay' : '') + ' src="' + CDN + V[vlang][dev][cur] + '.mp4"></video>';
     h += '<div class="mn' + (dev === 'm' ? ' gm' : '') + '"><div class="pl"><div class="pt"><b>' + esc(T[7]) + ' ' + (cur + 1) + '</b><span class="tt">' + esc(title) + '</span><button type="button" class="dl">' + DLI + '<span>' + esc(T[9]) + '</span></button></div><div class="vb ' + dev + '">' + src + '</div>' +
       (yt ? '<div class="yl"><a href="https://youtu.be/' + YT[dev][cur] + '" target="_blank" rel="noopener">▶ ' + esc(T[8]) + '</a></div>' : '') + '</div>';
@@ -180,13 +188,13 @@
       vd.addEventListener('play', function () { try { if (!vd.__phx0) { vd.__phx0 = 1; vd.currentTime = 0; } } catch (e) {} });
     }
     [].forEach.call(bd.querySelectorAll('.sw button'), function (b) { b.addEventListener('click', function () { if (dev === b.dataset.d) return; dev = b.dataset.d; ls('phxLearnD', dev); render(false); }); });
-    bd.querySelector('select').addEventListener('change', function (e) { vlang = e.target.value; ls('phxLearnL', vlang); render(false); });
+    bd.querySelector('select').addEventListener('change', function (e) { vlang = e.target.value; render(false); });
     [].forEach.call(bd.querySelectorAll('.ls button'), function (b) { b.addEventListener('click', function () { cur = +b.dataset.i; render(true); var p = bd.querySelector('.pl'); if (p && p.scrollIntoView) try { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }); });
   };
 
   var boot = function () {
     addNav(); fixIcons(); setTimeout(fixIcons, 1500); setTimeout(fixIcons, 4000);
-    var dt = 0; new MutationObserver(function () { clearTimeout(dt); dt = setTimeout(function () { addNav(); fixIcons(); }, 400); }).observe(document.body, { childList: true, subtree: true });
+    var dt = 0; new MutationObserver(function () { clearTimeout(dt); dt = setTimeout(function () { addNav(); fixIcons(); syncLang(); }, 400); }).observe(document.body, { childList: true, subtree: true });
     if (location.hash === '#learn') setTimeout(open, 600);
     window.addEventListener('hashchange', function () { if (location.hash === '#learn') open(); });
     window.phxLearnOpen = open;
