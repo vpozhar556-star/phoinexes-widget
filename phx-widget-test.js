@@ -103,6 +103,8 @@ window.__phxTestFile = true;
 
   /* 04.12.2026 (test build): «Zoom» tab in the menu — next meeting, live stream, time by country, recordings (phx-zoomhub.js + zoom.json) */
   (function(){ try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomhub.js?v=' + Math.floor(Date.now() / 6e4); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+  /* 07.12.2026 (test build): «Обучение» tab — menu item after «Главная» (site + cabinet header) and after «Мой офис» (cabinet side menu); 5 video lessons, 14 languages, computer / phone; English from YouTube (phx-learn.js) */
+  (function(){ if (window.__phxLnL) return; window.__phxLnL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-learn.js?v=' + Math.floor(Date.now() / 6e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
 
   /* Multi-language layer: extra languages in the language menu; the site stays EN on the server, the widget loads i18n-<code>.json from GitHub Pages and swaps the texts */
   (function(){
