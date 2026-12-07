@@ -119,6 +119,12 @@
       li.appendChild(a); var rl = ref.closest('li');
       if (ab && rl && rl.parentNode === ul) ul.insertBefore(li, rl); else ul.insertBefore(li, ul.firstChild);
     });
+    /* «Zoom» goes right after «Обучение» */
+    [].forEach.call(document.querySelectorAll('ul.menuList'), function (ul) {
+      var me = ul.querySelector(':scope > li > .phx-lnl'), zm = ul.querySelector(':scope > li > .phx-zhl');
+      if (!me || !zm) return; var ml = me.parentNode, zl = zm.parentNode;
+      if (ml.nextElementSibling !== zl) ul.insertBefore(zl, ml.nextSibling);
+    });
     [].forEach.call(document.querySelectorAll('ul.cabMenuList'), function (ul) {
       if (ul.querySelector('.phx-lnl')) return;
       var of = ul.querySelector('a[href="/account/"]'), ol = of && of.closest('li'); if (!ol) return;
