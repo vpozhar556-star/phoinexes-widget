@@ -140,7 +140,7 @@
     if (F.referral) {
       /* 07.12.2026: sponsor is optional — empty when the visitor did not come by a referral link */
       var rv = F.referral.value.trim(); if (rv) { all++; fill++; }
-      spP.style.display = rv ? '' : 'none'; spP.className = 'phx-spn' + (rv ? ' on' : ''); spP.innerHTML = rv ? '<i>✓</i><span></span><b></b>' : '';
+      spP.style.setProperty('display', rv ? '' : 'none', rv ? '' : 'important'); spP.className = 'phx-spn' + (rv ? ' on' : ''); spP.innerHTML = rv ? '<i>✓</i><span></span><b></b>' : '';
       if (rv) { spP.querySelector('span').textContent = T.sp + ':'; spP.querySelector('b').textContent = rv; }
     }
     if (pins.length) { all++; var pf = pins.every(function (x) { return /^\d$/.test(String(x.value)); }); if (pf) fill++; else probs.push([pins[0], T.pin]); if (pinBox) pinBox.classList.toggle('phx-ok', pf); }
