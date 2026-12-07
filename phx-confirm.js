@@ -80,6 +80,8 @@
     pb.addEventListener('click', function () { navigator.clipboard.readText().then(function (t) { var m = /\d{4,8}/.exec(t || '') || [clean(t)]; if (m[0]) { inp.value = m[0]; inp.dispatchEvent(new Event('input', { bubbles: true })); } inp.focus(); }).catch(function () { inp.focus(); }); });
   }
   var it = inp.closest('.formItem'); if (it) it.parentNode.insertBefore(row, it.nextSibling);
+  /* the «Confirm» button in the e-mail opens /signup-confirm/?code=1234567 — put that code in the field */
+  try { var qc = /[?&]code=(\d{4,10})/.exec(location.search); if (qc && !inp.value) { inp.value = qc[1]; inp.dispatchEvent(new Event('input', { bubbles: true })); } } catch (x) {}
   setTimeout(function () { try { if (!inp.value) inp.focus({ preventScroll: true }); } catch (x) {} }, 300);
 
   /* «didn't get the code?» — a 60-second timer, then the tips */
