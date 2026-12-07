@@ -1045,6 +1045,12 @@ window.__phxTestFile = true;
       var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-signup.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
     })();
 
+    /* 07.12.2026 Sign-up confirmation page (test mode): card in the sign-up style, big code field, paste, 60 s tips (phx-confirm.js) */
+    (function(){
+      if (!/^\/signup-confirm\/?$/.test(location.pathname)) return;
+      var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-confirm.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
+    })();
+
     /* "Ask your Question" floating Telegram tab: not used, hidden on every page */
     (function(){ var s = document.createElement('style'); s.textContent = '.fixedSocials{display:none!important}html body .imageCount,html body .planHead .count{display:none!important}'; document.head.appendChild(s); })();
 
