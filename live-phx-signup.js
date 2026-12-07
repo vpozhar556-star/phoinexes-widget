@@ -138,10 +138,10 @@
     /* Telegram is optional: never blocks the button and is not counted in the progress */
     if (F.telegram) { var tv = String(F.telegram.value || '').trim(); put(F.telegram, tv ? 'ok' : '', tv ? T.ok : T.tg); }
     if (F.referral) {
-      all++; var rv = F.referral.value.trim(); if (rv) fill++;
-      spP.className = 'phx-spn' + (rv ? ' on' : ''); spP.innerHTML = rv ? '<i>✓</i><span></span><b></b>' : '<i>?</i><span></span>';
-      spP.querySelector('span').textContent = rv ? T.sp + ':' : T.spNo; if (rv) spP.querySelector('b').textContent = rv;
-      if (!rv) probs.push([F.referral, T.spNo]);
+      /* 07.12.2026: sponsor is optional — empty when the visitor did not come by a referral link */
+      var rv = F.referral.value.trim(); if (rv) { all++; fill++; }
+      spP.style.setProperty('display', rv ? '' : 'none', rv ? '' : 'important'); spP.className = 'phx-spn' + (rv ? ' on' : ''); spP.innerHTML = rv ? '<i>✓</i><span></span><b></b>' : '';
+      if (rv) { spP.querySelector('span').textContent = T.sp + ':'; spP.querySelector('b').textContent = rv; }
     }
     if (pins.length) { all++; var pf = pins.every(function (x) { return /^\d$/.test(String(x.value)); }); if (pf) fill++; else probs.push([pins[0], T.pin]); if (pinBox) pinBox.classList.toggle('phx-ok', pf); }
     all++; if (svB.checked) fill++; else probs.push([svB, T.saved]);
