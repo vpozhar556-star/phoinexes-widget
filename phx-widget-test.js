@@ -294,6 +294,21 @@ window.__phxTestFile = true;
     };
     [300, 1200, 2500].forEach(function(t){ setTimeout(run, t); });
   })();
+  /* 07.12.2026 CHALLENGE 2.0 poster on entering the site (phx-challenge2.js): once per visit, auto-off after Dec 11 2026 23:59 UAE; ?phxch2=1 show again, ?phxch2=0 hide in this browser */
+  (function(){
+    try {
+      var q = location.search;
+      if (/[?&]phxch2=1/.test(q)) { localStorage.removeItem('phxCh2Off'); sessionStorage.removeItem('phxCh2Seen'); }
+      if (/[?&]phxch2=0/.test(q)) localStorage.setItem('phxCh2Off', '1');
+      if (localStorage.getItem('phxCh2Off') === '1') return;
+      if (Date.now() > Date.UTC(2026, 11, 11, 19, 59, 59)) return;
+      if (sessionStorage.getItem('phxCh2Seen')) return;
+      if (document.querySelector('.cabWrapper') || /^\/(signup|login|signup-confirm|request-password-reset)/.test(location.pathname)) return;
+      var s = document.createElement('script');
+      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-challenge2.js?v=' + Math.floor(Date.now() / 6e5);
+      s.async = true; document.head.appendChild(s);
+    } catch (e) {}
+  })();
   /* Challenge promo poster (phx-challenge.js): live for all visitors — ?phxch=1 show again, ?phxch=0 hide in this browser; auto-off after Dec 4 2026 23:59 UAE; once per visit */
   (function(){
     /* remember a language picked from the site's own list (EN/RU/VI/MY/TH) so the poster follows the site language */
