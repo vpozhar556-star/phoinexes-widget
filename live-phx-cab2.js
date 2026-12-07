@@ -5,6 +5,15 @@
   if (!document.querySelector('.cabWrapper')) return;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   /* 07.12.2026: day headers follow the SITE language, not the browser's */
+  /* 07.12.2026: lessons exist only for some plans (Medium). If /deposit-download/ answers with an error, hide that plan's "Download lesson" button */
+  function phxDlCheck(h) {
+    if (!h) return; var C = window.__phxDlC = window.__phxDlC || {};
+    var hide = function () { [].forEach.call(document.querySelectorAll('a[href]'), function (x) { if (x.getAttribute('href') === h && (x.classList.contains('phx-dl') || x.closest('.btnContainer'))) x.style.setProperty('display', 'none', 'important'); }); };
+    var k = 'phxDl:' + h; try { var v = sessionStorage.getItem(k); if (v === '0') { setTimeout(hide, 0); return; } if (v === '1') return; } catch (e) {}
+    if (C[h]) { C[h].then(function (ok) { if (!ok) hide(); }); return; }
+    C[h] = fetch(h, { method: 'HEAD', credentials: 'same-origin' }).then(function (r) { return r.ok; }, function () { return true; });
+    C[h].then(function (ok) { try { sessionStorage.setItem(k, ok ? '1' : '0'); } catch (e) {} if (!ok) hide(); });
+  }
   function phxLoc() { var l = document.documentElement.lang || ''; if (/^ru/i.test(l)) return 'ru-RU'; try { var p = localStorage.getItem('phxLang'); if (p) return p; } catch (e) {} return l || 'en-GB'; }
   /* 04.12.2026: no double sending — a second real click / Enter on the same form within 8 s is ignored
      (one click on «Вывести» created two withdrawals). Programmatic re-sends of the site itself are not touched. */
@@ -1182,7 +1191,7 @@
         }
       }
       if (all) { q('.pl span').textContent = ai ? cap(tx(ai.querySelector('.caption'))) : ''; var bar = q('.bar i'); requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = pc + '%'; }); }); }
-      if (dl) { var a = document.createElement('a'); a.className = 'phx-dl'; a.href = dl.getAttribute('href'); a.innerHTML = IC.b + '<span></span>' + IC.d; a.querySelector('span').textContent = tx(dl) || T.dl; q('.ft').appendChild(a); }
+      if (dl) { var a = document.createElement('a'); a.className = 'phx-dl'; a.href = dl.getAttribute('href'); a.innerHTML = IC.b + '<span></span>' + IC.d; a.querySelector('span').textContent = tx(dl) || T.dl; q('.ft').appendChild(a);  phxDlCheck(dl.getAttribute('href')); }
       /* data for sorting + «через N дн.» next to the closing date (≤ 7 days = highlighted) */
       var ce = pd(cl.v), dLeft = ce ? Math.ceil((ce - Date.now()) / 864e5) : null;
       c.setAttribute('data-phx-idx', IDX++); c.setAttribute('data-phx-end', ce || 9e15); c.setAttribute('data-phx-amt', num(dep.v)); c.setAttribute('data-phx-next', (timer && Date.parse(timer.getAttribute('data-end') || '')) || 9e15);
