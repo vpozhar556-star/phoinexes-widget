@@ -4,6 +4,8 @@
   if (window.__phxCab2js) return; window.__phxCab2js = true;
   if (!document.querySelector('.cabWrapper')) return;
   var RU = /^ru/i.test(document.documentElement.lang || '');
+  /* 07.12.2026: day headers follow the SITE language, not the browser's */
+  function phxLoc() { var l = document.documentElement.lang || ''; if (/^ru/i.test(l)) return 'ru-RU'; try { var p = localStorage.getItem('phxLang'); if (p) return p; } catch (e) {} return l || 'en-GB'; }
   /* 04.12.2026: no double sending — a second real click / Enter on the same form within 8 s is ignored
      (one click on «Вывести» created two withdrawals). Programmatic re-sends of the site itself are not touched. */
   document.addEventListener('submit', function (e) {
@@ -1375,7 +1377,7 @@
       if (d && d !== lastD) {
         lastD = d; var h = document.createElement('div'); h.className = 'phx-dday';
         var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(d);
-        h.textContent = m ? new Date(+m[3], +m[2] - 1, +m[1]).toLocaleDateString(RU ? 'ru-RU' : undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : d;
+        h.textContent = m ? new Date(+m[3], +m[2] - 1, +m[1]).toLocaleDateString(phxLoc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : d;
         it.parentNode.insertBefore(h, it); DH = { el: h, inn: 0, out: 0, n: 0 }; h._phx = DH;
       }
       /* running totals for the day header and the summary strip (stablecoin amounts, cancelled rows skipped) */
@@ -3131,7 +3133,7 @@
             x.rows.forEach(function (r) {
               var it = document.importNode(r.node, true); it.setAttribute('data-phxadd', '1'); var line = it.querySelector('.operationLine'), dday = (r.dt || '').split(' ')[0];
               if (line) { ['id', 'op', 'dt', 'sum', 'fee', 'st'].forEach(function (c, i) { if (line.children[i]) line.children[i].classList.add('it-' + c); }); var ic = document.createElement('span'); ic.className = 'phx-ic'; var KK = { close: '↺', add: '↓', wd: '↑', acc: '+', ref: '★', bon: '✦', crs: '▣', dep: '◆' }, KC = { close: '#6ee7b7', add: '#34d399', wd: '#ff6a3d', acc: '#22c55e', ref: '#fd6a1f', bon: '#ffb020', crs: '#ff9a5c', dep: '#fd4b03' }; ic.textContent = KK[r.k] || '•'; line.insertBefore(ic, line.firstChild); it.classList.add('phx-ti', 'k-' + r.k); it.style.setProperty('--kc', KC[r.k] || '#a9a9b3'); var s2 = line.querySelector('.it-sum .sum'); if (s2) s2.setAttribute('data-s', r.s > 0 ? '+' : r.s < 0 ? '−' : ''); var st = line.querySelector('.it-st .status'); if (st) st.classList.add(/заверш|complet/i.test(st.textContent) ? 's-ok' : /ожида|pend/i.test(st.textContent) ? 's-wait' : /процесс|process/i.test(st.textContent) ? 's-proc' : /отмен|cancel/i.test(st.textContent) ? 's-no' : 's-x'); var fe = line.querySelector('.it-fee .sum'); if (fe && !(parseFloat(fe.textContent) > 0)) line.querySelector('.it-fee').classList.add('zero'); }
-              if (dday && dday !== lday) { lday = dday; var hd = document.createElement('div'); hd.className = 'phx-dday'; var dd = pdt(dday); hd.textContent = dd ? dd.toLocaleDateString(RU ? 'ru-RU' : undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : dday; list.appendChild(hd); }
+              if (dday && dday !== lday) { lday = dday; var hd = document.createElement('div'); hd.className = 'phx-dday'; var dd = pdt(dday); hd.textContent = dd ? dd.toLocaleDateString(phxLoc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : dday; list.appendChild(hd); }
               list.appendChild(it);
             });
             [].forEach.call(pg.querySelectorAll('a,span,li'), function (e) { e.classList.remove('active'); });
