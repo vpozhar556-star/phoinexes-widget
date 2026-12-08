@@ -717,7 +717,7 @@
     d.innerHTML = '<div class="k">' + CAP + '<span>' + esc(t.day) + '</span><em>' + ds + '</em></div>' +
       '<div class="ph"><div class="im" style="' + bg(i, 1) + '"></div>' + badge(pp) + '<div class="ov"><div class="nm">' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></div><div class="pz">' + esc(prize(w)) + '</div></div></div>' +
       '<div class="tx"><div class="ev">' + esc(evT(w[4])) + (w[5] ? ' · ' + fmtD(w[5]) : '') + '</div><span class="al">' + esc(t.allw) + '</span></div>';
-    d.addEventListener('click', function (e) { if (e.target.closest('.al')) open(); else open(i); });
+    d.addEventListener('click', function () { open(); });
     pdf.parentNode.insertBefore(d, pdf.nextSibling);
   };
 
