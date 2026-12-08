@@ -413,6 +413,8 @@
     if (!document.querySelector('.cabWrapper, .cabMenuContainer')) return;
     var pdf = document.querySelector('.phx-pdfc.vt') || document.querySelector('.cabWrapper .phx-pdfc'), ex = document.querySelector('.phx-wnd');
     if (!pdf) return;
+    /* show it only once the PDF block is in the right column — no flash on the left while the cabinet is still being arranged */
+    var right = document.querySelector('.cabRightContent'); if (!right || !right.contains(pdf)) { if (ex) ex.remove(); return; }
     /* keep the card right under the PDF block (the cabinet moves that block into the right column) */
     if (ex) { if (ex.previousElementSibling !== pdf) pdf.parentNode.insertBefore(ex, pdf.nextSibling); return; }
     var i = dayIdx(), w = W[i], t = T(), pp = CARDP[i], now = new Date();
