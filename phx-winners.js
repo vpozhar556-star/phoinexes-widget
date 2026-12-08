@@ -283,7 +283,7 @@
     '#phx-wn .pd .nm{font-weight:800;font-size:16px;display:flex;gap:7px;align-items:center;justify-content:center}#phx-wn .pd .s{font:400 26px/1 ' + NAS + ';color:#ffc04d;text-shadow:0 0 18px rgba(255,140,0,.6)}#phx-wn .pd.p1 .s{font-size:32px}#phx-wn .pd .w{color:#a99d95;font-size:12px}',
     '#phx-wn .lgp{margin:0 0 20px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,140,60,.25)}#phx-wn .lgt{font:400 11px/1 ' + NAS + ';letter-spacing:2.5px;color:#ff8a3d;margin-bottom:12px}',
     '#phx-wn .lgp .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:0}#phx-wn .lgp .li{min-width:0}#phx-wn .lgp .rb{white-space:normal;max-width:100%;line-height:1.3;text-align:left}',
-    '#phx-wn .lgp .li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,transparent),transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}#phx-wn .lgp .li em{font-style:normal;color:#d6cdc7;font-size:12px;font-weight:700}',
+    '#phx-wn .lgp .li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,transparent),transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}#phx-wn .lgp .li em{font-style:normal;color:#d6cdc7;font-size:12px;font-weight:700}#phx-wn .lgp .li p{margin:0;color:#a99d95;font-size:11.5px;line-height:1.45}',
     '#phx-wn .pd{overflow:hidden}#phx-wn .pd::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--c) 28%,transparent) 50%,transparent 65%);background-size:260% 100%;mix-blend-mode:screen;animation:phxPdSh 9s ease-in-out infinite}',
     '#phx-wn .pd.p2::after{animation-delay:-3s}#phx-wn .pd.p3::after{animation-delay:-6s}',
     '#phx-wn .pd .av{animation:phxPdAv 6s ease-in-out infinite}',
@@ -303,7 +303,7 @@
     '#phx-wn .pd{animation:phxPdBurn 3.2s ease-in-out infinite alternate}#phx-wn .pd.p2{animation-delay:-1.1s}#phx-wn .pd.p3{animation-delay:-2.2s}',
     '@keyframes phxPdBurn{0%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 20px 50px -20px var(--c),0 0 26px -10px var(--c)}100%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 75%,transparent),0 20px 60px -14px var(--c),0 0 46px -6px var(--c)}}',
     '@media (prefers-reduced-motion:reduce){#phx-wn .pfire i,#phx-wn .pd{animation:none!important}}',
-    '#phx-wn .lgp{position:relative}#phx-wn .lgp .lg{max-height:74px;overflow:hidden;transition:max-height .45s ease;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}#phx-wn .lgp.open .lg{max-height:600px;-webkit-mask:none;mask:none}',
+    '#phx-wn .lgp{position:relative}#phx-wn .lgp .lg{max-height:96px;overflow:hidden;transition:max-height .45s ease;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}#phx-wn .lgp.open .lg{max-height:600px;-webkit-mask:none;mask:none}',
     '#phx-wn .lgx{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:8px;border:0;background:none;cursor:pointer;color:#ff8a3d;font:400 10.5px/1 ' + NAS + ';letter-spacing:2px;text-transform:uppercase}#phx-wn .lgx:hover{color:#ffc04d}#phx-wn .lgx i{font-style:normal;transition:transform .3s}#phx-wn .lgp.open .lgx i{transform:rotate(180deg)}#phx-wn .lgx span:nth-child(2),#phx-wn .lgp.open .lgx span:first-child{display:none}#phx-wn .lgp.open .lgx span:nth-child(2){display:inline}',
     '#phx-wn .av.af{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c,#fd4b03) 35%,#2a160c),#140a05);border-color:var(--c,#fd4b03);box-shadow:0 0 12px -3px var(--c,#fd4b03)}#phx-wn .av.af::before{content:"";position:absolute;inset:0;background:var(--fg,none) center/cover no-repeat;opacity:.85}#phx-wn .av.af::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.15),rgba(0,0,0,.55) 75%)}#phx-wn .av.af b{position:relative;z-index:1;font:400 15px/1 ' + NAS + ';color:#fff;text-shadow:0 0 6px #000,0 0 12px var(--c,#fd4b03)}#phx-wn .pd .av.af b{font-size:34px}',
     '#phx-wn .pd>.cr{left:50%;top:2px;font-size:0;filter:none;transform:translateX(-50%)}#phx-wn .pd .cr img{display:block;width:78px;height:auto;filter:drop-shadow(0 0 10px rgba(255,140,30,.85));animation:phxLau 3.4s ease-in-out infinite}#phx-wn .pd.p1{padding-top:56px}',
@@ -443,6 +443,9 @@
       return '<a href="' + esc(a.getAttribute('href') || '#') + '" data-k="' + k + '"' + (a.classList.contains('phx-wnl') ? ' class="on"' : '') + ' onclick="return false">' + (ic ? '<i class="si">' + ic.innerHTML + '</i>' : '') + '<span>' + esc(tx) + '</span></a>';
     }).join('');
   };
+  /* 08.12.2026: a short line about every rank in the legend */
+  var TDR = { phoenix: 'Легенды PHOINEXES — вершина общего рейтинга, самые крупные призы компании.', mythic: 'Элита лидеров: призы от $10,000 за сильные результаты структуры.', legend: 'Сильные лидеры с крупными призами в челленджах и наградах.', epic: 'Стабильные победы в челленджах и заметный рост структуры.', rare: 'Заметный результат: призы в конкурсах и челленджах компании.', unc: 'Первые серьёзные призы — хороший старт в рейтинге.', com: 'Победители розыгрышей, чата и игры TAP.' };
+  var TDE = { phoenix: 'PHOINEXES legends — the top of the overall rating with the biggest company prizes.', mythic: 'Elite leaders: $10,000+ in prizes for strong structure results.', legend: 'Strong leaders with big prizes in challenges and awards.', epic: 'Steady challenge wins and noticeable structure growth.', rare: 'A notable result: prizes in company contests and challenges.', unc: 'First solid prizes — a good start in the rating.', com: 'Winners of giveaways, the chat and the TAP game.' };
   var cardHtml = function (w, i) {
     var pp = CARDP[i];
     return '<button type="button" class="cd' + (pp ? ' tc-' + pp.t[0] : '') + '" data-i="' + i + '">' + badge(pp) + (isNew(w) ? '<span class="nw">NEW</span>' : '') + '<div class="im" style="' + bg(i) + '"></div><div class="tx' + (w[1] ? ' fg' : '') + '"' + (w[1] ? ' style="--fg:url(https://flagcdn.com/w320/' + w[1] + '.png)"' : '') + '>' +
@@ -599,8 +602,8 @@
         '<div class="nm">' + flag(p.c) + '<span>' + esc(p.n) + '</span></div>' + badge(p) + '<div class="s">$' + p.sum.toLocaleString('en-US') + '</div><div class="w">' + p.wins + ' ' + esc(t.wins.toLowerCase()) + '</div></div>'; }).join('');
       ov.querySelector('.full').innerHTML = '<div class="fh"><div class="k">PHOINEXES · HALL OF FAME</div><h2>' + esc(ru ? 'Общий рейтинг призёров' : 'Overall winners rating') + '</h2><p>' + esc(t.rnote) + '</p></div>' +
         '<div class="pod">' + top3 + '</div>' +
-        '<div class="lgp"><div class="lgt">' + esc(ru ? 'Ранги призёров' : 'Winner ranks') + '</div><div class="lg">' + TI.map(function (x) { return '<div class="li tc-' + x[0] + '"><span class="rb rb-' + x[0] + '">◆ ' + esc(x[0] === 'phoenix' ? (ru ? 'Феникс — высший уровень' : 'Phoenix — top level') : (ru ? x[1] + ' уровень призёра' : x[2] + ' winner level')) + '</span><em>' + (x[4] ? (ru ? 'от $' : 'from $') + x[4].toLocaleString('en-US') : (ru ? 'до $100' : 'under $100')) + '</em></div>'; }).join('') + '</div><button type="button" class="lgx"><span>' + esc(ru ? 'Показать все ранги' : 'Show all ranks') + '</span><span>' + esc(ru ? 'Свернуть' : 'Collapse') + '</span><i>▾</i></button></div>' +
-        '<div class="rc"><div class="sr"><input type="search" class="srch" placeholder="' + esc(ru ? '🔍  Найти себя или партнёра по имени…' : '🔍  Find yourself or a partner by name…') + '"></div>' + head() + RANK.slice(3).map(function (p, k) { return rowHtml(p, k + 3); }).join('') + '</div>';
+        '<div class="lgp"><div class="lgt">' + esc(ru ? 'Ранги призёров' : 'Winner ranks') + '</div><div class="lg">' + TI.map(function (x) { return '<div class="li tc-' + x[0] + '"><span class="rb rb-' + x[0] + '">◆ ' + esc(x[0] === 'phoenix' ? (ru ? 'Феникс — высший уровень' : 'Phoenix — top level') : (ru ? x[1] + ' уровень призёра' : x[2] + ' winner level')) + '</span><em>' + (x[4] ? (ru ? 'от $' : 'from $') + x[4].toLocaleString('en-US') : (ru ? 'до $100' : 'under $100')) + ' · ' + RANK.filter(function (p) { return p.sum > 0 && p.t[0] === x[0]; }).length + (ru ? ' чел.' : ' people') + '</em><p>' + esc((ru ? TDR : TDE)[x[0]] || '') + '</p></div>'; }).join('') + '</div><button type="button" class="lgx"><span>' + esc(ru ? 'Показать все ранги' : 'Show all ranks') + '</span><span>' + esc(ru ? 'Свернуть' : 'Collapse') + '</span><i>▾</i></button></div>' +
+        '<div class="rc"><div class="sr"><input type="search" class="srch" placeholder="' + esc(ru ? '🔍  Найти себя или партнёра по имени…' : '🔍  Find yourself or a partner by name…') + '"></div>' + head() + RANK.filter(function (p) { return p.sum > 0; }).slice(3).map(function (p, k) { return rowHtml(p, k + 3); }).join('') + '</div>';
       return;
     }
     renderHero(); renderStats(); renderNext(); renderCountries();
@@ -638,7 +641,7 @@
       ov = document.createElement('div'); ov.id = 'phx-wn'; ov.setAttribute('translate', 'no');
       ov.innerHTML = '<div class="top"><div class="lo"><img alt="PHOINEXES" src="' + logoSrc() + '"></div><nav class="sn">' + siteNav() + '</nav><div class="tb"></div><button type="button" class="x" aria-label="' + esc(t.close) + '">×</button></div>' +
         '<div class="in"><div class="hero"></div><div class="stats"></div><div class="nx"></div><div class="ctr"></div><div class="cols"><div class="gc"><h3>' + esc(ru ? 'Галерея победителей' : 'Winners gallery') + '</h3><div class="ft"></div><div class="gr"></div></div>' +
-        '<div class="rc"><h3>' + esc(ru ? 'Общий рейтинг' : 'Overall rating') + '</h3><small>' + esc(ru ? 'По общей сумме призов · топ-10' : 'By total prizes · top 10') + '</small><div class="lst"></div><button type="button" class="btn gh more" data-go="rate">' + esc(ru ? 'Весь рейтинг' : 'Full rating') + ' (' + RANK.length + ') →</button></div></div><div class="full"></div></div>';
+        '<div class="rc"><h3>' + esc(ru ? 'Общий рейтинг' : 'Overall rating') + '</h3><small>' + esc(ru ? 'По общей сумме призов · топ-10' : 'By total prizes · top 10') + '</small><div class="lst"></div><button type="button" class="btn gh more" data-go="rate">' + esc(ru ? 'Весь рейтинг' : 'Full rating') + ' (' + RANK.filter(function (p) { return p.sum > 0; }).length + ') →</button></div></div><div class="full"></div></div>';
       ov.querySelector('.x').addEventListener('click', close);
       ov.addEventListener('click', function (e) {
         var sn = e.target.closest('.sn [data-k]'); if (sn) { var oa = SNA[+sn.getAttribute('data-k')]; if (oa && !oa.classList.contains('phx-wnl')) { close(); setTimeout(function () { oa.click(); }, 30); } return; }
@@ -688,7 +691,17 @@
     a.addEventListener('mouseleave', function () { var d = wnh; if (!d) return; d.classList.remove('on'); wnhT = setTimeout(function () { d.remove(); if (wnh === d) wnh = null; }, 220); });
     a.addEventListener('click', function () { if (wnh) { wnh.remove(); wnh = null; } });
   };
+  /* 08.12.2026: the same order on every page — Обучение → Zoom → Победители */
+  var fixOrder = function () {
+    [].forEach.call(document.querySelectorAll('ul.menuList'), function (ul) {
+      var L = ul.querySelector(':scope > li > .phx-lnl'); if (!L) return;
+      var after = L.closest('li'), Z = ul.querySelector(':scope > li > .phx-zhl'), Wn = ul.querySelector(':scope > li > .phx-wnl');
+      if (Z) { var zl = Z.closest('li'); if (after.nextElementSibling !== zl) ul.insertBefore(zl, after.nextSibling); after = zl; }
+      if (Wn) { var wl = Wn.closest('li'); if (after.nextElementSibling !== wl) ul.insertBefore(wl, after.nextSibling); }
+    });
+  };
   var addNav = function () {
+    setTimeout(fixOrder, 0);
     var t = T();
     [].forEach.call(document.querySelectorAll('ul.menuList'), function (ul) {
       if (ul.querySelector(':scope > li > .phx-wnl')) return;
@@ -709,7 +722,13 @@
       a.addEventListener('click', function (e) { e.preventDefault(); open(); }); hoverPrev(a);
       li.appendChild(a); ul.insertBefore(li, rl.nextSibling);
       /* 08.12.2026: the cabinet menu items appear one by one, hologram style (computers, once per page) */
-      if (!window.__phxCabHolo && window.innerWidth >= 1000) { window.__phxCabHolo = 1; [].forEach.call(ul.querySelectorAll(':scope > li'), function (x, n) { var e = x.querySelector('a') || x; holoIn(e, 200 + n * 240, 1600, 1); }); }
+      if (!window.__phxCabHolo && window.innerWidth >= 1000) {
+        window.__phxCabHolo = 1; HTOP = ul.getBoundingClientRect().top;
+        [].forEach.call(ul.querySelectorAll(':scope > li'), function (x) { var e = x.querySelector('a') || x; holoIn(e, wave(e), 1600, 1); });
+        /* the blocks under the menu («Сегодня» …) join the same wave */
+        var nx = ul.nextElementSibling, pn = ul.parentElement && ul.parentElement.nextElementSibling;
+        [nx, pn].forEach(function (e) { if (e && e.offsetHeight > 20 && !e.contains(ul)) holoIn(e, wave(e), 1800, 1); });
+      }
     });
   };
 
@@ -727,6 +746,9 @@
 
   /* 08.12.2026: the cabinet cards appear one after another like the support-chat hologram — built from code, bottom to top */
   var GLH = '01#%$▲▼/AIX<>';
+  /* 08.12.2026: one top-to-bottom wave for the left menu and the right cards — each piece starts by its height on the screen */
+  var HTOP = null;
+  var wave = function (el) { var t = el.getBoundingClientRect().top; if (HTOP === null) HTOP = t; return 200 + Math.max(0, t - HTOP) * 5.6; };
   var holoIn = function (el, delay, dur, sm) {
     dur = dur || 1700;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -792,7 +814,7 @@
       '<div class="ph"><div class="im" style="' + bg(i, 1) + '"></div>' + badge(pp) + '<div class="ov"><div class="nm">' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></div><div class="pz">' + esc(prize(w)) + '</div></div></div>' +
       '<div class="tx"><div class="ev">' + esc(evT(w[4])) + (w[5] ? ' · ' + fmtD(w[5]) : '') + '</div><span class="al">' + esc(t.allw) + '</span></div>';
     d.addEventListener('click', function () { open(); });
-    pdf.parentNode.insertBefore(d, pdf.nextSibling); holoIn(d, 400, 2200, 1);
+    pdf.parentNode.insertBefore(d, pdf.nextSibling); holoIn(d, wave(d), 2000, 1);
   };
 
   /* 08.12.2026: Challenge 2.0 card under «Партнёр дня» in the cabinet sidebar — Violetta, perks, live timer; opens the Violetta window */
@@ -810,7 +832,7 @@
       '<div class="ph"><i class="gl"></i><img src="' + VIO_IMG + '" alt=""><div class="nmv"><b>' + esc(V[0]) + '</b><small>' + esc(V[1]) + '</small></div></div>' +
       '<div class="tx"><ul><li>' + esc(V[3]) + '</li><li>' + esc(V[4]) + '</li></ul><div class="tl"><small>' + esc(V[7]) + '</small><span class="tt"></span></div><span class="go">' + esc(V[6]) + ' →</span></div>';
     d.addEventListener('click', function () { vio(); });
-    day.parentNode.insertBefore(d, day.nextSibling); holoIn(d, 2300, 2200, 1);
+    day.parentNode.insertBefore(d, day.nextSibling); holoIn(d, wave(d), 2000, 1);
     var upd = function () { var t = document.querySelector('.phx-wnc .tt'); if (!t) return; var v = left4(); t.textContent = v[0] + ':' + two(v[1]) + ':' + two(v[2]) + ':' + two(v[3]); };
     upd(); clearInterval(wncT); wncT = setInterval(upd, 1000);
   };
