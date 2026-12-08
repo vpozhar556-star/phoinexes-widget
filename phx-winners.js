@@ -404,6 +404,19 @@
     '.phx-hz{opacity:0!important}.phx-hin{animation:phxHoloC 1.8s cubic-bezier(.22,.8,.25,1) both}.phx-hfx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .7s}',
     '.phx-hsm{overflow:hidden;animation:phxHoloD 2s cubic-bezier(.45,.05,.35,1) both}@keyframes phxHoloD{0%{opacity:0;filter:brightness(.1) saturate(.4)}35%{opacity:.35;filter:brightness(.35) saturate(.6)}70%{opacity:.85;filter:brightness(.75) saturate(.9)}100%{opacity:1;filter:none}}.phx-hfx{border-radius:inherit}@keyframes phxHoloS{0%{opacity:0;filter:brightness(2.2) saturate(0) blur(2px)}40%{opacity:.45;filter:brightness(1.8) saturate(.3) blur(1px)}75%{opacity:.9;filter:brightness(1.25) saturate(.8) blur(0)}100%{opacity:1;filter:none}}',
     '@keyframes phxHoloC{0%{opacity:.2;clip-path:inset(100% 0 0 0);filter:brightness(2.4) saturate(0)}30%{opacity:.6;clip-path:inset(55% 0 0 0);filter:brightness(2) saturate(.25)}55%{opacity:.85;clip-path:inset(0 0 0 0);filter:brightness(1.55) saturate(.6)}65%{opacity:.6}75%{opacity:.95}85%{opacity:.8}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}',
+    /* 08.12.2026: performance — only transform/opacity are animated (no moving `left`, blur filters, blend modes or pulsing shadows), so nothing stutters */
+    '#phx-wn .st::before{left:0!important;width:35%;transform:translateX(-130%);animation:phxStSc2 7s linear infinite!important;will-change:transform}@keyframes phxStSc2{0%{transform:translateX(-130%)}60%,100%{transform:translateX(330%)}}',
+    '#phx-wn .rw::after,#phx-wn .pd::after{mix-blend-mode:normal!important}#phx-wn .rw.g1::after,#phx-wn .rw.g2::after,#phx-wn .rw.g3::after{animation:none!important}',
+    '#phx-wn .pfire .fl1,#phx-wn .pfire .fl2{filter:none!important;will-change:transform,opacity}#phx-wn .pd{animation:none!important}',
+    '#phx-wn .nb .btn.vgo,.phx-wnc .tx .go{animation:none!important}',
+    '#phx-wn .pd .cr img{filter:drop-shadow(0 0 12px rgba(255,150,40,.9))!important;animation:phxLau2 3.4s ease-in-out infinite!important;will-change:transform,opacity}@keyframes phxLau2{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.04);opacity:1}}',
+    '#phx-wn .st,#phx-wn .pd,#phx-wn .cd,#phx-wn .rw{contain:paint}',
+    '#phx-wn:not(.lkok) .lk{display:none!important}',
+    '#phx-wn .lk{position:absolute;right:8px;top:-42px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:15px;cursor:pointer;color:#fff;background:rgba(10,6,4,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 16px -6px #000;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .2s,background .2s;user-select:none}',
+    '#phx-wn .lk:hover{transform:scale(1.06);background:rgba(30,10,10,.85)}#phx-wn .lk svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;transition:fill .2s,stroke .2s}#phx-wn .lk b{font:400 12px/1 ' + NAS + ';letter-spacing:.5px}',
+    '#phx-wn .lk.on svg{fill:#ff3b5c;stroke:#ff3b5c;filter:drop-shadow(0 0 6px rgba(255,59,92,.8))}#phx-wn .lk.on{box-shadow:inset 0 0 0 1px rgba(255,59,92,.65),0 0 16px -4px rgba(255,59,92,.8)}',
+    '#phx-wn .lk.pop svg{animation:phxLkPop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes phxLkPop{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}',
+    '#phx-wn .dt .lk{position:relative;top:auto;right:auto;height:46px;padding:0 18px;border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}#phx-wn .dt .lk svg{width:20px;height:20px}#phx-wn .dt .lk b{font-size:14px}',
     '@media (max-width:999px){.phx-wnd{display:none!important}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -416,7 +429,7 @@
   var embers = function () {
     var h = '<div class="emb" aria-hidden="true">', r = 7;
     var rnd = function () { r = (r * 9301 + 49297) % 233280; return r / 233280; };
-    for (var k = 0; k < 34; k++) {
+    for (var k = 0; k < 22; k++) {
       var ash = k % 5 === 4, sz = ash ? 3 + rnd() * 3 : 2 + rnd() * 4, x = 4 + rnd() * 92, dur = 5 + rnd() * 6, del = -rnd() * 11, dx = (rnd() - .5) * 80;
       h += '<i class="' + (ash ? 'as' : 'ek') + '" style="left:' + x.toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;--dx:' + dx.toFixed(0) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + del.toFixed(1) + 's"></i>';
     }
@@ -426,7 +439,7 @@
   var fireP = function (k) {
     var h = '<div class="pfire" aria-hidden="true"><i class="fl1"></i><i class="fl2"></i>', r = 11 + k * 37;
     var rnd = function () { r = (r * 9301 + 49297) % 233280; return r / 233280; };
-    for (var j = 0; j < 22; j++) {
+    for (var j = 0; j < 12; j++) {
       var ash = j % 4 === 3, sz = ash ? 3 + rnd() * 3 : 2 + rnd() * 3.5, x = 3 + rnd() * 94, dur = 4.5 + rnd() * 5, del = -rnd() * 9.5, dx = (rnd() - .5) * 60;
       h += '<i class="' + (ash ? 'as' : 'pe') + '" style="left:' + x.toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;--dx:' + dx.toFixed(0) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + del.toFixed(1) + 's"></i>';
     }
@@ -449,9 +462,34 @@
   /* 08.12.2026: a short line about every rank in the legend */
   var TDR = { phoenix: 'Легенды PHOINEXES — вершина общего рейтинга, самые крупные призы компании.', mythic: 'Элита лидеров: призы от $10,000 за сильные результаты структуры.', legend: 'Сильные лидеры с крупными призами в челленджах и наградах.', epic: 'Стабильные победы в челленджах и заметный рост структуры.', rare: 'Заметный результат: призы в конкурсах и челленджах компании.', unc: 'Первые серьёзные призы — хороший старт в рейтинге.', com: 'Победители розыгрышей, чата и игры TAP.' };
   var TDE = { phoenix: 'PHOINEXES legends — the top of the overall rating with the biggest company prizes.', mythic: 'Elite leaders: $10,000+ in prizes for strong structure results.', legend: 'Strong leaders with big prizes in challenges and awards.', epic: 'Steady challenge wins and noticeable structure growth.', rare: 'A notable result: prizes in company contests and challenges.', unc: 'First solid prizes — a good start in the rating.', com: 'Winners of giveaways, the chat and the TAP game.' };
+  /* 08.12.2026: likes on the winners' pictures — stored on our server (api.phoinexes.app/likes), one like per device; the gallery is sorted by likes */
+  var LKAPI = 'https://api.phoinexes.app/likes/';
+  var LK = { n: {}, mine: {}, ok: false };
+  var devId = function () {
+    var d = '';
+    try { d = localStorage.getItem('phxDev') || ''; } catch (e) {}
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(d)) { d = ''; for (var q = 0; q < 20; q++) d += 'abcdefghijklmnopqrstuvwxyz0123456789'.charAt(Math.floor(Math.random() * 36)); try { localStorage.setItem('phxDev', d); } catch (e) {} }
+    return d;
+  };
+  var lkLoad = function (cb) {
+    try { fetch(LKAPI + 'all?dev=' + devId(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { LK.n = j.n || {}; LK.mine = {}; (j.mine || []).forEach(function (c) { LK.mine[c] = 1; }); LK.ok = true; if (cb) cb(); }).catch(function () {}); } catch (e) {}
+  };
+  var lkBtn = function (i) { var n = LK.n[i] || 0; return '<span role="button" tabindex="0" class="lk' + (LK.mine[i] ? ' on' : '') + '" data-lk="' + i + '" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.4-9.2-8.9C1.4 8.3 3.5 5 6.7 5c2 0 3.4 1.1 4.3 2.5.9-1.4 2.3-2.5 4.3-2.5 3.2 0 5.3 3.3 3.9 6.6-2 4.5-9.2 8.9-9.2 8.9z"/></svg><b>' + n + '</b></span>'; };
+  var lkPaint = function () { if (!ov) return; [].forEach.call(ov.querySelectorAll('.lk[data-lk]'), function (b) { var i = b.getAttribute('data-lk'); b.classList.toggle('on', !!LK.mine[i]); b.querySelector('b').textContent = LK.n[i] || 0; }); };
+  var lkToggle = function (i, el) {
+    var on = !LK.mine[i];
+    if (on) LK.mine[i] = 1; else delete LK.mine[i];
+    LK.n[i] = Math.max(0, (LK.n[i] || 0) + (on ? 1 : -1)); lkPaint();
+    if (on && el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    try {
+      fetch(LKAPI + 'like', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ card: String(i), dev: devId(), on: on }) })
+        .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
+        .then(function (x) { if (x[0] === 429) { delete LK.mine[i]; } if (x[1] && typeof x[1].n === 'number') LK.n[i] = x[1].n; lkPaint(); }).catch(function () {});
+    } catch (e) {}
+  };
   var cardHtml = function (w, i) {
     var pp = CARDP[i];
-    return '<button type="button" class="cd' + (pp ? ' tc-' + pp.t[0] : '') + '" data-i="' + i + '">' + badge(pp) + (isNew(w) ? '<span class="nw">NEW</span>' : '') + '<div class="im" style="' + bg(i) + '"></div><div class="tx' + (w[1] ? ' fg' : '') + '"' + (w[1] ? ' style="--fg:url(https://flagcdn.com/w320/' + w[1] + '.png)"' : '') + '>' +
+    return '<button type="button" class="cd' + (pp ? ' tc-' + pp.t[0] : '') + '" data-i="' + i + '">' + badge(pp) + (isNew(w) ? '<span class="nw">NEW</span>' : '') + '<div class="im" style="' + bg(i) + '"></div><div class="tx' + (w[1] ? ' fg' : '') + '"' + (w[1] ? ' style="--fg:url(https://flagcdn.com/w320/' + w[1] + '.png)"' : '') + '>' + lkBtn(i) +
       '<div class="r1"><span class="tn">' + (pp ? '◆ ' + esc(tName(pp)) : '') + '</span><span class="pz">' + esc(prize(w)) + '</span></div>' +
       '<div class="nm">' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></div><div class="ev">' + esc(evT(w[4])) + (w[5] ? ' · ' + fmtD(w[5]) : '') + '</div></div></button>';
   };
@@ -469,7 +507,7 @@
   var head = function () { var t = T(); return '<div class="th"><span>№</span><span>' + esc(RU() ? 'Участник' : 'Partner') + '</span><span>' + esc(t.wins) + '</span><span>' + esc(RU() ? 'Призы' : 'Prizes') + '</span></div>'; };
   var visible = function () {
     return W.map(function (w, i) { return [w, i]; }).filter(function (x) { return !HIDE[x[1]] && (cur === 'all' || EV[x[0][4]][0] === cur); })
-      .sort(function (a, b) { return (b[0][5] || '').localeCompare(a[0][5] || '') || a[1] - b[1]; });
+      .sort(function (a, b) { return ((LK.n[b[1]] || 0) - (LK.n[a[1]] || 0)) || (b[0][5] || '').localeCompare(a[0][5] || '') || a[1] - b[1]; });
   };
   /* NEW: published in the last 3 days */
   var isNew = function (w) { return w[5] && (Date.now() - Date.parse(w[5] + 'T00:00:00Z')) < 3 * 864e5; };
@@ -627,7 +665,7 @@
     var d = document.createElement('div'); d.className = 'dt';
     d.innerHTML = '<div class="bx"><div class="im" style="' + bg(i, 1) + '"></div><div><div class="k">PHOINEXES · ' + esc(t[e[0]] || '') + '</div><h3>' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></h3><div class="pz">' + esc(prize(w)) + '</div>' + badge(CARDP[i]) + '<div class="ev">' + esc(evT(w[4])) + '</div><div class="d">' + fmtD(w[5]) + '</div>' +
       (story ? '<p>' + esc(story) + '</p>' : '') + (w[6] && ev && ev !== story ? '<p>' + esc(ev) + '</p>' : '') + thx(w, i) +
-      '<div class="bt"><a class="btn gh" href="' + CH + '" target="_blank" rel="noopener">' + esc(t.src) + '</a><button type="button" class="btn gh bk">' + esc(t.back) + '</button></div></div></div>';
+      '<div class="bt">' + lkBtn(i) + '<a class="btn gh" href="' + CH + '" target="_blank" rel="noopener">' + esc(t.src) + '</a><button type="button" class="btn gh bk">' + esc(t.back) + '</button></div></div></div>';
     d.addEventListener('click', function (ev2) { if (ev2.target === d || ev2.target.closest('.bk')) d.remove(); });
     ov.appendChild(d);
   };
@@ -647,6 +685,7 @@
         '<div class="rc"><h3>' + esc(ru ? 'Общий рейтинг' : 'Overall rating') + '</h3><small>' + esc(ru ? 'По общей сумме призов · топ-10' : 'By total prizes · top 10') + '</small><div class="lst"></div><button type="button" class="btn gh more" data-go="rate">' + esc(ru ? 'Весь рейтинг' : 'Full rating') + ' (' + RANK.filter(function (p) { return p.sum > 0; }).length + ') →</button></div></div><div class="full"></div></div>';
       ov.querySelector('.x').addEventListener('click', close);
       ov.addEventListener('click', function (e) {
+        var lk = e.target.closest('.lk[data-lk]'); if (lk) { e.stopPropagation(); lkToggle(+lk.getAttribute('data-lk'), lk); return; }
         var sn = e.target.closest('.sn [data-k]'); if (sn) { var oa = SNA[+sn.getAttribute('data-k')]; if (oa && !oa.classList.contains('phx-wnl')) { close(); setTimeout(function () { oa.click(); }, 30); } return; }
         var lx = e.target.closest('.lgx'); if (lx) { lx.parentNode.classList.toggle('open'); return; }
         var m = e.target.closest('.tb button'); if (m) { mode = m.getAttribute('data-m'); render(); ov.scrollTop = 0; return; }
@@ -668,6 +707,8 @@
       document.body.appendChild(ov); document.documentElement.classList.add('phx-wn-on'); document.addEventListener('keydown', onKey);
     }
     mode = show === 'rate' ? 'rate' : 'gal'; render();
+    lkLoad(function () { if (!ov) return; ov.classList.add('lkok'); var g = ov.querySelector('.gr'); if (g && mode === 'gal') g.innerHTML = visible().map(function (x) { return cardHtml(x[0], x[1]); }).join(''); lkPaint(); });
+    clearInterval(window.__phxLkT); window.__phxLkT = setInterval(function () { if (!ov) { clearInterval(window.__phxLkT); return; } lkLoad(lkPaint); }, 30000);
     if (typeof show === 'number') detail(show);
   };
   window.phxWinnersOpen = open;
