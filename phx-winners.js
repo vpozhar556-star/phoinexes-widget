@@ -183,7 +183,7 @@
     '#phx-wn{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(80% 60% at 70% 0%,rgba(253,75,3,.12),transparent 60%),#0b0705;overflow:auto;font-family:' + NAS + ';color:#fff;-webkit-overflow-scrolling:touch}',
     '#phx-wn *{box-sizing:border-box}',
     /* top bar */
-    '#phx-wn .top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;padding:0 22px;background:rgba(11,7,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(253,75,3,.25)}',
+    '#phx-wn .top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:22px;align-items:center;height:62px;padding:0 22px;background:rgba(11,7,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(253,75,3,.25)}',
     '#phx-wn .lo{display:flex;align-items:center;gap:10px;font:400 15px/1 ' + NAS + ';letter-spacing:3px;color:#fff}',
     '#phx-wn .lo img{height:30px;width:auto;display:block}',
     '#phx-wn .lo .ic{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#ff8a3d,#fd4b03);display:flex;align-items:center;justify-content:center}.lo .ic svg{width:18px;height:18px}',
@@ -191,6 +191,10 @@
     '#phx-wn .tb button{position:relative;cursor:pointer;border:0;background:none;color:#a99d95;font:400 13px/62px ' + NAS + ';letter-spacing:2px;text-transform:uppercase;padding:0 2px}',
     '#phx-wn .tb button.on{color:#fff}#phx-wn .tb button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#ffb347,#fd4b03);box-shadow:0 0 12px #fd4b03}',
     '#phx-wn .x{justify-self:end;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,140,60,.5);background:rgba(15,8,4,.9);color:#fff;font-size:20px;cursor:pointer}#phx-wn .x:hover{background:#e8420a}',
+    '#phx-wn .sn{display:flex;align-items:center;justify-content:safe center;gap:4px 15px;min-width:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap}#phx-wn .sn::-webkit-scrollbar{display:none}',
+    '#phx-wn .sn a{position:relative;flex:none;padding:6px 0;color:#a99d95;text-decoration:none;font:400 10.5px/1 ' + NAS + ';letter-spacing:1.2px;text-transform:uppercase;transition:color .2s}#phx-wn .sn a:hover{color:#fff}#phx-wn .sn a.on{color:#ff8a3d}#phx-wn .sn a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fd4b03;box-shadow:0 0 8px #fd4b03}',
+    '#phx-wn .tb{padding-left:18px;border-left:1px solid rgba(255,140,60,.25)}',
+    '@media (max-width:1100px){#phx-wn .sn{display:none}#phx-wn .top{grid-template-columns:1fr auto 1fr}#phx-wn .tb{padding-left:0;border-left:0}}',
     '#phx-wn .in{max-width:1280px;margin:0 auto;padding:22px 22px 60px}',
     /* hero */
     '#phx-wn .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);align-items:center;gap:20px;min-height:380px;padding:34px 40px;border-radius:24px;border:1px solid rgba(253,75,3,.4);background:linear-gradient(120deg,#2a1208 0%,#1a0c06 45%,#5a2208 100%);box-shadow:0 30px 70px -40px rgba(253,75,3,.8)}',
@@ -410,6 +414,17 @@
     }
     return h + '</div>';
   };
+  /* 08.12.2026: the site's own menu inside the «Победители» top bar — a click closes the tab and clicks the real menu link */
+  var SNA = [];
+  var siteNav = function () {
+    SNA = [];
+    var ul = document.querySelector('ul.menuList'); if (!ul) return '';
+    return [].map.call(ul.querySelectorAll(':scope > li > a'), function (a) {
+      var tx = (a.textContent || '').replace(/\s+/g, ' ').trim(); if (!tx) return '';
+      var k = SNA.push(a) - 1;
+      return '<a href="' + esc(a.getAttribute('href') || '#') + '" data-k="' + k + '"' + (a.classList.contains('phx-wnl') ? ' class="on"' : '') + ' onclick="return false">' + esc(tx) + '</a>';
+    }).join('');
+  };
   var cardHtml = function (w, i) {
     var pp = CARDP[i];
     return '<button type="button" class="cd' + (pp ? ' tc-' + pp.t[0] : '') + '" data-i="' + i + '">' + badge(pp) + (isNew(w) ? '<span class="nw">NEW</span>' : '') + '<div class="im" style="' + bg(i) + '"></div><div class="tx' + (w[1] ? ' fg' : '') + '"' + (w[1] ? ' style="--fg:url(https://flagcdn.com/w320/' + w[1] + '.png)"' : '') + '>' +
@@ -551,7 +566,7 @@
     var rec = W.map(function (w, i) { return i; }).filter(function (i) { return !HIDE[i] && !W[i][8] && i !== d; }).sort(function (a, b) { return (W[b][5] || '').localeCompare(W[a][5] || '') || b - a; });
     var sides = [rec[0], rec[1]], w = W[d];
     var card = function (i, c) { return '<div class="c ' + c + '" data-i="' + i + '" style="' + bg(i, c === 'c2') + '">' + badge(CARDP[i]) + '</div>'; };
-    ov.querySelector('.hero').innerHTML = '<div><div class="ww"><span>WINNER WINNER,</span> <b>PHOENIX RISING!</b> 🔥</div><h1>' + (ru ? 'Наши<br><em>победители</em>' : 'Our<br><em>winners</em>') + '</h1>' +
+    ov.querySelector('.hero').innerHTML = '<div><div class="ww"><span>WINNER,</span> <b>PHOENIX</b></div><h1>' + (ru ? 'Наши<br><em>победители</em>' : 'Our<br><em>winners</em>') + '</h1>' +
       '<p>' + esc(ru ? 'Партнёры PHOINEXES, которые выиграли челленджи, розыгрыши и конкурсы сообщества и получили награды компании.' : 'PHOINEXES partners who won challenges, giveaways and community contests and received company awards.') + '</p>' +
       '<div class="bt"><button type="button" class="btn" data-go="gal">' + esc(ru ? 'Смотреть галерею' : 'View gallery') + ' →</button><button type="button" class="btn gh" data-go="rate">🏆 ' + esc(ru ? 'К рейтингу' : 'Rating') + '</button></div></div>' +
       '<div class="fan">' + embers() + card(sides[0], 'c1') + card(sides[1], 'c3') + card(d, 'c2') +
@@ -602,11 +617,12 @@
     if (!ov) {
       var t = T(), ru = RU();
       ov = document.createElement('div'); ov.id = 'phx-wn'; ov.setAttribute('translate', 'no');
-      ov.innerHTML = '<div class="top"><div class="lo"><img alt="PHOINEXES" src="' + logoSrc() + '"></div><div class="tb"></div><button type="button" class="x" aria-label="' + esc(t.close) + '">×</button></div>' +
+      ov.innerHTML = '<div class="top"><div class="lo"><img alt="PHOINEXES" src="' + logoSrc() + '"></div><nav class="sn">' + siteNav() + '</nav><div class="tb"></div><button type="button" class="x" aria-label="' + esc(t.close) + '">×</button></div>' +
         '<div class="in"><div class="hero"></div><div class="stats"></div><div class="nx"></div><div class="ctr"></div><div class="cols"><div class="gc"><h3>' + esc(ru ? 'Галерея победителей' : 'Winners gallery') + '</h3><div class="ft"></div><div class="gr"></div></div>' +
         '<div class="rc"><h3>' + esc(ru ? 'Общий рейтинг' : 'Overall rating') + '</h3><small>' + esc(ru ? 'По общей сумме призов · топ-10' : 'By total prizes · top 10') + '</small><div class="lst"></div><button type="button" class="btn gh more" data-go="rate">' + esc(ru ? 'Весь рейтинг' : 'Full rating') + ' (' + RANK.length + ') →</button></div></div><div class="full"></div></div>';
       ov.querySelector('.x').addEventListener('click', close);
       ov.addEventListener('click', function (e) {
+        var sn = e.target.closest('.sn [data-k]'); if (sn) { var oa = SNA[+sn.getAttribute('data-k')]; if (oa && !oa.classList.contains('phx-wnl')) { close(); setTimeout(function () { oa.click(); }, 30); } return; }
         var lx = e.target.closest('.lgx'); if (lx) { lx.parentNode.classList.toggle('open'); return; }
         var m = e.target.closest('.tb button'); if (m) { mode = m.getAttribute('data-m'); render(); ov.scrollTop = 0; return; }
         var g = e.target.closest('[data-go]'); if (g) { var go = g.getAttribute('data-go'); if (go === 'rate') { mode = 'rate'; render(); ov.scrollTop = 0; } else { var gc = ov.querySelector('.gc'); if (gc) ov.scrollTo({ top: gc.offsetTop - 70, behavior: 'smooth' }); } return; }
