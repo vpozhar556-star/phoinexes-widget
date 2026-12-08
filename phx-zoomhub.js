@@ -14,13 +14,13 @@
 
   /* time by country: [flag, country RU, country EN, IANA zone] */
   var Z = [
-    ['🇲🇽', 'Мексика', 'Mexico City', 'America/Mexico_City', 'mx'], ['🇺🇸', 'Нью-Йорк', 'New York', 'America/New_York', 'us'], ['🇨🇦', 'Торонто', 'Toronto', 'America/Toronto', 'ca'],
-    ['🇬🇭', 'Гана', 'Ghana', 'Africa/Accra', 'gh'], ['🇬🇧', 'Великобритания', 'United Kingdom', 'Europe/London', 'gb'], ['🇳🇬', 'Нигерия', 'Nigeria', 'Africa/Lagos', 'ng'],
-    ['🇨🇲', 'Камерун', 'Cameroon', 'Africa/Douala', 'cm'], ['🇩🇪', 'Германия', 'Germany', 'Europe/Berlin', 'de'],
-    ['🇿🇼', 'Зимбабве', 'Zimbabwe', 'Africa/Harare', 'zw'], ['🇿🇦', 'ЮАР', 'South Africa', 'Africa/Johannesburg', 'za'], ['🇧🇼', 'Ботсвана', 'Botswana', 'Africa/Gaborone', 'bw'],
-    ['🇿🇲', 'Замбия', 'Zambia', 'Africa/Lusaka', 'zm'], ['🇱🇸', 'Лесото', 'Lesotho', 'Africa/Maseru', 'ls'], ['🇷🇺', 'Москва', 'Moscow', 'Europe/Moscow', 'ru'],
-    ['🇰🇪', 'Кения', 'Kenya', 'Africa/Nairobi', 'ke'], ['🇺🇬', 'Уганда', 'Uganda', 'Africa/Kampala', 'ug'], ['🇹🇲', 'Туркменистан', 'Turkmenistan', 'Asia/Ashgabat', 'tm'],
-    ['🇮🇳', 'Индия', 'India', 'Asia/Kolkata', 'in'], ['🇹🇭', 'Таиланд', 'Thailand', 'Asia/Bangkok', 'th'], ['🇵🇭', 'Филиппины', 'Philippines', 'Asia/Manila', 'ph']
+    ['🇺🇸', 'Нью-Йорк', 'New York', 'America/New_York', 'us'], ['🇬🇧', 'Великобритания', 'United Kingdom', 'Europe/London', 'gb'], ['🇬🇭', 'Гана', 'Ghana', 'Africa/Accra', 'gh'],
+    ['🇳🇬', 'Нигерия', 'Nigeria', 'Africa/Lagos', 'ng'], ['🇩🇪', 'Германия', 'Germany', 'Europe/Berlin', 'de'], ['🇫🇷', 'Франция', 'France', 'Europe/Paris', 'fr'],
+    ['🇮🇹', 'Италия', 'Italy', 'Europe/Rome', 'it'], ['🇪🇸', 'Испания', 'Spain', 'Europe/Madrid', 'es'], ['🇵🇱', 'Польша', 'Poland', 'Europe/Warsaw', 'pl'],
+    ['🇦🇹', 'Австрия', 'Austria', 'Europe/Vienna', 'at'], ['🇨🇭', 'Швейцария', 'Switzerland', 'Europe/Zurich', 'ch'], ['🇨🇿', 'Чехия', 'Czechia', 'Europe/Prague', 'cz'],
+    ['🇿🇼', 'Зимбабве', 'Zimbabwe', 'Africa/Harare', 'zw'], ['🇿🇦', 'ЮАР', 'South Africa', 'Africa/Johannesburg', 'za'], ['🇷🇺', 'Москва', 'Moscow', 'Europe/Moscow', 'ru'],
+    ['🇰🇪', 'Кения', 'Kenya', 'Africa/Nairobi', 'ke'], ['🇦🇪', 'ОАЭ', 'UAE', 'Asia/Dubai', 'ae'], ['🇮🇳', 'Индия', 'India', 'Asia/Kolkata', 'in'],
+    ['🇹🇭', 'Таиланд', 'Thailand', 'Asia/Bangkok', 'th'], ['🇵🇭', 'Филиппины', 'Philippines', 'Asia/Manila', 'ph']
   ];
   var LOC = LG === 'en' ? 'en-GB' : LG === 'fil' ? 'fil-PH' : LG;
   var DN = null; try { DN = new Intl.DisplayNames([LOC], { type: 'region' }); } catch (e) {}
