@@ -400,7 +400,7 @@
     '.phx-wnh b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;font:400 10px/1 ' + NAS + ';letter-spacing:2px;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff8b40,#e8420a);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);opacity:0;transition:opacity .3s .1s}.phx-wnh.on b{opacity:1}',
     '.phx-scr{color:#ff8a3d!important;text-shadow:0 0 8px rgba(253,75,3,.6)}.phx-scr *{color:inherit!important}',
     '.phx-hz{opacity:0!important}.phx-hin{animation:phxHoloC 1.8s cubic-bezier(.22,.8,.25,1) both}.phx-hfx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .7s}',
-    '.phx-hsm{overflow:hidden}.phx-hsm>*:not(.phx-hfx){animation:phxHoloS 1.6s cubic-bezier(.25,.6,.3,1) both;animation-duration:inherit}.phx-hfx{border-radius:inherit}@keyframes phxHoloS{0%{opacity:0;filter:brightness(2.2) saturate(0) blur(2px)}40%{opacity:.45;filter:brightness(1.8) saturate(.3) blur(1px)}75%{opacity:.9;filter:brightness(1.25) saturate(.8) blur(0)}100%{opacity:1;filter:none}}',
+    '.phx-hsm{overflow:hidden;animation:phxHoloD 2s cubic-bezier(.45,.05,.35,1) both}@keyframes phxHoloD{0%{opacity:0;filter:brightness(.1) saturate(.4)}35%{opacity:.35;filter:brightness(.35) saturate(.6)}70%{opacity:.85;filter:brightness(.75) saturate(.9)}100%{opacity:1;filter:none}}.phx-hfx{border-radius:inherit}@keyframes phxHoloS{0%{opacity:0;filter:brightness(2.2) saturate(0) blur(2px)}40%{opacity:.45;filter:brightness(1.8) saturate(.3) blur(1px)}75%{opacity:.9;filter:brightness(1.25) saturate(.8) blur(0)}100%{opacity:1;filter:none}}',
     '@keyframes phxHoloC{0%{opacity:.2;clip-path:inset(100% 0 0 0);filter:brightness(2.4) saturate(0)}30%{opacity:.6;clip-path:inset(55% 0 0 0);filter:brightness(2) saturate(.25)}55%{opacity:.85;clip-path:inset(0 0 0 0);filter:brightness(1.55) saturate(.6)}65%{opacity:.6}75%{opacity:.95}85%{opacity:.8}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}',
     '@media (max-width:999px){.phx-wnd{display:none!important}}'
   ].join('\n');
@@ -845,8 +845,8 @@
     d.addEventListener('click', function () { open(); });
     pdf.parentNode.insertBefore(d, pdf.nextSibling);
     /* 08.12.2026: right column draws in order — PDF presentation, then «Партнёр дня», then Challenge 2.0 */
-    if (!window.__phxPdfHolo) { window.__phxPdfHolo = 1; holoIn(pdf, 150, 1500, 1); }
-    holoIn(d, 1500, 1800, 1);
+    if (!window.__phxPdfHolo) { window.__phxPdfHolo = 1; holoIn(pdf, 150, 2000, 1); }
+    holoIn(d, 1600, 2400, 1);
   };
 
   /* 08.12.2026: Challenge 2.0 card under «Партнёр дня» in the cabinet sidebar — Violetta, perks, live timer; opens the Violetta window */
@@ -864,7 +864,7 @@
       '<div class="ph"><i class="gl"></i><img src="' + VIO_IMG + '" alt=""><div class="nmv"><b>' + esc(V[0]) + '</b><small>' + esc(V[1]) + '</small></div></div>' +
       '<div class="tx"><ul><li>' + esc(V[3]) + '</li><li>' + esc(V[4]) + '</li></ul><div class="tl"><small>' + esc(V[7]) + '</small><span class="tt"></span></div><span class="go">' + esc(V[6]) + ' →</span></div>';
     d.addEventListener('click', function () { vio(); });
-    day.parentNode.insertBefore(d, day.nextSibling); holoIn(d, document.querySelector('.phx-wnd.phx-hz') ? 3200 : 300, 1800, 1);
+    day.parentNode.insertBefore(d, day.nextSibling); holoIn(d, document.querySelector('.phx-wnd.phx-hz') ? 3400 : 300, 2400, 1);
     var upd = function () { var t = document.querySelector('.phx-wnc .tt'); if (!t) return; var v = left4(); t.textContent = v[0] + ':' + two(v[1]) + ':' + two(v[2]) + ':' + two(v[3]); };
     upd(); clearInterval(wncT); wncT = setInterval(upd, 1000);
   };
