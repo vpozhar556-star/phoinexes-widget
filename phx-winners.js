@@ -460,8 +460,8 @@
     var d = document.createElement('div'); d.className = 'dt';
     d.innerHTML = '<div class="bx"><div class="im" style="' + bg(i, 1) + '"></div><div><div class="k">PHOINEXES · ' + esc(t[e[0]] || '') + '</div><h3>' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></h3><div class="pz">' + esc(prize(w)) + '</div>' + badge(CARDP[i]) + '<div class="ev">' + esc(evT(w[4])) + '</div><div class="d">' + fmtD(w[5]) + '</div>' +
       (story ? '<p>' + esc(story) + '</p>' : '') + (w[6] && ev && ev !== story ? '<p>' + esc(ev) + '</p>' : '') + thx(w, i) +
-      '<div class="bt"><button type="button" class="btn shr">📤 ' + esc(ru ? 'Поделиться' : 'Share') + '</button><a class="btn gh" href="' + CH + '" target="_blank" rel="noopener">' + esc(t.src) + '</a><button type="button" class="btn gh bk">' + esc(t.back) + '</button></div></div></div>';
-    d.addEventListener('click', function (ev2) { if (ev2.target.closest('.shr')) { share(i, ev2.target.closest('.shr')); return; } if (ev2.target === d || ev2.target.closest('.bk')) d.remove(); });
+      '<div class="bt"><a class="btn gh" href="' + CH + '" target="_blank" rel="noopener">' + esc(t.src) + '</a><button type="button" class="btn gh bk">' + esc(t.back) + '</button></div></div></div>';
+    d.addEventListener('click', function (ev2) { if (ev2.target === d || ev2.target.closest('.bk')) d.remove(); });
     ov.appendChild(d);
   };
   var onKey = function (e) { if (e.key !== 'Escape' || !ov) return; var d = ov.querySelector('.dt'); if (d) d.remove(); else close(); };
