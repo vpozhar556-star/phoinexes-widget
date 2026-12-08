@@ -321,6 +321,8 @@
     '#phx-wn .nl{display:flex;flex-direction:column;gap:5px;min-width:0}#phx-wn .nl .lv{font:700 11px/1 ' + NAS + ';letter-spacing:.12em;color:#ff4d4d;animation:phxWwFl 1.4s ease-in-out infinite}#phx-wn .nl b{font:400 18px/1.1 ' + NAS + ';letter-spacing:1px}#phx-wn .nl small{color:#d6cdc7;font-size:13px}',
     '#phx-wn .tm{display:flex;gap:8px}#phx-wn .tm span{display:flex;flex-direction:column;align-items:center;min-width:54px;padding:8px 6px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,140,60,.4);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}#phx-wn .tm b{font:400 22px/1 ' + NAS + ';color:#ffc04d}#phx-wn .tm i{font-style:normal;margin-top:4px;font-size:10px;color:#a99d95;text-transform:uppercase}',
     '#phx-wn .nb button.btn{border:0;cursor:pointer;font:inherit}',
+    '#phx-wn .nb .btn.vgo,.phx-wnc .tx .go{background:linear-gradient(180deg,#4fe08a,#17a34a);box-shadow:0 10px 30px -10px rgba(34,197,94,.9);animation:phxGo 2.6s ease-in-out infinite}#phx-wn .nb .btn.vgo:hover,.phx-wnc:hover .tx .go{filter:brightness(1.12)}',
+    '@keyframes phxGo{0%,100%{box-shadow:0 10px 30px -10px rgba(34,197,94,.9)}50%{box-shadow:0 10px 34px -6px rgba(34,197,94,1),0 0 22px -6px #4fe08a}}',
     '.phx-vio{position:fixed;inset:0;z-index:2147483000;font-family:' + NAS + ';color:#fff;text-align:left;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,3,2,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}.phx-vio.on{opacity:1}',
     '.phx-vio .vc{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);align-items:end;width:min(760px,100%);min-height:380px;background:radial-gradient(90% 120% at 20% 100%,rgba(253,75,3,.45),transparent 60%),linear-gradient(135deg,#2a1208,#120906 70%);box-shadow:inset 0 0 0 1px rgba(255,140,60,.55),0 40px 90px -30px #fd4b03;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}.phx-vio.on .vc{transform:none}',
     '.phx-vio .vx{position:absolute;right:14px;top:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:1;cursor:pointer}.phx-vio .vx:hover{background:#fd4b03}',
@@ -396,6 +398,8 @@
     '.phx-wnh .wc{position:absolute;top:6px;left:50%;width:104px;aspect-ratio:4/5;margin-left:-52px;border-radius:10px;border:2px solid var(--c,rgba(255,170,80,.85));box-shadow:0 14px 30px -8px rgba(0,0,0,.85),0 0 22px -4px var(--c,#fd4b03);opacity:0;transform:translateY(-14px) scale(.7);transition:transform .38s cubic-bezier(.2,.9,.3,1.3),opacity .25s}',
     '.phx-wnh.on .w0{opacity:1;transform:translateX(-84px) translateY(14px) rotate(-14deg) scale(.88)}.phx-wnh.on .w2{opacity:1;transform:translateX(84px) translateY(14px) rotate(14deg) scale(.88);transition-delay:.08s}.phx-wnh.on .w1{opacity:1;z-index:1;transform:none;transition-delay:.04s}',
     '.phx-wnh b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;font:400 10px/1 ' + NAS + ';letter-spacing:2px;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff8b40,#e8420a);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);opacity:0;transition:opacity .3s .1s}.phx-wnh.on b{opacity:1}',
+    '.phx-hz{opacity:0!important}.phx-hin{animation:phxHoloC 1.8s cubic-bezier(.22,.8,.25,1) both}.phx-hfx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .7s}',
+    '@keyframes phxHoloC{0%{opacity:.2;clip-path:inset(100% 0 0 0);filter:brightness(2.4) saturate(0)}30%{opacity:.6;clip-path:inset(55% 0 0 0);filter:brightness(2) saturate(.25)}55%{opacity:.85;clip-path:inset(0 0 0 0);filter:brightness(1.55) saturate(.6)}65%{opacity:.6}75%{opacity:.95}85%{opacity:.8}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}',
     '@media (max-width:999px){.phx-wnd{display:none!important}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -703,6 +707,8 @@
       a.innerHTML = '<span class="cabIcon phx-lnc">' + CAP + '</span> <span>' + esc(t.nav) + '</span>';
       a.addEventListener('click', function (e) { e.preventDefault(); open(); }); hoverPrev(a);
       li.appendChild(a); ul.insertBefore(li, rl.nextSibling);
+      /* 08.12.2026: the cabinet menu items appear one by one, hologram style (computers, once per page) */
+      if (!window.__phxCabHolo && window.innerWidth >= 1000) { window.__phxCabHolo = 1; [].forEach.call(ul.querySelectorAll(':scope > li'), function (x, n) { var e = x.querySelector('a') || x; holoIn(e, 120 + n * 110, 900); }); }
     });
   };
 
@@ -717,6 +723,42 @@
   /* 08.12.2026 = Andreas Fox (card 34); the shuffled order goes on from him, still without repeats */
   var DOFF = (function () { var n = DAY.length, b = Math.floor(Date.UTC(2026, 11, 8) / 864e5) % n; return ((DAY.indexOf(34) - b) % n + n) % n; })();
   var dayIdx = function () { return DAY[(Math.floor(Date.now() / 864e5) + DOFF) % DAY.length]; };
+
+  /* 08.12.2026: the cabinet cards appear one after another like the support-chat hologram — built from code, bottom to top */
+  var GLH = '01#%$▲▼/AIX<>';
+  var holoIn = function (el, delay, dur) {
+    dur = dur || 1700;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    el.classList.add('phx-hz');
+    setTimeout(function () {
+      var W = el.offsetWidth, H = el.offsetHeight;
+      el.classList.remove('phx-hz'); if (!W || !H) return;
+      el.style.animationDuration = (dur + 100) + 'ms'; el.classList.add('phx-hin'); setTimeout(function () { el.classList.remove('phx-hin'); el.style.animationDuration = ''; }, dur + 200);
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      var cv = document.createElement('canvas'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.className = 'phx-hfx'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); el.appendChild(cv);
+      var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var CW = 11, CH = 14, cols = Math.ceil(W / CW), rows = Math.ceil(H / CH), t0 = performance.now(), DUR = dur;
+      var fr = function (now) {
+        var lk = Math.min(1, (now - t0) / DUR), k = 1 - Math.pow(1 - lk, 3), scan = H * (1 - k);
+        ctx.clearRect(0, 0, W, H); ctx.font = '11px Consolas,"Courier New",monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (var y = 0; y < rows; y++) {
+          var py = y * CH + CH / 2, dist = py - scan; if (dist < -CH) continue;
+          for (var x = 0; x < cols; x++) {
+            if (Math.random() < 0.6) continue;
+            var a = (dist < CH * 3 ? 0.95 : Math.max(0, 0.5 - (dist / H) * 0.9)) * (1 - k * 0.85); if (a <= 0.03) continue;
+            ctx.fillStyle = dist < CH * 2 ? 'rgba(255,220,190,' + a + ')' : 'rgba(253,' + (90 + ((Math.random() * 60) | 0)) + ',3,' + a + ')';
+            ctx.fillText(GLH.charAt((Math.random() * GLH.length) | 0), x * CW + CW / 2, py);
+          }
+        }
+        ctx.fillStyle = 'rgba(253,75,3,' + (0.9 * (1 - k)) + ')'; ctx.fillRect(0, scan - 1, W, 2);
+        var g = ctx.createLinearGradient(0, scan - 30, 0, scan + 10); g.addColorStop(0, 'rgba(253,75,3,0)'); g.addColorStop(1, 'rgba(253,75,3,' + (0.25 * (1 - k)) + ')'); ctx.fillStyle = g; ctx.fillRect(0, scan - 30, W, 40);
+        ctx.strokeStyle = 'rgba(255,130,50,' + (0.85 * (1 - k)) + ')'; ctx.lineWidth = 1.5; ctx.strokeRect(1, Math.max(1, scan), W - 2, H - Math.max(1, scan) - 1);
+        if (k < 1) requestAnimationFrame(fr); else { cv.style.opacity = '0'; setTimeout(function () { cv.remove(); }, 700); }
+      };
+      requestAnimationFrame(fr);
+    }, delay);
+  };
   var addDay = function () {
     if (window.innerWidth < 1000) return;
     if (!document.querySelector('.cabWrapper, .cabMenuContainer')) return;
@@ -733,7 +775,7 @@
       '<div class="ph"><div class="im" style="' + bg(i, 1) + '"></div>' + badge(pp) + '<div class="ov"><div class="nm">' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></div><div class="pz">' + esc(prize(w)) + '</div></div></div>' +
       '<div class="tx"><div class="ev">' + esc(evT(w[4])) + (w[5] ? ' · ' + fmtD(w[5]) : '') + '</div><span class="al">' + esc(t.allw) + '</span></div>';
     d.addEventListener('click', function () { open(); });
-    pdf.parentNode.insertBefore(d, pdf.nextSibling);
+    pdf.parentNode.insertBefore(d, pdf.nextSibling); holoIn(d, 250);
   };
 
   /* 08.12.2026: Challenge 2.0 card under «Партнёр дня» in the cabinet sidebar — Violetta, perks, live timer; opens the Violetta window */
@@ -751,7 +793,7 @@
       '<div class="ph"><i class="gl"></i><img src="' + VIO_IMG + '" alt=""><div class="nmv"><b>' + esc(V[0]) + '</b><small>' + esc(V[1]) + '</small></div></div>' +
       '<div class="tx"><ul><li>' + esc(V[3]) + '</li><li>' + esc(V[4]) + '</li></ul><div class="tl"><small>' + esc(V[7]) + '</small><span class="tt"></span></div><span class="go">' + esc(V[6]) + ' →</span></div>';
     d.addEventListener('click', function () { vio(); });
-    day.parentNode.insertBefore(d, day.nextSibling);
+    day.parentNode.insertBefore(d, day.nextSibling); holoIn(d, 1500);
     var upd = function () { var t = document.querySelector('.phx-wnc .tt'); if (!t) return; var v = left4(); t.textContent = v[0] + ':' + two(v[1]) + ':' + two(v[2]) + ':' + two(v[3]); };
     upd(); clearInterval(wncT); wncT = setInterval(upd, 1000);
   };
