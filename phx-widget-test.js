@@ -2270,6 +2270,11 @@ window.__phxTestFile = true;
     box.querySelector('.at').textContent = (today ? 'TODAY ' : sd.toLocaleDateString([], {day:'2-digit', month:'short'}).toUpperCase() + ' ') +
       sd.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:false});
     document.body.appendChild(box);
+    /* 08.12.2026: the countdown starts half-folded (no big headline / title); the small arrow opens it fully */
+    zc.textContent += '#phx-zoom.half .hl,#phx-zoom.half .tt{display:none!important}#phx-zoom-t{position:absolute;top:9px;right:36px;z-index:2;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:11px;line-height:22px;cursor:pointer;transition:transform .25s}#phx-zoom-t:hover{background:rgba(255,255,255,.18)}#phx-zoom.half #phx-zoom-t{transform:rotate(180deg)}';
+    var zt = document.createElement('button'); zt.id = 'phx-zoom-t'; zt.type = 'button'; zt.setAttribute('aria-label', 'Expand'); zt.textContent = '\u25BE'; box.appendChild(zt);
+    var zh = true; try { zh = sessionStorage.getItem('phxZoomOpen') !== '1'; } catch (e) {} if (zh) box.classList.add('half');
+    zt.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var h = box.classList.toggle('half'); try { sessionStorage.setItem('phxZoomOpen', h ? '0' : '1'); } catch (x) {} };
     requestAnimationFrame(function(){ box.classList.add('on'); }); setTimeout(function(){ box.classList.add('on'); }, 80);
     box.querySelector('#phx-zoom-x').onclick = function(){ box.classList.remove('on'); clearInterval(t); setTimeout(function(){ box.remove(); }, 400); try { sessionStorage.setItem(key, '1'); } catch(e){} };
     var po2 = window.jivo_onOpen, pc2 = window.jivo_onClose;
