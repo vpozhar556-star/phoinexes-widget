@@ -585,7 +585,7 @@
   };
   var render = function () {
     if (!ov) return; var t = T(), ru = RU();
-    ov.className = mode === 'rate' ? 'm-rate' : '';
+    ov.classList.toggle('m-rate', mode === 'rate');
     ov.querySelector('.tb').innerHTML = '<button type="button" data-m="gal" class="' + (mode === 'gal' ? 'on' : '') + '">' + esc(t.gal) + '</button><button type="button" data-m="rate" class="' + (mode === 'rate' ? 'on' : '') + '">' + esc(t.rate) + '</button>';
     if (mode === 'rate') {
       var top3 = [1, 0, 2].map(function (k) { var p = RANK[k]; return '<div class="pd p' + (k + 1) + ' tc-' + p.t[0] + '" data-i="' + p.card + '">' + fireP(k) + (k === 0 ? '<div class="cr">👑</div>' : '') + '<div class="pl">' + (k + 1) + '</div>' + (p.card >= 0 ? '<div class="pim" style="' + bg(p.card, 1) + '"></div>' : avatar(p)) +
