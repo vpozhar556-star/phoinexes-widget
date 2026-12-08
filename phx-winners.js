@@ -299,6 +299,7 @@
     '@media (prefers-reduced-motion:reduce){#phx-wn .pfire i,#phx-wn .pd{animation:none!important}}',
     '#phx-wn .lgp{position:relative}#phx-wn .lgp .lg{max-height:62px;overflow:hidden;transition:max-height .45s ease;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}#phx-wn .lgp.open .lg{max-height:600px;-webkit-mask:none;mask:none}',
     '#phx-wn .lgx{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:8px;border:0;background:none;cursor:pointer;color:#ff8a3d;font:400 10.5px/1 ' + NAS + ';letter-spacing:2px;text-transform:uppercase}#phx-wn .lgx:hover{color:#ffc04d}#phx-wn .lgx i{font-style:normal;transition:transform .3s}#phx-wn .lgp.open .lgx i{transform:rotate(180deg)}#phx-wn .lgx span:nth-child(2),#phx-wn .lgp.open .lgx span:first-child{display:none}#phx-wn .lgp.open .lgx span:nth-child(2){display:inline}',
+    '#phx-wn .av.af{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c,#fd4b03) 35%,#2a160c),#140a05);border-color:var(--c,#fd4b03);box-shadow:0 0 12px -3px var(--c,#fd4b03)}#phx-wn .av.af::before{content:"";position:absolute;inset:0;background:var(--fg,none) center/cover no-repeat;opacity:.85}#phx-wn .av.af::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.15),rgba(0,0,0,.55) 75%)}#phx-wn .av.af b{position:relative;z-index:1;font:400 15px/1 ' + NAS + ';color:#fff;text-shadow:0 0 6px #000,0 0 12px var(--c,#fd4b03)}#phx-wn .pd .av.af b{font-size:34px}',
     '@media (max-width:760px){#phx-wn .pod{grid-template-columns:1fr;gap:12px}#phx-wn .pd.p1{order:-1}#phx-wn .pd,#phx-wn .pd.p1,#phx-wn .pd.p2,#phx-wn .pd.p3{min-height:0}}',
     '#phx-wn .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}',
     '#phx-wn .st{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px 18px 18px;background:linear-gradient(90deg,rgba(255,140,60,.07) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(0deg,rgba(255,140,60,.07) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(90% 120% at 100% 0%,rgba(253,75,3,.28),transparent 55%),linear-gradient(160deg,#241008,#0c0705);box-shadow:inset 0 0 0 1px rgba(255,140,60,.32),inset 0 -30px 40px -30px rgba(253,75,3,.35);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}',
@@ -416,7 +417,8 @@
       '<div class="nm">' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></div><div class="ev">' + esc(evT(w[4])) + (w[5] ? ' · ' + fmtD(w[5]) : '') + '</div></div></button>';
   };
   var avatar = function (p) {
-    if (p.card < 0) return '<div class="av">' + esc(p.n.replace(/^(Dr\.|Prince|Princess)\s+/, '').charAt(0)) + '</div>';
+    /* no own poster in the channel: the country flag fills the circle, with the initial on top */
+    if (p.card < 0) return '<div class="av af"' + (p.c ? ' style="--fg:url(https://flagcdn.com/w160/' + p.c + '.png)"' : '') + '><b>' + esc(p.n.replace(/^(Dr\.|Prince|Princess)\s+/, '').charAt(0)) + '</b></div>';
     var i = p.card, c = i % COLS, r = Math.floor(i / COLS);
     return '<div class="av" style="background-image:url(' + SPR_S + ');background-size:' + (COLS * 100) + '% ' + (ROWS * 125) + '%;background-position:' + (c * 100 / (COLS - 1)).toFixed(4) + '% ' + ((r * 125 + 18) / (ROWS * 125 - 100) * 100).toFixed(4) + '%"></div>';
   };
