@@ -377,7 +377,9 @@
     '@media (max-width:1050px){#phx-wn .cols{grid-template-columns:1fr}#phx-wn .rc{position:static}}',
     '@media (max-width:860px){#phx-wn .hero{grid-template-columns:1fr;padding:26px 20px}#phx-wn .fan{height:300px;margin-top:6px}#phx-wn .fan .c{width:170px}#phx-wn .fan .c2{width:196px;left:calc(50% - 98px)}#phx-wn .fan .c1{left:calc(50% - 205px)}#phx-wn .fan .c3{left:calc(50% + 35px)}}',
     '@media (max-width:760px){#phx-wn .top{grid-template-columns:auto 1fr auto;padding:0 12px}#phx-wn .lo img{height:24px}#phx-wn .tb{justify-content:center;gap:18px}#phx-wn .in{padding:14px 12px 50px}#phx-wn .gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#phx-wn .dt .bx{grid-template-columns:1fr;padding:14px}#phx-wn .full .th,#phx-wn .full .rw{grid-template-columns:30px minmax(0,1fr) 40px 84px}}',
-    'html.phx-wn-on{overflow:hidden}',
+    'html.phx-wn-on,html.phx-wn-on body{overflow:hidden!important}#phx-wn,#phx-wn .dt .bx,.phx-vio{overscroll-behavior:contain}',
+    /* 08.12.2026: phones — the page under the tab no longer scrolls instead of the tab; lighter effects; the Violetta window scrolls when the screen is low */
+    '@media (max-width:760px){.phx-vio{overflow-y:auto;align-items:flex-start;-webkit-overflow-scrolling:touch}.phx-vio .vc{margin:auto 0}#phx-wn .lk{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(10,6,4,.85)!important}#phx-wn .fan .emb,#phx-wn .st::before{display:none!important}}',
     /* cabinet: winner of the day */
     '.phx-wnd{position:relative;margin:14px 0 0;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#1f0f08,#0c0705);border:1px solid var(--c,#fd4b03);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 18px 40px -22px var(--c,#fd4b03);cursor:pointer;color:#fff;font-family:' + NAS + ';transition:transform .25s,box-shadow .25s}',
     '.phx-wnd:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 22px 46px -18px var(--c,#fd4b03)}',
