@@ -10,6 +10,7 @@
 
   /* [register, close, Pulse Pro line] */
   var T = {
+    mn: ['ЧЕЛЛЕНЖД БҮРТГҮҮЛЭХ', 'ХААХ', '+10% Pulse Pro урамшуулал — тусламжаас асуугаарай'],
     en: ['REGISTER FOR THE CHALLENGE', 'CLOSE', '+10% Pulse Pro bonus — ask support'],
     ru: ['ЗАРЕГИСТРИРОВАТЬСЯ', 'ЗАКРЫТЬ', '+10% к Pulse Pro — напишите в поддержку'],
     vi: ['ĐĂNG KÝ THỬ THÁCH', 'ĐÓNG', '+10% thưởng Pulse Pro — nhắn hỗ trợ'],
