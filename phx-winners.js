@@ -824,7 +824,7 @@
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = '#winners'; a.className = 'phx-wnl';
       a.innerHTML = '<span class="cabIcon phx-lnc">' + CAP + '</span> <span>' + esc(t.nav) + '</span>';
-      a.addEventListener('click', function (e) { e.preventDefault(); open(); }); hoverPrev(a);
+      a.addEventListener('click', function (e) { e.preventDefault(); open(); }); /* no hover cards in the cabinet sidebar: they cover the menu */
       li.appendChild(a); ul.insertBefore(li, rl.nextSibling);
       /* 08.12.2026: the cabinet menu items appear one by one, hologram style (computers, once per page) */
       if (!window.__phxCabHolo && window.innerWidth >= 1000) {
