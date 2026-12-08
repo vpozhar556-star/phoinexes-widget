@@ -399,7 +399,7 @@
     '.phx-wnh.on .w0{opacity:1;transform:translateX(-84px) translateY(14px) rotate(-14deg) scale(.88)}.phx-wnh.on .w2{opacity:1;transform:translateX(84px) translateY(14px) rotate(14deg) scale(.88);transition-delay:.08s}.phx-wnh.on .w1{opacity:1;z-index:1;transform:none;transition-delay:.04s}',
     '.phx-wnh b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;font:400 10px/1 ' + NAS + ';letter-spacing:2px;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff8b40,#e8420a);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);opacity:0;transition:opacity .3s .1s}.phx-wnh.on b{opacity:1}',
     '.phx-hz{opacity:0!important}.phx-hin{animation:phxHoloC 1.8s cubic-bezier(.22,.8,.25,1) both}.phx-hfx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .7s}',
-    '.phx-hsm{animation:phxHoloS 1.6s cubic-bezier(.25,.6,.3,1) both}@keyframes phxHoloS{0%{opacity:0;clip-path:inset(100% 0 0 0);filter:brightness(2) saturate(0)}45%{opacity:.75;clip-path:inset(30% 0 0 0);filter:brightness(1.7) saturate(.3)}75%{opacity:.95;clip-path:inset(0 0 0 0);filter:brightness(1.25) saturate(.75)}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}',
+    '.phx-hsm{animation:phxHoloS 1.6s cubic-bezier(.25,.6,.3,1) both}@keyframes phxHoloS{0%{opacity:0;filter:brightness(2.2) saturate(0) blur(2px)}40%{opacity:.45;filter:brightness(1.8) saturate(.3) blur(1px)}75%{opacity:.9;filter:brightness(1.25) saturate(.8) blur(0)}100%{opacity:1;filter:none}}',
     '@keyframes phxHoloC{0%{opacity:.2;clip-path:inset(100% 0 0 0);filter:brightness(2.4) saturate(0)}30%{opacity:.6;clip-path:inset(55% 0 0 0);filter:brightness(2) saturate(.25)}55%{opacity:.85;clip-path:inset(0 0 0 0);filter:brightness(1.55) saturate(.6)}65%{opacity:.6}75%{opacity:.95}85%{opacity:.8}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}',
     '@media (max-width:999px){.phx-wnd{display:none!important}}'
   ].join('\n');
@@ -737,7 +737,9 @@
       var hc = sm ? 'phx-hsm' : 'phx-hin'; el.style.animationDuration = (dur + 100) + 'ms'; el.classList.add(hc); setTimeout(function () { el.classList.remove(hc); el.style.animationDuration = ''; }, dur + 200);
       if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
       var cv = document.createElement('canvas'), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.className = 'phx-hfx'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); el.appendChild(cv);
+      cv.className = 'phx-hfx'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      /* the canvas sits outside the element (fixed over it), so the element's own fade does not dim the code */
+      if (sm) { var rr = el.getBoundingClientRect(); cv.style.cssText = 'position:fixed;left:' + rr.left + 'px;top:' + rr.top + 'px;width:' + W + 'px;height:' + H + 'px;z-index:2147483000;pointer-events:none;transition:opacity .5s'; document.body.appendChild(cv); } else el.appendChild(cv);
       var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var CW = 11, CH = 14, cols = Math.ceil(W / CW), rows = Math.ceil(H / CH), t0 = performance.now(), DUR = dur;
       var fr = function (now) {
@@ -757,7 +759,22 @@
         ctx.strokeStyle = 'rgba(255,130,50,' + (0.85 * (1 - k)) + ')'; ctx.lineWidth = 1.5; ctx.strokeRect(1, Math.max(1, scan), W - 2, H - Math.max(1, scan) - 1);
         if (k < 1) requestAnimationFrame(fr); else { cv.style.opacity = '0'; setTimeout(function () { cv.remove(); }, 700); }
       };
-      requestAnimationFrame(fr);
+      /* sm: the element is assembled from code — each cell holds a glyph that flickers and then dissolves at its own moment, no lines */
+      var TH = [];
+      for (var q = 0; q < cols * rows; q++) TH.push(0.15 + Math.random() * 0.85);
+      var fs = function (now) {
+        var k = Math.min(1, (now - t0) / DUR);
+        ctx.clearRect(0, 0, W, H); ctx.font = '11px Consolas,"Courier New",monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+          var th = TH[y * cols + x], left = th - k; if (left <= 0) continue;
+          var a = Math.min(1, left * 4) * (k < 0.1 ? k * 10 : 1); if (Math.random() < 0.25) continue;
+          var hot = left < 0.08;
+          ctx.fillStyle = hot ? 'rgba(255,230,200,' + a + ')' : 'rgba(253,' + (90 + ((Math.random() * 70) | 0)) + ',3,' + (a * 0.85) + ')';
+          ctx.fillText(GLH.charAt((Math.random() * GLH.length) | 0), x * CW + CW / 2, y * CH + CH / 2);
+        }
+        if (k < 1) requestAnimationFrame(fs); else { cv.style.opacity = '0'; setTimeout(function () { cv.remove(); }, 500); }
+      };
+      requestAnimationFrame(sm ? fs : fr);
     }, delay);
   };
   var addDay = function () {
