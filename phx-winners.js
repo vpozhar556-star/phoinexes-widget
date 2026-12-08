@@ -185,6 +185,7 @@
     /* top bar */
     '#phx-wn .top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;padding:0 22px;background:rgba(11,7,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(253,75,3,.25)}',
     '#phx-wn .lo{display:flex;align-items:center;gap:10px;font:400 15px/1 ' + NAS + ';letter-spacing:3px;color:#fff}',
+    '#phx-wn .lo img{height:30px;width:auto;display:block}',
     '#phx-wn .lo .ic{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#ff8a3d,#fd4b03);display:flex;align-items:center;justify-content:center}.lo .ic svg{width:18px;height:18px}',
     '#phx-wn .tb{display:flex;gap:26px;height:62px}',
     '#phx-wn .tb button{position:relative;cursor:pointer;border:0;background:none;color:#a99d95;font:400 13px/62px ' + NAS + ';letter-spacing:2px;text-transform:uppercase;padding:0 2px}',
@@ -213,10 +214,11 @@
     /* columns */
     '#phx-wn .cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;margin-top:26px;align-items:start}',
     '#phx-wn h3{margin:0 0 12px;font:400 20px/1.1 ' + NAS + ';letter-spacing:1px}',
-    '#phx-wn .ft{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}',
-    '#phx-wn .ft button{cursor:pointer;display:flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,140,60,.25);background:rgba(255,255,255,.03);color:#d6cdc7;font-size:12px;font-weight:700}',
-    '#phx-wn .ft button b{min-width:20px;height:18px;padding:0 5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;background:rgba(255,255,255,.08);color:#ffb98a}',
-    '#phx-wn .ft button:hover{border-color:#fd4b03}#phx-wn .ft button.on{border-color:#ffb27a;background:linear-gradient(180deg,rgba(255,139,64,.3),rgba(232,66,10,.25));color:#fff;box-shadow:0 0 16px -6px #fd4b03}',
+    '#phx-wn .ft{display:flex;gap:10px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#phx-wn .ft::-webkit-scrollbar{display:none}',
+    '#phx-wn .ft button{flex:none;cursor:pointer;display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;border:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,140,60,.5);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);color:#fff;font:400 12px/1 ' + NAS + ';letter-spacing:1.5px;text-transform:uppercase;transition:color .2s,box-shadow .2s,background .2s}',
+    '#phx-wn .ft button b{font:400 10px/1 ' + NAS + ';color:#fd4b03;letter-spacing:0}',
+    '#phx-wn .ft button:hover{filter:brightness(1.15);box-shadow:inset 0 0 0 1px #fd4b03}',
+    '#phx-wn .ft button.on{color:#fff;background:linear-gradient(180deg,#ff8b40,#e8420a);box-shadow:0 10px 30px -10px rgba(253,75,3,.9)}#phx-wn .ft button.on b{color:#fff;opacity:.85}',
     '#phx-wn .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}',
     '#phx-wn .cd{position:relative;cursor:pointer;border-radius:14px;overflow:hidden;background:#140b07;border:1px solid rgba(253,75,3,.25);padding:0;color:inherit;font:inherit;text-align:left;transition:transform .2s,box-shadow .2s,border-color .2s}',
     '#phx-wn .cd:hover{transform:translateY(-4px);box-shadow:0 16px 34px -16px rgba(253,75,3,.9)}',
@@ -264,7 +266,7 @@
     /* responsive */
     '@media (max-width:1050px){#phx-wn .cols{grid-template-columns:1fr}#phx-wn .rc{position:static}}',
     '@media (max-width:860px){#phx-wn .hero{grid-template-columns:1fr;padding:26px 20px}#phx-wn .fan{height:230px;margin-top:6px}#phx-wn .fan .c{width:140px}#phx-wn .fan .c2{width:156px;left:calc(50% - 78px)}#phx-wn .fan .c1{left:calc(50% - 175px)}#phx-wn .fan .c3{left:calc(50% + 35px)}}',
-    '@media (max-width:760px){#phx-wn .top{grid-template-columns:auto 1fr auto;padding:0 12px}#phx-wn .lo span{display:none}#phx-wn .tb{justify-content:center;gap:18px}#phx-wn .in{padding:14px 12px 50px}#phx-wn .gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#phx-wn .dt .bx{grid-template-columns:1fr;padding:14px}#phx-wn .full .th,#phx-wn .full .rw{grid-template-columns:30px minmax(0,1fr) 40px 84px}}',
+    '@media (max-width:760px){#phx-wn .top{grid-template-columns:auto 1fr auto;padding:0 12px}#phx-wn .lo img{height:24px}#phx-wn .tb{justify-content:center;gap:18px}#phx-wn .in{padding:14px 12px 50px}#phx-wn .gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#phx-wn .dt .bx{grid-template-columns:1fr;padding:14px}#phx-wn .full .th,#phx-wn .full .rw{grid-template-columns:30px minmax(0,1fr) 40px 84px}}',
     'html.phx-wn-on{overflow:hidden}',
     /* cabinet: winner of the day */
     '.phx-wnd{position:relative;margin:14px 0 0;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#1f0f08,#0c0705);border:1px solid var(--c,#fd4b03);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 18px 40px -22px var(--c,#fd4b03);cursor:pointer;color:#fff;font-family:Arial,sans-serif;transition:transform .25s,box-shadow .25s}',
@@ -329,7 +331,7 @@
       return;
     }
     renderHero();
-    ov.querySelector('.ft').innerHTML = cats.map(function (c) { var n = W.filter(function (w, i) { return !HIDE[i] && (c === 'all' || EV[w[4]][0] === c); }).length; return n ? '<button type="button" data-c="' + c + '" class="' + (c === cur ? 'on' : '') + '">' + ICO[c] + ' ' + esc(t[c]) + '<b>' + n + '</b></button>' : ''; }).join('');
+    ov.querySelector('.ft').innerHTML = cats.map(function (c) { var n = W.filter(function (w, i) { return !HIDE[i] && (c === 'all' || EV[w[4]][0] === c); }).length; return n ? '<button type="button" data-c="' + c + '" class="' + (c === cur ? 'on' : '') + '">' + esc(t[c]) + '<b>' + n + '</b></button>' : ''; }).join('');
     ov.querySelector('.gr').innerHTML = visible().map(function (x) { return cardHtml(x[0], x[1]); }).join('');
     ov.querySelector('.rc .lst').innerHTML = head() + RANK.slice(0, 10).map(rowHtml).join('');
   };
@@ -355,11 +357,12 @@
     if (!ov) return; ov.remove(); ov = null; document.documentElement.classList.remove('phx-wn-on'); document.removeEventListener('keydown', onKey);
     if (location.hash === '#winners') try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   };
+  var logoSrc = function () { var im = document.querySelector('.logoLink img[src*="logo.svg"], .logoLink img[src*="logo"]'); return im ? im.src : '/assets/5cc3f13a/img/logo.svg'; };
   var open = function (show) {
     if (!ov) {
       var t = T(), ru = RU();
       ov = document.createElement('div'); ov.id = 'phx-wn'; ov.setAttribute('translate', 'no');
-      ov.innerHTML = '<div class="top"><div class="lo"><div class="ic">' + CAP + '</div><span>PHOINEXES</span></div><div class="tb"></div><button type="button" class="x" aria-label="' + esc(t.close) + '">×</button></div>' +
+      ov.innerHTML = '<div class="top"><div class="lo"><img alt="PHOINEXES" src="' + logoSrc() + '"></div><div class="tb"></div><button type="button" class="x" aria-label="' + esc(t.close) + '">×</button></div>' +
         '<div class="in"><div class="hero"></div><div class="cols"><div class="gc"><h3>' + esc(ru ? 'Галерея победителей' : 'Winners gallery') + '</h3><div class="ft"></div><div class="gr"></div></div>' +
         '<div class="rc"><h3>' + esc(ru ? 'Общий рейтинг' : 'Overall rating') + '</h3><small>' + esc(ru ? 'По общей сумме призов · топ-10' : 'By total prizes · top 10') + '</small><div class="lst"></div><button type="button" class="btn gh more" data-go="rate">' + esc(ru ? 'Весь рейтинг' : 'Full rating') + ' (' + RANK.length + ') →</button></div></div><div class="full"></div></div>';
       ov.querySelector('.x').addEventListener('click', close);
@@ -409,7 +412,9 @@
     for (var m = 1; m < a.length; m++) if (W[a[m]][0] === W[a[m - 1]][0]) { var y = a[m]; a[m] = a[(m + 2) % a.length]; a[(m + 2) % a.length] = y; }
     return a;
   })();
-  var dayIdx = function () { return DAY[Math.floor(Date.now() / 864e5) % DAY.length]; };
+  /* 08.12.2026 = Andreas Fox (card 34); the shuffled order goes on from him, still without repeats */
+  var DOFF = (function () { var n = DAY.length, b = Math.floor(Date.UTC(2026, 11, 8) / 864e5) % n; return ((DAY.indexOf(34) - b) % n + n) % n; })();
+  var dayIdx = function () { return DAY[(Math.floor(Date.now() / 864e5) + DOFF) % DAY.length]; };
   var addDay = function () {
     if (window.innerWidth < 1000) return;
     if (!document.querySelector('.cabWrapper, .cabMenuContainer')) return;
