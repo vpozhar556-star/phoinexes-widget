@@ -287,17 +287,18 @@
     '#phx-wn .nl{display:flex;flex-direction:column;gap:5px;min-width:0}#phx-wn .nl .lv{font:700 11px/1 Arial,sans-serif;letter-spacing:.12em;color:#ff4d4d;animation:phxWwFl 1.4s ease-in-out infinite}#phx-wn .nl b{font:400 18px/1.1 ' + NAS + ';letter-spacing:1px}#phx-wn .nl small{color:#d6cdc7;font-size:13px}',
     '#phx-wn .tm{display:flex;gap:8px}#phx-wn .tm span{display:flex;flex-direction:column;align-items:center;min-width:54px;padding:8px 6px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,140,60,.4);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}#phx-wn .tm b{font:400 22px/1 ' + NAS + ';color:#ffc04d}#phx-wn .tm i{font-style:normal;margin-top:4px;font-size:10px;color:#a99d95;text-transform:uppercase}',
     '#phx-wn .nb button.btn{border:0;cursor:pointer;font:inherit}',
-    '#phx-wn .vio{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,3,2,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}#phx-wn .vio.on{opacity:1}',
-    '#phx-wn .vc{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);align-items:end;width:min(760px,100%);min-height:380px;background:radial-gradient(90% 120% at 20% 100%,rgba(253,75,3,.45),transparent 60%),linear-gradient(135deg,#2a1208,#120906 70%);box-shadow:inset 0 0 0 1px rgba(255,140,60,.55),0 40px 90px -30px #fd4b03;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}#phx-wn .vio.on .vc{transform:none}',
-    '#phx-wn .vx{position:absolute;right:14px;top:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:1;cursor:pointer}#phx-wn .vx:hover{background:#fd4b03}',
-    '#phx-wn .vp{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}#phx-wn .vp img{position:relative;z-index:1;width:100%;max-height:400px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 24px rgba(253,75,3,.55));transform:translateY(40px);opacity:0;transition:transform .6s .1s cubic-bezier(.2,.9,.3,1),opacity .5s .1s}#phx-wn .vio.on .vp img{transform:none;opacity:1}',
-    '#phx-wn .vr{position:absolute;left:50%;bottom:30px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:radial-gradient(circle,rgba(253,75,3,.55),rgba(253,75,3,0) 68%)}#phx-wn .vr.r2{background:none;box-shadow:0 0 0 1px rgba(255,170,80,.45),0 0 40px -6px #fd4b03 inset;width:220px;height:220px;margin-left:-110px;bottom:60px;animation:phxVr 6s ease-in-out infinite}',
+    '.phx-vio{position:fixed;inset:0;z-index:2147483000;font-family:Arial,sans-serif;color:#fff;text-align:left;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,3,2,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}.phx-vio.on{opacity:1}',
+    '.phx-vio .vc{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);align-items:end;width:min(760px,100%);min-height:380px;background:radial-gradient(90% 120% at 20% 100%,rgba(253,75,3,.45),transparent 60%),linear-gradient(135deg,#2a1208,#120906 70%);box-shadow:inset 0 0 0 1px rgba(255,140,60,.55),0 40px 90px -30px #fd4b03;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}.phx-vio.on .vc{transform:none}',
+    '.phx-vio .vx{position:absolute;right:14px;top:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:1;cursor:pointer}.phx-vio .vx:hover{background:#fd4b03}',
+    '.phx-vio .vp{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.phx-vio .vp img{position:relative;z-index:1;width:100%;max-height:400px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 24px rgba(253,75,3,.55));transform:translateY(40px);opacity:0;transition:transform .6s .1s cubic-bezier(.2,.9,.3,1),opacity .5s .1s}.phx-vio.on .vp img{transform:none;opacity:1}',
+    '.phx-vio .vr{position:absolute;left:50%;bottom:30px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:radial-gradient(circle,rgba(253,75,3,.55),rgba(253,75,3,0) 68%)}.phx-vio .vr.r2{background:none;box-shadow:0 0 0 1px rgba(255,170,80,.45),0 0 40px -6px #fd4b03 inset;width:220px;height:220px;margin-left:-110px;bottom:60px;animation:phxVr 6s ease-in-out infinite}',
     '@keyframes phxVr{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}',
-    '#phx-wn .vt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:34px 34px 30px 10px}#phx-wn .vch{font:700 11px/1 Arial,sans-serif;letter-spacing:.14em;color:#ffb35c;padding:6px 10px;background:rgba(253,75,3,.16);box-shadow:inset 0 0 0 1px rgba(255,140,60,.5)}',
-    '#phx-wn .vt h4{margin:4px 0 0;font:400 28px/1.1 ' + NAS + ';color:#fff;letter-spacing:.5px}#phx-wn .vt h4 em{font-style:normal}#phx-wn .vrole{color:#ff8a3d;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}',
-    '#phx-wn .vt p{margin:0;color:#d6cdc7;font-size:15px;line-height:1.5}#phx-wn .vt ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}#phx-wn .vt li{position:relative;padding-left:22px;color:#fff;font-weight:700;font-size:14px}#phx-wn .vt li::before{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;background:#fd4b03;transform:rotate(45deg);box-shadow:0 0 10px #fd4b03}',
-    '#phx-wn .vtg{display:inline-flex;align-items:center;gap:10px;margin-top:6px}#phx-wn .vtg svg{width:20px;height:20px}#phx-wn .vat{color:#a99d95;font-size:12px}',
-    '@media (max-width:720px){#phx-wn .vc{grid-template-columns:1fr;min-height:0}#phx-wn .vp{height:230px}#phx-wn .vp img{max-height:230px}#phx-wn .vr{width:190px;height:190px;margin-left:-95px;bottom:10px}#phx-wn .vr.r2{width:170px;height:170px;margin-left:-85px;bottom:24px}#phx-wn .vt{padding:16px 22px 24px;align-items:center;text-align:center}#phx-wn .vt h4{font-size:23px}}',
+    '.phx-vio .vt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:34px 34px 30px 10px}.phx-vio .vch{font:700 11px/1 Arial,sans-serif;letter-spacing:.14em;color:#ffb35c;padding:6px 10px;background:rgba(253,75,3,.16);box-shadow:inset 0 0 0 1px rgba(255,140,60,.5)}',
+    '.phx-vio .vt h4{margin:4px 0 0;font:400 28px/1.1 ' + NAS + ';color:#fff;letter-spacing:.5px}.phx-vio .vt h4 em{font-style:normal}.phx-vio .vrole{color:#ff8a3d;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}',
+    '.phx-vio .vt p{margin:0;color:#d6cdc7;font-size:15px;line-height:1.5}.phx-vio .vt ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.phx-vio .vt li{position:relative;padding-left:22px;color:#fff;font-weight:700;font-size:14px}.phx-vio .vt li::before{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;background:#fd4b03;transform:rotate(45deg);box-shadow:0 0 10px #fd4b03}',
+    '.phx-vio .vtg{display:inline-flex;align-items:center;gap:10px;margin-top:6px}.phx-vio .vtg svg{width:20px;height:20px}.phx-vio .vat{color:#a99d95;font-size:12px}',
+    '@media (max-width:720px){.phx-vio .vc{grid-template-columns:1fr;min-height:0}.phx-vio .vp{height:230px}.phx-vio .vp img{max-height:230px}.phx-vio .vr{width:190px;height:190px;margin-left:-95px;bottom:10px}.phx-vio .vr.r2{width:170px;height:170px;margin-left:-85px;bottom:24px}.phx-vio .vt{padding:16px 22px 24px;align-items:center;text-align:center}.phx-vio .vt h4{font-size:23px}}',
+    '.phx-vio *{box-sizing:border-box}.phx-vio .btn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:0;text-decoration:none;font:400 12px/1 ' + NAS + ';letter-spacing:1.5px;color:#fff;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:linear-gradient(180deg,#ff8b40,#e8420a);box-shadow:0 10px 30px -10px rgba(253,75,3,.9)}.phx-vio .btn:hover{filter:brightness(1.12)}.phx-vio[dir=rtl] .vt{padding:34px 10px 30px 34px;text-align:right}.phx-vio[dir=rtl] .vx{right:auto;left:14px}',
     '#phx-wn .ctr{margin-top:16px;padding:14px 18px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,140,60,.25);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}',
     '#phx-wn .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:400 12px/1 ' + NAS + ';letter-spacing:2px;color:#ff8a3d}#phx-wn .ch em{font-style:normal;color:#a99d95;font-family:Arial,sans-serif;letter-spacing:0}',
     '#phx-wn .cl{display:flex;flex-wrap:wrap;gap:8px}#phx-wn .cf{display:inline-flex;align-items:center;gap:7px;padding:5px 9px 5px 5px;border-radius:9px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:default;transition:box-shadow .2s,transform .2s}#phx-wn .cf:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #fd4b03,0 0 16px -6px #fd4b03}#phx-wn .cf img{width:30px;height:22px;border-radius:3px;object-fit:cover}#phx-wn .cf b{font-size:13px;color:#ffc04d}',
@@ -342,6 +343,16 @@
     '.phx-wnd .pz{margin-top:3px;font:400 17px/1.1 ' + NAS + ';color:#ffc04d;text-shadow:0 0 14px rgba(255,140,0,.6)}',
     '.phx-wnd .tx{padding:9px 12px 12px}.phx-wnd .ev{color:#a99d95;font-size:11px;line-height:1.35}',
     '.phx-wnd .al{display:flex;align-items:center;justify-content:center;margin-top:10px;height:32px;border-radius:9px;background:rgba(253,75,3,.14);border:1px solid rgba(253,75,3,.45);color:#ffb27a;font-size:11.5px;font-weight:800;letter-spacing:.04em}.phx-wnd .al:hover{background:rgba(253,75,3,.3);color:#fff}',
+    '.phx-wnc{position:relative;margin:14px 0 0;border-radius:16px;overflow:hidden;cursor:pointer;color:#fff;font-family:Arial,sans-serif;background:radial-gradient(120% 70% at 50% 38%,rgba(253,75,3,.38),transparent 62%),linear-gradient(160deg,#2a1208,#0c0705);border:1px solid #fd4b03;box-shadow:0 18px 40px -22px #fd4b03;transition:transform .25s,box-shadow .25s}.phx-wnc:hover{transform:translateY(-3px);box-shadow:0 22px 46px -16px #fd4b03}',
+    '.phx-wnc .k{display:flex;align-items:center;gap:7px;padding:11px 12px 0;font:400 9.5px/1 ' + NAS + ';letter-spacing:2.2px;color:#ff8a3d}.phx-wnc .k em{margin-left:auto;font-style:normal;font:700 9.5px/1 Arial,sans-serif;letter-spacing:.14em;color:#ff4d4d;animation:phxWcL 1.4s ease-in-out infinite}.phx-wnc .k em::before{content:"● "}',
+    '@keyframes phxWcL{0%,100%{opacity:1}50%{opacity:.35}}',
+    '.phx-wnc .ph{position:relative;height:210px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.phx-wnc .gl{position:absolute;left:50%;bottom:18px;width:170px;height:170px;margin-left:-85px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,170,80,.45),inset 0 0 40px -6px #fd4b03;background:radial-gradient(circle,rgba(253,75,3,.5),rgba(253,75,3,0) 70%);animation:phxVr 6s ease-in-out infinite}',
+    '.phx-wnc .ph img{position:relative;z-index:1;height:200px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 16px rgba(253,75,3,.5));transition:transform .5s}.phx-wnc:hover .ph img{transform:scale(1.04)}',
+    '.phx-wnc .ph .nmv{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 10px 8px;text-align:center;background:linear-gradient(180deg,transparent,rgba(8,4,2,.94) 60%)}.phx-wnc .nmv b{display:block;font:400 14px/1.15 ' + NAS + ';letter-spacing:.5px}.phx-wnc .nmv small{display:block;margin-top:3px;color:#ff8a3d;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}',
+    '.phx-wnc .tx{padding:10px 12px 12px}.phx-wnc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}.phx-wnc li{position:relative;padding-left:16px;font-size:11.5px;font-weight:700;line-height:1.3}.phx-wnc li::before{content:"";position:absolute;left:1px;top:4px;width:7px;height:7px;background:#fd4b03;transform:rotate(45deg);box-shadow:0 0 8px #fd4b03}',
+    '.phx-wnc .tl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:7px 9px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,140,60,.35);border-radius:8px}.phx-wnc .tl small{color:#a99d95;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.phx-wnc .tt{font:400 14px/1 ' + NAS + ';color:#ffc04d;letter-spacing:1px;white-space:nowrap}',
+    '.phx-wnc .go{display:flex;align-items:center;justify-content:center;margin-top:10px;height:36px;font:400 10.5px/1 ' + NAS + ';letter-spacing:1.3px;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff8b40,#e8420a);box-shadow:0 8px 22px -10px rgba(253,75,3,.9);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}',
+    '@media (max-width:999px){.phx-wnc{display:none!important}}',
     '@media (max-width:999px){.phx-wnd{display:none!important}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -394,29 +405,63 @@
   var nxT = 0;
 
   /* 08.12.2026: «Участвовать» opens Violetta (registration for Challenge 2.0), cut-out photo, then Telegram */
+  /* 08.12.2026: Violetta popup + Challenge 2.0 banner/cabinet card in every site language: [name, role, text, perk 1, perk 2, message button, join button, card text] */
+  var VT = {
+    en: ['Violetta Chekhova', 'PHOINEXES company ambassador', 'Violetta will register you for Challenge 2.0 and answer all your questions. Message her on Telegram — it takes a couple of minutes.', '5% from your whole downline', '+10% Pulse Pro bonus', 'Message Violetta', 'Join now', 'Ends in'],
+    ru: ['Виолетта Чехова', 'Амбассадор компании PHOINEXES', 'Виолетта зарегистрирует вас в Challenge 2.0 и ответит на все вопросы. Напишите ей в Telegram — это займёт пару минут.', '5% от всей структуры', '+10% бонус на Pulse Pro', 'Написать Виолетте', 'Участвовать', 'До конца'],
+    mn: ['Виолетта Чехова', 'PHOINEXES компанийн амбассадор', 'Виолетта таныг Challenge 2.0-д бүртгэж, бүх асуултад тань хариулна. Түүнд Telegram-аар бичээрэй — хэдхэн минут л болно.', 'Бүх бүтцээс 5%', 'Pulse Pro-д +10% урамшуулал', 'Виолеттад бичих', 'Оролцох', 'Дуусахад'],
+    vi: ['Violetta Chekhova', 'Đại sứ công ty PHOINEXES', 'Violetta sẽ đăng ký cho bạn tham gia Challenge 2.0 và giải đáp mọi thắc mắc. Hãy nhắn cho cô ấy trên Telegram — chỉ mất vài phút.', '5% từ toàn bộ hệ thống', 'Thưởng +10% cho Pulse Pro', 'Nhắn tin cho Violetta', 'Tham gia', 'Kết thúc sau'],
+    ms: ['Violetta Chekhova', 'Duta syarikat PHOINEXES', 'Violetta akan mendaftarkan anda untuk Challenge 2.0 dan menjawab semua soalan anda. Hantar mesej kepadanya di Telegram — hanya beberapa minit.', '5% daripada seluruh struktur', 'Bonus +10% untuk Pulse Pro', 'Mesej Violetta', 'Sertai', 'Berakhir dalam'],
+    th: ['Violetta Chekhova', 'แอมบาสเดอร์ของบริษัท PHOINEXES', 'Violetta จะลงทะเบียนให้คุณเข้าร่วม Challenge 2.0 และตอบทุกคำถาม ส่งข้อความหาเธอทาง Telegram — ใช้เวลาเพียงไม่กี่นาที', '5% จากทั้งโครงสร้าง', 'โบนัส +10% สำหรับ Pulse Pro', 'ส่งข้อความถึง Violetta', 'เข้าร่วม', 'สิ้นสุดใน'],
+    pl: ['Violetta Chekhova', 'Ambasadorka firmy PHOINEXES', 'Violetta zarejestruje Cię w Challenge 2.0 i odpowie na wszystkie pytania. Napisz do niej na Telegramie — zajmie to kilka minut.', '5% z całej struktury', '+10% bonusu na Pulse Pro', 'Napisz do Violetty', 'Weź udział', 'Koniec za'],
+    de: ['Violetta Chekhova', 'Botschafterin der Firma PHOINEXES', 'Violetta meldet Sie für die Challenge 2.0 an und beantwortet alle Ihre Fragen. Schreiben Sie ihr auf Telegram — es dauert nur ein paar Minuten.', '5% aus Ihrer gesamten Struktur', '+10% Bonus auf Pulse Pro', 'Violetta schreiben', 'Teilnehmen', 'Endet in'],
+    es: ['Violetta Chekhova', 'Embajadora de la empresa PHOINEXES', 'Violetta te inscribirá en el Challenge 2.0 y responderá todas tus preguntas. Escríbele por Telegram: solo te llevará un par de minutos.', '5% de toda tu estructura', '+10% de bono en Pulse Pro', 'Escribir a Violetta', 'Participar', 'Termina en'],
+    fr: ['Violetta Chekhova', 'Ambassadrice de la société PHOINEXES', 'Violetta vous inscrira au Challenge 2.0 et répondra à toutes vos questions. Écrivez-lui sur Telegram — cela ne prend que quelques minutes.', '5 % de toute votre structure', '+10 % de bonus sur Pulse Pro', 'Écrire à Violetta', 'Participer', 'Fin dans'],
+    it: ['Violetta Chekhova', 'Ambasciatrice dell’azienda PHOINEXES', 'Violetta ti iscriverà alla Challenge 2.0 e risponderà a tutte le tue domande. Scrivile su Telegram — bastano un paio di minuti.', '5% da tutta la struttura', '+10% di bonus su Pulse Pro', 'Scrivi a Violetta', 'Partecipa', 'Termina tra'],
+    pt: ['Violetta Chekhova', 'Embaixadora da empresa PHOINEXES', 'A Violetta vai cadastrar você no Challenge 2.0 e responder a todas as suas dúvidas. Mande uma mensagem para ela no Telegram — leva só alguns minutos.', '5% de toda a estrutura', '+10% de bônus no Pulse Pro', 'Falar com a Violetta', 'Participar', 'Termina em'],
+    ar: ['Violetta Chekhova', 'سفيرة شركة PHOINEXES', 'ستسجّلك فيوليتا في Challenge 2.0 وتجيب عن جميع أسئلتك. راسلها على Telegram — لن يستغرق الأمر سوى بضع دقائق.', '5% من كامل هيكلك', 'مكافأة +10% على Pulse Pro', 'راسل فيوليتا', 'شارك الآن', 'ينتهي خلال'],
+    fa: ['Violetta Chekhova', 'سفیر شرکت PHOINEXES', 'ویولتا شما را در Challenge 2.0 ثبت‌نام می‌کند و به همه سؤالاتتان پاسخ می‌دهد. در Telegram به او پیام دهید — فقط چند دقیقه طول می‌کشد.', '5% از کل ساختار', 'پاداش +10% برای Pulse Pro', 'پیام به ویولتا', 'شرکت کنید', 'پایان تا'],
+    hi: ['Violetta Chekhova', 'PHOINEXES कंपनी की एंबेसडर', 'Violetta आपको Challenge 2.0 में रजिस्टर करेंगी और आपके सभी सवालों के जवाब देंगी। उन्हें Telegram पर संदेश भेजें — इसमें बस कुछ मिनट लगेंगे।', 'पूरी संरचना से 5%', 'Pulse Pro पर +10% बोनस', 'Violetta को संदेश भेजें', 'भाग लें', 'समाप्ति में'],
+    ja: ['Violetta Chekhova', 'PHOINEXES 公式アンバサダー', 'Violetta が Challenge 2.0 への登録をお手伝いし、すべての質問にお答えします。Telegram でメッセージを送ってください — 数分で完了します。', 'ストラクチャー全体から5%', 'Pulse Pro に+10%ボーナス', 'Violetta にメッセージ', '参加する', '終了まで'],
+    ko: ['Violetta Chekhova', 'PHOINEXES 공식 앰배서더', 'Violetta가 Challenge 2.0 등록을 도와드리고 모든 질문에 답해 드립니다. Telegram으로 메시지를 보내세요 — 몇 분이면 됩니다.', '전체 구조에서 5%', 'Pulse Pro +10% 보너스', 'Violetta에게 메시지', '참여하기', '종료까지'],
+    fil: ['Violetta Chekhova', 'Ambassador ng kumpanyang PHOINEXES', 'Irerehistro ka ni Violetta sa Challenge 2.0 at sasagutin niya ang lahat ng tanong mo. Mag-message sa kanya sa Telegram — ilang minuto lang ito.', '5% mula sa buong istruktura', '+10% bonus sa Pulse Pro', 'I-message si Violetta', 'Sumali', 'Matatapos sa'],
+    ka: ['Violetta Chekhova', 'PHOINEXES-ის ამბასადორი', 'ვიოლეტა დაგარეგისტრირებთ Challenge 2.0-ში და უპასუხებს ყველა თქვენს კითხვას. მისწერეთ მას Telegram-ში — ამას მხოლოდ რამდენიმე წუთი დასჭირდება.', '5% მთელი სტრუქტურიდან', '+10% ბონუსი Pulse Pro-ზე', 'მისწერეთ ვიოლეტას', 'მონაწილეობა', 'დასრულებამდე'],
+    am: ['Violetta Chekhova', 'የPHOINEXES ኩባንያ አምባሳደር', 'ቪዮሌታ በChallenge 2.0 ታስመዘግብዎታለች፤ ሁሉንም ጥያቄዎችዎን ትመልሳለች። በTelegram መልዕክት ይላኩላት — ጥቂት ደቂቃዎች ብቻ ይወስዳል።', 'ከመላው መዋቅር 5%', 'ለPulse Pro +10% ቦነስ', 'ለቪዮሌታ ይጻፉ', 'ይሳተፉ', 'ለማብቃት']
+  };
+  var lgV = function () {
+    var w = window.__phxLang; if (w && VT[w]) return w;
+    var h = (document.documentElement.lang || '').toLowerCase(); if (/^fil/.test(h)) return 'fil';
+    h = h.slice(0, 2); if (VT[h]) return h;
+    try { var c = localStorage.getItem('phxLang'); if (c && VT[c]) return c; } catch (e) {}
+    return 'en';
+  };
+  /* time left as [d, h, m, s] */
+  var left4 = function () { var l = Math.max(0, NEXT.end - Date.now()); return [Math.floor(l / 864e5), Math.floor(l / 36e5) % 24, Math.floor(l / 6e4) % 60, Math.floor(l / 1e3) % 60]; };
   var VIO_IMG = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/32a9bb96-b763-45c7-a9f6-87478fe9f11d.webp';
-  var vio = function (ru) {
-    if (!ov || ov.querySelector('.vio')) return;
-    var d = document.createElement('div'); d.className = 'vio';
+  var vio = function () {
+    if (document.querySelector('.phx-vio')) return;
+    var lg = lgV(), V = VT[lg];
+    var d = document.createElement('div'); d.className = 'phx-vio'; d.setAttribute('translate', 'no'); if (lg === 'ar' || lg === 'fa') d.setAttribute('dir', 'rtl');
     d.innerHTML = '<div class="vc"><button type="button" class="vx" aria-label="close">×</button>' +
       '<div class="vp"><i class="vr"></i><i class="vr r2"></i><img src="' + VIO_IMG + '" alt=""></div>' +
       '<div class="vt"><span class="vch">PHOINEXES CHALLENGE 2.0</span>' +
-      '<h4>' + esc(ru ? 'Виолетта Чехова' : 'Violetta Chekhova') + '</h4>' +
-      '<div class="vrole">' + esc(ru ? 'Амбассадор компании PHOINEXES' : 'PHOINEXES company ambassador') + '</div>' +
-      '<p>' + esc(ru ? 'Виолетта зарегистрирует вас в Challenge 2.0 и ответит на все вопросы. Напишите ей в Telegram — это займёт пару минут.' : 'Violetta will register you for Challenge 2.0 and answer all your questions. Message her on Telegram — it takes a couple of minutes.') + '</p>' +
-      '<ul><li>' + esc(ru ? NEXT.ru.split(' · ')[0] : NEXT.en.split(' · ')[0]) + '</li><li>' + esc(ru ? NEXT.ru.split(' · ')[1] : NEXT.en.split(' · ')[1]) + '</li></ul>' +
-      '<a class="btn vtg" href="' + NEXT.link + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.8 15.6l-.4 5.4c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-17c.3-1.5-.5-2.1-1.5-1.7L1.4 9.9c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2"/></svg>' + esc(ru ? 'Написать Виолетте' : 'Message Violetta') + '</a>' +
+      '<h4>' + esc(V[0]) + '</h4>' +
+      '<div class="vrole">' + esc(V[1]) + '</div>' +
+      '<p>' + esc(V[2]) + '</p>' +
+      '<ul><li>' + esc(V[3]) + '</li><li>' + esc(V[4]) + '</li></ul>' +
+      '<a class="btn vtg" href="' + NEXT.link + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.8 15.6l-.4 5.4c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-17c.3-1.5-.5-2.1-1.5-1.7L1.4 9.9c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2"/></svg>' + esc(V[5]) + '</a>' +
       '<small class="vat">@' + NEXT.link.split('/').pop() + '</small></div></div>';
-    ov.appendChild(d);
+    document.body.appendChild(d);
     requestAnimationFrame(function () { d.classList.add('on'); });
-    var close = function () { d.classList.remove('on'); setTimeout(function () { d.remove(); }, 250); };
+    var close = function () { d.classList.remove('on'); document.removeEventListener('keydown', ek, true); setTimeout(function () { d.remove(); }, 250); };
+    var ek = function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }; document.addEventListener('keydown', ek, true);
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.vx')) close(); });
   };
   var renderNext = function () {
     var box = ov.querySelector('.nx'), ru = RU(); clearInterval(nxT);
     if (Date.now() > NEXT.end) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="nb"><div class="nl"><span class="lv">● LIVE</span><b>' + esc(NEXT.title) + '</b><small>' + esc(ru ? NEXT.ru : NEXT.en) + '</small></div><div class="tm"></div><button type="button" class="btn vgo">' + esc(ru ? 'Участвовать' : 'Join now') + ' →</button></div>';
-    box.querySelector('.vgo').addEventListener('click', function () { vio(ru); });
+    box.innerHTML = '<div class="nb"><div class="nl"><span class="lv">● LIVE</span><b>' + esc(NEXT.title) + '</b><small>' + esc(VT[lgV()][3] + ' · ' + VT[lgV()][4]) + '</small></div><div class="tm"></div><button type="button" class="btn vgo">' + esc(VT[lgV()][6]) + ' →</button></div>';
+    box.querySelector('.vgo').addEventListener('click', function () { vio(); });
     var tm = box.querySelector('.tm'), lb = ru ? ['дн', 'ч', 'мин', 'сек'] : ['d', 'h', 'm', 's'];
     var tick = function () {
       var l = Math.max(0, NEXT.end - Date.now()), v = [Math.floor(l / 864e5), Math.floor(l / 36e5) % 24, Math.floor(l / 6e4) % 60, Math.floor(l / 1e3) % 60];
@@ -497,7 +542,7 @@
     d.addEventListener('click', function (ev2) { if (ev2.target === d || ev2.target.closest('.bk')) d.remove(); });
     ov.appendChild(d);
   };
-  var onKey = function (e) { if (e.key !== 'Escape' || !ov) return; var v = ov.querySelector('.vio'); if (v) { v.remove(); return; } var d = ov.querySelector('.dt'); if (d) d.remove(); else close(); };
+  var onKey = function (e) { if (e.key !== 'Escape' || !ov) return; var d = ov.querySelector('.dt'); if (d) d.remove(); else close(); };
   var close = function () {
     if (!ov) return; clearInterval(nxT); ov.remove(); ov = null; document.documentElement.classList.remove('phx-wn-on'); document.removeEventListener('keydown', onKey);
     if (location.hash === '#winners') try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -580,7 +625,27 @@
     pdf.parentNode.insertBefore(d, pdf.nextSibling);
   };
 
-  var tick = function () { try { addNav(); addDay(); } catch (e) {} };
+  /* 08.12.2026: Challenge 2.0 card under «Партнёр дня» in the cabinet sidebar — Violetta, perks, live timer; opens the Violetta window */
+  var two = function (x) { return ('0' + x).slice(-2); };
+  var wncT = 0;
+  var addCh = function () {
+    var ex = document.querySelector('.phx-wnc');
+    if (Date.now() > NEXT.end) { if (ex) ex.remove(); return; }
+    var day = document.querySelector('.phx-wnd');
+    if (!day) { if (ex) ex.remove(); return; }
+    if (ex) { if (ex.previousElementSibling !== day) day.parentNode.insertBefore(ex, day.nextSibling); return; }
+    var lg = lgV(), V = VT[lg];
+    var d = document.createElement('div'); d.className = 'phx-wnc'; d.setAttribute('translate', 'no'); if (lg === 'ar' || lg === 'fa') d.setAttribute('dir', 'rtl');
+    d.innerHTML = '<div class="k"><span>CHALLENGE 2.0</span><em>LIVE</em></div>' +
+      '<div class="ph"><i class="gl"></i><img src="' + VIO_IMG + '" alt=""><div class="nmv"><b>' + esc(V[0]) + '</b><small>' + esc(V[1]) + '</small></div></div>' +
+      '<div class="tx"><ul><li>' + esc(V[3]) + '</li><li>' + esc(V[4]) + '</li></ul><div class="tl"><small>' + esc(V[7]) + '</small><span class="tt"></span></div><span class="go">' + esc(V[6]) + ' →</span></div>';
+    d.addEventListener('click', function () { vio(); });
+    day.parentNode.insertBefore(d, day.nextSibling);
+    var upd = function () { var t = document.querySelector('.phx-wnc .tt'); if (!t) return; var v = left4(); t.textContent = v[0] + ':' + two(v[1]) + ':' + two(v[2]) + ':' + two(v[3]); };
+    upd(); clearInterval(wncT); wncT = setInterval(upd, 1000);
+  };
+
+  var tick = function () { try { addNav(); addDay(); addCh(); } catch (e) {} };
   tick(); setTimeout(tick, 1500); setTimeout(tick, 4000);
   var dt = 0; new MutationObserver(function () { clearTimeout(dt); dt = setTimeout(tick, 400); }).observe(document.body, { childList: true, subtree: true });
   if (location.hash === '#winners') setTimeout(function () { open(); }, 600);
