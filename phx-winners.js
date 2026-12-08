@@ -100,6 +100,8 @@
     ['Artur Broudy', 'ae', '$4,800', '$4,800', 'ch1', '2026-12-07']
   ];
 
+  /* cards hidden on request (sprite slot kept so the other images stay in place): 0 = July giveaway poster */
+  var HIDE = { 0: 1 };
   var L0 = (window.__phxLang || document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   var RU = function () { return /^ru/.test((window.__phxLang || document.documentElement.lang || 'en').toLowerCase()); };
   var T = function () {
@@ -180,8 +182,8 @@
   };
   var render = function () {
     if (!ov) return; var t = T(), g = ov.querySelector('.gr'), f = ov.querySelector('.ft');
-    f.innerHTML = cats.map(function (c) { var n = c === 'all' ? W.length : W.filter(function (w) { return EV[w[4]][0] === c; }).length; return n ? '<button type="button" data-c="' + c + '" class="' + (c === cur ? 'on' : '') + '">' + esc(t[c]) + '<b>' + n + '</b></button>' : ''; }).join('');
-    var list = W.map(function (w, i) { return [w, i]; }).filter(function (x) { return cur === 'all' || EV[x[0][4]][0] === cur; }).sort(function (a, b) { return (b[0][5] || '').localeCompare(a[0][5] || ''); });
+    f.innerHTML = cats.map(function (c) { var n = W.filter(function (w, i) { return !HIDE[i] && (c === 'all' || EV[w[4]][0] === c); }).length; return n ? '<button type="button" data-c="' + c + '" class="' + (c === cur ? 'on' : '') + '">' + esc(t[c]) + '<b>' + n + '</b></button>' : ''; }).join('');
+    var list = W.map(function (w, i) { return [w, i]; }).filter(function (x) { return !HIDE[x[1]] && (cur === 'all' || EV[x[0][4]][0] === cur); }).sort(function (a, b) { return (b[0][5] || '').localeCompare(a[0][5] || ''); });
     g.innerHTML = list.map(function (x) { return cardHtml(x[0], x[1]); }).join('');
   };
   var detail = function (i) {
@@ -242,7 +244,7 @@
   };
 
   /* winner of the day: individuals only, a new one each UTC day */
-  var DAY = W.map(function (w, i) { return w[8] ? -1 : i; }).filter(function (i) { return i >= 0; });
+  var DAY = W.map(function (w, i) { return w[8] || HIDE[i] ? -1 : i; }).filter(function (i) { return i >= 0; });
   var addDay = function () {
     if (window.innerWidth < 1000) return;
     var pdf = document.querySelector('.cabMenuContainer .phx-pdfc'), side = document.querySelector('.cabMenuContainer');
