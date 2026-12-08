@@ -24,9 +24,9 @@
     lc2: ['ch', '2026-11-16', 'Leadership Challenge · 13.11 – 15.11', 'Leadership Challenge · 13.11 – 15.11',
       'Трёхдневный челлендж для лидеров. Победители из девяти стран показали настоящее лидерство и командную работу и получили бонусы до $10,000.',
       'A three-day challenge for leaders. Winners from nine countries showed true leadership and teamwork and earned bonuses of up to $10,000.'],
-    ch1: ['ch', '2026-12-06', 'PHOINEXES Challenge · бонус 5% от роста оборота', 'PHOINEXES Challenge · 5% bonus on turnover growth',
-      '43 лидера из 15 стран увеличили оборот своей структуры и получили 5% от прироста. Всего выплачено больше $83,000 бонусов.',
-      '43 leaders from 15 countries grew their structure’s turnover and earned 5% of the growth — more than $83,000 in bonuses in total.'],
+    ch1: ['ch', '2026-12-06', 'PHOINEXES Challenge · бонус от роста оборота', 'PHOINEXES Challenge · bonus on turnover growth',
+      '43 лидера из 15 стран увеличили оборот своей структуры и получили бонусы от прироста. Всего выплачено больше $83,000 бонусов.',
+      '43 leaders from 15 countries grew their structure’s turnover and earned bonuses on the growth — more than $83,000 in bonuses in total.'],
     chat: ['chat', '', 'Еженедельный розыгрыш в чате', 'Weekly chat draw',
       'Самые активные участники чата PHOINEXES Official получают билеты за сообщения. Каждое воскресенье в 17:00 UTC бот выбирает победителя — $10 на депозит в подарок, без своего вложения.',
       'Active members of the PHOINEXES Official chat collect tickets for their messages. Every Sunday at 17:00 UTC the bot picks a winner — a $10 deposit bonus as a gift, no own deposit needed.'],
@@ -162,10 +162,10 @@
   var T = function () {
     return RU() ? { nav: 'Победители', title: 'Наши победители', sub: 'Партнёры PHOINEXES, которые выиграли конкурсы, челленджи и получили награды компании',
       all: 'Все', ch: 'Челленджи', gw: 'Розыгрыши', chat: 'Чат', award: 'Награды', game: 'Игра TAP', prize: 'Приз', close: 'Закрыть',
-      day: 'ПОБЕДИТЕЛЬ ДНЯ', allw: 'Все победители →', more: 'Подробнее', src: 'Пост в канале →', count: 'побед', back: '← Назад', gal: 'Галерея', rate: 'Рейтинг', total: 'Сумма', wins: 'Участий', rnote: 'Общий рейтинг по всем опубликованным результатам: челленджи, розыгрыши, награды и конкурсы чата. Сортировка по сумме призов.', none: '—' }
+      day: 'ПАРТНЁР ДНЯ', allw: 'Все победители →', more: 'Подробнее', src: 'Пост в канале →', count: 'побед', back: '← Назад', gal: 'Галерея', rate: 'Рейтинг', total: 'Сумма', wins: 'Участий', rnote: 'Общий рейтинг по всем опубликованным результатам: челленджи, розыгрыши, награды и конкурсы чата. Сортировка по сумме призов.', none: '—' }
       : { nav: 'Winners', title: 'Our winners', sub: 'PHOINEXES partners who won contests, challenges and company awards',
       all: 'All', ch: 'Challenges', gw: 'Giveaways', chat: 'Chat', award: 'Awards', game: 'TAP game', prize: 'Prize', close: 'Close',
-      day: 'WINNER OF THE DAY', allw: 'All winners →', more: 'Details', src: 'Channel post →', count: 'wins', back: '← Back', gal: 'Gallery', rate: 'Rating', total: 'Total', wins: 'Entries', rnote: 'Overall rating of all published results: challenges, giveaways, awards and chat contests. Sorted by total prizes.', none: '—' };
+      day: 'PARTNER OF THE DAY', allw: 'All winners →', more: 'Details', src: 'Channel post →', count: 'wins', back: '← Back', gal: 'Gallery', rate: 'Rating', total: 'Total', wins: 'Entries', rnote: 'Overall rating of all published results: challenges, giveaways, awards and chat contests. Sorted by total prizes.', none: '—' };
   };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var fmtD = function (d) { if (!d) return ''; var p = d.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
@@ -286,6 +286,18 @@
     '#phx-wn .nb{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:18px;margin-top:16px;padding:16px 20px;background:linear-gradient(90deg,rgba(253,75,3,.22),rgba(255,180,60,.06));box-shadow:inset 0 0 0 1px rgba(255,140,60,.55),0 0 30px -14px #fd4b03;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}',
     '#phx-wn .nl{display:flex;flex-direction:column;gap:5px;min-width:0}#phx-wn .nl .lv{font:700 11px/1 Arial,sans-serif;letter-spacing:.12em;color:#ff4d4d;animation:phxWwFl 1.4s ease-in-out infinite}#phx-wn .nl b{font:400 18px/1.1 ' + NAS + ';letter-spacing:1px}#phx-wn .nl small{color:#d6cdc7;font-size:13px}',
     '#phx-wn .tm{display:flex;gap:8px}#phx-wn .tm span{display:flex;flex-direction:column;align-items:center;min-width:54px;padding:8px 6px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,140,60,.4);clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}#phx-wn .tm b{font:400 22px/1 ' + NAS + ';color:#ffc04d}#phx-wn .tm i{font-style:normal;margin-top:4px;font-size:10px;color:#a99d95;text-transform:uppercase}',
+    '#phx-wn .nb button.btn{border:0;cursor:pointer;font:inherit}',
+    '#phx-wn .vio{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,3,2,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}#phx-wn .vio.on{opacity:1}',
+    '#phx-wn .vc{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);align-items:end;width:min(760px,100%);min-height:380px;background:radial-gradient(90% 120% at 20% 100%,rgba(253,75,3,.45),transparent 60%),linear-gradient(135deg,#2a1208,#120906 70%);box-shadow:inset 0 0 0 1px rgba(255,140,60,.55),0 40px 90px -30px #fd4b03;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}#phx-wn .vio.on .vc{transform:none}',
+    '#phx-wn .vx{position:absolute;right:14px;top:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:1;cursor:pointer}#phx-wn .vx:hover{background:#fd4b03}',
+    '#phx-wn .vp{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}#phx-wn .vp img{position:relative;z-index:1;width:100%;max-height:400px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 24px rgba(253,75,3,.55));transform:translateY(40px);opacity:0;transition:transform .6s .1s cubic-bezier(.2,.9,.3,1),opacity .5s .1s}#phx-wn .vio.on .vp img{transform:none;opacity:1}',
+    '#phx-wn .vr{position:absolute;left:50%;bottom:30px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:radial-gradient(circle,rgba(253,75,3,.55),rgba(253,75,3,0) 68%)}#phx-wn .vr.r2{background:none;box-shadow:0 0 0 1px rgba(255,170,80,.45),0 0 40px -6px #fd4b03 inset;width:220px;height:220px;margin-left:-110px;bottom:60px;animation:phxVr 6s ease-in-out infinite}',
+    '@keyframes phxVr{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}',
+    '#phx-wn .vt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:34px 34px 30px 10px}#phx-wn .vch{font:700 11px/1 Arial,sans-serif;letter-spacing:.14em;color:#ffb35c;padding:6px 10px;background:rgba(253,75,3,.16);box-shadow:inset 0 0 0 1px rgba(255,140,60,.5)}',
+    '#phx-wn .vt h4{margin:4px 0 0;font:400 28px/1.1 ' + NAS + ';color:#fff;letter-spacing:.5px}#phx-wn .vt h4 em{font-style:normal}#phx-wn .vrole{color:#ff8a3d;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}',
+    '#phx-wn .vt p{margin:0;color:#d6cdc7;font-size:15px;line-height:1.5}#phx-wn .vt ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}#phx-wn .vt li{position:relative;padding-left:22px;color:#fff;font-weight:700;font-size:14px}#phx-wn .vt li::before{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;background:#fd4b03;transform:rotate(45deg);box-shadow:0 0 10px #fd4b03}',
+    '#phx-wn .vtg{display:inline-flex;align-items:center;gap:10px;margin-top:6px}#phx-wn .vtg svg{width:20px;height:20px}#phx-wn .vat{color:#a99d95;font-size:12px}',
+    '@media (max-width:720px){#phx-wn .vc{grid-template-columns:1fr;min-height:0}#phx-wn .vp{height:230px}#phx-wn .vp img{max-height:230px}#phx-wn .vr{width:190px;height:190px;margin-left:-95px;bottom:10px}#phx-wn .vr.r2{width:170px;height:170px;margin-left:-85px;bottom:24px}#phx-wn .vt{padding:16px 22px 24px;align-items:center;text-align:center}#phx-wn .vt h4{font-size:23px}}',
     '#phx-wn .ctr{margin-top:16px;padding:14px 18px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,140,60,.25);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}',
     '#phx-wn .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:400 12px/1 ' + NAS + ';letter-spacing:2px;color:#ff8a3d}#phx-wn .ch em{font-style:normal;color:#a99d95;font-family:Arial,sans-serif;letter-spacing:0}',
     '#phx-wn .cl{display:flex;flex-wrap:wrap;gap:8px}#phx-wn .cf{display:inline-flex;align-items:center;gap:7px;padding:5px 9px 5px 5px;border-radius:9px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:default;transition:box-shadow .2s,transform .2s}#phx-wn .cf:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #fd4b03,0 0 16px -6px #fd4b03}#phx-wn .cf img{width:30px;height:22px;border-radius:3px;object-fit:cover}#phx-wn .cf b{font-size:13px;color:#ffc04d}',
@@ -380,10 +392,31 @@
   /* next / current contest with a live timer (Challenge 2.0 until 11.12.2026 23:59 UAE) */
   var NEXT = { end: Date.UTC(2026, 11, 11, 19, 59, 59), title: 'PHOINEXES CHALLENGE 2.0', ru: '5% от всей структуры · +10% бонус на Pulse Pro', en: '5% from your whole downline · +10% Pulse Pro bonus', link: 'https://t.me/Chekhovaphoinexes' };
   var nxT = 0;
+
+  /* 08.12.2026: «Участвовать» opens Violetta (registration for Challenge 2.0), cut-out photo, then Telegram */
+  var VIO_IMG = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/32a9bb96-b763-45c7-a9f6-87478fe9f11d.webp';
+  var vio = function (ru) {
+    if (!ov || ov.querySelector('.vio')) return;
+    var d = document.createElement('div'); d.className = 'vio';
+    d.innerHTML = '<div class="vc"><button type="button" class="vx" aria-label="close">×</button>' +
+      '<div class="vp"><i class="vr"></i><i class="vr r2"></i><img src="' + VIO_IMG + '" alt=""></div>' +
+      '<div class="vt"><span class="vch">PHOINEXES CHALLENGE 2.0</span>' +
+      '<h4>' + esc(ru ? 'Привет! Я Виолетта' : 'Hi! I’m Violetta') + ' <em>👋</em></h4>' +
+      '<div class="vrole">' + esc(ru ? 'Регистрация участников Challenge' : 'Challenge registration') + '</div>' +
+      '<p>' + esc(ru ? 'Зарегистрирую вас в Challenge 2.0 и отвечу на все вопросы. Напишите мне в Telegram — это займёт пару минут.' : 'I’ll register you for Challenge 2.0 and answer all your questions. Message me on Telegram — it takes a couple of minutes.') + '</p>' +
+      '<ul><li>' + esc(ru ? NEXT.ru.split(' · ')[0] : NEXT.en.split(' · ')[0]) + '</li><li>' + esc(ru ? NEXT.ru.split(' · ')[1] : NEXT.en.split(' · ')[1]) + '</li></ul>' +
+      '<a class="btn vtg" href="' + NEXT.link + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.8 15.6l-.4 5.4c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-17c.3-1.5-.5-2.1-1.5-1.7L1.4 9.9c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2"/></svg>' + esc(ru ? 'Написать Виолетте' : 'Message Violetta') + '</a>' +
+      '<small class="vat">@' + NEXT.link.split('/').pop() + '</small></div></div>';
+    ov.appendChild(d);
+    requestAnimationFrame(function () { d.classList.add('on'); });
+    var close = function () { d.classList.remove('on'); setTimeout(function () { d.remove(); }, 250); };
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.vx')) close(); });
+  };
   var renderNext = function () {
     var box = ov.querySelector('.nx'), ru = RU(); clearInterval(nxT);
     if (Date.now() > NEXT.end) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="nb"><div class="nl"><span class="lv">● LIVE</span><b>' + esc(NEXT.title) + '</b><small>' + esc(ru ? NEXT.ru : NEXT.en) + '</small></div><div class="tm"></div><a class="btn" href="' + NEXT.link + '" target="_blank" rel="noopener">' + esc(ru ? 'Участвовать' : 'Join now') + ' →</a></div>';
+    box.innerHTML = '<div class="nb"><div class="nl"><span class="lv">● LIVE</span><b>' + esc(NEXT.title) + '</b><small>' + esc(ru ? NEXT.ru : NEXT.en) + '</small></div><div class="tm"></div><button type="button" class="btn vgo">' + esc(ru ? 'Участвовать' : 'Join now') + ' →</button></div>';
+    box.querySelector('.vgo').addEventListener('click', function () { vio(ru); });
     var tm = box.querySelector('.tm'), lb = ru ? ['дн', 'ч', 'мин', 'сек'] : ['d', 'h', 'm', 's'];
     var tick = function () {
       var l = Math.max(0, NEXT.end - Date.now()), v = [Math.floor(l / 864e5), Math.floor(l / 36e5) % 24, Math.floor(l / 6e4) % 60, Math.floor(l / 1e3) % 60];
@@ -464,7 +497,7 @@
     d.addEventListener('click', function (ev2) { if (ev2.target === d || ev2.target.closest('.bk')) d.remove(); });
     ov.appendChild(d);
   };
-  var onKey = function (e) { if (e.key !== 'Escape' || !ov) return; var d = ov.querySelector('.dt'); if (d) d.remove(); else close(); };
+  var onKey = function (e) { if (e.key !== 'Escape' || !ov) return; var v = ov.querySelector('.vio'); if (v) { v.remove(); return; } var d = ov.querySelector('.dt'); if (d) d.remove(); else close(); };
   var close = function () {
     if (!ov) return; clearInterval(nxT); ov.remove(); ov = null; document.documentElement.classList.remove('phx-wn-on'); document.removeEventListener('keydown', onKey);
     if (location.hash === '#winners') try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
