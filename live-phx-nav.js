@@ -99,7 +99,7 @@
       a.classList.add('phx-nl'); a.setAttribute('data-k', k);
       if (!a.querySelector('.phx-ni')) { var i = document.createElement('i'); i.className = 'phx-ni'; i.innerHTML = IC[k] || ''; a.insertBefore(i, a.firstChild); }
       var p = ''; try { p = new URL(a.href, location.href).pathname; } catch (e) {}
-      a.classList.toggle('phx-on', !!p && p !== '/' && here.indexOf(p) === 0);
+      a.classList.toggle('phx-on', (a.getAttribute('href') || '').charAt(0) !== '#' && !!p && p !== '/' && here.indexOf(p) === 0); /* 08.12.2026: hash links (#learn, #zoom, #winners) are never the active page */
     });
   };
   deco();
