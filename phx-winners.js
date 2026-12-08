@@ -401,9 +401,9 @@
     d.innerHTML = '<div class="vc"><button type="button" class="vx" aria-label="close">×</button>' +
       '<div class="vp"><i class="vr"></i><i class="vr r2"></i><img src="' + VIO_IMG + '" alt=""></div>' +
       '<div class="vt"><span class="vch">PHOINEXES CHALLENGE 2.0</span>' +
-      '<h4>' + esc(ru ? 'Привет! Я Виолетта' : 'Hi! I’m Violetta') + ' <em>👋</em></h4>' +
-      '<div class="vrole">' + esc(ru ? 'Регистрация участников Challenge' : 'Challenge registration') + '</div>' +
-      '<p>' + esc(ru ? 'Зарегистрирую вас в Challenge 2.0 и отвечу на все вопросы. Напишите мне в Telegram — это займёт пару минут.' : 'I’ll register you for Challenge 2.0 and answer all your questions. Message me on Telegram — it takes a couple of minutes.') + '</p>' +
+      '<h4>' + esc(ru ? 'Виолетта Чехова' : 'Violetta Chekhova') + '</h4>' +
+      '<div class="vrole">' + esc(ru ? 'Амбассадор компании PHOINEXES' : 'PHOINEXES company ambassador') + '</div>' +
+      '<p>' + esc(ru ? 'Виолетта зарегистрирует вас в Challenge 2.0 и ответит на все вопросы. Напишите ей в Telegram — это займёт пару минут.' : 'Violetta will register you for Challenge 2.0 and answer all your questions. Message her on Telegram — it takes a couple of minutes.') + '</p>' +
       '<ul><li>' + esc(ru ? NEXT.ru.split(' · ')[0] : NEXT.en.split(' · ')[0]) + '</li><li>' + esc(ru ? NEXT.ru.split(' · ')[1] : NEXT.en.split(' · ')[1]) + '</li></ul>' +
       '<a class="btn vtg" href="' + NEXT.link + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.8 15.6l-.4 5.4c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-17c.3-1.5-.5-2.1-1.5-1.7L1.4 9.9c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2"/></svg>' + esc(ru ? 'Написать Виолетте' : 'Message Violetta') + '</a>' +
       '<small class="vat">@' + NEXT.link.split('/').pop() + '</small></div></div>';
