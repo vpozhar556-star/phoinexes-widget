@@ -84,16 +84,16 @@ window.__phxTestFile = true;
   var CONFIG = {
     jivoWidgetId: "WLWwgYq30l",
     zoom: {
-      enabled: false,                         // true = show countdown, false = hide
-      start: "2026-11-20T20:00:00+01:00",     // meeting start (20:00 Paris / 19:00 London)
-      link:  "https://us06web.zoom.us/j/85814471659?pwd=mzPpdRAUkPXavA0SQRLyGEYSxPYa7I.1",
-      title: "Live: How PHOINEXES makes profit",
-      liveMinutes: 120,                       // how long "LIVE NOW" stays after start
+      enabled: true,                          // true = show countdown, false = hide
+      start: "2026-12-10T15:00:00+01:00",     // 08.12.2026: Live Zoom — full presentation of AI PULSE, 15:00 Monaco / 14:00 London
+      link:  "https://us06web.zoom.us/j/82586638449?pwd=Am0W41u4ebvlp3p30r46QZyTKXwbmy.1",
+      title: "Live Zoom: Full presentation of AI PULSE",
+      liveMinutes: 150,                       // how long "LIVE NOW" stays after start
       theme: "green",                         // "green" or "" (orange)
-      kicker: "NEW INFORMATION",              // pulsing label on top
-      headline: "PULSE",                      // big glowing word ("" = no headline)
-      sub: "IMPROVED PERFORMANCE \u00B7 JOIN US",
-      button: "JOIN US"
+      kicker: "LIVE ZOOM",                    // pulsing label on top
+      headline: "AI PULSE",                   // big glowing word ("" = no headline)
+      sub: "FULL PRESENTATION \u00B7 DEC 10",
+      button: "JOIN ZOOM"
     },
     heroImage: true,                          // true = sharp still image instead of the hero video
     menuIntro: "on",                          // menu letters "compute" on open: "on" | "demo" (only with #phxdemo) | "off"
