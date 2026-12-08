@@ -401,7 +401,7 @@
 
   /* winner of the day: individuals only; a fixed shuffled order, so nobody repeats until everyone has been shown (same person from another contest is fine) */
   var DAY = (function () {
-    var a = W.map(function (w, i) { return w[8] || HIDE[i] ? -1 : i; }).filter(function (i) { return i >= 0; }), s = 20261208;
+    var a = W.map(function (w, i) { return w[8] || HIDE[i] || i === 2 ? -1 : i; }).filter(function (i) { return i >= 0; }), s = 20261208;
     var rnd = function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
     for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)), x = a[k]; a[k] = a[j]; a[j] = x; }
     for (var m = 1; m < a.length; m++) if (W[a[m]][0] === W[a[m - 1]][0]) { var y = a[m]; a[m] = a[(m + 2) % a.length]; a[(m + 2) % a.length] = y; }
