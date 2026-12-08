@@ -320,7 +320,7 @@
     if (!ov) {
       var t = T();
       ov = document.createElement('div'); ov.id = 'phx-wn'; ov.setAttribute('translate', 'no');
-      ov.innerHTML = '<button type="button" class="x" aria-label="' + esc(t.close) + '">×</button><div class="in"><div class="hd"><div class="ic">' + CAP + '</div><h2>' + esc(t.title) + '</h2></div><div class="sub">' + esc(t.sub) + '</div><div class="ft"></div><div class="gr"></div></div>';
+      ov.innerHTML = '<button type="button" class="x" aria-label="' + esc(t.close) + '">×</button><div class="in"><div class="hd"><div class="ic">' + CAP + '</div><h2>' + esc(t.title) + '</h2></div><div class="sub">' + esc(t.sub) + '</div><div class="md"></div><div class="ft"></div><div class="gr"></div></div>';
       ov.querySelector('.x').addEventListener('click', close);
       ov.addEventListener('click', function (e) {
         var m = e.target.closest('.md button'); if (m) { mode = m.getAttribute('data-m'); render(); return; }
