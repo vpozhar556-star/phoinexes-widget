@@ -417,9 +417,9 @@
     '#phx-wn .nb .btn.vgo,.phx-wnc .tx .go{animation:none!important}',
     '#phx-wn .pd .cr img{filter:drop-shadow(0 0 12px rgba(255,150,40,.9))!important;animation:phxLau2 3.4s ease-in-out infinite!important;will-change:transform,opacity}@keyframes phxLau2{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.04);opacity:1}}',
     '#phx-wn .st,#phx-wn .pd,#phx-wn .cd,#phx-wn .rw{contain:paint}',
-    '#phx-wn .cd .hf{position:absolute;left:0;right:0;top:0;bottom:40%;z-index:2;pointer-events:none;overflow:hidden}',
-    '#phx-wn .cd .hf i{position:absolute;bottom:-24px;opacity:0;animation:phxHf linear infinite;will-change:transform,opacity}#phx-wn .cd .hf svg{display:block;width:100%;height:100%;fill:#ff3b5c;filter:drop-shadow(0 0 6px rgba(255,59,92,.85))}#phx-wn .cd .hf i:nth-child(3n) svg{fill:#ff7a90}#phx-wn .cd .hf i:nth-child(4n) svg{fill:#ff2d55}',
-    '@keyframes phxHf{0%{transform:translate(0,0) scale(.6) rotate(-10deg);opacity:0}12%{opacity:1}50%{transform:translate(calc(var(--dx) * .5),-160px) scale(1) rotate(8deg)}85%{opacity:.85}100%{transform:translate(var(--dx),-330px) scale(1.15) rotate(-6deg);opacity:0}}',
+    '#phx-wn .cd .hf{position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;pointer-events:none;overflow:hidden}',
+    '#phx-wn .cd .hf i{position:absolute;opacity:0;animation:phxHf linear infinite;will-change:transform,opacity}#phx-wn .cd .hf svg{display:block;width:100%;height:100%;fill:#ff3b5c;filter:drop-shadow(0 0 6px rgba(255,59,92,.85))}#phx-wn .cd .hf i:nth-child(3n) svg{fill:#ff7a90}#phx-wn .cd .hf i:nth-child(4n) svg{fill:#ff2d55}',
+    '@keyframes phxHf{0%{transform:translate(0,0) scale(.4);opacity:0}8%{transform:translate(0,-8px) scale(.9);opacity:1}35%{transform:translate(calc(var(--dx) * .35),calc(var(--up) * .35)) scale(1) rotate(8deg);opacity:.95}70%{transform:translate(calc(var(--dx) * .75),calc(var(--up) * .7)) scale(1.05) rotate(-6deg);opacity:.5}100%{transform:translate(var(--dx),var(--up)) scale(1.1) rotate(4deg);opacity:0}}',
     '@media (prefers-reduced-motion:reduce){#phx-wn .cd .hf{display:none}}',
     '#phx-wn:not(.lkok) .lk{display:none!important}',
     '#phx-wn .lk{position:absolute;right:8px;top:-42px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:15px;cursor:pointer;color:#fff;background:rgba(10,6,4,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 16px -6px #000;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .2s,background .2s;user-select:none}',
@@ -497,10 +497,13 @@
       var c = x[0], n = Math.min(4 + Math.floor((x[1] - 6) / 2), 22), f = c.querySelector('.hf');
       if (f && +f.getAttribute('data-n') === n) return;
       if (f) f.remove();
+      /* the hearts start from the like button itself and rise to the top of the picture */
+      var lb = c.querySelector('.lk'), cr = c.getBoundingClientRect(), lr = lb ? lb.getBoundingClientRect() : null;
+      var ox = lr && lr.width ? lr.left - cr.left + 17 : cr.width - 40, oy = lr && lr.height ? lr.top - cr.top + lr.height / 2 : cr.width * 1.1;
       var h = '';
       for (var k = 0; k < n; k++) {
-        var sz = 12 + Math.random() * 12, l = 8 + Math.random() * 84, d = 2.6 + Math.random() * 2.4, dl = -Math.random() * 5, dx = (Math.random() - .5) * 60;
-        h += '<i style="left:' + l.toFixed(1) + '%;width:' + sz.toFixed(0) + 'px;height:' + sz.toFixed(0) + 'px;--dx:' + dx.toFixed(0) + 'px;animation-duration:' + d.toFixed(2) + 's;animation-delay:' + dl.toFixed(2) + 's">' + HSVG + '</i>';
+        var sz = 11 + Math.random() * 11, d = 2.4 + Math.random() * 2.2, dl = -Math.random() * 4.6, dx = -20 - Math.random() * 90 + Math.random() * 40;
+        h += '<i style="left:' + (ox - sz / 2).toFixed(0) + 'px;top:' + (oy - sz / 2).toFixed(0) + 'px;width:' + sz.toFixed(0) + 'px;height:' + sz.toFixed(0) + 'px;--dx:' + dx.toFixed(0) + 'px;--up:' + (-oy - 10).toFixed(0) + 'px;animation-duration:' + d.toFixed(2) + 's;animation-delay:' + dl.toFixed(2) + 's">' + HSVG + '</i>';
       }
       f = document.createElement('div'); f.className = 'hf'; f.setAttribute('data-n', n); f.setAttribute('aria-hidden', 'true'); f.innerHTML = h; c.appendChild(f);
     });
