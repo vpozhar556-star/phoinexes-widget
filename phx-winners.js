@@ -228,7 +228,7 @@
     '#phx-wn .cd{position:relative;cursor:pointer;border-radius:14px;overflow:hidden;background:#140b07;border:1px solid rgba(253,75,3,.25);padding:0;color:inherit;font:inherit;text-align:left;transition:transform .2s,box-shadow .2s,border-color .2s}',
     '#phx-wn .cd:hover{transform:translateY(-4px);box-shadow:0 16px 34px -16px rgba(253,75,3,.9)}',
     '#phx-wn .cd .im{aspect-ratio:4/5;width:100%}#phx-wn .cd>.rb{position:absolute;top:8px;left:8px;z-index:1}',
-    '#phx-wn .cd .tx{padding:9px 11px 11px}#phx-wn .cd .r1{display:flex;justify-content:space-between;align-items:center;gap:6px}',
+    '#phx-wn .cd .tx{position:relative;padding:9px 11px 11px}#phx-wn .cd .tx.fg{background:linear-gradient(180deg,rgba(20,11,7,.62),rgba(20,11,7,.8)),var(--fg) center/cover no-repeat;text-shadow:0 1px 3px rgba(0,0,0,.9)}#phx-wn .cd .tx.fg .ev{color:#d6cdc7}#phx-wn .cd .r1{display:flex;justify-content:space-between;align-items:center;gap:6px}',
     '#phx-wn .cd .tn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--c,#a6a6a6)}#phx-wn .cd .pz{font-weight:800;font-size:14px;color:#ffb347;white-space:nowrap}',
     '#phx-wn .cd .nm{margin-top:5px;font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center;min-width:0}#phx-wn .cd .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '#phx-wn .cd .ev{margin-top:3px;color:#8d837c;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
@@ -366,7 +366,7 @@
   var tName = function (p) { return p ? tLabel(p.t) : ''; };
   var cardHtml = function (w, i) {
     var pp = CARDP[i];
-    return '<button type="button" class="cd' + (pp ? ' tc-' + pp.t[0] : '') + '" data-i="' + i + '">' + badge(pp) + (isNew(w) ? '<span class="nw">NEW</span>' : '') + '<div class="im" style="' + bg(i) + '"></div><div class="tx">' +
+    return '<button type="button" class="cd' + (pp ? ' tc-' + pp.t[0] : '') + '" data-i="' + i + '">' + badge(pp) + (isNew(w) ? '<span class="nw">NEW</span>' : '') + '<div class="im" style="' + bg(i) + '"></div><div class="tx' + (w[1] ? ' fg' : '') + '"' + (w[1] ? ' style="--fg:url(https://flagcdn.com/w320/' + w[1] + '.png)"' : '') + '>' +
       '<div class="r1"><span class="tn">' + (pp ? '◆ ' + esc(tName(pp)) : '') + '</span><span class="pz">' + esc(prize(w)) + '</span></div>' +
       '<div class="nm">' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></div><div class="ev">' + esc(evT(w[4])) + (w[5] ? ' · ' + fmtD(w[5]) : '') + '</div></div></button>';
   };
