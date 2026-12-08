@@ -285,6 +285,20 @@
     '@keyframes phxPdAv{0%,100%{box-shadow:0 0 18px -6px var(--c)}50%{box-shadow:0 0 34px -2px var(--c)}}',
     '#phx-wn .pd .cr{z-index:2}',
     '#phx-wn .pd .pim{width:100%;max-width:230px;aspect-ratio:4/5;border-radius:14px;box-shadow:0 0 0 2px var(--c),0 0 28px -6px var(--c)}#phx-wn .pd.p1 .pim{max-width:270px}#phx-wn .pd .pl,#phx-wn .pd .cr{z-index:2}#phx-wn .pd .pl{text-shadow:0 2px 6px #000}',
+    '#phx-wn .pd>*:not(.pfire){position:relative;z-index:1}#phx-wn .pd>.cr,#phx-wn .pd>.pl{position:absolute;z-index:2}',
+    '#phx-wn .pfire{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}',
+    '#phx-wn .pfire .fl1,#phx-wn .pfire .fl2{position:absolute;left:-10%;right:-10%;bottom:-30px;height:55%;background:radial-gradient(40% 70% at 25% 100%,color-mix(in srgb,var(--c) 75%,#fff 0%),transparent 70%),radial-gradient(35% 80% at 55% 100%,color-mix(in srgb,var(--c) 85%,#ffd27a),transparent 70%),radial-gradient(40% 65% at 82% 100%,var(--c),transparent 70%);filter:blur(14px);opacity:.55;transform-origin:50% 100%;animation:phxFl1 2.6s ease-in-out infinite alternate}',
+    '#phx-wn .pfire .fl2{height:40%;opacity:.45;filter:blur(10px);background:radial-gradient(30% 75% at 38% 100%,color-mix(in srgb,var(--c) 60%,#fff3c0),transparent 70%),radial-gradient(30% 70% at 70% 100%,color-mix(in srgb,var(--c) 70%,#ffb347),transparent 70%);animation:phxFl2 1.9s ease-in-out infinite alternate}',
+    '@keyframes phxFl1{0%{transform:scaleY(.85) translateX(-2%);opacity:.45}50%{transform:scaleY(1.08) translateX(1%);opacity:.62}100%{transform:scaleY(.95) translateX(2%);opacity:.5}}',
+    '@keyframes phxFl2{0%{transform:scaleY(.9) translateX(2%);opacity:.35}100%{transform:scaleY(1.15) translateX(-2%);opacity:.55}}',
+    '#phx-wn .pfire i.pe,#phx-wn .pfire i.as{position:absolute;bottom:-8px;border-radius:50%;animation:phxEmb linear infinite;will-change:transform,opacity}',
+    '#phx-wn .pfire .pe{background:radial-gradient(circle,#fff6d8 0,color-mix(in srgb,var(--c) 70%,#ffd27a) 40%,var(--c) 68%,transparent 72%);box-shadow:0 0 6px 1px var(--c),0 0 14px 2px color-mix(in srgb,var(--c) 45%,transparent)}',
+    '#phx-wn .pfire .as{border-radius:30% 60% 40% 50%!important;background:rgba(190,170,160,.5);box-shadow:0 0 4px color-mix(in srgb,var(--c) 50%,transparent)}',
+    '#phx-wn .pd{animation:phxPdBurn 3.2s ease-in-out infinite alternate}#phx-wn .pd.p2{animation-delay:-1.1s}#phx-wn .pd.p3{animation-delay:-2.2s}',
+    '@keyframes phxPdBurn{0%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 20px 50px -20px var(--c),0 0 26px -10px var(--c)}100%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 75%,transparent),0 20px 60px -14px var(--c),0 0 46px -6px var(--c)}}',
+    '@media (prefers-reduced-motion:reduce){#phx-wn .pfire i,#phx-wn .pd{animation:none!important}}',
+    '#phx-wn .lgp{position:relative}#phx-wn .lgp .lg{max-height:62px;overflow:hidden;transition:max-height .45s ease;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}#phx-wn .lgp.open .lg{max-height:600px;-webkit-mask:none;mask:none}',
+    '#phx-wn .lgx{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:8px;border:0;background:none;cursor:pointer;color:#ff8a3d;font:400 10.5px/1 ' + NAS + ';letter-spacing:2px;text-transform:uppercase}#phx-wn .lgx:hover{color:#ffc04d}#phx-wn .lgx i{font-style:normal;transition:transform .3s}#phx-wn .lgp.open .lgx i{transform:rotate(180deg)}#phx-wn .lgx span:nth-child(2),#phx-wn .lgp.open .lgx span:first-child{display:none}#phx-wn .lgp.open .lgx span:nth-child(2){display:inline}',
     '@media (max-width:760px){#phx-wn .pod{grid-template-columns:1fr;gap:12px}#phx-wn .pd.p1{order:-1}#phx-wn .pd,#phx-wn .pd.p1,#phx-wn .pd.p2,#phx-wn .pd.p3{min-height:0}}',
     '#phx-wn .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}',
     '#phx-wn .st{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px 18px 18px;background:linear-gradient(90deg,rgba(255,140,60,.07) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(0deg,rgba(255,140,60,.07) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(90% 120% at 100% 0%,rgba(253,75,3,.28),transparent 55%),linear-gradient(160deg,#241008,#0c0705);box-shadow:inset 0 0 0 1px rgba(255,140,60,.32),inset 0 -30px 40px -30px rgba(253,75,3,.35);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}',
@@ -382,6 +396,16 @@
     for (var k = 0; k < 34; k++) {
       var ash = k % 5 === 4, sz = ash ? 3 + rnd() * 3 : 2 + rnd() * 4, x = 4 + rnd() * 92, dur = 5 + rnd() * 6, del = -rnd() * 11, dx = (rnd() - .5) * 80;
       h += '<i class="' + (ash ? 'as' : 'ek') + '" style="left:' + x.toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;--dx:' + dx.toFixed(0) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + del.toFixed(1) + 's"></i>';
+    }
+    return h + '</div>';
+  };
+  /* 08.12.2026: podium cards burn in their rarity colour — flickering flame at the bottom + embers and ash rising inside the card */
+  var fireP = function (k) {
+    var h = '<div class="pfire" aria-hidden="true"><i class="fl1"></i><i class="fl2"></i>', r = 11 + k * 37;
+    var rnd = function () { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+    for (var j = 0; j < 22; j++) {
+      var ash = j % 4 === 3, sz = ash ? 3 + rnd() * 3 : 2 + rnd() * 3.5, x = 3 + rnd() * 94, dur = 4.5 + rnd() * 5, del = -rnd() * 9.5, dx = (rnd() - .5) * 60;
+      h += '<i class="' + (ash ? 'as' : 'pe') + '" style="left:' + x.toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;--dx:' + dx.toFixed(0) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + del.toFixed(1) + 's"></i>';
     }
     return h + '</div>';
   };
@@ -536,11 +560,11 @@
     ov.className = mode === 'rate' ? 'm-rate' : '';
     ov.querySelector('.tb').innerHTML = '<button type="button" data-m="gal" class="' + (mode === 'gal' ? 'on' : '') + '">' + esc(t.gal) + '</button><button type="button" data-m="rate" class="' + (mode === 'rate' ? 'on' : '') + '">' + esc(t.rate) + '</button>';
     if (mode === 'rate') {
-      var top3 = [1, 0, 2].map(function (k) { var p = RANK[k]; return '<div class="pd p' + (k + 1) + ' tc-' + p.t[0] + '" data-i="' + p.card + '">' + (k === 0 ? '<div class="cr">👑</div>' : '') + '<div class="pl">' + (k + 1) + '</div>' + (p.card >= 0 ? '<div class="pim" style="' + bg(p.card, 1) + '"></div>' : avatar(p)) +
+      var top3 = [1, 0, 2].map(function (k) { var p = RANK[k]; return '<div class="pd p' + (k + 1) + ' tc-' + p.t[0] + '" data-i="' + p.card + '">' + fireP(k) + (k === 0 ? '<div class="cr">👑</div>' : '') + '<div class="pl">' + (k + 1) + '</div>' + (p.card >= 0 ? '<div class="pim" style="' + bg(p.card, 1) + '"></div>' : avatar(p)) +
         '<div class="nm">' + flag(p.c) + '<span>' + esc(p.n) + '</span></div>' + badge(p) + '<div class="s">$' + p.sum.toLocaleString('en-US') + '</div><div class="w">' + p.wins + ' ' + esc(t.wins.toLowerCase()) + '</div></div>'; }).join('');
       ov.querySelector('.full').innerHTML = '<div class="fh"><div class="k">PHOINEXES · HALL OF FAME</div><h2>' + esc(ru ? 'Общий рейтинг призёров' : 'Overall winners rating') + '</h2><p>' + esc(t.rnote) + '</p></div>' +
         '<div class="pod">' + top3 + '</div>' +
-        '<div class="lgp"><div class="lgt">' + esc(ru ? 'Ранги призёров' : 'Winner ranks') + '</div><div class="lg">' + TI.map(function (x) { return '<div class="li tc-' + x[0] + '"><span class="rb rb-' + x[0] + '">◆ ' + esc(tLabel(x)) + '</span><em>' + (x[4] ? (ru ? 'от $' : 'from $') + x[4].toLocaleString('en-US') : (ru ? 'до $100' : 'under $100')) + '</em></div>'; }).join('') + '</div></div>' +
+        '<div class="lgp"><div class="lgt">' + esc(ru ? 'Ранги призёров' : 'Winner ranks') + '</div><div class="lg">' + TI.map(function (x) { return '<div class="li tc-' + x[0] + '"><span class="rb rb-' + x[0] + '">◆ ' + esc(tLabel(x)) + '</span><em>' + (x[4] ? (ru ? 'от $' : 'from $') + x[4].toLocaleString('en-US') : (ru ? 'до $100' : 'under $100')) + '</em></div>'; }).join('') + '</div><button type="button" class="lgx"><span>' + esc(ru ? 'Показать все ранги' : 'Show all ranks') + '</span><span>' + esc(ru ? 'Свернуть' : 'Collapse') + '</span><i>▾</i></button></div>' +
         '<div class="rc"><div class="sr"><input type="search" class="srch" placeholder="' + esc(ru ? '🔍  Найти себя или партнёра по имени…' : '🔍  Find yourself or a partner by name…') + '"></div>' + head() + RANK.slice(3).map(function (p, k) { return rowHtml(p, k + 3); }).join('') + '</div>';
       return;
     }
@@ -581,6 +605,7 @@
         '<div class="rc"><h3>' + esc(ru ? 'Общий рейтинг' : 'Overall rating') + '</h3><small>' + esc(ru ? 'По общей сумме призов · топ-10' : 'By total prizes · top 10') + '</small><div class="lst"></div><button type="button" class="btn gh more" data-go="rate">' + esc(ru ? 'Весь рейтинг' : 'Full rating') + ' (' + RANK.length + ') →</button></div></div><div class="full"></div></div>';
       ov.querySelector('.x').addEventListener('click', close);
       ov.addEventListener('click', function (e) {
+        var lx = e.target.closest('.lgx'); if (lx) { lx.parentNode.classList.toggle('open'); return; }
         var m = e.target.closest('.tb button'); if (m) { mode = m.getAttribute('data-m'); render(); ov.scrollTop = 0; return; }
         var g = e.target.closest('[data-go]'); if (g) { var go = g.getAttribute('data-go'); if (go === 'rate') { mode = 'rate'; render(); ov.scrollTop = 0; } else { var gc = ov.querySelector('.gc'); if (gc) ov.scrollTo({ top: gc.offsetTop - 70, behavior: 'smooth' }); } return; }
         var b = e.target.closest('.ft button'); if (b) { cur = b.getAttribute('data-c'); render(); return; }
