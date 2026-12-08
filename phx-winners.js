@@ -162,10 +162,10 @@
   var T = function () {
     return RU() ? { nav: 'Победители', title: 'Наши победители', sub: 'Партнёры PHOINEXES, которые выиграли конкурсы, челленджи и получили награды компании',
       all: 'Все', ch: 'Челленджи', gw: 'Розыгрыши', chat: 'Чат', award: 'Награды', game: 'Игра TAP', prize: 'Приз', close: 'Закрыть',
-      day: 'ПОБЕДИТЕЛЬ ДНЯ', allw: 'Все победители →', more: 'Подробнее', src: 'Пост в канале →', count: 'побед', back: '← Назад', gal: 'Галерея', rate: 'Рейтинг', total: 'Сумма', wins: 'Побед', rnote: 'Общий рейтинг по всем опубликованным результатам: челленджи, розыгрыши, награды и конкурсы чата. Сортировка по сумме призов.', none: '—' }
+      day: 'ПОБЕДИТЕЛЬ ДНЯ', allw: 'Все победители →', more: 'Подробнее', src: 'Пост в канале →', count: 'побед', back: '← Назад', gal: 'Галерея', rate: 'Рейтинг', total: 'Сумма', wins: 'Участий', rnote: 'Общий рейтинг по всем опубликованным результатам: челленджи, розыгрыши, награды и конкурсы чата. Сортировка по сумме призов.', none: '—' }
       : { nav: 'Winners', title: 'Our winners', sub: 'PHOINEXES partners who won contests, challenges and company awards',
       all: 'All', ch: 'Challenges', gw: 'Giveaways', chat: 'Chat', award: 'Awards', game: 'TAP game', prize: 'Prize', close: 'Close',
-      day: 'WINNER OF THE DAY', allw: 'All winners →', more: 'Details', src: 'Channel post →', count: 'wins', back: '← Back', gal: 'Gallery', rate: 'Rating', total: 'Total', wins: 'Wins', rnote: 'Overall rating of all published results: challenges, giveaways, awards and chat contests. Sorted by total prizes.', none: '—' };
+      day: 'WINNER OF THE DAY', allw: 'All winners →', more: 'Details', src: 'Channel post →', count: 'wins', back: '← Back', gal: 'Gallery', rate: 'Rating', total: 'Total', wins: 'Entries', rnote: 'Overall rating of all published results: challenges, giveaways, awards and chat contests. Sorted by total prizes.', none: '—' };
   };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var fmtD = function (d) { if (!d) return ''; var p = d.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
@@ -193,7 +193,7 @@
     '#phx-wn .x{justify-self:end;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,140,60,.5);background:rgba(15,8,4,.9);color:#fff;font-size:20px;cursor:pointer}#phx-wn .x:hover{background:#e8420a}',
     '#phx-wn .in{max-width:1280px;margin:0 auto;padding:22px 22px 60px}',
     /* hero */
-    '#phx-wn .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:center;gap:20px;min-height:300px;padding:34px 40px;border-radius:24px;border:1px solid rgba(253,75,3,.4);background:linear-gradient(120deg,#2a1208 0%,#1a0c06 45%,#5a2208 100%);box-shadow:0 30px 70px -40px rgba(253,75,3,.8)}',
+    '#phx-wn .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);align-items:center;gap:20px;min-height:380px;padding:34px 40px;border-radius:24px;border:1px solid rgba(253,75,3,.4);background:linear-gradient(120deg,#2a1208 0%,#1a0c06 45%,#5a2208 100%);box-shadow:0 30px 70px -40px rgba(253,75,3,.8)}',
     '#phx-wn .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 90px,rgba(255,150,70,.06) 90px 91px);pointer-events:none}',
     '#phx-wn .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(253,75,3,.45),transparent 65%);pointer-events:none}',
     '#phx-wn .hero .k{position:relative;font:400 11px/1 ' + NAS + ';letter-spacing:3px;color:#ff8a3d;margin-bottom:14px}',
@@ -203,11 +203,11 @@
     '#phx-wn .hero .bt{position:relative;display:flex;gap:12px;flex-wrap:wrap}',
     '#phx-wn .btn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:0;font:400 12px/1 ' + NAS + ';letter-spacing:1.5px;color:#fff;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:linear-gradient(180deg,#ff8b40,#e8420a);box-shadow:0 10px 30px -10px rgba(253,75,3,.9)}',
     '#phx-wn .btn.gh{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,140,60,.5)}#phx-wn .btn:hover{filter:brightness(1.12)}',
-    '#phx-wn .fan{position:relative;height:270px}',
-    '#phx-wn .fan .c{position:absolute;top:10px;width:170px;aspect-ratio:4/5;border-radius:14px;border:2px solid rgba(255,170,80,.8);box-shadow:0 20px 40px -10px rgba(0,0,0,.8),0 0 30px -8px rgba(253,75,3,.8);cursor:pointer;transition:transform .35s}',
+    '#phx-wn .fan{position:relative;height:360px}',
+    '#phx-wn .fan .c{position:absolute;top:22px;width:215px;aspect-ratio:4/5;border-radius:14px;border:2px solid rgba(255,170,80,.8);box-shadow:0 20px 40px -10px rgba(0,0,0,.8),0 0 30px -8px rgba(253,75,3,.8);cursor:pointer;transition:transform .35s}',
     '#phx-wn .fan .c .rb{position:absolute;top:8px;left:8px}',
-    '#phx-wn .fan .c1{left:calc(50% - 215px);transform:rotate(-12deg) scale(.88);z-index:1}#phx-wn .fan .c3{left:calc(50% + 45px);transform:rotate(12deg) scale(.88);z-index:1}',
-    '#phx-wn .fan .c2{left:calc(50% - 95px);top:-6px;width:190px;z-index:2}',
+    '#phx-wn .fan .c1{left:calc(50% - 275px);transform:rotate(-12deg) scale(.88);z-index:1}#phx-wn .fan .c3{left:calc(50% + 60px);transform:rotate(12deg) scale(.88);z-index:1}',
+    '#phx-wn .fan .c2{left:calc(50% - 125px);top:-8px;width:250px;z-index:2}',
     '#phx-wn .fan .c1:hover{transform:rotate(-8deg) scale(.92) translateY(-6px)}#phx-wn .fan .c3:hover{transform:rotate(8deg) scale(.92) translateY(-6px)}#phx-wn .fan .c2:hover{transform:translateY(-8px)}',
     '#phx-wn .fan .cap{position:absolute;right:-6px;bottom:-14px;z-index:3;min-width:240px;padding:14px 20px 15px;background:linear-gradient(135deg,rgba(30,14,7,.95),rgba(12,7,4,.95));border:0;box-shadow:inset 0 0 0 1px rgba(255,140,60,.6),0 14px 34px -10px rgba(0,0,0,.9),0 0 30px -12px rgba(253,75,3,.9);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);text-align:right}',
     '#phx-wn .fan .cap small{display:block;margin-bottom:9px;font:400 10.5px/1.2 ' + NAS + ';letter-spacing:2px;color:#ff8a3d;-webkit-font-smoothing:antialiased}#phx-wn .fan .cap b{display:block;font:700 21px/1.15 Arial,sans-serif;color:#fff;letter-spacing:.01em;-webkit-font-smoothing:antialiased}#phx-wn .fan .cap b i{display:block;margin-top:5px;font:400 24px/1 ' + NAS + ';font-style:normal;color:#ffc04d;text-shadow:0 0 18px rgba(255,140,0,.65)}',
@@ -256,6 +256,18 @@
     '#phx-wn .rw .w{text-align:center;font-weight:700;color:#e9dfd8}#phx-wn .rw .s{text-align:right;font-weight:800;color:#ffb347;font-size:14px}',
     '#phx-wn .rc .more{width:100%;margin-top:12px;justify-content:center}',
     /* full rating */
+    '#phx-wn .fh{text-align:center;margin:6px 0 26px}#phx-wn .fh .k{font:400 11px/1 ' + NAS + ';letter-spacing:3px;color:#ff8a3d}#phx-wn .fh h2{margin:12px 0 10px;font:400 clamp(26px,3.4vw,42px)/1.1 ' + NAS + ';color:#fff}#phx-wn .fh p{margin:0 auto;max-width:640px;color:#a99d95;font-size:14px;line-height:1.5}',
+    '#phx-wn .pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:end;max-width:900px;margin:0 auto 26px}',
+    '#phx-wn .pd{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 14px 18px;border-radius:20px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c) 34%,transparent),rgba(14,8,5,.96) 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 20px 50px -20px var(--c);transition:transform .25s}',
+    '#phx-wn .pd:hover{transform:translateY(-6px)}#phx-wn .pd.p1{padding-top:40px;min-height:330px;animation:phxRwGlow 2s ease-in-out infinite}#phx-wn .pd.p2,#phx-wn .pd.p3{min-height:280px}',
+    '#phx-wn .pd .cr{position:absolute;top:-22px;font-size:34px;filter:drop-shadow(0 0 12px rgba(255,200,60,.9))}',
+    '#phx-wn .pd .pl{position:absolute;top:12px;left:14px;font:400 26px/1 ' + NAS + ';color:var(--c)}#phx-wn .pd.p1 .pl{color:#ffd35a}',
+    '#phx-wn .pd .av{width:92px;height:92px;border:2px solid var(--c);box-shadow:0 0 26px -4px var(--c)}#phx-wn .pd.p1 .av{width:112px;height:112px}',
+    '#phx-wn .pd .nm{font-weight:800;font-size:16px;display:flex;gap:7px;align-items:center;justify-content:center}#phx-wn .pd .s{font:400 26px/1 ' + NAS + ';color:#ffc04d;text-shadow:0 0 18px rgba(255,140,0,.6)}#phx-wn .pd.p1 .s{font-size:32px}#phx-wn .pd .w{color:#a99d95;font-size:12px}',
+    '#phx-wn .lgp{margin:0 0 20px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,140,60,.25)}#phx-wn .lgt{font:400 11px/1 ' + NAS + ';letter-spacing:2.5px;color:#ff8a3d;margin-bottom:12px}',
+    '#phx-wn .lgp .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:0}',
+    '#phx-wn .lgp .li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,transparent),transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}#phx-wn .lgp .li em{font-style:normal;color:#d6cdc7;font-size:12px;font-weight:700}',
+    '@media (max-width:760px){#phx-wn .pod{grid-template-columns:1fr;gap:12px}#phx-wn .pd.p1{order:-1}#phx-wn .pd,#phx-wn .pd.p1,#phx-wn .pd.p2,#phx-wn .pd.p3{min-height:0}}',
     '#phx-wn .full{display:none}#phx-wn.m-rate .hero,#phx-wn.m-rate .cols{display:none}#phx-wn.m-rate .full{display:block}',
     '#phx-wn .full .rc{position:static}#phx-wn .full .th,#phx-wn .full .rw{grid-template-columns:40px minmax(0,1fr) 70px 110px}#phx-wn .full .av{width:44px;height:44px}#phx-wn .full .rw .nm{font-size:15px}',
     '#phx-wn .lg{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;color:#8d837c;font-size:11.5px}#phx-wn .lg span{display:inline-flex;align-items:center;gap:6px}',
@@ -278,7 +290,7 @@
     '#phx-wn .dt .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}',
     /* responsive */
     '@media (max-width:1050px){#phx-wn .cols{grid-template-columns:1fr}#phx-wn .rc{position:static}}',
-    '@media (max-width:860px){#phx-wn .hero{grid-template-columns:1fr;padding:26px 20px}#phx-wn .fan{height:230px;margin-top:6px}#phx-wn .fan .c{width:140px}#phx-wn .fan .c2{width:156px;left:calc(50% - 78px)}#phx-wn .fan .c1{left:calc(50% - 175px)}#phx-wn .fan .c3{left:calc(50% + 35px)}}',
+    '@media (max-width:860px){#phx-wn .hero{grid-template-columns:1fr;padding:26px 20px}#phx-wn .fan{height:300px;margin-top:6px}#phx-wn .fan .c{width:170px}#phx-wn .fan .c2{width:196px;left:calc(50% - 98px)}#phx-wn .fan .c1{left:calc(50% - 205px)}#phx-wn .fan .c3{left:calc(50% + 35px)}}',
     '@media (max-width:760px){#phx-wn .top{grid-template-columns:auto 1fr auto;padding:0 12px}#phx-wn .lo img{height:24px}#phx-wn .tb{justify-content:center;gap:18px}#phx-wn .in{padding:14px 12px 50px}#phx-wn .gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#phx-wn .dt .bx{grid-template-columns:1fr;padding:14px}#phx-wn .full .th,#phx-wn .full .rw{grid-template-columns:30px minmax(0,1fr) 40px 84px}}',
     'html.phx-wn-on{overflow:hidden}',
     /* cabinet: winner of the day */
@@ -338,9 +350,12 @@
     ov.className = mode === 'rate' ? 'm-rate' : '';
     ov.querySelector('.tb').innerHTML = '<button type="button" data-m="gal" class="' + (mode === 'gal' ? 'on' : '') + '">' + esc(t.gal) + '</button><button type="button" data-m="rate" class="' + (mode === 'rate' ? 'on' : '') + '">' + esc(t.rate) + '</button>';
     if (mode === 'rate') {
-      ov.querySelector('.full').innerHTML = '<div class="rc"><h3>' + esc(ru ? 'Общий рейтинг' : 'Overall rating') + '</h3><small>' + esc(t.rnote) + '</small>' +
-        '<div class="lg">' + TI.map(function (x) { return '<span><span class="rb rb-' + x[0] + '">◆ ' + esc(tLabel(x)) + '</span>' + (x[4] ? (ru ? 'от $' : 'from $') + x[4].toLocaleString('en-US') : '') + '</span>'; }).join('') + '</div>' +
-        head() + RANK.map(rowHtml).join('') + '</div>';
+      var top3 = [1, 0, 2].map(function (k) { var p = RANK[k]; return '<div class="pd p' + (k + 1) + ' tc-' + p.t[0] + '" data-i="' + p.card + '">' + (k === 0 ? '<div class="cr">👑</div>' : '') + '<div class="pl">' + (k + 1) + '</div>' + avatar(p) +
+        '<div class="nm">' + flag(p.c) + '<span>' + esc(p.n) + '</span></div>' + badge(p) + '<div class="s">$' + p.sum.toLocaleString('en-US') + '</div><div class="w">' + p.wins + ' ' + esc(t.wins.toLowerCase()) + '</div></div>'; }).join('');
+      ov.querySelector('.full').innerHTML = '<div class="fh"><div class="k">PHOINEXES · HALL OF FAME</div><h2>' + esc(ru ? 'Общий рейтинг призёров' : 'Overall winners rating') + '</h2><p>' + esc(t.rnote) + '</p></div>' +
+        '<div class="pod">' + top3 + '</div>' +
+        '<div class="lgp"><div class="lgt">' + esc(ru ? 'Ранги призёров' : 'Winner ranks') + '</div><div class="lg">' + TI.map(function (x) { return '<div class="li tc-' + x[0] + '"><span class="rb rb-' + x[0] + '">◆ ' + esc(tLabel(x)) + '</span><em>' + (x[4] ? (ru ? 'от $' : 'from $') + x[4].toLocaleString('en-US') : (ru ? 'до $100' : 'under $100')) + '</em></div>'; }).join('') + '</div></div>' +
+        '<div class="rc">' + head() + RANK.slice(3).map(function (p, k) { return rowHtml(p, k + 3); }).join('') + '</div>';
       return;
     }
     renderHero();
@@ -351,7 +366,7 @@
   var thx = function (w, i) {
     var cat = EV[w[4]][0], tx = THX[cat]; if (!tx) return '';
     var p = CARDP[i], ru = RU(), nm = p ? (/^(Dr\.|Prince|Princess)\s/.test(p.n) ? p.n : p.n.split(' ')[0]) : (w[8] ? (ru ? 'друзья' : 'friends') : w[0]);
-    var extra = p && p.wins > 1 ? (ru ? ' Это уже ' + p.wins + '-я победа — вы на ' + (RANK.indexOf(p) + 1) + '-м месте в рейтинге PHOINEXES!' : ' That is already win #' + p.wins + ' — you are #' + (RANK.indexOf(p) + 1) + ' in the PHOINEXES rating!') : '';
+    var extra = p && p.wins > 1 ? (ru ? ' Это уже ' + p.wins + '-е призовое участие — вы на ' + (RANK.indexOf(p) + 1) + '-м месте в рейтинге PHOINEXES!' : ' That is already prize entry #' + p.wins + ' — you are #' + (RANK.indexOf(p) + 1) + ' in the PHOINEXES rating!') : '';
     return '<div class="ty"><b>' + (ru ? 'БЛАГОДАРНОСТЬ' : 'THANK YOU') + '</b>' + esc(tx[ru ? 0 : 1].replace('{n}', nm) + extra) + '<small>— ' + (ru ? 'Команда PHOINEXES' : 'The PHOINEXES Team') + '</small></div>';
   };
   var detail = function (i) {
