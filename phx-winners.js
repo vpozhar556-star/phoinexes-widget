@@ -97,8 +97,14 @@
     ['Jenny Nuetzel', 'de', '$350', '$350', 'ch1', '2026-12-07'],
     ['Yevgeniy Radnaev', 'ru', '$650', '$650', 'ch1', '2026-12-07'],
     ['Faisal Abdul Rashid', 'gh', '$150', '$150', 'ch1', '2026-12-07'],
-    ['Artur Broudy', 'ae', '$4,800', '$4,800', 'ch1', '2026-12-07']
+    ['Artur Broudy', 'ae', '$4,800', '$4,800', 'ch1', '2026-12-07'],
+    /* 08.12.2026: separate company award — own picture (not in the sprites), not counted in the overall rating */
+    ['UNSTOPPABLE', 'ng', 'Новый ранг · $250,000 оборота', 'New rank · $250,000 turnover', 'award', '2026-12-08',
+      'Новый ранг и оборот структуры $250,000 — пример для партнёров Нигерии и всей Африки.',
+      'A new rank and a $250,000 structure turnover — an example for partners in Nigeria and across Africa.', 0]
   ];
+  /* cards with their own picture instead of a sprite cell */
+  var IMG = {}; IMG[W.length - 1] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-unstoppable.webp';
 
   /* cards hidden on request (sprite slot kept so the other images stay in place): 0 = July giveaway poster */
   var HIDE = { 0: 1 };
@@ -171,7 +177,7 @@
   var fmtD = function (d) { if (!d) return ''; var p = d.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
   var flag = function (c) { return c ? '<img class="fl" alt="" src="https://flagcdn.com/24x18/' + c + '.png">' : ''; };
   var pos = function (i) { var c = i % COLS, r = Math.floor(i / COLS); return (c * 100 / (COLS - 1)).toFixed(4) + '% ' + (r * 100 / (ROWS - 1)).toFixed(4) + '%'; };
-  var bg = function (i, big) { return 'background-image:url(' + (big ? SPR_L : SPR_S) + ');background-size:' + (COLS * 100) + '% ' + (ROWS * 100) + '%;background-position:' + pos(i); };
+  var bg = function (i, big) { if (IMG[i]) return 'background-image:url(' + IMG[i] + ');background-size:cover;background-position:center 35%'; return 'background-image:url(' + (big ? SPR_L : SPR_S) + ');background-size:' + (COLS * 100) + '% ' + (ROWS * 100) + '%;background-position:' + pos(i); };
   var prize = function (w) { return RU() ? w[2] : w[3]; };
   var evT = function (k) { return RU() ? EV[k][2] : EV[k][3]; };
   var CAP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
@@ -788,7 +794,7 @@
 
   /* winner of the day: individuals only; a fixed shuffled order, so nobody repeats until everyone has been shown (same person from another contest is fine) */
   var DAY = (function () {
-    var a = W.map(function (w, i) { return w[8] || HIDE[i] || i === 2 ? -1 : i; }).filter(function (i) { return i >= 0; }), s = 20261208;
+    var a = W.map(function (w, i) { return w[8] || HIDE[i] || IMG[i] || i === 2 ? -1 : i; }).filter(function (i) { return i >= 0; }), s = 20261208;
     var rnd = function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
     for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)), x = a[k]; a[k] = a[j]; a[j] = x; }
     for (var m = 1; m < a.length; m++) if (W[a[m]][0] === W[a[m - 1]][0]) { var y = a[m]; a[m] = a[(m + 2) % a.length]; a[(m + 2) % a.length] = y; }
