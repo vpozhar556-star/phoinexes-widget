@@ -197,6 +197,7 @@
     '#phx-wn .tb{padding-left:18px;border-left:1px solid rgba(255,140,60,.25)}',
     '@media (max-width:1100px){#phx-wn .sn{display:none}#phx-wn .top{grid-template-columns:1fr auto 1fr}#phx-wn .tb{padding-left:0;border-left:0}}',
     '#phx-wn.uh{top:86px}#phx-wn.uh .lo,#phx-wn.uh .sn{display:none!important}#phx-wn.uh .top{grid-template-columns:1fr auto 1fr;height:54px}#phx-wn.uh .tb{grid-column:2}#phx-wn.uh .x{grid-column:3}#phx-wn.uh .tb{height:54px;padding-left:0;border-left:0}#phx-wn.uh .tb button{line-height:54px}',
+    'ul.menuList.phx-tight{gap:0!important}ul.menuList.phx-tight>li>a{letter-spacing:.2px!important;padding-left:6px!important;padding-right:6px!important;margin-left:0!important;margin-right:0!important}ul.menuList.phx-tight>li{margin-left:0!important;margin-right:0!important}',
     '#phx-wn .in{max-width:1280px;margin:0 auto;padding:22px 22px 60px}',
     /* hero */
     '#phx-wn .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);align-items:center;gap:20px;min-height:380px;padding:34px 40px;border-radius:24px;border:1px solid rgba(253,75,3,.4);background:linear-gradient(120deg,#2a1208 0%,#1a0c06 45%,#5a2208 100%);box-shadow:0 30px 70px -40px rgba(253,75,3,.8)}',
@@ -702,6 +703,14 @@
       var after = L.closest('li'), Z = ul.querySelector(':scope > li > .phx-zhl'), Wn = ul.querySelector(':scope > li > .phx-wnl');
       if (Z) { var zl = Z.closest('li'); if (after.nextElementSibling !== zl) ul.insertBefore(zl, after.nextSibling); after = zl; }
       if (Wn) { var wl = Wn.closest('li'); if (after.nextElementSibling !== wl) ul.insertBefore(wl, after.nextSibling); }
+      /* same look as the neighbours: an icon when the other items have one */
+      if (Wn && !Wn.querySelector('.phx-ni') && ul.querySelector(':scope > li > a .phx-ni')) { var ic = document.createElement('i'); ic.className = 'phx-ni'; ic.innerHTML = CAP; Wn.insertBefore(ic, Wn.firstChild); }
+      /* 08.12.2026: when the header gets crowded (a button next to the menu is cut — «My of…»), the menu items get tighter */
+      var hd = ul.closest('header, .siteHeader, .headerWrapper, .cabHeader') || ul.parentElement && ul.parentElement.parentElement;
+      if (hd && !ul.classList.contains('phx-tight')) {
+        var cut = [].some.call(hd.querySelectorAll('a, button'), function (x) { return !ul.contains(x) && x.offsetWidth > 0 && x.scrollWidth > x.clientWidth + 2; }) || ul.scrollWidth > ul.clientWidth + 2;
+        if (cut) ul.classList.add('phx-tight');
+      }
     });
   };
   var addNav = function () {
