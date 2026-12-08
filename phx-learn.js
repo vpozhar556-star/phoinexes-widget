@@ -17,6 +17,7 @@
   var flag = function (c) { return '<i class="fl">' + (FL[c] || '') + '</i>'; };
   /* interface text: nav, sub, desktop, phone, video language, lessons x5, close, lesson, note (language without video) */
   var TT = {
+    mn: ['Сургалт', 'PHOINEXES сайтын алхам алхмаар видео заавар', 'Компьютер', 'Утас', 'Видеоны хэл', ['Бүртгэл', 'Хэтэвч нэмэх', 'Үлдэгдэл цэнэглэх', 'Татан авалт', 'Хадгаламж нээх'], 'Хаах', 'Хичээл', 'YouTube-ээс үзэх', 'Хичээл татах', 'Ачаалахгүй байна уу? YouTube-гүйгээр үзэх'],
     en: ['Tutorials', 'Step-by-step video guides to the PHOINEXES website', 'Computer', 'Phone', 'Video language', ['Registration', 'Adding a wallet', 'Top up balance', 'Withdrawal', 'Opening a deposit'], 'Close', 'Lesson', 'Watch on YouTube', 'Download lesson', 'Not loading? Play without YouTube'],
     ru: ['Обучение', 'Пошаговые видеоинструкции по сайту PHOINEXES', 'Компьютер', 'Телефон', 'Язык видео', ['Регистрация', 'Добавление кошелька', 'Пополнение баланса', 'Вывод средств', 'Открытие депозита'], 'Закрыть', 'Урок', 'Смотреть на YouTube', 'Скачать урок', 'Не загружается? Смотреть без YouTube'],
     pl: ['Poradniki', 'Instrukcje wideo krok po kroku do strony PHOINEXES', 'Komputer', 'Telefon', 'Język wideo', ['Rejestracja', 'Dodanie portfela', 'Doładowanie salda', 'Wypłata', 'Otwarcie depozytu'], 'Zamknij', 'Lekcja', 'Oglądaj na YouTube', 'Pobierz lekcję', 'Nie działa? Oglądaj bez YouTube'],
