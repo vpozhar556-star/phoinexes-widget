@@ -197,6 +197,11 @@
     '#phx-wn .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 90px,rgba(255,150,70,.06) 90px 91px);pointer-events:none}',
     '#phx-wn .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(253,75,3,.45),transparent 65%);pointer-events:none}',
     '#phx-wn .hero .k{position:relative;font:400 11px/1 ' + NAS + ';letter-spacing:3px;color:#ff8a3d;margin-bottom:14px}',
+    '#phx-wn .ww{position:relative;display:inline-block;margin-bottom:16px;padding:9px 16px;font:400 clamp(13px,1.6vw,18px)/1 ' + NAS + ';letter-spacing:2.5px;color:#fff;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,180,80,.55),0 0 26px -8px #fd4b03;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);animation:phxWwIn .9s cubic-bezier(.2,.9,.2,1) both}',
+    '#phx-wn .ww b{font-weight:400;background:linear-gradient(90deg,#ffe066,#ff8a00,#ff3d00,#ffe066);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:phxRbF 2.5s linear infinite;filter:drop-shadow(0 0 10px rgba(255,140,0,.6))}',
+    '#phx-wn .ww span{animation:phxWwFl 3s ease-in-out infinite}',
+    '@keyframes phxWwIn{0%{opacity:0;transform:translateY(-8px) scale(.96);letter-spacing:8px}100%{opacity:1;transform:none;letter-spacing:2.5px}}',
+    '@keyframes phxWwFl{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 14px rgba(255,200,120,.8)}}',
     '#phx-wn .hero h1{position:relative;margin:0;font:400 clamp(34px,5vw,64px)/1.02 ' + NAS + ';letter-spacing:1px;color:#fff}',
     '#phx-wn .hero h1 em{font-style:normal;color:#fd4b03;text-shadow:0 0 30px rgba(253,75,3,.6)}',
     '#phx-wn .hero p{position:relative;margin:16px 0 22px;max-width:420px;color:#d6cdc7;font-size:15px;line-height:1.55}',
@@ -339,7 +344,7 @@
     var rec = W.map(function (w, i) { return i; }).filter(function (i) { return !HIDE[i] && !W[i][8] && i !== d; }).sort(function (a, b) { return (W[b][5] || '').localeCompare(W[a][5] || '') || b - a; });
     var sides = [rec[0], rec[1]], w = W[d];
     var card = function (i, c) { return '<div class="c ' + c + '" data-i="' + i + '" style="' + bg(i, c === 'c2') + '">' + badge(CARDP[i]) + '</div>'; };
-    ov.querySelector('.hero').innerHTML = '<div><div class="k">PHOINEXES · HALL OF FAME</div><h1>' + (ru ? 'Наши<br><em>победители</em>' : 'Our<br><em>winners</em>') + '</h1>' +
+    ov.querySelector('.hero').innerHTML = '<div><div class="ww"><span>WINNER WINNER,</span> <b>PHOENIX RISING!</b> 🔥</div><h1>' + (ru ? 'Наши<br><em>победители</em>' : 'Our<br><em>winners</em>') + '</h1>' +
       '<p>' + esc(ru ? 'Партнёры PHOINEXES, которые выиграли челленджи, розыгрыши и конкурсы сообщества и получили награды компании.' : 'PHOINEXES partners who won challenges, giveaways and community contests and received company awards.') + '</p>' +
       '<div class="bt"><button type="button" class="btn" data-go="gal">' + esc(ru ? 'Смотреть галерею' : 'View gallery') + ' →</button><button type="button" class="btn gh" data-go="rate">🏆 ' + esc(ru ? 'К рейтингу' : 'Rating') + '</button></div></div>' +
       '<div class="fan">' + card(sides[0], 'c1') + card(sides[1], 'c3') + card(d, 'c2') +
