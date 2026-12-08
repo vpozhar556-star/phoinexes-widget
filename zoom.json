@@ -2,18 +2,18 @@
   "v": 1,
   "meetings": [
     {
-      "start": "2026-12-04T19:00:00Z",
+      "start": "2026-12-10T14:00:00Z",
       "minutes": 150,
-      "title": "PHOINEXES Special Zoom Meeting",
-      "sub": "Zoom meeting with esteemed leaders, partners and prospects",
-      "about": "Join us to understand all the special opportunities available to you in Phoinexes. Bring your questions and share this invitation with your team.",
-      "id": "867 9742 3679",
-      "link": "https://us06web.zoom.us/j/86797423679?pwd=QwduA2KUP9NS9a64OK73BwO5LvbHAf.1",
-      "web": "https://app.zoom.us/wc/join/86797423679?pwd=QwduA2KUP9NS9a64OK73BwO5LvbHAf.1",
-      "poster": "zoom-dec4-m.webp",
+      "title": "Live Zoom — Full Presentation of AI PULSE",
+      "sub": "CEO Sergey Bogdanov and the PHOINEXES team present AI PULSE live",
+      "about": "How AI PULSE reads the market 24/7, tracks volatility, liquidity and liquidation pressure, and why it waits for confirmed signals instead of reacting to emotions. Live Q&A with the team — come early and invite your team.",
+      "id": "825 8663 8449",
+      "link": "https://us06web.zoom.us/j/82586638449?pwd=Am0W41u4ebvlp3p30r46QZyTKXwbmy.1",
+      "web": "https://app.zoom.us/wc/join/82586638449?pwd=Am0W41u4ebvlp3p30r46QZyTKXwbmy.1",
+      "poster": "zoom-dec10-m.webp",
       "ytLive": "",
-      "sub_ru": "Zoom-встреча с уважаемыми лидерами, партнёрами и гостями",
-      "about_ru": "Присоединяйтесь, чтобы узнать обо всех особых возможностях, которые открывает вам PHOINEXES. Приходите с вопросами и поделитесь приглашением со своей командой."
+      "sub_ru": "CEO Сергей Богданов и команда PHOINEXES в прямом эфире представят AI PULSE",
+      "about_ru": "Как AI PULSE читает рынок 24/7, отслеживает волатильность, ликвидность и давление ликвидаций и почему ждёт подтверждённых сигналов, а не реагирует на эмоции. Живые вопросы и ответы с командой — приходите заранее и зовите свою команду."
     }
   ],
   "records": [
