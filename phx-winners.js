@@ -398,6 +398,7 @@
     '.phx-wnh .wc{position:absolute;top:6px;left:50%;width:104px;aspect-ratio:4/5;margin-left:-52px;border-radius:10px;border:2px solid var(--c,rgba(255,170,80,.85));box-shadow:0 14px 30px -8px rgba(0,0,0,.85),0 0 22px -4px var(--c,#fd4b03);opacity:0;transform:translateY(-14px) scale(.7);transition:transform .38s cubic-bezier(.2,.9,.3,1.3),opacity .25s}',
     '.phx-wnh.on .w0{opacity:1;transform:translateX(-84px) translateY(14px) rotate(-14deg) scale(.88)}.phx-wnh.on .w2{opacity:1;transform:translateX(84px) translateY(14px) rotate(14deg) scale(.88);transition-delay:.08s}.phx-wnh.on .w1{opacity:1;z-index:1;transform:none;transition-delay:.04s}',
     '.phx-wnh b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;font:400 10px/1 ' + NAS + ';letter-spacing:2px;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff8b40,#e8420a);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);opacity:0;transition:opacity .3s .1s}.phx-wnh.on b{opacity:1}',
+    '.phx-scr{color:#ff8a3d!important;text-shadow:0 0 8px rgba(253,75,3,.6)}.phx-scr *{color:inherit!important}',
     '.phx-hz{opacity:0!important}.phx-hin{animation:phxHoloC 1.8s cubic-bezier(.22,.8,.25,1) both}.phx-hfx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .7s}',
     '.phx-hsm{overflow:hidden}.phx-hsm>*:not(.phx-hfx){animation:phxHoloS 1.6s cubic-bezier(.25,.6,.3,1) both;animation-duration:inherit}.phx-hfx{border-radius:inherit}@keyframes phxHoloS{0%{opacity:0;filter:brightness(2.2) saturate(0) blur(2px)}40%{opacity:.45;filter:brightness(1.8) saturate(.3) blur(1px)}75%{opacity:.9;filter:brightness(1.25) saturate(.8) blur(0)}100%{opacity:1;filter:none}}',
     '@keyframes phxHoloC{0%{opacity:.2;clip-path:inset(100% 0 0 0);filter:brightness(2.4) saturate(0)}30%{opacity:.6;clip-path:inset(55% 0 0 0);filter:brightness(2) saturate(.25)}55%{opacity:.85;clip-path:inset(0 0 0 0);filter:brightness(1.55) saturate(.6)}65%{opacity:.6}75%{opacity:.95}85%{opacity:.8}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}',
@@ -724,7 +725,7 @@
       /* 08.12.2026: the cabinet menu items appear one by one, hologram style (computers, once per page) */
       if (!window.__phxCabHolo && window.innerWidth >= 1000) {
         window.__phxCabHolo = 1; HTOP = ul.getBoundingClientRect().top;
-        [].forEach.call(ul.querySelectorAll(':scope > li'), function (x) { var e = x.querySelector('a') || x; holoIn(e, wave(e), 1600, 1); });
+        [].forEach.call(ul.querySelectorAll(':scope > li'), function (x) { var e = x.querySelector('a') || x; scramble(e, wave(e), 1100); });
         /* the blocks under the menu («Сегодня» …) join the same wave */
         var nx = ul.nextElementSibling, pn = ul.parentElement && ul.parentElement.nextElementSibling;
         [nx, pn].forEach(function (e) { if (e && e.offsetHeight > 20 && !e.contains(ul)) holoIn(e, wave(e), 1800, 1); });
@@ -749,6 +750,34 @@
   /* 08.12.2026: one top-to-bottom wave for the left menu and the right cards — each piece starts by its height on the screen */
   var HTOP = null;
   var wave = function (el) { var t = el.getBoundingClientRect().top; if (HTOP === null) HTOP = t; return 200 + Math.max(0, t - HTOP) * 5.6; };
+
+  /* 08.12.2026: menu items — only the letters are generated: random code characters settle into the real text, left to right */
+  var SCH = '01#%$<>/\\|AIX*+=';
+  var scramble = function (el, delay, dur) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    while (w.nextNode()) if (/\S/.test(w.currentNode.nodeValue)) nodes.push(w.currentNode);
+    if (!nodes.length) return;
+    var orig = nodes.map(function (n) { return n.nodeValue; }), total = orig.join('').length;
+    var paint = function (shown, noise) {
+      var used = 0;
+      nodes.forEach(function (n, j) {
+        var o = orig[j], out = '';
+        for (var c = 0; c < o.length; c++, used++) out += (/\s/.test(o[c]) || used < shown) ? o[c] : (used < shown + noise ? SCH.charAt((Math.random() * SCH.length) | 0) : ' ');
+        n.nodeValue = out;
+      });
+    };
+    paint(0, 0); el.classList.add('phx-scr');
+    setTimeout(function () {
+      var t0 = performance.now();
+      var fr = function (now) {
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 2);
+        paint(Math.floor(total * e), Math.ceil(total * Math.min(1, k * 2.2)));
+        if (k < 1) requestAnimationFrame(fr); else { nodes.forEach(function (n, j) { n.nodeValue = orig[j]; }); el.classList.remove('phx-scr'); }
+      };
+      requestAnimationFrame(fr);
+    }, delay);
+  };
   var holoIn = function (el, delay, dur, sm) {
     dur = dur || 1700;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
