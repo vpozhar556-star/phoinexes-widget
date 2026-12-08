@@ -147,7 +147,9 @@
   };
   RANK.forEach(function (p) { p.t = tierOf(p); });
   var CARDP = {}; R.forEach(function (r) { if (r[5] >= 0 && !W[r[5]][8]) CARDP[r[5]] = PK[r[0]]; });
-  var badge = function (p) { if (!p) return ''; var t = p.t; return '<span class="rb rb-' + t[0] + '">◆ ' + esc(RU() ? t[1] : t[2]) + '</span>'; };
+  /* «призёр» goes after every rarity except Phoenix: «Легендарный призёр», «Редкий призёр»… */
+  var tLabel = function (t) { var ru = RU(), n = ru ? t[1] : t[2]; return t[0] === 'phoenix' ? n : n + (ru ? ' призёр' : ' winner'); };
+  var badge = function (p) { if (!p) return ''; var t = p.t; return '<span class="rb rb-' + t[0] + '">◆ ' + esc(tLabel(t)) + '</span>'; };
   var THX = {
     ch: ['Спасибо, {n}! Ваше лидерство и работа команды вдохновляют всю семью PHOINEXES. Так держать — новые вершины уже впереди! 🦅', 'Thank you, {n}! Your leadership and teamwork inspire the whole PHOINEXES family. Keep going — new heights are ahead! 🦅'],
     gw: ['Спасибо, {n}, что вы с нами! Пусть удача и дальше будет на вашей стороне. 🍀', 'Thank you for being with us, {n}! May luck stay on your side. 🍀'],
@@ -283,7 +285,7 @@
   var ov = null, cur = 'all', mode = 'gal';
   var cats = ['all', 'ch', 'gw', 'chat', 'award', 'game'];
   var ICO = { all: '✨', ch: '🏆', gw: '🎁', chat: '💬', award: '👑', game: '🎮' };
-  var tName = function (p) { return p ? (RU() ? p.t[1] : p.t[2]) : ''; };
+  var tName = function (p) { return p ? tLabel(p.t) : ''; };
   var cardHtml = function (w, i) {
     var pp = CARDP[i];
     return '<button type="button" class="cd' + (pp ? ' tc-' + pp.t[0] : '') + '" data-i="' + i + '">' + badge(pp) + '<div class="im" style="' + bg(i) + '"></div><div class="tx">' +
@@ -322,7 +324,7 @@
     ov.querySelector('.tb').innerHTML = '<button type="button" data-m="gal" class="' + (mode === 'gal' ? 'on' : '') + '">' + esc(t.gal) + '</button><button type="button" data-m="rate" class="' + (mode === 'rate' ? 'on' : '') + '">' + esc(t.rate) + '</button>';
     if (mode === 'rate') {
       ov.querySelector('.full').innerHTML = '<div class="rc"><h3>' + esc(ru ? 'Общий рейтинг' : 'Overall rating') + '</h3><small>' + esc(t.rnote) + '</small>' +
-        '<div class="lg">' + TI.map(function (x) { return '<span><span class="rb rb-' + x[0] + '">◆ ' + esc(ru ? x[1] : x[2]) + '</span>' + (x[4] ? (ru ? 'от $' : 'from $') + x[4].toLocaleString('en-US') : '') + '</span>'; }).join('') + '</div>' +
+        '<div class="lg">' + TI.map(function (x) { return '<span><span class="rb rb-' + x[0] + '">◆ ' + esc(tLabel(x)) + '</span>' + (x[4] ? (ru ? 'от $' : 'from $') + x[4].toLocaleString('en-US') : '') + '</span>'; }).join('') + '</div>' +
         head() + RANK.map(rowHtml).join('') + '</div>';
       return;
     }
