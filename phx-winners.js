@@ -843,7 +843,10 @@
       '<div class="ph"><div class="im" style="' + bg(i, 1) + '"></div>' + badge(pp) + '<div class="ov"><div class="nm">' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></div><div class="pz">' + esc(prize(w)) + '</div></div></div>' +
       '<div class="tx"><div class="ev">' + esc(evT(w[4])) + (w[5] ? ' · ' + fmtD(w[5]) : '') + '</div><span class="al">' + esc(t.allw) + '</span></div>';
     d.addEventListener('click', function () { open(); });
-    pdf.parentNode.insertBefore(d, pdf.nextSibling); holoIn(d, wave(d), 2000, 1);
+    pdf.parentNode.insertBefore(d, pdf.nextSibling);
+    /* 08.12.2026: right column draws in order — PDF presentation, then «Партнёр дня», then Challenge 2.0 */
+    if (!window.__phxPdfHolo) { window.__phxPdfHolo = 1; holoIn(pdf, 150, 1500, 1); }
+    holoIn(d, 1500, 1800, 1);
   };
 
   /* 08.12.2026: Challenge 2.0 card under «Партнёр дня» in the cabinet sidebar — Violetta, perks, live timer; opens the Violetta window */
@@ -861,7 +864,7 @@
       '<div class="ph"><i class="gl"></i><img src="' + VIO_IMG + '" alt=""><div class="nmv"><b>' + esc(V[0]) + '</b><small>' + esc(V[1]) + '</small></div></div>' +
       '<div class="tx"><ul><li>' + esc(V[3]) + '</li><li>' + esc(V[4]) + '</li></ul><div class="tl"><small>' + esc(V[7]) + '</small><span class="tt"></span></div><span class="go">' + esc(V[6]) + ' →</span></div>';
     d.addEventListener('click', function () { vio(); });
-    day.parentNode.insertBefore(d, day.nextSibling); holoIn(d, wave(d), 2000, 1);
+    day.parentNode.insertBefore(d, day.nextSibling); holoIn(d, document.querySelector('.phx-wnd.phx-hz') ? 3200 : 300, 1800, 1);
     var upd = function () { var t = document.querySelector('.phx-wnc .tt'); if (!t) return; var v = left4(); t.textContent = v[0] + ':' + two(v[1]) + ':' + two(v[2]) + ':' + two(v[3]); };
     upd(); clearInterval(wncT); wncT = setInterval(upd, 1000);
   };
