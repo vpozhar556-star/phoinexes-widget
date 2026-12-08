@@ -272,6 +272,7 @@
     '#phx-wn .rw .tn{font-size:10.5px;font-weight:800;color:var(--c,#a6a6a6);margin-top:3px}',
     '#phx-wn .rw .w{text-align:center;font-weight:700;color:#e9dfd8}#phx-wn .rw .s{text-align:right;font-weight:800;color:#ffb347;font-size:14px}',
     '#phx-wn .rc .more{width:100%;margin-top:12px;justify-content:center}',
+    '#phx-wn .rc .lst{max-height:1200px;transition:max-height .5s ease}#phx-wn .rc.mini .lst{max-height:216px;overflow:hidden;-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}#phx-wn .rc.mini:hover .lst{max-height:1200px;-webkit-mask:none;mask:none}#phx-wn .rc small{transition:opacity .3s}#phx-wn .rc.mini>small{opacity:.5}',
     /* full rating */
     '#phx-wn .fh{text-align:center;margin:6px 0 26px}#phx-wn .fh .k{font:400 11px/1 ' + NAS + ';letter-spacing:3px;color:#ff8a3d}#phx-wn .fh h2{margin:12px 0 10px;font:400 clamp(26px,3.4vw,42px)/1.1 ' + NAS + ';color:#fff}#phx-wn .fh p{margin:0 auto;max-width:640px;color:#a99d95;font-size:14px;line-height:1.5}',
     '#phx-wn .pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:end;max-width:900px;margin:0 auto 26px}',
@@ -652,6 +653,8 @@
         var b = e.target.closest('.ft button'); if (b) { cur = b.getAttribute('data-c'); render(); return; }
         var c = e.target.closest('.cd,.fan .c,.rw'); if (c) detail(+c.getAttribute('data-i'));
       });
+      /* 08.12.2026: while the gallery is scrolled, the overall rating folds to its top 3 (hover opens it again) */
+      ov.addEventListener('scroll', function () { var rc = ov.querySelector('.cols .rc'), gc = ov.querySelector('.cols'); if (!rc || !gc) return; rc.classList.toggle('mini', ov.scrollTop > gc.offsetTop + 60); }, { passive: true });
       ov.addEventListener('input', function (e) { if (!e.target.classList.contains('srch')) return; var q = e.target.value.trim().toLowerCase(); [].forEach.call(ov.querySelectorAll('.full .rw'), function (r) { r.style.display = !q || r.getAttribute('data-n').indexOf(q) >= 0 ? '' : 'none'; }); });
       /* 08.12.2026: on the public pages the site's own header stays on top (same as on the main page) — the tab opens right under it */
       var hd = document.querySelector('.siteHeader');
