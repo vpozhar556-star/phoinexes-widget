@@ -399,7 +399,7 @@
     '.phx-wnh.on .w0{opacity:1;transform:translateX(-84px) translateY(14px) rotate(-14deg) scale(.88)}.phx-wnh.on .w2{opacity:1;transform:translateX(84px) translateY(14px) rotate(14deg) scale(.88);transition-delay:.08s}.phx-wnh.on .w1{opacity:1;z-index:1;transform:none;transition-delay:.04s}',
     '.phx-wnh b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;font:400 10px/1 ' + NAS + ';letter-spacing:2px;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff8b40,#e8420a);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);opacity:0;transition:opacity .3s .1s}.phx-wnh.on b{opacity:1}',
     '.phx-hz{opacity:0!important}.phx-hin{animation:phxHoloC 1.8s cubic-bezier(.22,.8,.25,1) both}.phx-hfx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .7s}',
-    '.phx-hsm{animation:phxHoloS 1.6s cubic-bezier(.25,.6,.3,1) both}@keyframes phxHoloS{0%{opacity:0;filter:brightness(2.2) saturate(0) blur(2px)}40%{opacity:.45;filter:brightness(1.8) saturate(.3) blur(1px)}75%{opacity:.9;filter:brightness(1.25) saturate(.8) blur(0)}100%{opacity:1;filter:none}}',
+    '.phx-hsm{overflow:hidden}.phx-hsm>*:not(.phx-hfx){animation:phxHoloS 1.6s cubic-bezier(.25,.6,.3,1) both;animation-duration:inherit}.phx-hfx{border-radius:inherit}@keyframes phxHoloS{0%{opacity:0;filter:brightness(2.2) saturate(0) blur(2px)}40%{opacity:.45;filter:brightness(1.8) saturate(.3) blur(1px)}75%{opacity:.9;filter:brightness(1.25) saturate(.8) blur(0)}100%{opacity:1;filter:none}}',
     '@keyframes phxHoloC{0%{opacity:.2;clip-path:inset(100% 0 0 0);filter:brightness(2.4) saturate(0)}30%{opacity:.6;clip-path:inset(55% 0 0 0);filter:brightness(2) saturate(.25)}55%{opacity:.85;clip-path:inset(0 0 0 0);filter:brightness(1.55) saturate(.6)}65%{opacity:.6}75%{opacity:.95}85%{opacity:.8}100%{opacity:1;clip-path:inset(0 0 0 0);filter:none}}',
     '@media (max-width:999px){.phx-wnd{display:none!important}}'
   ].join('\n');
@@ -738,8 +738,7 @@
       if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
       var cv = document.createElement('canvas'), dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.className = 'phx-hfx'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      /* the canvas sits outside the element (fixed over it), so the element's own fade does not dim the code */
-      if (sm) { var rr = el.getBoundingClientRect(); cv.style.cssText = 'position:fixed;left:' + rr.left + 'px;top:' + rr.top + 'px;width:' + W + 'px;height:' + H + 'px;z-index:2147483000;pointer-events:none;transition:opacity .5s'; document.body.appendChild(cv); } else el.appendChild(cv);
+      el.appendChild(cv);
       var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var CW = 11, CH = 14, cols = Math.ceil(W / CW), rows = Math.ceil(H / CH), t0 = performance.now(), DUR = dur;
       var fr = function (now) {
