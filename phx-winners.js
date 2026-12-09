@@ -101,10 +101,12 @@
     /* 08.12.2026: separate company award — own picture (not in the sprites), not counted in the overall rating */
     ['UNSTOPPABLE', 'ng', 'Новый ранг · $250,000 оборота', 'New rank · $250,000 turnover', 'award', '2026-12-08',
       'Новый ранг и оборот структуры $250,000 — пример для партнёров Нигерии и всей Африки.',
-      'A new rank and a $250,000 structure turnover — an example for partners in Nigeria and across Africa.', 0]
+      'A new rank and a $250,000 structure turnover — an example for partners in Nigeria and across Africa.', 0],
+    /* 09.12.2026: poster sent by the operator (was a flag avatar in the rating) */
+    ['Elizabet Vetkova', 'cz', '$3,000', '$3,000', 'lc2', '2026-11-17']
   ];
   /* cards with their own picture instead of a sprite cell */
-  var IMG = {}; IMG[W.length - 1] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-unstoppable.webp';
+  var IMG = {}; IMG[42] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-unstoppable.webp'; IMG[43] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-vetkova.webp';
 
   /* cards hidden on request (sprite slot kept so the other images stay in place): 0 = July giveaway poster */
   var HIDE = { 0: 1 };
@@ -114,7 +116,7 @@
     ['mughees','Mughees Ahmed','in',350,'lc1',6],['mario','Mario','th',7104,'lc1',7],['pozhar','Victor Pozhar','ae',3500,'lc1',8],['vmarch','Vyacheslav Marchenko','ru',1750,'lc1',9],
     ['angel','Angelica Marchenko','gb',700,'lc1',10],['broudy','Artur Broudy','ae',6670,'lc1',11],['olga','Olga Zandanova','ru',381,'lc1',12],['ngoc','Nguyễn Ánh Ngọc','vn',250,'lc1',13],['kim','Kim Johnson','al',5784,'lc1',14],
     ['mario','Mario','th',6500,'lc2',17],['bruech','Mario Bruecher','es',371,'lc2',20],['ngoc','Nguyễn Ánh Ngọc','vn',335,'lc2',19],['sonja','Sonja Brücher','es',320,'lc2',16],['govind','Govind Kumar Sahu','in',270,'lc2',18],['anth','Anthony von Lichtenstein','de',500,'lc2',21],
-    ['sibley','Eric Sibley','us',10000,'lc2',24],['willie','Willie L. Davis Sr','ph',10000,'lc2',25],['pozhar','Victor Pozhar','ae',4000,'lc2',26],['kim','Kim Johnson','al',3400,'lc2',-1],['vetk','Elizabet Vetkova','cz',3000,'lc2',-1],
+    ['sibley','Eric Sibley','us',10000,'lc2',24],['willie','Willie L. Davis Sr','ph',10000,'lc2',25],['pozhar','Victor Pozhar','ae',4000,'lc2',26],['kim','Kim Johnson','al',3400,'lc2',-1],['vetk','Elizabet Vetkova','cz',3000,'lc2',43],
     ['favvy','FAVVY','ng',2450,'lc2',-1],['broudy','Artur Broudy','ae',2300,'lc2',23],['malachy','Prince Malachy Chigozie Ezeiseh','ng',1450,'lc2',-1],['nneoma','Nneoma Ezeiseh','ng',1254,'lc2',-1],['wow','Wow888','th',1250,'lc2',-1],
     ['lizzie','Ken-Ediale Lizzie','ng',1250,'lc2',-1],['keliks','Keliks','ng',1250,'lc2',-1],['asagba','Asagba','ng',1250,'lc2',-1],['oksana','Oksana Koroleva','lt',800,'lc2',-1],['vmarch','Vyacheslav Marchenko','ru',400,'lc2',22],
     ['mario','Mario','th',22000,'ch1',-1],['wisdom','Dr. Wisdom Seshie','us',20000,'ch1',-1],['kim','Kim Johnson','al',4350,'ch1',-1],['willie','Willie L. Davis Sr','ph',3200,'ch1',-1],['tom','Tom','th',3000,'ch1',-1],
@@ -533,6 +535,7 @@
     /* no own poster in the channel: the country flag fills the circle, with the initial on top */
     if (p.card < 0) return '<div class="av af"' + (p.c ? ' style="--fg:url(https://flagcdn.com/w160/' + p.c + '.png)"' : '') + '><b>' + esc(p.n.replace(/^(Dr\.|Prince|Princess)\s+/, '').charAt(0)) + '</b></div>';
     var i = p.card, c = i % COLS, r = Math.floor(i / COLS);
+    if (IMG[i]) return '<div class="av" style="background-image:url(' + IMG[i] + ');background-size:220% auto;background-position:0% 24%"></div>';
     return '<div class="av" style="background-image:url(' + SPR_S + ');background-size:' + (COLS * 100) + '% ' + (ROWS * 125) + '%;background-position:' + (c * 100 / (COLS - 1)).toFixed(4) + '% ' + ((r * 125 + 18) / (ROWS * 125 - 100) * 100).toFixed(4) + '%"></div>';
   };
   var rowHtml = function (p, k) {
@@ -839,7 +842,7 @@
 
   /* winner of the day: individuals only; a fixed shuffled order, so nobody repeats until everyone has been shown (same person from another contest is fine) */
   var DAY = (function () {
-    var a = W.map(function (w, i) { return w[8] || HIDE[i] || IMG[i] || i === 2 ? -1 : i; }).filter(function (i) { return i >= 0; }), s = 20261208;
+    var a = W.map(function (w, i) { return w[8] || HIDE[i] || i === 42 || i === 2 ? -1 : i; }).filter(function (i) { return i >= 0; }), s = 20261208;
     var rnd = function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
     for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)), x = a[k]; a[k] = a[j]; a[j] = x; }
     for (var m = 1; m < a.length; m++) if (W[a[m]][0] === W[a[m - 1]][0]) { var y = a[m]; a[m] = a[(m + 2) % a.length]; a[(m + 2) % a.length] = y; }
