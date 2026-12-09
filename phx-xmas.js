@@ -56,7 +56,7 @@
       'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp .linkInner,html .planTabs>.tabsList li a.phx-nyp .linkInner{color:transparent!important;text-shadow:none!important}' +
       'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp,html .planTabs>.tabsList li a.phx-nyp{background-position:left center!important;background-size:cover!important;background-repeat:no-repeat!important}' +
       '@media (max-width:700px){html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp,html .planTabs>.tabsList li a.phx-nyp{background-size:contain!important;background-color:#070505!important}}' +
-      'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyt,html .planTabs>.tabsList li a.phx-nyt{position:relative;overflow:hidden;cursor:not-allowed!important;border-color:rgba(255,196,90,.75)!important;box-shadow:0 0 18px -4px rgba(255,190,80,.55)!important;background:#070505!important}' +
+      'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyt,html .planTabs>.tabsList li a.phx-nyt{position:relative;overflow:hidden;box-sizing:border-box!important;cursor:not-allowed!important;border-color:rgba(255,196,90,.75)!important;box-shadow:0 0 18px -4px rgba(255,190,80,.55)!important;background:#070505!important}' +
       'html .planTabs>.tabsList li a.phx-nyt .linkInner{visibility:hidden!important}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nybg{position:absolute;inset:-6px;background-position:right center;background-size:cover;background-repeat:no-repeat;filter:blur(5px) brightness(.8);transform:scale(1.04);z-index:0}' +
       '@media (max-width:700px){.planTabs>.tabsList a.phx-nyt .phx-nybg{background-size:contain;background-position:center}}' +
@@ -86,7 +86,16 @@
         setTimeout(function () { t.remove(); }, 2200);
       }, true);
       ul.appendChild(li); ul.classList.add('phx-has-ny');
+      fit();
     };
-    nyCard(); setTimeout(nyCard, 1500); setTimeout(nyCard, 4000);
+    /* the copied card lost the rank pictures of the original, so it came out lower: take the height of the real cards */
+    var fit = function () {
+      var ul = document.querySelector('.planTabs > .tabsList'), a = ul && ul.querySelector('.phx-nyt'); if (!a) return;
+      var ref = ul.querySelector(':scope > li > a:not(.phx-nyt)'); if (!ref) return;
+      a.style.removeProperty('height'); var h = ref.getBoundingClientRect().height;
+      if (h > 20) { a.style.setProperty('height', h + 'px', 'important'); a.style.setProperty('min-height', h + 'px', 'important'); }
+    };
+    window.addEventListener('resize', function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
+    nyCard(); setTimeout(nyCard, 1500); setTimeout(nyCard, 4000); setTimeout(fit, 2500); setTimeout(fit, 6000);
   }
 })();
