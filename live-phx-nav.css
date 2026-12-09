@@ -11,8 +11,9 @@ html.phx-nav .siteHeader .menuList a.phx-nl .phx-ni svg{width:100%;height:100%}
 html.phx-nav .siteHeader .menuList a.phx-nl::after{content:"";position:absolute;left:14px;right:14px;bottom:1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff9a5c,#fd4b03);transform:scaleX(0);transform-origin:left center;transition:transform .25s ease}
 html.phx-nav .siteHeader .menuList a.phx-nl:hover::after,html.phx-nav .siteHeader .menuList a.phx-nl:focus-visible::after{transform:scaleX(1)}
 html.phx-nav .siteHeader .menuList a.phx-nl:hover{color:#fff!important}
-html.phx-nav .siteHeader .menuList a.phx-nl.phx-on{background:rgba(253,75,3,.16);border-color:rgba(253,75,3,.55);color:#fff!important;box-shadow:0 0 18px -6px rgba(253,75,3,.7)}
-html.phx-nav .siteHeader .menuList a.phx-nl.phx-on::after{display:none}
+/* 09.12.2026: the current page is marked like on the main page — white text + orange underline (no pill) */
+html.phx-nav .siteHeader .menuList a.phx-nl.phx-on{background:transparent;border-color:transparent;color:#fff!important;box-shadow:none}
+html.phx-nav .siteHeader .menuList a.phx-nl.phx-on::after{display:block;transform:none}
 html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors],html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]{padding-right:22px!important}
 html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors]::before,html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]::before{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;margin-top:-4px;border-right:1.5px solid #ff8a4c;border-bottom:1.5px solid #ff8a4c;transform:rotate(45deg)}
 
