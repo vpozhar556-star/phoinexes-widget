@@ -503,7 +503,7 @@
     if (!ul) return '';
     return [].map.call(ul.querySelectorAll(':scope > li'), function (li) {
       var a = li.querySelector('a'); if (!a) return '';
-      var tx = (a.textContent || '').replace(/\s+/g, ' ').trim(); if (!tx) return '';
+      var tx = (a.__phxTx || a.textContent || '').replace(/\s+/g, ' ').trim(); if (!tx) return '';
       var ic = a.querySelector('.cabIcon, .phx-ni, .phx-lnc'), k = SNA.push(a) - 1;
       return '<a href="' + esc(a.getAttribute('href') || '#') + '" data-k="' + k + '"' + (a.classList.contains('phx-wnl') ? ' class="on"' : '') + ' onclick="return false">' + (ic ? '<i class="si">' + ic.innerHTML + '</i>' : '') + '<span>' + esc(tx) + '</span></a>';
     }).join('');
@@ -918,6 +918,8 @@
   var SCH = '01#%$<>/\\|AIX*+=';
   var scramble = function (el, delay, dur) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    /* 09.12.2026: keep the real menu text before the letters start changing (the tab's own menu copies it) */
+    try { var la = (el.closest && el.closest('a')) || (el.querySelector && el.querySelector('a')) || el; if (!la.__phxTx) la.__phxTx = la.textContent; } catch (e) {}
     var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
     while (w.nextNode()) if (/\S/.test(w.currentNode.nodeValue)) nodes.push(w.currentNode);
     if (!nodes.length) return;
