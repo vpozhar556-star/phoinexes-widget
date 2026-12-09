@@ -707,7 +707,9 @@
       '<div class="cap"><small>' + esc(t.day) + ' · ' + esc(evT(w[4]).split(' · ')[0]) + '</small><b>' + esc(w[0]) + '<i>' + esc(prize(w)) + '</i></b></div></div>';
   };
   var render = function () {
+    /* 09.12.2026: the open tab is kept in the address, so a page refresh reopens it (gallery or rating) */
     if (!ov) return; var t = T(), ru = RU();
+    try { var hh = mode === 'rate' ? '#winners-rating' : '#winners'; if (location.hash !== hh) history.replaceState(null, '', location.pathname + location.search + hh); } catch (e) {}
     ov.classList.toggle('m-rate', mode === 'rate');
     ov.querySelector('.tb').innerHTML = '<button type="button" data-m="gal" class="' + (mode === 'gal' ? 'on' : '') + '">' + esc(t.gal) + '</button><button type="button" data-m="rate" class="' + (mode === 'rate' ? 'on' : '') + '">' + esc(t.rate) + '</button>';
     if (mode === 'rate') {
@@ -758,9 +760,10 @@
   };
   var onKey = function (e) { if (e.key !== 'Escape' || !ov) return; var d = ov.querySelector('.dt'); if (d) d.remove(); else close(); };
   var close = function () {
-    if (!ov) return; clearInterval(nxT); ov.remove(); ov = null; document.documentElement.classList.remove('phx-wn-on'); document.removeEventListener('keydown', onKey);
+    if (!ov) return; var hd0 = document.querySelector('.siteHeader'); if (hd0 && hd0.style.zIndex === '2147483100') { hd0.style.zIndex = ''; if (hd0.__phxPos) { hd0.style.position = ''; hd0.__phxPos = 0; } }
+    clearInterval(nxT); ov.remove(); ov = null; document.documentElement.classList.remove('phx-wn-on'); document.removeEventListener('keydown', onKey);
     [].forEach.call(document.querySelectorAll('.phx-wnl.phx-on'), function (a) { a.classList.remove('phx-on'); });
-    if (location.hash === '#winners') try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (/^#winners/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   };
   var logoSrc = function () { var im = document.querySelector('.logoLink img[src*="logo.svg"], .logoLink img[src*="logo"]'); return im ? im.src : '/assets/5cc3f13a/img/logo.svg'; };
   var open = function (show) {
@@ -789,6 +792,8 @@
         try { window.scrollTo(0, 0); } catch (e) {}
         hd.classList.remove('phx-hfix'); var ph = document.querySelector('.phx-hph'); if (ph) ph.style.height = '0px';
         ov.classList.add('uh'); ov.style.top = Math.max(0, Math.round(hd.getBoundingClientRect().bottom)) + 'px';
+        /* 09.12.2026: the header's own drop-downs (language list) open over the tab, not under it */
+        if (getComputedStyle(hd).position === 'static') { hd.style.position = 'relative'; hd.__phxPos = 1; } hd.style.zIndex = '2147483100';
         [].forEach.call(document.querySelectorAll('.siteHeader .phx-wnl'), function (a) { a.classList.add('phx-on'); });
       }
       document.body.appendChild(ov); document.documentElement.classList.add('phx-wn-on'); document.addEventListener('keydown', onKey);
@@ -1012,6 +1017,6 @@
   var tick = function () { try { addNav(); addDay(); addCh(); } catch (e) {} };
   tick(); setTimeout(tick, 1500); setTimeout(tick, 4000);
   var dt = 0; new MutationObserver(function () { clearTimeout(dt); dt = setTimeout(tick, 400); }).observe(document.body, { childList: true, subtree: true });
-  if (location.hash === '#winners') setTimeout(function () { open(); }, 600);
-  window.addEventListener('hashchange', function () { if (location.hash === '#winners') open(); });
+  if (/^#winners/.test(location.hash)) setTimeout(function () { open(location.hash === '#winners-rating' ? 'rate' : undefined); }, 600);
+  window.addEventListener('hashchange', function () { if (/^#winners/.test(location.hash)) open(location.hash === '#winners-rating' ? 'rate' : undefined); });
 })();
