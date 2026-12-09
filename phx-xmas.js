@@ -46,31 +46,43 @@
     var chip = function () { [].forEach.call(document.querySelectorAll('.phx-agent'), function (c) { if (c.querySelector('.phx-chat')) return; var h = document.createElement('img'); h.className = 'phx-chat'; h.alt = ''; h.src = HAT; c.appendChild(h); }); };
     chip(); setTimeout(chip, 1500); setTimeout(chip, 4000); setTimeout(chip, 8000);
 
-    /* 09.12.2026 (test mode): «Invest» — a 4th plan card «New Year» next to Medium / Pulse + / Pulse Pro, blurred under a padlock.
-       It opens nothing yet; it is switched on later by the operator. */
-    var RU = /^ru/i.test(document.documentElement.lang || '');
+    /* 09.12.2026 (test mode): «Invest» — winter pictures on Medium / Pulse + / Pulse Pro (the operator's design) and a 4th card
+       «PHX27 Gift Plans» — blurred under a padlock until the New Year plans are opened (the operator says when) */
+    var RU = /^ru/i.test(document.documentElement.lang || ''), NB = 'https://vpozhar556-star.github.io/phoinexes-widget/';
+    var PIC = [[/medium/i, 'ny-medium.webp'], [/pulse\s*\+|pulse\s*plus/i, 'ny-pulseplus.webp'], [/pulse\s*pro/i, 'ny-pulsepro.webp']];
     st.textContent += 'html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(4,minmax(0,1fr))!important}' +
       '@media (max-width:700px){html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(2,minmax(0,1fr))!important}}' +
-      '.planTabs>.tabsList a.phx-nyt{--gc:#e5383b!important;position:relative;cursor:not-allowed!important;border-color:rgba(229,56,59,.45)!important;background:linear-gradient(135deg,rgba(229,56,59,.16),rgba(255,255,255,.02))!important}' +
-      '.planTabs>.tabsList a.phx-nyt .linkInner{filter:blur(6px);opacity:.75;user-select:none}' +
-      '.planTabs>.tabsList a.phx-nyt .phx-nyk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:3;pointer-events:none;color:#fff;font:700 11px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.8)}' +
-      '.planTabs>.tabsList a.phx-nyt .phx-nyk svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(229,56,59,.8))}' +
-      '.planTabs>.tabsList a.phx-nyt .phx-nyk img{position:absolute;top:-6px;right:-4px;width:46px;height:auto;transform:rotate(14deg);opacity:.95}' +
-      '.phx-nyt-tip{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);padding:6px 12px;border-radius:10px;background:#1b0b0b;border:1px solid rgba(229,56,59,.6);color:#fff;font:600 12px Arial,sans-serif;white-space:nowrap;z-index:5;pointer-events:none}';
+      /* the picture already carries the plan name, so the site text is hidden (the underline stays) */
+      '.planTabs>.tabsList a.phx-nyp .linkInner{color:transparent!important;text-shadow:none!important}' +
+      '.planTabs>.tabsList a.phx-nyp{background-position:left center!important;background-size:cover!important;background-repeat:no-repeat!important}' +
+      '@media (max-width:700px){.planTabs>.tabsList a.phx-nyp{background-size:contain!important;background-color:#070505!important}}' +
+      '.planTabs>.tabsList a.phx-nyt{position:relative;overflow:hidden;cursor:not-allowed!important;border-color:rgba(255,196,90,.75)!important;box-shadow:0 0 18px -4px rgba(255,190,80,.55)!important;background:#070505!important}' +
+      '.planTabs>.tabsList a.phx-nyt .linkInner{visibility:hidden}' +
+      '.planTabs>.tabsList a.phx-nyt .phx-nybg{position:absolute;inset:-6px;background-position:left center;background-size:cover;background-repeat:no-repeat;filter:blur(5px) brightness(.8);transform:scale(1.04);z-index:0}' +
+      '@media (max-width:700px){.planTabs>.tabsList a.phx-nyt .phx-nybg{background-size:contain;background-position:center}}' +
+      '.planTabs>.tabsList a.phx-nyt .phx-nyk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:3;pointer-events:none;color:#ffe2a8;font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.9);background:radial-gradient(60% 70% at 50% 50%,rgba(0,0,0,.45),transparent)}' +
+      '.planTabs>.tabsList a.phx-nyt .phx-nyk svg{width:32px;height:32px;filter:drop-shadow(0 0 10px rgba(255,190,80,.85))}' +
+      '.phx-nyt-tip{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);padding:6px 12px;border-radius:10px;background:#1a1208;border:1px solid rgba(255,196,90,.7);color:#fff;font:600 12px Arial,sans-serif;white-space:nowrap;z-index:5;pointer-events:none}';
     var nyCard = function () {
-      var ul = document.querySelector('.planTabs > .tabsList'); if (!ul || ul.querySelector('.phx-nyt')) return;
+      var ul = document.querySelector('.planTabs > .tabsList'); if (!ul) return;
+      [].forEach.call(ul.querySelectorAll(':scope > li > a:not(.phx-nyt)'), function (a) {
+        if (a.classList.contains('phx-nyp')) return; var t = a.textContent.replace(/\s+/g, ' ');
+        PIC.some(function (p) { if (!p[0].test(t)) return false; a.classList.add('phx-nyp'); a.style.setProperty('background-image', 'url("' + NB + p[1] + '")', 'important'); return true; });
+      });
+      if (ul.querySelector('.phx-nyt')) return;
       var src = ul.lastElementChild; if (!src || !src.querySelector('a')) return;
       var li = src.cloneNode(true); li.classList.remove('active'); li.removeAttribute('id');
-      var a = li.querySelector('a'); a.classList.remove('active'); a.classList.add('phx-nyt'); a.setAttribute('href', '#phx-ny'); a.removeAttribute('data-toggle'); a.removeAttribute('aria-controls');
-      [].forEach.call(a.querySelectorAll('em, small, .ss'), function (x) { x.remove(); });
-      var inner = a.querySelector('.linkInner') || a; inner.textContent = 'New Year';
+      var a = li.querySelector('a'); a.classList.remove('active', 'phx-nyp'); a.classList.add('phx-nyt'); a.removeAttribute('style'); a.setAttribute('href', '#phx-ny'); a.removeAttribute('data-toggle'); a.removeAttribute('aria-controls');
+      [].forEach.call(a.querySelectorAll('em, small, .ss, .ri'), function (x) { x.remove(); });
+      var inner = a.querySelector('.linkInner') || a; inner.textContent = 'PHX27 Gift Plans';
+      var bg = document.createElement('span'); bg.className = 'phx-nybg'; bg.style.backgroundImage = 'url("' + NB + 'ny-gift.webp")'; a.insertBefore(bg, a.firstChild);
       var k = document.createElement('span'); k.className = 'phx-nyk';
-      k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="rgba(229,56,59,.35)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="#fff"/></svg><span>' + (RU ? 'Скоро' : 'Soon') + '</span><img alt="" src="' + HAT + '">';
+      k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffe2a8" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="rgba(255,190,80,.25)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="#ffe2a8"/></svg><span>' + (RU ? 'Скоро' : 'Coming soon') + '</span>';
       a.appendChild(k);
       a.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation && e.stopImmediatePropagation();
         if (li.querySelector('.phx-nyt-tip')) return; li.style.position = 'relative';
-        var t = document.createElement('span'); t.className = 'phx-nyt-tip'; t.textContent = RU ? '🎄 Новогодний план откроется скоро' : '🎄 The New Year plan opens soon'; li.appendChild(t);
+        var t = document.createElement('span'); t.className = 'phx-nyt-tip'; t.textContent = RU ? '🎁 Новогодние планы PHX27 откроются скоро' : '🎁 PHX27 Gift Plans open soon'; li.appendChild(t);
         setTimeout(function () { t.remove(); }, 2200);
       }, true);
       ul.appendChild(li); ul.classList.add('phx-has-ny');
