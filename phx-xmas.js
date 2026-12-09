@@ -53,12 +53,12 @@
     st.textContent += 'html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(4,minmax(0,1fr))!important}' +
       '@media (max-width:700px){html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(2,minmax(0,1fr))!important}}' +
       /* the picture already carries the plan name, so the site text is hidden (the underline stays) */
-      '.planTabs>.tabsList a.phx-nyp .linkInner{color:transparent!important;text-shadow:none!important}' +
-      '.planTabs>.tabsList a.phx-nyp{background-position:left center!important;background-size:cover!important;background-repeat:no-repeat!important}' +
-      '@media (max-width:700px){.planTabs>.tabsList a.phx-nyp{background-size:contain!important;background-color:#070505!important}}' +
-      '.planTabs>.tabsList a.phx-nyt{position:relative;overflow:hidden;cursor:not-allowed!important;border-color:rgba(255,196,90,.75)!important;box-shadow:0 0 18px -4px rgba(255,190,80,.55)!important;background:#070505!important}' +
-      '.planTabs>.tabsList a.phx-nyt .linkInner{visibility:hidden}' +
-      '.planTabs>.tabsList a.phx-nyt .phx-nybg{position:absolute;inset:-6px;background-position:left center;background-size:cover;background-repeat:no-repeat;filter:blur(5px) brightness(.8);transform:scale(1.04);z-index:0}' +
+      'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp .linkInner,html .planTabs>.tabsList li a.phx-nyp .linkInner{color:transparent!important;text-shadow:none!important}' +
+      'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp,html .planTabs>.tabsList li a.phx-nyp{background-position:left center!important;background-size:cover!important;background-repeat:no-repeat!important}' +
+      '@media (max-width:700px){html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp,html .planTabs>.tabsList li a.phx-nyp{background-size:contain!important;background-color:#070505!important}}' +
+      'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyt,html .planTabs>.tabsList li a.phx-nyt{position:relative;overflow:hidden;cursor:not-allowed!important;border-color:rgba(255,196,90,.75)!important;box-shadow:0 0 18px -4px rgba(255,190,80,.55)!important;background:#070505!important}' +
+      'html .planTabs>.tabsList li a.phx-nyt .linkInner{visibility:hidden!important}' +
+      '.planTabs>.tabsList a.phx-nyt .phx-nybg{position:absolute;inset:-6px;background-position:right center;background-size:cover;background-repeat:no-repeat;filter:blur(5px) brightness(.8);transform:scale(1.04);z-index:0}' +
       '@media (max-width:700px){.planTabs>.tabsList a.phx-nyt .phx-nybg{background-size:contain;background-position:center}}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nyk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:3;pointer-events:none;color:#ffe2a8;font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.9);background:radial-gradient(60% 70% at 50% 50%,rgba(0,0,0,.45),transparent)}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nyk svg{width:32px;height:32px;filter:drop-shadow(0 0 10px rgba(255,190,80,.85))}' +
