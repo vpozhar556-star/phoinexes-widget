@@ -1062,6 +1062,9 @@ window.__phxTestFile = true;
       var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-signup.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
     })();
 
+    /* 09.12.2026 Holiday logo (test mode): red knitted Santa hat on the phoenix of the top-left logo (phx-xmas.js) */
+    (function(){ if (window.__phxXmL) return; window.__phxXmL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-xmas.js' + '?v=' + Date.now(); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+
     /* 07.12.2026 Sign-up confirmation page (test mode): card in the sign-up style, big code field, paste, 60 s tips (phx-confirm.js) */
     (function(){
       if (!/^\/signup-confirm\/?$/.test(location.pathname)) return;
