@@ -103,10 +103,43 @@
       'Новый ранг и оборот структуры $250,000 — пример для партнёров Нигерии и всей Африки.',
       'A new rank and a $250,000 structure turnover — an example for partners in Nigeria and across Africa.', 0],
     /* 09.12.2026: poster sent by the operator (was a flag avatar in the rating) */
-    ['Elizabet Vetkova', 'cz', '$3,000', '$3,000', 'lc2', '2026-11-17']
+    ['Elizabet Vetkova', 'cz', '$3,000', '$3,000', 'lc2', '2026-11-17'],
+    /* 09.12.2026: posters sent by the operator for partners who had only a flag avatar */
+    ['Wutiruk aruck', 'th', '$50', '$50', 'gw2', '2026-09-06'],
+    ['Dung Nguyen', 'vn', '$50', '$50', 'gw2', '2026-09-06'],
+    ['Bator Zandynov', 'ru', '$50', '$50', 'gw2', '2026-09-06'],
+    ['Willie Lee Sanchez Davis Jr', 'ph', '$3,000', '$3,000', 'ch1', '2026-12-07'],
+    ['Tom', 'th', '$3,000', '$3,000', 'ch1', '2026-12-07'],
+    ['Natty', 'th', '$3,000', '$3,000', 'ch1', '2026-12-07'],
+    ['Fux René', 'ch', '$3,000', '$3,000', 'ch1', '2026-12-07'],
+    ['Rus03', 'ru', '$2,000', '$2,000', 'ch1', '2026-12-07'],
+    ['FAVVY', 'ng', '$2,450', '$2,450', 'lc2', '2026-11-17'],
+    ['Nneoma Ezeiseh', 'ng', '$1,254', '$1,254', 'lc2', '2026-11-17'],
+    ['Wow888', 'th', '$1,250', '$1,250', 'lc2', '2026-11-17'],
+    ['Ken-Ediale Lizzie', 'ng', '$1,250', '$1,250', 'lc2', '2026-11-17'],
+    ['Keliks', 'ng', '$1,250', '$1,250', 'lc2', '2026-11-17'],
+    ['Asagba', 'ng', '$1,250', '$1,250', 'lc2', '2026-11-17'],
+    ['Oksana Koroleva', 'lt', '$800', '$800', 'lc2', '2026-11-17']
   ];
   /* cards with their own picture instead of a sprite cell */
   var IMG = {}; IMG[42] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-unstoppable.webp'; IMG[43] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-vetkova.webp';
+  /* rating avatar crop for each own picture (zoom + face position) */
+  var AVP = { 43: 'background-size:220% auto;background-position:0% 24%' };
+  IMG[44] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-wutir.webp'; AVP[44] = 'background-size:147% auto;background-position:90.5% 15.8%';
+  IMG[45] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-dung.webp'; AVP[45] = 'background-size:188% auto;background-position:52.1% 6.9%';
+  IMG[46] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-bator.webp'; AVP[46] = 'background-size:134% auto;background-position:57.9% 9.4%';
+  IMG[47] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-williejr.webp'; AVP[47] = 'background-size:346% auto;background-position:41.6% 8.4%';
+  IMG[48] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-tom.webp'; AVP[48] = 'background-size:320% auto;background-position:50.0% 28.7%';
+  IMG[49] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-natty.webp'; AVP[49] = 'background-size:346% auto;background-position:50.0% 9.0%';
+  IMG[50] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-fux.webp'; AVP[50] = 'background-size:346% auto;background-position:59.1% 5.2%';
+  IMG[51] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-rus03.webp'; AVP[51] = 'background-size:320% auto;background-position:41.3% 6.0%';
+  IMG[52] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-favvy.webp'; AVP[52] = 'background-size:277% auto;background-position:4.6% 16.3%';
+  IMG[53] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-nneoma.webp'; AVP[53] = 'background-size:277% auto;background-position:7.8% 17.7%';
+  IMG[54] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-wow.webp'; AVP[54] = 'background-size:277% auto;background-position:10.9% 14.9%';
+  IMG[55] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-lizzie.webp'; AVP[55] = 'background-size:277% auto;background-position:9.3% 14.9%';
+  IMG[56] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-keliks.webp'; AVP[56] = 'background-size:277% auto;background-position:7.8% 13.5%';
+  IMG[57] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-asagba.webp'; AVP[57] = 'background-size:277% auto;background-position:6.2% 19.1%';
+  IMG[58] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-oksana.webp'; AVP[58] = 'background-size:277% auto;background-position:7.8% 14.9%';
 
   /* cards hidden on request (sprite slot kept so the other images stay in place): 0 = July giveaway poster */
   var HIDE = { 0: 1 };
@@ -117,10 +150,10 @@
     ['angel','Angelica Marchenko','gb',700,'lc1',10],['broudy','Artur Broudy','ae',6670,'lc1',11],['olga','Olga Zandanova','ru',381,'lc1',12],['ngoc','Nguyễn Ánh Ngọc','vn',250,'lc1',13],['kim','Kim Johnson','al',5784,'lc1',14],
     ['mario','Mario','th',6500,'lc2',17],['bruech','Mario Bruecher','es',371,'lc2',20],['ngoc','Nguyễn Ánh Ngọc','vn',335,'lc2',19],['sonja','Sonja Brücher','es',320,'lc2',16],['govind','Govind Kumar Sahu','in',270,'lc2',18],['anth','Anthony von Lichtenstein','de',500,'lc2',21],
     ['sibley','Eric Sibley','us',10000,'lc2',24],['willie','Willie L. Davis Sr','ph',10000,'lc2',25],['pozhar','Victor Pozhar','ae',4000,'lc2',26],['kim','Kim Johnson','al',3400,'lc2',-1],['vetk','Elizabet Vetkova','cz',3000,'lc2',43],
-    ['favvy','FAVVY','ng',2450,'lc2',-1],['broudy','Artur Broudy','ae',2300,'lc2',23],['malachy','Prince Malachy Chigozie Ezeiseh','ng',1450,'lc2',-1],['nneoma','Nneoma Ezeiseh','ng',1254,'lc2',-1],['wow','Wow888','th',1250,'lc2',-1],
-    ['lizzie','Ken-Ediale Lizzie','ng',1250,'lc2',-1],['keliks','Keliks','ng',1250,'lc2',-1],['asagba','Asagba','ng',1250,'lc2',-1],['oksana','Oksana Koroleva','lt',800,'lc2',-1],['vmarch','Vyacheslav Marchenko','ru',400,'lc2',22],
-    ['mario','Mario','th',22000,'ch1',-1],['wisdom','Dr. Wisdom Seshie','us',20000,'ch1',-1],['kim','Kim Johnson','al',4350,'ch1',-1],['willie','Willie L. Davis Sr','ph',3200,'ch1',-1],['tom','Tom','th',3000,'ch1',-1],
-    ['anth','Anthony von Lichtenstein','de',3000,'ch1',-1],['williejr','Willie Lee Sanchez Davis Jr','ph',3000,'ch1',-1],['natty','Natty','th',3000,'ch1',-1],['fux','Fux René','ch',3000,'ch1',-1],['rus03','Rus03','ru',2000,'ch1',-1],
+    ['favvy','FAVVY','ng',2450,'lc2',52],['broudy','Artur Broudy','ae',2300,'lc2',23],['malachy','Prince Malachy Chigozie Ezeiseh','ng',1450,'lc2',-1],['nneoma','Nneoma Ezeiseh','ng',1254,'lc2',53],['wow','Wow888','th',1250,'lc2',54],
+    ['lizzie','Ken-Ediale Lizzie','ng',1250,'lc2',55],['keliks','Keliks','ng',1250,'lc2',56],['asagba','Asagba','ng',1250,'lc2',57],['oksana','Oksana Koroleva','lt',800,'lc2',58],['vmarch','Vyacheslav Marchenko','ru',400,'lc2',22],
+    ['mario','Mario','th',22000,'ch1',-1],['wisdom','Dr. Wisdom Seshie','us',20000,'ch1',-1],['kim','Kim Johnson','al',4350,'ch1',-1],['willie','Willie L. Davis Sr','ph',3200,'ch1',-1],['tom','Tom','th',3000,'ch1',48],
+    ['anth','Anthony von Lichtenstein','de',3000,'ch1',-1],['williejr','Willie Lee Sanchez Davis Jr','ph',3000,'ch1',47],['natty','Natty','th',3000,'ch1',49],['fux','Fux René','ch',3000,'ch1',50],['rus03','Rus03','ru',2000,'ch1',51],
     ['togt','Togtokhoevna','ru',150,'ch1',33],['fox','Andreas Fox','de',1300,'ch1',34],['teus','Bernadette Teuschl','at',500,'ch1',36],['theresa','Theresa','us',5000,'ch1',37],['nuetz','Jenny Nuetzel','de',350,'ch1',38],
     ['radn','Yevgeniy Radnaev','ru',650,'ch1',39],['rashid','Faisal Abdul Rashid','gh',150,'ch1',40],['broudy','Artur Broudy','ae',4800,'ch1',41],
     ['malachy','Prince Malachy Chigozie Ezeiseh','ng',0,'ch1',-1],['nneoma','Nneoma Ezeiseh','ng',0,'ch1',-1],['sibley','Eric Sibley','us',0,'ch1',-1],['busch','Detlef Busch','de',0,'ch1',-1],['nabeel','Nabeel Mumtaz Khan','th',0,'ch1',-1],
@@ -128,7 +161,7 @@
     ['intap','Rachen Intapanya','th',0,'ch1',-1],['hecht','Martin Hecht','de',0,'ch1',-1],['bomb','Nadezhda Bomboeva','ru',0,'ch1',-1],['wasim','Wasim Ahmed','',0,'ch1',-1],['saqib','Saqib Akhter','',0,'ch1',-1],
     ['raja','Raja','',0,'ch1',-1],['jilani','Jilani','',0,'ch1',-1],['pstar','Phoinexstar','',0,'ch1',-1],['myph','Myphoinex','',0,'ch1',-1],
     ['wisdom','Dr. Wisdom Seshie','us',20000,'award',29],['malachy','Prince Malachy Chigozie Ezeiseh','ng',0,'award',32],['nyngo','NYNGO','us',0,'award',35],['olga','Olga Zandanova','ru',0,'award',3],
-    ['vanida','Vanida Charoensuk','th',1000,'gw2',2],['wutir','Wutiruk aruck','th',50,'gw2',-1],['dung','Dung Nguyen','vn',50,'gw2',-1],['bator','Bator Zandynov','ru',50,'gw2',-1],
+    ['vanida','Vanida Charoensuk','th',1000,'gw2',2],['wutir','Wutiruk aruck','th',50,'gw2',44],['dung','Dung Nguyen','vn',50,'gw2',45],['bator','Bator Zandynov','ru',50,'gw2',46],
     ['henr','Henrique Machado','',10,'chat',15],['henr','Henrique Machado','',10,'chatm',31],['eliz','Elizabeth','',10,'chat',28],['angel','Angelica Marchenko','gb',10,'chat',30],['angel','Angelica Marchenko','gb',10,'chatm',31],['soulj','Soul J','',10,'chatm',31]
   ];
   var RANK = (function () {
@@ -535,7 +568,7 @@
     /* no own poster in the channel: the country flag fills the circle, with the initial on top */
     if (p.card < 0) return '<div class="av af"' + (p.c ? ' style="--fg:url(https://flagcdn.com/w160/' + p.c + '.png)"' : '') + '><b>' + esc(p.n.replace(/^(Dr\.|Prince|Princess)\s+/, '').charAt(0)) + '</b></div>';
     var i = p.card, c = i % COLS, r = Math.floor(i / COLS);
-    if (IMG[i]) return '<div class="av" style="background-image:url(' + IMG[i] + ');background-size:220% auto;background-position:0% 24%"></div>';
+    if (IMG[i]) return '<div class="av" style="background-image:url(' + IMG[i] + ');' + (AVP[i] || 'background-size:cover;background-position:center 20%') + '"></div>';
     return '<div class="av" style="background-image:url(' + SPR_S + ');background-size:' + (COLS * 100) + '% ' + (ROWS * 125) + '%;background-position:' + (c * 100 / (COLS - 1)).toFixed(4) + '% ' + ((r * 125 + 18) / (ROWS * 125 - 100) * 100).toFixed(4) + '%"></div>';
   };
   var rowHtml = function (p, k) {
