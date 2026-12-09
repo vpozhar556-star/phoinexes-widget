@@ -808,7 +808,7 @@
           try { window.scrollTo(0, 0); document.body.scrollTop = 0; } catch (e) {}
           var cb = Math.round(ch.getBoundingClientRect().bottom);
           if (cb > 20 && cb < 220) {
-            ov.classList.add('uc'); ov.style.top = cb + 'px';
+            ov.classList.add('uc', 'uh'); ov.style.top = cb + 'px'; /* 09.12.2026: no second menu row — the cabinet's own top bar stays visible above */
             if (getComputedStyle(ch).position === 'static') { ch.style.position = 'relative'; ch.__phxPos = 1; } ch.style.zIndex = '2147483100';
           }
         }
@@ -822,7 +822,7 @@
   };
   window.phxWinnersOpen = open;
   /* any other header link closes the tab first */
-  document.addEventListener('click', function (e) { if (!ov || !ov.classList.contains('uh')) return; var a = e.target.closest && e.target.closest('.siteHeader a'); if (a && !a.classList.contains('phx-wnl')) close(); }, true);
+  document.addEventListener('click', function (e) { if (!ov || !ov.classList.contains('uh')) return; var a = e.target.closest && e.target.closest('.siteHeader a, .cabHeader a'); if (a && !a.classList.contains('phx-wnl') && !a.closest('.langMenu, .langHead')) close(); }, true);
 
   /* menu items: site menu after «Zoom» (or «Обучение»), cabinet menu after «Обучение» */
   var cls = function (s) { return String(s || '').split(/\s+/).filter(function (k) { return k && !/active|current|phx-on|is-active|selected|phx-lnl|phx-zhl/.test(k); }).join(' '); };
