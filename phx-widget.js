@@ -745,14 +745,16 @@
         '<span class="go">' + BTN + ' <svg width="16" height="10" viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div></div>';
       var bg = box.querySelector('.bg'), ix = box.querySelector('.ix'), nm = box.querySelector('.nm'), l1 = box.querySelector('.l1'), l2 = box.querySelector('.l2'), bars = box.querySelectorAll('.bar u');
       var GL = '01#%$<>/AIX', cur = -1, hold = false, dec = 0, idle = 0;
+      /* 09.12.2026: the letter-decoding runs by the clock (0.7 s per line), not by timer ticks — on busy or slow pages the ticks
+         came late, the next slide cut the decoding and the lines stayed as symbols («28 working <$1Λ») */
       var tms = [], scr = function(el, txt, delay){
-        var f = -delay, step = Math.max(1, Math.round(txt.length / 18));
+        var t0 = Date.now() + delay * 40, DUR = 700;
         var t = setInterval(function(){
-          f++; if (f < 0) return;
-          var n = f * step; el.textContent = txt.split('').map(function(ch, j){ return ch === ' ' || j < n ? ch : (j < n + 5 ? GL.charAt((Math.random() * GL.length) | 0) : ''); }).join('');
-          if (n >= txt.length) { clearInterval(t); el.textContent = txt; }
+          var k = (Date.now() - t0) / DUR; if (k < 0) return;
+          if (k >= 1) { clearInterval(t); el.textContent = txt; return; }
+          var n = Math.floor(k * txt.length); el.textContent = txt.split('').map(function(ch, j){ return ch === ' ' || j < n ? ch : (j < n + 5 ? GL.charAt((Math.random() * GL.length) | 0) : ''); }).join('');
         }, 40);
-        tms.push(t);
+        tms.push(t); setTimeout(function(){ clearInterval(t); el.textContent = txt; }, delay * 40 + DUR + 60);
       };
       var esc = function(s){ return s.replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
       var show = function(i){
@@ -766,12 +768,13 @@
         });
         [].forEach.call(bars, function(b, j){ b.classList.toggle('on', j === cur); });
         bg.classList.add('out'); setTimeout(function(){ if (p.img) bg.style.backgroundImage = 'url("' + p.img + '")'; bg.classList.remove('out'); }, 350);
-        var fin = p.n.toUpperCase(), f = 0; clearInterval(dec);
+        var fin = p.n.toUpperCase(), t0n = Date.now(); clearInterval(dec); clearTimeout(nm._end);
         dec = setInterval(function(){
-          f++;
-          nm.innerHTML = fin.split('').map(function(ch, j){ return j < f / 3 ? esc(ch) : (j < f / 3 + 4 ? '<i>' + GL.charAt((Math.random() * GL.length) | 0) + '</i>' : ''); }).join('');
-          if (f / 3 >= fin.length) { clearInterval(dec); nm.textContent = fin; }
+          var k = (Date.now() - t0n) / 800; if (k >= 1) { clearInterval(dec); nm.textContent = fin; return; }
+          var f = k * fin.length;
+          nm.innerHTML = fin.split('').map(function(ch, j){ return j < f ? esc(ch) : (j < f + 4 ? '<i>' + GL.charAt((Math.random() * GL.length) | 0) + '</i>' : ''); }).join('');
         }, 45);
+        nm._end = setTimeout(function(){ clearInterval(dec); nm.textContent = fin; }, 860);
       };
       /* user browsing pauses the auto-rotation for a while */
       var touch = function(){ idle = Date.now() + 9000; };
@@ -788,7 +791,7 @@
       var started = false, go = function(){ if (started) return; started = true; box.style.opacity = '1'; show(0); };
       var introOn = CONFIG.menuIntro === 'on' || (CONFIG.menuIntro === 'demo' && /phxdemo/.test(location.hash + location.search));
       if (window.__phxIntro || !introOn) go(); else { document.addEventListener('phx-intro', function(){ setTimeout(go, 300); }); setTimeout(go, 4500); }
-      setInterval(function(){ if (!started) return; if (!hold && !document.hidden && Date.now() > idle) show(cur + 1); }, 4000);
+      setInterval(function(){ if (!started) return; if (!hold && !document.hidden && Date.now() > idle) show(cur + 1); }, 6000); /* 09.12.2026: 6 s per plan, so the decoded text stays readable longer */
     })();
 
     /* Plans slider: the plan picture fills the whole card (it was cut off with an empty band at the bottom); soft shade keeps the texts readable */
