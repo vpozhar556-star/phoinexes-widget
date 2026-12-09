@@ -237,7 +237,7 @@
     '#phx-wn .sn .si{display:inline-flex;width:14px;height:14px;color:#fd4b03;font-style:normal;font-size:13px;line-height:1}#phx-wn .sn .si svg{width:100%;height:100%}',
     '#phx-wn .tb{padding-left:18px;border-left:1px solid rgba(255,140,60,.25)}',
     '@media (max-width:1100px){#phx-wn .sn{display:none}#phx-wn .top{grid-template-columns:1fr auto 1fr}#phx-wn .tb{padding-left:0;border-left:0}}',
-    '#phx-wn.uh{top:86px}#phx-wn.uh .lo,#phx-wn.uh .sn{display:none!important}#phx-wn.uh .top{grid-template-columns:1fr auto 1fr;height:54px}#phx-wn.uh .tb{grid-column:2}#phx-wn.uh .x{grid-column:3}#phx-wn.uh .tb{height:54px;padding-left:0;border-left:0}#phx-wn.uh .tb button{line-height:54px}',
+    '#phx-wn.uh{top:86px}html.phx-wn-on .siteHeader .menuList a.phx-nl:not(.phx-wnl){background:transparent!important;border-color:transparent!important;box-shadow:none!important}html.phx-wn-on .siteHeader .menuList a.phx-nl:not(.phx-wnl)::after{transform:scaleX(0)!important}html.phx-wn-on .siteHeader .menuList a.phx-wnl::after{display:block!important;transform:none!important}#phx-wn.uc .lo{display:none!important}#phx-wn.uh .lo,#phx-wn.uh .sn{display:none!important}#phx-wn.uh .top{grid-template-columns:1fr auto 1fr;height:54px}#phx-wn.uh .tb{grid-column:2}#phx-wn.uh .x{grid-column:3}#phx-wn.uh .tb{height:54px;padding-left:0;border-left:0}#phx-wn.uh .tb button{line-height:54px}',
     'ul.menuList.phx-tight{gap:0!important}ul.menuList.phx-tight>li>a{letter-spacing:.2px!important;padding-left:6px!important;padding-right:6px!important;margin-left:0!important;margin-right:0!important}ul.menuList.phx-tight>li{margin-left:0!important;margin-right:0!important}',
     '#phx-wn .in{max-width:1280px;margin:0 auto;padding:22px 22px 60px}',
     /* hero */
@@ -760,7 +760,9 @@
   };
   var onKey = function (e) { if (e.key !== 'Escape' || !ov) return; var d = ov.querySelector('.dt'); if (d) d.remove(); else close(); };
   var close = function () {
-    if (!ov) return; var hd0 = document.querySelector('.siteHeader'); if (hd0 && hd0.style.zIndex === '2147483100') { hd0.style.zIndex = ''; if (hd0.__phxPos) { hd0.style.position = ''; hd0.__phxPos = 0; } }
+    if (!ov) return; [].forEach.call(document.querySelectorAll('.siteHeader, .cabHeader'), function (hd0) { if (hd0.style.zIndex === '2147483100') { hd0.style.zIndex = ''; if (hd0.__phxPos) { hd0.style.position = ''; hd0.__phxPos = 0; } } });
+    [].forEach.call(document.querySelectorAll('.phx-was-on'), function (a) { a.classList.remove('phx-was-on'); a.classList.add('phx-on'); });
+    [].forEach.call(document.querySelectorAll('.phx-was-act'), function (a) { a.classList.remove('phx-was-act'); a.classList.add('active'); });
     clearInterval(nxT); ov.remove(); ov = null; document.documentElement.classList.remove('phx-wn-on'); document.removeEventListener('keydown', onKey);
     [].forEach.call(document.querySelectorAll('.phx-wnl.phx-on'), function (a) { a.classList.remove('phx-on'); });
     if (/^#winners/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -794,7 +796,22 @@
         ov.classList.add('uh'); ov.style.top = Math.max(0, Math.round(hd.getBoundingClientRect().bottom)) + 'px';
         /* 09.12.2026: the header's own drop-downs (language list) open over the tab, not under it */
         if (getComputedStyle(hd).position === 'static') { hd.style.position = 'relative'; hd.__phxPos = 1; } hd.style.zIndex = '2147483100';
+        /* 09.12.2026: only «Winners» is marked while the tab is open (the page's own item comes back on close) */
+        [].forEach.call(document.querySelectorAll('.siteHeader .menuList a.phx-on:not(.phx-wnl), .siteHeader .menuList a.active:not(.phx-wnl)'), function (a) {
+          if (a.classList.contains('phx-on')) { a.classList.remove('phx-on'); a.classList.add('phx-was-on'); }
+          if (a.classList.contains('active')) { a.classList.remove('active'); a.classList.add('phx-was-act'); } });
         [].forEach.call(document.querySelectorAll('.siteHeader .phx-wnl'), function (a) { a.classList.add('phx-on'); });
+      } else {
+        /* 09.12.2026: in the cabinet the tab opens under the cabinet's top bar, so its language list (and the rest of the bar) stays usable */
+        var ch = document.querySelector('.cabHeader');
+        if (ch && ch.offsetHeight > 20 && ch.offsetHeight < 200) {
+          try { window.scrollTo(0, 0); document.body.scrollTop = 0; } catch (e) {}
+          var cb = Math.round(ch.getBoundingClientRect().bottom);
+          if (cb > 20 && cb < 220) {
+            ov.classList.add('uc'); ov.style.top = cb + 'px';
+            if (getComputedStyle(ch).position === 'static') { ch.style.position = 'relative'; ch.__phxPos = 1; } ch.style.zIndex = '2147483100';
+          }
+        }
       }
       document.body.appendChild(ov); document.documentElement.classList.add('phx-wn-on'); document.addEventListener('keydown', onKey);
     }
@@ -879,16 +896,17 @@
   };
 
   /* winner of the day: individuals only; a fixed shuffled order, so nobody repeats until everyone has been shown (same person from another contest is fine) */
+  /* 09.12.2026: the order of «Partner of the day» is fixed once and for all — new winners are added to the end of the queue,
+     so adding cards never changes today's partner (before, every new card reshuffled the whole order) */
+  var DAYORD = [4,23,38,14,46,24,55,34,19,15,9,3,22,28,48,6,54,30,56,43,17,29,49,50,16,37,53,40,39,36,10,21,13,20,18,26,11,51,41,44,57,33,12,25,32,58,35,8,52,45,47,7];
   var DAY = (function () {
-    var a = W.map(function (w, i) { return w[8] || HIDE[i] || i === 42 || i === 2 ? -1 : i; }).filter(function (i) { return i >= 0; }), s = 20261208;
-    var rnd = function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
-    for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)), x = a[k]; a[k] = a[j]; a[j] = x; }
-    for (var m = 1; m < a.length; m++) if (W[a[m]][0] === W[a[m - 1]][0]) { var y = a[m]; a[m] = a[(m + 2) % a.length]; a[(m + 2) % a.length] = y; }
+    var a = DAYORD.filter(function (i) { return W[i] && !W[i][8] && !HIDE[i]; });
+    W.forEach(function (w, i) { if (!w[8] && !HIDE[i] && i !== 42 && i !== 2 && a.indexOf(i) < 0) a.push(i); });
     return a;
   })();
   /* 08.12.2026 = Andreas Fox (card 34); the shuffled order goes on from him, still without repeats */
-  var DOFF = (function () { var n = DAY.length, b = Math.floor(Date.UTC(2026, 11, 8) / 864e5) % n; return ((DAY.indexOf(34) - b) % n + n) % n; })();
-  var dayIdx = function () { return DAY[(Math.floor(Date.now() / 864e5) + DOFF) % DAY.length]; };
+  /* day 20796 (09.12.2026, days since 1970 in UTC = London winter time) is position 8 of the queue */
+  var dayIdx = function () { var n = DAY.length; return DAY[(((Math.floor(Date.now() / 864e5) - 20796 + 8) % n) + n) % n]; };
 
   /* 08.12.2026: the cabinet cards appear one after another like the support-chat hologram — built from code, bottom to top */
   var GLH = '01#%$▲▼/AIX<>';
