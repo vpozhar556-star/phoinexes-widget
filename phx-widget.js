@@ -97,6 +97,8 @@
   (function(){ if (window.__phxWnL) return; window.__phxWnL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-winners.js?v=' + Math.floor(Date.now() / 6e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
   /* 08.12.2026: sign-up confirmation page redesign — big code field, paste, 60 s tips (phx-confirm.js) */
   (function(){ if (window.__phxCfL || !/^\/signup-confirm\/?$/.test(location.pathname)) return; window.__phxCfL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-confirm.js?v=' + Math.floor(Date.now() / 6e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+  /* 09.12.2026: holiday logo — red knitted Santa hat on the phoenix of the top-left logo (phx-xmas.js); remove after the holidays */
+  (function(){ if (window.__phxXmL) return; window.__phxXmL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-xmas.js' + '?v=' + Math.floor(Date.now() / 6e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
 
   /* Multi-language layer: extra languages in the language menu; the site stays EN on the server, the widget loads i18n-<code>.json from GitHub Pages and swaps the texts */
   (function(){
