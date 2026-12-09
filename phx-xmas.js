@@ -37,4 +37,13 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', run); window.addEventListener('resize', run);
   setTimeout(run, 1500); setTimeout(run, 4000);
+
+  /* 09.12.2026 (test mode only for now): the AI AGENT chip in the cabinet profile card gets the same knitted hat on its top-right corner */
+  var testOn = false; try { testOn = localStorage.getItem('phxTest') === '1'; } catch (e) {}
+  if (testOn) {
+    var HAT = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/7f43c663-505a-4bff-a6b7-beb614410bf4.png';
+    st.textContent += '.phx-agent .phx-chat{position:absolute;left:27.5px;top:-5.9px;width:39px;height:auto;max-width:none!important;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}';
+    var chip = function () { [].forEach.call(document.querySelectorAll('.phx-agent'), function (c) { if (c.querySelector('.phx-chat')) return; var h = document.createElement('img'); h.className = 'phx-chat'; h.alt = ''; h.src = HAT; c.appendChild(h); }); };
+    chip(); setTimeout(chip, 1500); setTimeout(chip, 4000); setTimeout(chip, 8000);
+  }
 })();
