@@ -13,7 +13,7 @@ html.phx-nav .siteHeader .menuList a.phx-nl:hover::after,html.phx-nav .siteHeade
 html.phx-nav .siteHeader .menuList a.phx-nl:hover{color:#fff!important}
 /* 09.12.2026: the current page is marked like on the main page — white text + orange underline (no pill) */
 html.phx-nav .siteHeader .menuList a.phx-nl.phx-on{background:transparent;border-color:transparent;color:#fff!important;box-shadow:none}
-html.phx-nav .siteHeader .menuList a.phx-nl.phx-on::after{display:block;transform:none}
+html.phx-nav .siteHeader .menuList a.phx-nl.phx-on::after{display:block!important;transform:none!important}
 html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors],html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]{padding-right:22px!important}
 html.phx-nav .siteHeader .menuList a.phx-nl[data-k=investors]::before,html.phx-nav .siteHeader .menuList a.phx-nl[data-k=partners]::before{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;margin-top:-4px;border-right:1.5px solid #ff8a4c;border-bottom:1.5px solid #ff8a4c;transform:rotate(45deg)}
 
