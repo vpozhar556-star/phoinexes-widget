@@ -77,8 +77,9 @@
       '@keyframes phxRise{0%{transform:translate(0,0) scale(1);opacity:0}15%{opacity:var(--o)}60%{opacity:calc(var(--o) * .8)}100%{transform:translate(var(--dx),calc(var(--h) * -1)) scale(.4);opacity:0}}' +
       '.phx-shn{position:absolute;top:-20%;bottom:-20%;left:-40%;width:28%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,235,200,.16),transparent);transform:skewX(-18deg);animation:phxShn 7s ease-in-out infinite}' +
       '@keyframes phxShn{0%,62%{left:-40%}100%{left:120%}}' +
-      '.phx-eye{position:absolute;right:6%;top:50%;width:26%;aspect-ratio:1;transform:translateY(-50%);z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,140,20,.55),rgba(255,90,0,.18) 45%,transparent 70%);mix-blend-mode:screen;animation:phxEye 2.8s ease-in-out infinite}' +
-      '@keyframes phxEye{0%,100%{opacity:.25;transform:translateY(-50%) scale(.9)}50%{opacity:.9;transform:translateY(-50%) scale(1.08)}}' +
+      /* Pulse Pro: the glow takes the shape of the dragon eye in the picture (an almond tilted like the eye), placed on it by the script */
+      '.phx-eye{position:absolute;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 50% 52%,rgba(255,190,60,.6) 0,rgba(255,120,0,.3) 42%,rgba(255,80,0,.08) 62%,transparent 72%);mix-blend-mode:screen;animation:phxEye 2.8s ease-in-out infinite}' +
+      '@keyframes phxEye{0%,100%{opacity:.3;transform:rotate(-8deg) scale(.9)}50%{opacity:1;transform:rotate(-8deg) scale(1.07)}}' +
       '@media (prefers-reduced-motion:reduce){.phx-pt,.phx-shn,.phx-eye{animation:none!important;opacity:0}}' +
       '.phx-nyt-tip{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);padding:6px 12px;border-radius:10px;background:#1a1208;border:1px solid rgba(255,196,90,.7);color:#fff;font:600 12px Arial,sans-serif;white-space:nowrap;z-index:5;pointer-events:none}';
     /* particles: n single flakes (snow, falling) or embers (rising), random size / speed / start */
@@ -93,6 +94,17 @@
         box.appendChild(p);
       }
     };
+    /* the eye sits at 750×145 (iris centre), 184×148 big, in the 906×262 Pulse Pro picture; the card shows the picture left-aligned, cover (phones: contain) */
+    var eyes = [], placeEyes = function () {
+      eyes.forEach(function (e) {
+        var a = e[0], ey = e[1], w = a.clientWidth, h = a.clientHeight; if (!w || !h) return;
+        var bs = getComputedStyle(a).backgroundSize || '', s = /contain/.test(bs) ? Math.min(w / 906, h / 262) : Math.max(w / 906, h / 262);
+        var yo = (h - 262 * s) / 2, ew = 184 * s, eh = 148 * s;
+        ey.style.width = ew + 'px'; ey.style.height = eh + 'px'; ey.style.left = (750 * s - ew / 2) + 'px'; ey.style.top = (yo + 145 * s - eh / 2) + 'px';
+      });
+    };
+    window.addEventListener('resize', function () { clearTimeout(placeEyes.t); placeEyes.t = setTimeout(placeEyes, 150); });
+    setTimeout(placeEyes, 1500); setTimeout(placeEyes, 4000);
     var nyCard = function () {
       var ul = document.querySelector('.planTabs > .tabsList'); if (!ul) return;
       [].forEach.call(ul.querySelectorAll(':scope > li > a:not(.phx-nyt)'), function (a) {
@@ -100,7 +112,7 @@
         PIC.some(function (p) { if (!p[0].test(t)) return false; a.classList.add('phx-nyp'); a.style.setProperty('background-image', 'url("' + NB + p[1] + '")', 'important');
           var em = document.createElement('span'); em.className = 'phx-emb'; a.appendChild(em); parts(em, 16, 'ember');
           var sh = document.createElement('span'); sh.className = 'phx-shn'; sh.style.animationDelay = (PIC.indexOf(p) * 1.3) + 's'; a.appendChild(sh);
-          if (/pro/i.test(p[1])) { var ey = document.createElement('span'); ey.className = 'phx-eye'; a.appendChild(ey); }
+          if (/pro/i.test(p[1])) { var ey = document.createElement('span'); ey.className = 'phx-eye'; a.appendChild(ey); eyes.push([a, ey]); placeEyes(); }
           return true; });
       });
       if (ul.querySelector('.phx-nyt')) return;
