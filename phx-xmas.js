@@ -39,14 +39,16 @@
   window.addEventListener('load', run); window.addEventListener('resize', run);
   setTimeout(run, 1500); setTimeout(run, 4000);
 
-  /* 09.12.2026 (test mode only for now): the AI AGENT chip in the cabinet profile card gets the same knitted hat on its top-right corner */
+  /* 09.12.2026 (live since 10.12.2026): the AI AGENT chip in the cabinet profile card gets the same knitted hat on its top-right corner */
   var testOn = false; try { testOn = localStorage.getItem('phxTest') === '1'; } catch (e) {}
-  if (testOn) {
+  {
     var HAT = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/7f43c663-505a-4bff-a6b7-beb614410bf4.png';
-    st.textContent += '.phx-agent .phx-chat{position:absolute;left:27.5px;top:-5.9px;width:39px;height:auto;max-width:none!important;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}';
+    st.textContent += '.phx-agent .phx-chat{position:absolute;left:25px;top:-5px;width:34px;height:auto;max-width:none!important;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}';
     var chip = function () { [].forEach.call(document.querySelectorAll('.phx-agent'), function (c) { if (c.querySelector('.phx-chat')) return; var h = document.createElement('img'); h.className = 'phx-chat'; h.alt = ''; h.src = HAT; c.appendChild(h); }); };
     chip(); setTimeout(chip, 1500); setTimeout(chip, 4000); setTimeout(chip, 8000);
 
+  }
+  if (testOn) {
     /* 09.12.2026 (test mode): «Invest» — winter pictures on Medium / Pulse + / Pulse Pro (the operator's design) and a 4th card
        «Day-to-day Pulse» (New Year plans) — lightly blurred under a padlock until the New Year plans are opened (the operator says when) */
     var RU = /^ru/i.test(document.documentElement.lang || ''), NB = 'https://vpozhar556-star.github.io/phoinexes-widget/';
