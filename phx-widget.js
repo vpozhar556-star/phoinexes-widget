@@ -46,6 +46,8 @@
    Edit ONLY the CONFIG block below; the site loads this file automatically. */
 (function(){
   /* TEST MODE: ?phxtest=1 makes THIS browser load phx-widget-test.js instead of this file; ?phxtest=0 turns it off. Other visitors are not affected. */
+  /* 10.12.2026: test mode loads its file once (the site includes this loader twice) and the browser may keep it for 10 min — faster page start */
+  if (!window.__phxTestFile && window.__phxTestLoading) return;
   if (!window.__phxTestFile) {
     try {
       var tq = location.search;
@@ -53,8 +55,9 @@
       if (/[?&]phxtest=0/.test(tq)) localStorage.removeItem('phxTest');
       if (localStorage.getItem('phxTest') === '1') {
         var ts = document.createElement('script');
-        ts.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-widget-test.js?v=' + Date.now();
+        ts.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-widget-test.js?v=' + Math.floor(Date.now() / 6e5);
         ts.onerror = function(){ try { localStorage.removeItem('phxTest'); } catch (e) {} location.reload(); };
+        window.__phxTestLoading = 1;
         document.head.appendChild(ts);
         return;
       }
