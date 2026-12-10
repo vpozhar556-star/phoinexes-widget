@@ -47,7 +47,7 @@
     chip(); setTimeout(chip, 1500); setTimeout(chip, 4000); setTimeout(chip, 8000);
 
     /* 09.12.2026 (test mode): «Invest» — winter pictures on Medium / Pulse + / Pulse Pro (the operator's design) and a 4th card
-       «PHX27 Gift Plans» — blurred under a padlock until the New Year plans are opened (the operator says when) */
+       «ALL days» (New Year plans) — lightly blurred under a padlock until the New Year plans are opened (the operator says when) */
     var RU = /^ru/i.test(document.documentElement.lang || ''), NB = 'https://vpozhar556-star.github.io/phoinexes-widget/';
     var PIC = [[/medium/i, 'ny-medium.webp'], [/pulse\s*\+|pulse\s*plus/i, 'ny-pulseplus.webp'], [/pulse\s*pro/i, 'ny-pulsepro.webp']];
     st.textContent += 'html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(4,minmax(0,1fr))!important}' +
@@ -57,8 +57,8 @@
       'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp,html .planTabs>.tabsList li a.phx-nyp{background-position:left center!important;background-size:cover!important;background-repeat:no-repeat!important}' +
       '@media (max-width:700px){html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp,html .planTabs>.tabsList li a.phx-nyp{background-size:contain!important;background-color:#070505!important}}' +
       'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyt,html .planTabs>.tabsList li a.phx-nyt{position:relative;overflow:hidden;box-sizing:border-box!important;cursor:not-allowed!important;border-color:rgba(255,196,90,.75)!important;box-shadow:0 0 18px -4px rgba(255,190,80,.55)!important;background:#070505!important}' +
-      'html .planTabs>.tabsList li a.phx-nyt .linkInner{visibility:hidden!important}' +
-      '.planTabs>.tabsList a.phx-nyt .phx-nybg{position:absolute;inset:-6px;background-position:right center;background-size:cover;background-repeat:no-repeat;filter:blur(5px) brightness(.8);transform:scale(1.04);z-index:0}' +
+      'html .planTabs>.tabsList li a.phx-nyt .linkInner{position:relative;z-index:1;color:#efe4d4!important;text-shadow:none!important;filter:blur(1.6px);opacity:.9}' +
+      '.planTabs>.tabsList a.phx-nyt .phx-nybg{position:absolute;inset:-6px;background-position:right center;background-size:cover;background-repeat:no-repeat;filter:blur(2px) brightness(.85);transform:scale(1.02);z-index:0}' +
       '@media (max-width:700px){.planTabs>.tabsList a.phx-nyt .phx-nybg{background-size:contain;background-position:center}}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nyk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:3;pointer-events:none;color:#ffe2a8;font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.9);background:radial-gradient(60% 70% at 50% 50%,rgba(0,0,0,.45),transparent)}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nyk svg{width:32px;height:32px;filter:drop-shadow(0 0 10px rgba(255,190,80,.85))}' +
@@ -74,15 +74,15 @@
       var li = src.cloneNode(true); li.classList.remove('active'); li.removeAttribute('id');
       var a = li.querySelector('a'); a.classList.remove('active', 'phx-nyp'); a.classList.add('phx-nyt'); a.removeAttribute('style'); a.setAttribute('href', '#phx-ny'); a.removeAttribute('data-toggle'); a.removeAttribute('aria-controls');
       [].forEach.call(a.querySelectorAll('em, small, .ss, .ri'), function (x) { x.remove(); });
-      var inner = a.querySelector('.linkInner') || a; inner.textContent = 'PHX27 Gift Plans';
-      var bg = document.createElement('span'); bg.className = 'phx-nybg'; bg.style.backgroundImage = 'url("' + NB + 'ny-gift.webp")'; a.insertBefore(bg, a.firstChild);
+      var inner = a.querySelector('.linkInner') || a; inner.textContent = 'ALL days';
+      var bg = document.createElement('span'); bg.className = 'phx-nybg'; bg.style.backgroundImage = 'url("' + NB + 'ny-alldays.webp")'; a.insertBefore(bg, a.firstChild);
       var k = document.createElement('span'); k.className = 'phx-nyk';
       k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffe2a8" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="rgba(255,190,80,.25)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="#ffe2a8"/></svg><span>' + (RU ? 'Скоро' : 'Coming soon') + '</span>';
       a.appendChild(k);
       a.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation && e.stopImmediatePropagation();
         if (li.querySelector('.phx-nyt-tip')) return; li.style.position = 'relative';
-        var t = document.createElement('span'); t.className = 'phx-nyt-tip'; t.textContent = RU ? '🎁 Новогодние планы PHX27 откроются скоро' : '🎁 PHX27 Gift Plans open soon'; li.appendChild(t);
+        var t = document.createElement('span'); t.className = 'phx-nyt-tip'; t.textContent = RU ? '🎁 Новогодние планы ALL days откроются скоро' : '🎁 ALL days plans open soon'; li.appendChild(t);
         setTimeout(function () { t.remove(); }, 2200);
       }, true);
       ul.appendChild(li); ul.classList.add('phx-has-ny');
