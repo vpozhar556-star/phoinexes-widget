@@ -198,7 +198,9 @@
     ['Willie Davis', 'ph', '$5,170', '$5,170', 'lc1', '2026-11-10'],
     ['Wasim Ahmed', 'bh', '$454', '$454', 'lc1', '2026-11-10'],
     ['Bair Garmaev', 'ru', '$743', '$743', 'lc1', '2026-11-10'],
-    ['Natchaya Wongwai', 'th', '$374', '$374', 'lc1', '2026-11-10']
+    ['Natchaya Wongwai', 'th', '$374', '$374', 'lc1', '2026-11-10'],
+    /* 10.12.2026: Theresa Wonderfullymade — new rank, $250,000 structure turnover (company award) */
+    ['Theresa Wonderfullymade', 'us', 'Новый ранг · $250,000 оборота', 'New rank · $250,000 turnover', 'award', '2026-12-10']
   ];
   /* cards with their own picture instead of a sprite cell */
   var IMG = {}; IMG[42] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-unstoppable.webp'; IMG[43] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-vetkova.webp';
@@ -297,6 +299,7 @@
   IMG[134] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-wasim-lc1.webp'; AVP[134] = 'background-size:300% auto;background-position:50.0% 27.5%';
   IMG[135] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-bairg-lc1.webp'; AVP[135] = 'background-size:300% auto;background-position:50.0% 27.5%';
   IMG[136] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-natchaya-lc1.webp'; AVP[136] = 'background-size:300% auto;background-position:50.0% 27.5%';
+  IMG[137] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-theresaw-award.webp'; AVP[137] = 'background-size:300% auto;background-position:46.0% 25.0%';
 
   /* cards hidden on request (sprite slot kept so the other images stay in place): 0 = July giveaway poster */
   var HIDE = { 0: 1, 120: 1, 107: 1, 108: 1, 109: 1, 110: 1, 111: 1, 112: 1 }; /* 10.12.2026: turnover-growth posters (no bonus) hidden at the operator's request */ /* 10.12.2026: Violetta Chekhova removed at the operator's request */
