@@ -4397,3 +4397,20 @@
   new MutationObserver(function () { setTimeout(sync, 0); upd(); }).observe(mb, { childList: true, characterData: true, subtree: true });
   sync(); upd();
 })();
+
+
+/* ---------- 10.12.2026: small cabinet texts read too small — every text under 13 px becomes ~15% bigger (test build) ---------- */
+(function () {
+  var root = document.querySelector('.cabWrapper'); if (!root) return;
+  var grow = function () {
+    [].forEach.call(root.querySelectorAll('*'), function (el) {
+      if (el.__phxFs || el.closest('svg, canvas, input, select, textarea')) return;
+      var own = false; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) { own = true; break; }
+      if (!own) return;
+      var fs = parseFloat(getComputedStyle(el).fontSize) || 0; el.__phxFs = 1;
+      if (fs > 0 && fs < 13) el.style.setProperty('font-size', Math.min(14, Math.max(fs * 1.15, fs + 1.5)).toFixed(1) + 'px', 'important');
+    });
+  };
+  grow(); setTimeout(grow, 1500); setTimeout(grow, 4000);
+  var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(grow, 600); }).observe(root, { childList: true, subtree: true });
+})();
