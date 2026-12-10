@@ -2533,3 +2533,8 @@ html.phx-cab2 .cabLeftContent>*{margin-top:0!important;margin-bottom:0!important
 html.phx-cab2 .cabLeftContent>*+*{margin-top:7px!important}
 html.phx-cab2 .cabContainer,html.phx-cab2 .cabMiddle{column-gap:8px!important;gap:8px!important}
 html.phx-cab2 .cabContent>.cabPanel+.cabPanel{margin-top:7px!important}
+
+/* === PHX symmetry 10.12.2026 (live): ровные края блоков кабинета + правая колонка не обрезается на широких экранах === */
+@media (min-width:1025px){html.phx-cab2 .cabHeader{column-gap:8px!important;gap:8px!important}html.phx-cab2 .cabHeader>.cabHeadContent{flex:1 1 0!important;width:auto!important;min-width:0!important}html.phx-cab2 .cabLeftContent .welcomePanel.phx-wpc,html.phx-cab2 .cabRightContent .bx{box-sizing:border-box!important}}
+@media (min-width:1420px){html.phx-cab2 .cabContainer{grid-template-columns:268px minmax(0,1fr) 234px!important}}
+@media (min-width:1800px){html.phx-cab2 .cabContainer{grid-template-columns:350px minmax(0,1fr) 292px!important}}
