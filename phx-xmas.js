@@ -129,7 +129,7 @@
       var k = document.createElement('span'); k.className = 'phx-nyk';
       k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffe2a8" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="rgba(255,190,80,.25)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="#ffe2a8"/></svg><span>' + (RU ? 'Скоро' : 'Coming soon') + '</span>';
       a.appendChild(k);
-      var sn = document.createElement('span'); sn.className = 'phx-nysn'; a.appendChild(sn); setTimeout(function () { parts(sn, 28, 'snow'); }, 50);
+      /* 10.12.2026: no falling white particles («ash») on this card — the operator asked to remove them */
       var sd = document.createElement('span'); sd.className = 'phx-nysd'; a.appendChild(sd);
       a.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation && e.stopImmediatePropagation();
@@ -139,7 +139,7 @@
       }, true);
       ul.appendChild(li); ul.classList.add('phx-has-ny');
       /* 10.12.2026: the padlock sits on the right, over the gift — the title is sized to fit the free left part, so «Pulse» is never covered or cut */
-      var fitT = function () { if (!inner.isConnected) return; inner.style.removeProperty('font-size'); var rg = document.createRange(); rg.selectNodeContents(inner); var tr = rg.getBoundingClientRect(); if (!tr.width) return; var room = k.getBoundingClientRect().left - tr.left - 6, hroom = a.clientHeight * 0.72; var fs = parseFloat(getComputedStyle(inner).fontSize) || 18; var sc = Math.min(1, room / tr.width, hroom / tr.height); if (sc > 0 && sc < 1) inner.style.setProperty('font-size', Math.max(11, fs * sc).toFixed(1) + 'px', 'important'); };
+      var fitT = function () { if (!inner.isConnected) return; /* 10.12.2026: same height as the other plan cards (on wide screens the two-line title made it taller) */ var ref = [].filter.call(ul.querySelectorAll(':scope>li>a'), function (x) { return x !== a && x.offsetHeight; })[0]; var refH = ref ? ref.offsetHeight : 0; if (refH) ['height', 'min-height', 'max-height'].forEach(function (p) { a.style.setProperty(p, refH + 'px', 'important'); }); inner.style.removeProperty('font-size'); var rg = document.createRange(); rg.selectNodeContents(inner); var tr = rg.getBoundingClientRect(); if (!tr.width) return; var cs = getComputedStyle(a), zz = (a.getBoundingClientRect().height / (a.offsetHeight || 1)) || 1; var room = k.getBoundingClientRect().left - tr.left - 6, hroom = ((refH || a.clientHeight) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8) * zz; var fs = parseFloat(getComputedStyle(inner).fontSize) || 18; var sc = Math.min(1, room / tr.width, hroom / tr.height); if (sc > 0 && sc < 1) inner.style.setProperty('font-size', Math.max(11, fs * sc).toFixed(1) + 'px', 'important'); };
       fitT(); setTimeout(fitT, 600); setTimeout(fitT, 2000); window.addEventListener('resize', fitT);
       fit();
     };
