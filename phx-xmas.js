@@ -47,7 +47,7 @@
     chip(); setTimeout(chip, 1500); setTimeout(chip, 4000); setTimeout(chip, 8000);
 
     /* 09.12.2026 (test mode): «Invest» — winter pictures on Medium / Pulse + / Pulse Pro (the operator's design) and a 4th card
-       «ALL days» (New Year plans) — lightly blurred under a padlock until the New Year plans are opened (the operator says when) */
+       «Pulse Frost» (New Year plans) — lightly blurred under a padlock until the New Year plans are opened (the operator says when) */
     var RU = /^ru/i.test(document.documentElement.lang || ''), NB = 'https://vpozhar556-star.github.io/phoinexes-widget/';
     var PIC = [[/medium/i, 'ny-medium.webp'], [/pulse\s*\+|pulse\s*plus/i, 'ny-pulseplus.webp'], [/pulse\s*pro/i, 'ny-pulsepro.webp']];
     st.textContent += 'html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}' +
@@ -83,7 +83,7 @@
       var li = src.cloneNode(true); li.classList.remove('active'); li.removeAttribute('id');
       var a = li.querySelector('a'); a.classList.remove('active', 'phx-nyp'); a.classList.add('phx-nyt', 'phx-gl'); li.classList.add('phx-nyli'); /* phx-gl: same card look as the others even if the clone was taken before the cabinet styled them */ a.removeAttribute('style'); a.setAttribute('href', '#phx-ny'); a.removeAttribute('data-toggle'); a.removeAttribute('aria-controls');
       [].forEach.call(a.querySelectorAll('em, small, .ss, .ri'), function (x) { x.remove(); });
-      var inner = a.querySelector('.linkInner') || a; inner.textContent = 'ALL days';
+      var inner = a.querySelector('.linkInner') || a; inner.textContent = 'Pulse Frost';
       var bg = document.createElement('span'); bg.className = 'phx-nybg'; bg.style.backgroundImage = 'url("' + NB + 'ny-alldays.webp")'; a.insertBefore(bg, a.firstChild);
       var k = document.createElement('span'); k.className = 'phx-nyk';
       k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffe2a8" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="rgba(255,190,80,.25)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="#ffe2a8"/></svg><span>' + (RU ? 'Скоро' : 'Coming soon') + '</span>';
@@ -93,7 +93,7 @@
       a.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation && e.stopImmediatePropagation();
         if (li.querySelector('.phx-nyt-tip')) return; li.style.position = 'relative';
-        var t = document.createElement('span'); t.className = 'phx-nyt-tip'; t.textContent = RU ? '🎁 Новогодние планы ALL days откроются скоро' : '🎁 ALL days plans open soon'; li.appendChild(t);
+        var t = document.createElement('span'); t.className = 'phx-nyt-tip'; t.textContent = RU ? '🎁 Новогодние планы Pulse Frost откроются скоро' : '🎁 Pulse Frost plans open soon'; li.appendChild(t);
         setTimeout(function () { t.remove(); }, 2200);
       }, true);
       ul.appendChild(li); ul.classList.add('phx-has-ny');
