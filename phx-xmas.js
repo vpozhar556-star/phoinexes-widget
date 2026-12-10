@@ -48,8 +48,8 @@
     chip(); setTimeout(chip, 1500); setTimeout(chip, 4000); setTimeout(chip, 8000);
 
   }
-  if (testOn) {
-    /* 09.12.2026 (test mode): «Invest» — winter pictures on Medium / Pulse + / Pulse Pro (the operator's design) and a 4th card
+  if (true) {
+    /* 09.12.2026 (test mode) → 10.12.2026 live for everyone, card stays locked: «Invest» — winter pictures on Medium / Pulse + / Pulse Pro (the operator's design) and a 4th card
        «Day-to-day Pulse» (New Year plans) — lightly blurred under a padlock until the New Year plans are opened (the operator says when) */
     var RU = /^ru/i.test(document.documentElement.lang || ''), NB = 'https://vpozhar556-star.github.io/phoinexes-widget/';
     var PIC = [[/medium/i, 'ny-medium.webp'], [/pulse\s*\+|pulse\s*plus/i, 'ny-pulseplus.webp'], [/pulse\s*pro/i, 'ny-pulsepro.webp']];
@@ -150,3 +150,6 @@
     nyCard(); setTimeout(nyCard, 1500); setTimeout(nyCard, 4000); setTimeout(fit, 2500); setTimeout(fit, 6000);
   }
 })();
+
+/* 10.12.2026: light frost on the locked New Year card «Day-to-day Pulse» (live) */
+;(function () { try { if (document.getElementById('phx-nyfrost')) return; var s = document.createElement('style'); s.id = 'phx-nyfrost'; s.textContent = "html .planTabs>.tabsList>li.phx-nyli>a.phx-nyt{position:relative!important}html .planTabs>.tabsList>li.phx-nyli>a.phx-nyt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;background:radial-gradient(70px 46px at 0 0,rgba(228,244,255,.55),rgba(190,225,255,.16) 45%,transparent 75%),radial-gradient(80px 50px at 100% 100%,rgba(228,244,255,.45),rgba(190,225,255,.14) 45%,transparent 75%),radial-gradient(46px 32px at 100% 0,rgba(228,244,255,.32),transparent 70%),radial-gradient(50px 32px at 0 100%,rgba(228,244,255,.32),transparent 70%),linear-gradient(180deg,rgba(205,232,255,.09),rgba(205,232,255,.03));box-shadow:inset 0 0 16px rgba(190,225,255,.38),inset 0 0 2px rgba(236,248,255,.7);mix-blend-mode:screen;animation:phxFrost 5s ease-in-out infinite alternate}@keyframes phxFrost{from{opacity:.7}to{opacity:1}}@media (prefers-reduced-motion:reduce){html .planTabs>.tabsList>li.phx-nyli>a.phx-nyt::after{animation:none}}"; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
