@@ -4452,3 +4452,56 @@
 
 /* === PHX symmetry 10.12.2026 (live): края блоков ровно — профиль = шапка..баланс, меню = ряд карточек, правая колонка = баланс; только ПК >=1025px, на телефонах ничего не меняет === */
 ;(function(){if(window.__phxSym)return;window.__phxSym=1;var raf=0,P=['top','min-height','margin-top'];function st(e,p,v){if(e.style.getPropertyValue(p)!==v||e.style.getPropertyPriority(p)!=='important')e.style.setProperty(p,v,'important');e.__sym=1}function clr(e){if(e&&e.__sym){P.forEach(function(p){e.style.removeProperty(p)});e.__sym=0}}function px(v){return(Math.round(v*10)/10)+'px'}function mt(e){return parseFloat(getComputedStyle(e).marginTop)||0}function run(){raf=0;try{var d=document,$=function(s){return d.querySelector(s)};var hd=$('.cabHeadContent'),he=$('.cabContent .c.hero'),wr=$('.cabWrapper'),L=$('.cabLeftContent'),wp=$('.cabLeftContent .welcomePanel.phx-wpc'),mn=$('.cabMenuContainer'),bx=$('.cabRightContent .bx'),wn=$('.cabRightContent .phx-wnd'),k=$('.cabContent .c.k');var els=[L,wp,mn,bx,wn];if(!hd||!he||!wr)return;if(innerWidth<1025||!L||getComputedStyle(L).position!=='sticky'){els.forEach(clr);return}var z=parseFloat(getComputedStyle(wr).zoom)||1,h=he.getBoundingClientRect();if(!h.height)return;if(bx){var b=bx.getBoundingClientRect();if(b.height){var dt=(h.top-b.top)/z;if(Math.abs(dt)>0.3)st(bx,'margin-top',px(mt(bx)+dt));st(bx,'min-height',px(h.height/z))}}if(wn&&k){var kt=k.getBoundingClientRect().top,w=wn.getBoundingClientRect();if(w.height){var dw=(kt-w.top)/z;if(Math.abs(dw)>0.3)st(wn,'margin-top',px(mt(wn)+dw))}}if((window.pageYOffset||0)<1&&wp){var a=hd.getBoundingClientRect(),p=wp.getBoundingClientRect(),dl=(a.top-p.top)/z;if(Math.abs(dl)>0.3)st(L,'top',px((parseFloat(getComputedStyle(L).top)||0)+dl));st(wp,'min-height',px((h.bottom-a.top)/z));if(mn&&k){p=wp.getBoundingClientRect();if(p.bottom>h.bottom+1){clr(mn)}else{var m=mn.getBoundingClientRect(),dm=(k.getBoundingClientRect().top-m.top)/z;if(Math.abs(dm)>0.3)st(mn,'margin-top',px(mt(mn)+dm))}}}}catch(e){}}function q(){if(!raf)raf=requestAnimationFrame(run)}addEventListener('resize',q);setInterval(q,1500);q()})();
+/* ---------- 10.12.2026: «Безопасность» card in the left column under «Сегодня» (live since 10.12.2026) — official contacts and the anti-scam rules from the channel post;
+   hidden when the sticky left column would not fit the screen, so the menu is never cut ---------- */
+(function () {
+  if (window.__phxSec) return; window.__phxSec = 1;
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var T = RU ? {
+    h: 'Безопасность', lead: 'Поддержка <b>никогда</b> не пишет первой',
+    r: ['Не переводите деньги на частные кошельки', 'Не платите «комиссию за разблокировку»', 'Не ставьте «спец. приложения»'],
+    c: ['Канал', 'Группа', 'Игра'], ct: 'Сообщить о мошеннике'
+  } : {
+    h: 'Security', lead: 'Support <b>never</b> writes to you first',
+    r: ['Never send money to private wallets', 'Never pay an «unlock fee»', 'Never install «special apps»'],
+    c: ['Channel', 'Group', 'Game'], ct: 'Report a scammer'
+  };
+  var TG = 'https://t.me/';
+  var st = document.createElement('style'); st.id = 'phx-sec-css';
+  st.textContent = '.phx-sec{position:relative;margin:12px 0 0;padding:11px 12px 12px;border-radius:18px;overflow:hidden;font-family:Arial,sans-serif;' +
+    'background:radial-gradient(140px 90px at 100% 0,rgba(253,75,3,.16),transparent 70%),linear-gradient(180deg,rgba(24,24,31,.88),rgba(13,13,18,.88));border:1px solid rgba(253,110,40,.28)}' +
+    '.phx-sec .h{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#cfcfd6}' +
+    '.phx-sec .h i{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:rgba(46,230,130,.12);border:1px solid rgba(46,230,130,.45);color:#2ee682;animation:phxSecGlow 1.6s ease-in-out infinite}' +
+    '.phx-sec .h i svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '@keyframes phxSecGlow{0%,100%{box-shadow:0 0 4px rgba(46,230,130,.2);color:#1fa862}50%{box-shadow:0 0 16px rgba(46,230,130,.75),inset 0 0 4px rgba(46,230,130,.9);color:#5dffa8}}' +
+    '.phx-sec .ld{margin:8px 0 5px;font-size:13px;line-height:1.3;color:#f3ede6}.phx-sec .ld b{color:#ff8a3d}' +
+    '.phx-sec ul{list-style:none;margin:0 0 9px;padding:0}.phx-sec li{position:relative;padding-left:17px;margin:3px 0;font-size:11.5px;line-height:1.25;color:#b9b9c4}' +
+    '.phx-sec li:before{content:"";position:absolute;left:2px;top:3px;width:9px;height:9px;background:linear-gradient(45deg,transparent 42%,#ff5a3a 42%,#ff5a3a 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#ff5a3a 42%,#ff5a3a 58%,transparent 58%)}' +
+    '.phx-sec .cp{display:flex;gap:6px;margin-bottom:0}.phx-sec .cp a{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:30px;padding:0 4px;border-radius:12px;font-family:"Nasalization Rg",Arial,sans-serif;font-size:11.5px;font-weight:700;color:#ff8a4c!important;text-decoration:none!important;background:rgba(253,75,3,.1);border:1px solid rgba(253,75,3,.5);transition:background .2s,box-shadow .2s,color .2s}' +
+    '.phx-sec .cp a:hover{background:rgba(253,75,3,.2);color:#fff!important;box-shadow:0 0 12px rgba(253,75,3,.35)}' +
+    '.phx-sec .ct{display:block;text-align:center;padding:8px 6px 7px;border-radius:12px;text-decoration:none!important;background:linear-gradient(180deg,#ff6a1a,#e04805);border:1px solid rgba(255,170,110,.65);box-shadow:0 6px 18px rgba(253,75,3,.3),inset 0 1px 0 rgba(255,255,255,.25);transition:filter .2s,box-shadow .2s}' +
+    '.phx-sec .ct:hover{filter:brightness(1.08);box-shadow:0 8px 22px rgba(253,75,3,.45),inset 0 1px 0 rgba(255,255,255,.3)}' +
+    '.phx-sec .ct b{display:block;font-family:"Nasalization Rg",Arial,sans-serif;font-size:12.5px;font-weight:700;color:#fff}.phx-sec .ct small{display:block;margin-top:3px;font-size:11px;color:#ffe2cc}' +
+    '@media (max-width:1024px){.phx-sec{display:none!important}}';
+  (document.head || document.documentElement).appendChild(st);
+  var shield = '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+  var lnk = function (u, t) { return '<a href="' + TG + u + '" target="_blank" rel="noopener">' + t + '</a>'; };
+  var html = '<div class="h"><i>' + shield + '</i><span>' + T.h + '</span></div>' +
+    '<div class="ld">' + T.lead + '</div>' +
+    '<ul>' + T.r.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<div class="cp">' + lnk('phoinexesofficial', T.c[0]) + lnk('phoinexesgroup', T.c[1]) + lnk('PHOINEXES_TaP_BOT', T.c[2]) + '</div>'; /* 10.12.2026: the «report a scammer» button was removed at the operator's request */
+  var put = function () {
+    var lc = document.querySelector('.cabLeftContent'); if (!lc) return;
+    var c = lc.querySelector('.phx-sec');
+    if (!c) { c = document.createElement('div'); c.className = 'phx-sec'; c.innerHTML = html; }
+    var td = lc.querySelector('.phx-td');
+    if (td) { if (td.nextElementSibling !== c) td.parentNode.insertBefore(c, td.nextSibling); }
+    else if (c.parentNode !== lc) lc.appendChild(c);
+    /* fit: the left column is sticky — if the card would go below the screen, it is hidden */
+    c.style.removeProperty('display');
+    var r = c.getBoundingClientRect(), l = lc.getBoundingClientRect();
+    if (r.height && (r.bottom - l.top) > innerHeight - 4) c.style.setProperty('display', 'none', 'important');
+  };
+  [800, 2000, 4000, 7000, 10000].forEach(function (t) { setTimeout(put, t); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(put, 250); });
+})();
