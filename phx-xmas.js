@@ -50,7 +50,8 @@
        «ALL days» (New Year plans) — lightly blurred under a padlock until the New Year plans are opened (the operator says when) */
     var RU = /^ru/i.test(document.documentElement.lang || ''), NB = 'https://vpozhar556-star.github.io/phoinexes-widget/';
     var PIC = [[/medium/i, 'ny-medium.webp'], [/pulse\s*\+|pulse\s*plus/i, 'ny-pulseplus.webp'], [/pulse\s*pro/i, 'ny-pulsepro.webp']];
-    st.textContent += 'html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(4,minmax(0,1fr))!important}' +
+    st.textContent += 'html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}' +
+      'html .planTabs>.tabsList>li.phx-nyli{display:flex!important;align-self:stretch!important}html .planTabs>.tabsList>li.phx-nyli>a.phx-nyt{flex:1 1 auto!important;height:auto!important;min-height:100%!important;width:100%!important;align-items:flex-start!important;justify-content:center!important}' +
       '@media (max-width:700px){html.phx-inv .planTabs>.tabsList.phx-has-ny{grid-template-columns:repeat(2,minmax(0,1fr))!important}}' +
       /* the picture already carries the plan name, so the site text is hidden (the underline stays) */
       'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp .linkInner,html .planTabs>.tabsList li a.phx-nyp .linkInner{color:transparent!important;text-shadow:none!important}' +
@@ -72,7 +73,7 @@
       if (ul.querySelector('.phx-nyt')) return;
       var src = ul.lastElementChild; if (!src || !src.querySelector('a')) return;
       var li = src.cloneNode(true); li.classList.remove('active'); li.removeAttribute('id');
-      var a = li.querySelector('a'); a.classList.remove('active', 'phx-nyp'); a.classList.add('phx-nyt'); a.removeAttribute('style'); a.setAttribute('href', '#phx-ny'); a.removeAttribute('data-toggle'); a.removeAttribute('aria-controls');
+      var a = li.querySelector('a'); a.classList.remove('active', 'phx-nyp'); a.classList.add('phx-nyt', 'phx-gl'); li.classList.add('phx-nyli'); /* phx-gl: same card look as the others even if the clone was taken before the cabinet styled them */ a.removeAttribute('style'); a.setAttribute('href', '#phx-ny'); a.removeAttribute('data-toggle'); a.removeAttribute('aria-controls');
       [].forEach.call(a.querySelectorAll('em, small, .ss, .ri'), function (x) { x.remove(); });
       var inner = a.querySelector('.linkInner') || a; inner.textContent = 'ALL days';
       var bg = document.createElement('span'); bg.className = 'phx-nybg'; bg.style.backgroundImage = 'url("' + NB + 'ny-alldays.webp")'; a.insertBefore(bg, a.firstChild);
@@ -89,12 +90,8 @@
       fit();
     };
     /* the copied card lost the rank pictures of the original, so it came out lower: take the height of the real cards */
-    var fit = function () {
-      var ul = document.querySelector('.planTabs > .tabsList'), a = ul && ul.querySelector('.phx-nyt'); if (!a) return;
-      var ref = ul.querySelector(':scope > li > a:not(.phx-nyt)'); if (!ref) return;
-      a.style.removeProperty('height'); var h = ref.getBoundingClientRect().height;
-      if (h > 20) { a.style.setProperty('height', h + 'px', 'important'); a.style.setProperty('min-height', h + 'px', 'important'); }
-    };
+    /* height: the grid row gives every card the same height (CSS below), so nothing is measured */
+    var fit = function () {};
     window.addEventListener('resize', function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
     nyCard(); setTimeout(nyCard, 1500); setTimeout(nyCard, 4000); setTimeout(fit, 2500); setTimeout(fit, 6000);
   }
