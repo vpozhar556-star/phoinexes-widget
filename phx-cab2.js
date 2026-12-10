@@ -4414,3 +4414,37 @@
   grow(); setTimeout(grow, 1500); setTimeout(grow, 4000);
   var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(grow, 600); }).observe(root, { childList: true, subtree: true });
 })();
+
+/* ---------- 10.12.2026: symmetry — one and the same gap everywhere in the cabinet (test build): the top bar lines up with the left column (top and left edge),
+   the first block of the middle and right columns starts one gap under the bar, and blocks inside every column are one gap apart (the gap between the columns) ---------- */
+(function () {
+  if (!document.querySelector('.cabWrapper')) return;
+  var vis = function (k) { return k.offsetHeight > 0 && !/absolute|fixed|sticky/.test(getComputedStyle(k).position); };
+  var sym = function () {
+    var G = 7;
+    var hdr = document.querySelector('.cabHeader'), hp = document.querySelector('.cabHeader .cabHeadContent'), lg = document.querySelector('.cabHeader .logoContainer'), lc = document.querySelector('.cabLeftContent');
+    if (!hdr || !hp || !lc || window.innerWidth < 1000) return;
+    var base = document.querySelector('.cabContent') || hp, z = (base.getBoundingClientRect().width / (base.offsetWidth || 1)) || 1;
+    var R = function (e) { return e.getBoundingClientRect(); };
+    var adj = function (el, prop, css, delta) { if (Math.abs(delta) < 0.4 || Math.abs(delta) > 60) return; var cur = parseFloat(getComputedStyle(el)[prop]) || 0; el.style.setProperty(css, (cur + delta).toFixed(1) + 'px', 'important'); };
+    if (lg) lg.style.setProperty('flex-shrink', '0', 'important');
+    hp.style.setProperty('min-width', '0', 'important');
+    var ci = lc.querySelector('.contentInner') || lc, lfirst = [].filter.call(ci.children, vis)[0] || lc;
+    adj(hdr, 'paddingTop', 'padding-top', (R(lfirst).top - R(hp).top) / z);
+    var mid = document.querySelector('.cabContent');
+    if (mid && mid.offsetHeight) { var cg = Math.round((R(mid).left - R(lc).right) / z); if (cg >= 4 && cg <= 16) G = cg; }
+    adj(hp, 'marginLeft', 'margin-left', ((mid && mid.offsetHeight ? R(mid).left : R(lc).right + G * z) - R(hp).left) / z);
+    var top = R(hp).bottom + G * z;
+    var stack = function (ks) { ks.forEach(function (k, i) { k.style.setProperty('margin-bottom', '0px', 'important'); if (i > 0) adj(k, 'marginTop', 'margin-top', (G * z - (R(k).top - R(ks[i - 1]).bottom)) / z); }); };
+    [document.querySelector('.cabContent'), document.querySelector('.cabRightContent')].forEach(function (p) {
+      if (!p) return; var ks = [].filter.call(p.children, vis); if (!ks.length) return;
+      adj(ks[0], 'marginTop', 'margin-top', (top - R(ks[0]).top) / z);
+      stack(ks);
+    });
+    stack([].filter.call(ci.children, vis));
+    stack([].filter.call(lc.children, vis));
+  };
+  var run = function () { try { sym(); sym(); } catch (e) {} };
+  run(); setTimeout(run, 1500); setTimeout(run, 4000); setTimeout(run, 8000);
+  window.addEventListener('resize', function () { clearTimeout(window.__phxSymT); window.__phxSymT = setTimeout(run, 300); });
+})();
