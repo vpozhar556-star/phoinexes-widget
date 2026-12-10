@@ -4478,7 +4478,7 @@
     '.phx-sec .ld{margin:8px 0 5px;font-size:13px;line-height:1.3;color:#f3ede6}.phx-sec .ld b{color:#ff8a3d}' +
     '.phx-sec ul{list-style:none;margin:0 0 9px;padding:0}.phx-sec li{position:relative;padding-left:17px;margin:3px 0;font-size:11.5px;line-height:1.25;color:#b9b9c4}' +
     '.phx-sec li:before{content:"";position:absolute;left:2px;top:3px;width:9px;height:9px;background:linear-gradient(45deg,transparent 42%,#ff5a3a 42%,#ff5a3a 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#ff5a3a 42%,#ff5a3a 58%,transparent 58%)}' +
-    '.phx-sec .cp{display:flex;gap:6px;margin-bottom:8px}.phx-sec .cp a{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:30px;padding:0 4px;border-radius:12px;font-family:"Nasalization Rg",Arial,sans-serif;font-size:11.5px;font-weight:700;color:#ff8a4c!important;text-decoration:none!important;background:rgba(253,75,3,.1);border:1px solid rgba(253,75,3,.5);transition:background .2s,box-shadow .2s,color .2s}' +
+    '.phx-sec .cp{display:flex;gap:6px;margin-bottom:0}.phx-sec .cp a{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:30px;padding:0 4px;border-radius:12px;font-family:"Nasalization Rg",Arial,sans-serif;font-size:11.5px;font-weight:700;color:#ff8a4c!important;text-decoration:none!important;background:rgba(253,75,3,.1);border:1px solid rgba(253,75,3,.5);transition:background .2s,box-shadow .2s,color .2s}' +
     '.phx-sec .cp a:hover{background:rgba(253,75,3,.2);color:#fff!important;box-shadow:0 0 12px rgba(253,75,3,.35)}' +
     '.phx-sec .ct{display:block;text-align:center;padding:8px 6px 7px;border-radius:12px;text-decoration:none!important;background:linear-gradient(180deg,#ff6a1a,#e04805);border:1px solid rgba(255,170,110,.65);box-shadow:0 6px 18px rgba(253,75,3,.3),inset 0 1px 0 rgba(255,255,255,.25);transition:filter .2s,box-shadow .2s}' +
     '.phx-sec .ct:hover{filter:brightness(1.08);box-shadow:0 8px 22px rgba(253,75,3,.45),inset 0 1px 0 rgba(255,255,255,.3)}' +
@@ -4490,8 +4490,7 @@
   var html = '<div class="h"><i>' + shield + '</i><span>' + T.h + '</span></div>' +
     '<div class="ld">' + T.lead + '</div>' +
     '<ul>' + T.r.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-    '<div class="cp">' + lnk('phoinexesofficial', T.c[0]) + lnk('phoinexesgroup', T.c[1]) + lnk('PHOINEXES_TaP_BOT', T.c[2]) + '</div>' +
-    '<a class="ct" href="' + TG + 'phoinexessupportreserve" target="_blank" rel="noopener"><b>' + T.ct + '</b><small>@phoinexessupportreserve</small></a>';
+    '<div class="cp">' + lnk('phoinexesofficial', T.c[0]) + lnk('phoinexesgroup', T.c[1]) + lnk('PHOINEXES_TaP_BOT', T.c[2]) + '</div>'; /* 10.12.2026: the «report a scammer» button was removed at the operator's request */
   var put = function () {
     var lc = document.querySelector('.cabLeftContent'); if (!lc) return;
     var c = lc.querySelector('.phx-sec');
