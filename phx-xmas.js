@@ -15,7 +15,8 @@
   var pic = new Image(), ok = false; pic.onload = function () { ok = true; run(); }; pic.src = SRC;
   var logos = function () {
     return [].filter.call(document.querySelectorAll('img[src*="logo"]'), function (im) {
-      if (im.closest('#phx-wn, footer, .footer, .siteFooter')) return false;
+      if (im.closest('#phx-wn, footer, .footer, .siteFooter, .cabWrapper')) return false; /* 10.12.2026: not in the cabinet — its logo there is hidden on purpose */
+      for (var e = im; e && e !== document.body; e = e.parentElement) { var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) return false; }
       var r = im.getBoundingClientRect(); return r.width > 12 && r.height > 12 && r.top < 140 && r.left < 400;
     });
   };
