@@ -119,7 +119,8 @@
     ['Ken-Ediale Lizzie', 'ng', '$1,250', '$1,250', 'lc2', '2026-11-17'],
     ['Keliks', 'ng', '$1,250', '$1,250', 'lc2', '2026-11-17'],
     ['Asagba', 'ng', '$1,250', '$1,250', 'lc2', '2026-11-17'],
-    ['Oksana Koroleva', 'lt', '$800', '$800', 'lc2', '2026-11-17']
+    ['Oksana Koroleva', 'lt', '$800', '$800', 'lc2', '2026-11-17'],
+    ['Henrique Machado', 'ae', '$1,100', '$1,100', 'ch1', '2026-12-07']
   ];
   /* cards with their own picture instead of a sprite cell */
   var IMG = {}; IMG[42] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-unstoppable.webp'; IMG[43] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-vetkova.webp';
@@ -140,6 +141,7 @@
   IMG[56] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-keliks.webp'; AVP[56] = 'background-size:277% auto;background-position:7.8% 13.5%';
   IMG[57] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-asagba.webp'; AVP[57] = 'background-size:277% auto;background-position:6.2% 19.1%';
   IMG[58] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-oksana.webp'; AVP[58] = 'background-size:277% auto;background-position:7.8% 14.9%';
+  IMG[59] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-henrique.webp'; AVP[59] = 'background-size:300% auto;background-position:56% 5%';
 
   /* cards hidden on request (sprite slot kept so the other images stay in place): 0 = July giveaway poster */
   var HIDE = { 0: 1 };
@@ -151,7 +153,7 @@
     ['mario','Mario','th',6500,'lc2',17],['bruech','Mario Bruecher','es',371,'lc2',20],['ngoc','Nguyễn Ánh Ngọc','vn',335,'lc2',19],['sonja','Sonja Brücher','es',320,'lc2',16],['govind','Govind Kumar Sahu','in',270,'lc2',18],['anth','Anthony von Lichtenstein','de',500,'lc2',21],
     ['sibley','Eric Sibley','us',10000,'lc2',24],['willie','Willie L. Davis Sr','ph',10000,'lc2',25],['pozhar','Victor Pozhar','ae',4000,'lc2',26],['kim','Kim Johnson','al',3400,'lc2',-1],['vetk','Elizabet Vetkova','cz',3000,'lc2',43],
     ['favvy','FAVVY','ng',2450,'lc2',52],['broudy','Artur Broudy','ae',2300,'lc2',23],['malachy','Prince Malachy Chigozie Ezeiseh','ng',1450,'lc2',-1],['nneoma','Nneoma Ezeiseh','ng',1254,'lc2',53],['natty','Natty','th',1250,'lc2',54],
-    ['lizzie','Ken-Ediale Lizzie','ng',1250,'lc2',55],['keliks','Keliks','ng',1250,'lc2',56],['asagba','Asagba','ng',1250,'lc2',57],['oksana','Oksana Koroleva','lt',800,'lc2',58],['vmarch','Vyacheslav Marchenko','ru',400,'lc2',22],
+    ['lizzie','Ken-Ediale Lizzie','ng',1250,'lc2',55],['keliks','Keliks','ng',1250,'lc2',56],['asagba','Asagba','ng',1250,'lc2',57],['oksana','Oksana Koroleva','lt',800,'lc2',58],['henr','Henrique Machado','ae',1100,'ch1',59],['vmarch','Vyacheslav Marchenko','ru',400,'lc2',22],
     ['mario','Mario','th',22000,'ch1',-1],['wisdom','Dr. Wisdom Seshie','us',20000,'ch1',-1],['kim','Kim Johnson','al',4350,'ch1',-1],['willie','Willie L. Davis Sr','ph',3200,'ch1',-1],['tom','Tom','th',3000,'ch1',48],
     ['anth','Anthony von Lichtenstein','de',3000,'ch1',-1],['williejr','Willie Lee Sanchez Davis Jr','ph',3000,'ch1',47],['natty','Natty','th',3000,'ch1',49],['fux','Fux René','ch',3000,'ch1',50],['rus03','Rus03','ru',2000,'ch1',51],
     ['togt','Togtokhoevna','ru',150,'ch1',33],['fox','Andreas Fox','de',1300,'ch1',34],['teus','Bernadette Teuschl','at',500,'ch1',36],['theresa','Theresa','us',5000,'ch1',37],['nuetz','Jenny Nuetzel','de',350,'ch1',38],
@@ -903,7 +905,7 @@
   /* winner of the day: individuals only; a fixed shuffled order, so nobody repeats until everyone has been shown (same person from another contest is fine) */
   /* 09.12.2026: the order of «Partner of the day» is fixed once and for all — new winners are added to the end of the queue,
      so adding cards never changes today's partner (before, every new card reshuffled the whole order) */
-  var DAYORD = [4,23,38,14,46,24,55,34,19,15,9,3,22,28,48,6,54,30,56,43,17,29,49,50,16,37,53,40,39,36,10,21,13,20,18,26,11,51,41,44,57,33,12,25,32,58,35,8,52,45,47,7];
+  var DAYORD = [4,23,38,14,46,24,55,34,19,59,9,3,22,28,48,6,54,30,56,43,17,29,49,50,16,37,53,40,39,36,10,21,13,20,18,26,11,51,41,44,57,33,12,25,32,58,35,8,52,45,47,7];
   var DAY = (function () {
     var a = DAYORD.filter(function (i) { return W[i] && !W[i][8] && !HIDE[i]; });
     W.forEach(function (w, i) { if (!w[8] && !HIDE[i] && i !== 42 && i !== 2 && a.indexOf(i) < 0) a.push(i); });
