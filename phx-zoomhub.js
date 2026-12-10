@@ -223,8 +223,9 @@
   var boot = function () {
     addNav(); fixIcons(); markDots(); setInterval(markDots, 60000); setTimeout(fixIcons, 1500); setTimeout(fixIcons, 4000);
     var dt = 0; new MutationObserver(function () { clearTimeout(dt); dt = setTimeout(function () { var n = dots.length; addNav(); fixIcons(); if (dots.length > n) markDots(); }, 400); }).observe(document.body, { childList: true, subtree: true });
-    /* 10.12.2026 (test mode): the Zoom window opens by itself once per visit when a meeting is within 24 h or live */
-    (function () { var tOn = false; try { tOn = localStorage.getItem('phxTest') === '1'; } catch (e) {} if (!tOn || location.hash === '#zoom') return; try { if (sessionStorage.getItem('phxZhAuto')) return; } catch (e) {} load(function (d) { var p = pick(d), now = Date.now(); if (!p || p.s - now > 864e5 || now > p.e) return; setTimeout(function () { try { sessionStorage.setItem('phxZhAuto', '1'); } catch (e) {} open(); }, 1500); }); })();
+    /* 10.12.2026 (live): the Zoom window opens by itself once per visit when a meeting is within 24 h or live —
+       only until one hour after the 10.12 Zoom (ends 16:30 London → off at 17:30 London), then the site is back to how it was */
+    (function () { if (Date.now() > Date.parse('2026-12-10T17:30:00Z') || location.hash === '#zoom') return; try { if (sessionStorage.getItem('phxZhAuto')) return; } catch (e) {} load(function (d) { var p = pick(d), now = Date.now(); if (!p || p.s - now > 864e5 || now > p.e) return; setTimeout(function () { try { sessionStorage.setItem('phxZhAuto', '1'); } catch (e) {} open(); }, 1500); }); })();
     if (location.hash === '#zoom') setTimeout(open, 600);
     window.addEventListener('hashchange', function () { if (location.hash === '#zoom') open(); });
     window.phxZoomHubOpen = open;
