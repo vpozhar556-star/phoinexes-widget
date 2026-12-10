@@ -423,6 +423,7 @@
     '.phx-wnd .k{display:flex;align-items:center;gap:7px;padding:11px 12px 10px;font:400 9.5px/1 ' + NAS + ';letter-spacing:2.2px;color:#ff8a3d}.phx-wnd .k svg{width:15px;height:15px;color:#ffc531}.phx-wnd .k em{margin-left:auto;font-style:normal;color:#8d837c;letter-spacing:1px}',
     '.phx-wnd .ph{position:relative;margin:0 8px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}',
     '.phx-wnd .im{aspect-ratio:4/5;width:100%;transition:transform .5s;image-rendering:auto}.phx-wnd:hover .im{transform:scale(1.04)}',
+    '.phx-wnd.phx-full .im{aspect-ratio:640/865;background-size:100% 100%!important;background-position:center!important}.phx-wnd.phx-full .ov{display:none}.phx-wnd.phx-full .ph>.rb{top:auto;bottom:8px;left:50%;transform:translateX(-50%) scale(.85);white-space:nowrap}' +
     '.phx-wnd .ph>.rb{position:absolute;top:8px;left:8px;z-index:1}',
     '.phx-wnd .ov{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(180deg,transparent,rgba(8,4,2,.92) 55%)}',
     '.phx-wnd .nm{font-weight:800;font-size:13.5px;display:flex;gap:6px;align-items:center;text-shadow:0 1px 3px #000}.phx-wnd .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.phx-wnd .fl{width:18px;height:13px;border-radius:2px;flex:none}',
@@ -1014,6 +1015,11 @@
     d.innerHTML = '<div class="k">' + CAP + '<span>' + esc(t.day) + '</span><em>' + ds + '</em></div>' +
       '<div class="ph"><div class="im" style="' + bg(i, 1) + '"></div>' + badge(pp) + '<div class="ov"><div class="nm">' + flag(w[1]) + '<span>' + esc(w[0]) + '</span></div><div class="pz">' + esc(prize(w)) + '</div></div></div>' +
       '<div class="tx"><div class="ev">' + esc(evT(w[4])) + (w[5] ? ' · ' + fmtD(w[5]) : '') + '</div><span class="al">' + esc(t.allw) + '</span></div>';
+    /* 10.12.2026: a full poster (it already carries the name and the prize) is shown whole — no crop, no caption over it */
+    if (IMG[i]) {
+      d.classList.add('phx-full');
+      var pim = new Image(); pim.onload = function () { var im = d.querySelector('.im'); if (im && pim.naturalWidth) im.style.aspectRatio = pim.naturalWidth + ' / ' + pim.naturalHeight; }; pim.src = IMG[i];
+    }
     d.addEventListener('click', function () { open(); });
     pdf.parentNode.insertBefore(d, pdf.nextSibling);
     /* 08.12.2026: right column draws in order — PDF presentation, then «Партнёр дня», then Challenge 2.0 */
