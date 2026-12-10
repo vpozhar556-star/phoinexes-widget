@@ -85,7 +85,7 @@
       '.phx-eye{position:absolute;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 50% 52%,rgba(255,190,60,.6) 0,rgba(255,120,0,.3) 42%,rgba(255,80,0,.08) 62%,transparent 72%);mix-blend-mode:screen;animation:phxEye 2.8s ease-in-out infinite}' +
       '@keyframes phxEye{0%,100%{opacity:.3;transform:rotate(-8deg) scale(.9)}50%{opacity:1;transform:rotate(-8deg) scale(1.07)}}' +
       '@media (prefers-reduced-motion:reduce){.phx-pt,.phx-shn,.phx-eye{animation:none!important;opacity:0}}' +
-      '.phx-nyt-tip{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;border-radius:inherit;background:rgba(14,9,4,.9);border:1px solid rgba(255,196,90,.7);color:#fff;font:600 13px/1.3 Arial,sans-serif;white-space:normal;z-index:6;pointer-events:none;animation:phxTipIn .25s ease-out}@keyframes phxTipIn{from{opacity:0}to{opacity:1}}';
+      '.phx-nyt-tip{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px 14px;border-radius:inherit;background:radial-gradient(120% 90% at 50% 0,rgba(70,40,12,.94),rgba(14,9,5,.95) 70%);border:1px solid rgba(255,196,90,.5);box-shadow:inset 0 0 18px rgba(255,170,60,.12);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;white-space:normal;z-index:6;pointer-events:none;animation:phxTipIn .3s ease-out}.phx-nyt-tip b{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffcf7a;text-shadow:0 0 10px rgba(255,170,60,.45)}.phx-nyt-tip span{font-size:14px;font-weight:500;line-height:1.3;color:#f6eee2;letter-spacing:.01em}@keyframes phxTipIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}';
     /* particles: n single flakes (snow, falling) or embers (rising), random size / speed / start */
     var parts = function (box, n, kind) {
       var h = Math.max(70, (box.parentNode && box.parentNode.offsetHeight) || 100) + 12;
@@ -134,7 +134,7 @@
       a.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation && e.stopImmediatePropagation();
         if (li.querySelector('.phx-nyt-tip')) return; li.style.position = 'relative';
-        var t = document.createElement('span'); t.className = 'phx-nyt-tip'; t.textContent = RU ? '🎁 Новогодние планы Day-to-day Pulse откроются скоро' : '🎁 Day-to-day Pulse plans open soon'; a.appendChild(t); /* 10.12.2026: the note is shown inside the card, it no longer covers the plans below */
+        var t = document.createElement('span'); t.className = 'phx-nyt-tip'; t.innerHTML = RU ? '<b>Новогодние планы</b><span>Day-to-day Pulse откроются скоро</span>' : '<b>New Year plans</b><span>Day-to-day Pulse opens soon</span>'; a.appendChild(t); /* 10.12.2026: the note is shown inside the card, it no longer covers the plans below */
         setTimeout(function () { t.remove(); }, 2200);
       }, true);
       ul.appendChild(li); ul.classList.add('phx-has-ny');
