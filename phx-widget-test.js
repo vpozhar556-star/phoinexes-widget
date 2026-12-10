@@ -1062,6 +1062,23 @@ window.__phxTestFile = true;
       var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-signup.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
     })();
 
+    /* 10.12.2026 Bigger text on site pages (test mode): every text under 14 px on public pages becomes ~12% bigger (the header menu and the cabinet are left as they are) */
+    (function(){
+      if (document.querySelector('.cabWrapper')) return;
+      var grow = function () {
+        [].forEach.call(document.body.querySelectorAll('*'), function (el) {
+          if (el.__phxFs) return; el.__phxFs = 1;
+          if (el.closest('.siteHeader, #phx-wn, #phx-zoom, svg, canvas, input, select, textarea, script, style')) return;
+          var own = false; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) { own = true; break; }
+          if (!own) { el.__phxFs = 0; return; }
+          var fs = parseFloat(getComputedStyle(el).fontSize) || 0;
+          if (fs > 0 && fs < 14) el.style.setProperty('font-size', Math.min(15, Math.max(fs * 1.12, fs + 1.5)).toFixed(1) + 'px', 'important');
+        });
+      };
+      var go = function () { grow(); setTimeout(grow, 2000); setTimeout(grow, 5000); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    })();
+
     /* 09.12.2026 Holiday logo (test mode): red knitted Santa hat on the phoenix of the top-left logo (phx-xmas.js) */
     (function(){ if (window.__phxXmL) return; window.__phxXmL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-xmas.js' + '?v=' + Date.now(); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
 
