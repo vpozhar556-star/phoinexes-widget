@@ -4414,3 +4414,41 @@
   grow(); setTimeout(grow, 1500); setTimeout(grow, 4000);
   var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(grow, 600); }).observe(root, { childList: true, subtree: true });
 })();
+
+/* ---------- 10.12.2026: symmetry — one and the same gap everywhere in the cabinet (live): the top bar lines up with the left column (top and left edge),
+   the first block of the middle and right columns starts one gap under the bar, and blocks inside every column are one gap apart (the gap between the columns) ---------- */
+(function () {
+  if (!document.querySelector('.cabWrapper')) return;
+  var vis = function (k) { return k.offsetHeight > 0 && !/absolute|fixed|sticky/.test(getComputedStyle(k).position); };
+  var sym = function () {
+    var G = 7;
+    var hdr = document.querySelector('.cabHeader'), hp = document.querySelector('.cabHeader .cabHeadContent'), lg = document.querySelector('.cabHeader .logoContainer'), lc = document.querySelector('.cabLeftContent');
+    if (!hdr || !hp || !lc || window.innerWidth < 1000) return;
+    var base = document.querySelector('.cabContent') || hp, z = (base.getBoundingClientRect().width / (base.offsetWidth || 1)) || 1;
+    var R = function (e) { return e.getBoundingClientRect(); };
+    var adj = function (el, prop, css, delta) { if (Math.abs(delta) < 0.4 || Math.abs(delta) > 60) return; var cur = parseFloat(getComputedStyle(el)[prop]) || 0; el.style.setProperty(css, (cur + delta).toFixed(1) + 'px', 'important'); };
+    if (lg) lg.style.setProperty('flex-shrink', '0', 'important');
+    hp.style.setProperty('min-width', '0', 'important');
+    var ci = lc.querySelector('.contentInner') || lc, lfirst = [].filter.call(ci.children, vis)[0] || lc;
+    adj(hdr, 'paddingTop', 'padding-top', (R(lfirst).top - R(hp).top) / z);
+    var mid = document.querySelector('.cabContent');
+    if (mid && mid.offsetHeight) { var cg = Math.round((R(mid).left - R(lc).right) / z); if (cg >= 4 && cg <= 16) G = cg; }
+    adj(hp, 'marginLeft', 'margin-left', ((mid && mid.offsetHeight ? R(mid).left : R(lc).right + G * z) - R(hp).left) / z);
+    var top = R(hp).bottom + G * z;
+    var stack = function (ks) { ks.forEach(function (k, i) { k.style.setProperty('margin-bottom', '0px', 'important'); if (i > 0) adj(k, 'marginTop', 'margin-top', (G * z - (R(k).top - R(ks[i - 1]).bottom)) / z); }); };
+    [document.querySelector('.cabContent'), document.querySelector('.cabRightContent')].forEach(function (p) {
+      if (!p) return; var ks = [].filter.call(p.children, vis); if (!ks.length) return;
+      adj(ks[0], 'marginTop', 'margin-top', (top - R(ks[0]).top) / z);
+      stack(ks);
+    });
+    stack([].filter.call(ci.children, vis));
+    stack([].filter.call(lc.children, vis));
+  };
+  var run = function () { try { sym(); sym(); } catch (e) {} };
+  run(); setTimeout(run, 1500); setTimeout(run, 4000); setTimeout(run, 8000);
+  window.addEventListener('resize', function () { clearTimeout(window.__phxSymT); window.__phxSymT = setTimeout(run, 300); });
+})();
+
+
+/* === PHX symmetry 10.12.2026 (live): края блоков ровно — профиль = шапка..баланс, меню = ряд карточек, правая колонка = баланс; только ПК >=1025px, на телефонах ничего не меняет === */
+;(function(){if(window.__phxSym)return;window.__phxSym=1;var raf=0,P=['top','min-height','margin-top'];function st(e,p,v){if(e.style.getPropertyValue(p)!==v||e.style.getPropertyPriority(p)!=='important')e.style.setProperty(p,v,'important');e.__sym=1}function clr(e){if(e&&e.__sym){P.forEach(function(p){e.style.removeProperty(p)});e.__sym=0}}function px(v){return(Math.round(v*10)/10)+'px'}function mt(e){return parseFloat(getComputedStyle(e).marginTop)||0}function run(){raf=0;try{var d=document,$=function(s){return d.querySelector(s)};var hd=$('.cabHeadContent'),he=$('.cabContent .c.hero'),wr=$('.cabWrapper'),L=$('.cabLeftContent'),wp=$('.cabLeftContent .welcomePanel.phx-wpc'),mn=$('.cabMenuContainer'),bx=$('.cabRightContent .bx'),wn=$('.cabRightContent .phx-wnd'),k=$('.cabContent .c.k');var els=[L,wp,mn,bx,wn];if(!hd||!he||!wr)return;if(innerWidth<1025||!L||getComputedStyle(L).position!=='sticky'){els.forEach(clr);return}var z=parseFloat(getComputedStyle(wr).zoom)||1,h=he.getBoundingClientRect();if(!h.height)return;if(bx){var b=bx.getBoundingClientRect();if(b.height){var dt=(h.top-b.top)/z;if(Math.abs(dt)>0.3)st(bx,'margin-top',px(mt(bx)+dt));st(bx,'min-height',px(h.height/z))}}if(wn&&k){var kt=k.getBoundingClientRect().top,w=wn.getBoundingClientRect();if(w.height){var dw=(kt-w.top)/z;if(Math.abs(dw)>0.3)st(wn,'margin-top',px(mt(wn)+dw))}}if((window.pageYOffset||0)<1&&wp){var a=hd.getBoundingClientRect(),p=wp.getBoundingClientRect(),dl=(a.top-p.top)/z;if(Math.abs(dl)>0.3)st(L,'top',px((parseFloat(getComputedStyle(L).top)||0)+dl));st(wp,'min-height',px((h.bottom-a.top)/z));if(mn&&k){p=wp.getBoundingClientRect();if(p.bottom>h.bottom+1){clr(mn)}else{var m=mn.getBoundingClientRect(),dm=(k.getBoundingClientRect().top-m.top)/z;if(Math.abs(dm)>0.3)st(mn,'margin-top',px(mt(mn)+dm))}}}}catch(e){}}function q(){if(!raf)raf=requestAnimationFrame(run)}addEventListener('resize',q);setInterval(q,1500);q()})();
