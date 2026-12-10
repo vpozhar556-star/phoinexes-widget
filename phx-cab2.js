@@ -4475,6 +4475,7 @@
     '.phx-sec .h i{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:rgba(46,230,130,.12);border:1px solid rgba(46,230,130,.45);color:#2ee682;animation:phxSecGlow 1.6s ease-in-out infinite}' +
     '.phx-sec .h i svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '@keyframes phxSecGlow{0%,100%{box-shadow:0 0 4px rgba(46,230,130,.2);color:#1fa862}50%{box-shadow:0 0 16px rgba(46,230,130,.75),inset 0 0 4px rgba(46,230,130,.9);color:#5dffa8}}' +
+    '.phx-sec .h span{animation:phxSecTxt 1.6s ease-in-out infinite}@keyframes phxSecTxt{0%,100%{color:#b8434a;text-shadow:none}50%{color:#ff3b3b;text-shadow:0 0 8px rgba(255,50,50,.7)}}' + /* 10.12.2026: the title blinks red together with the shield */
     '.phx-sec .ld{margin:8px 0 5px;font-size:13px;line-height:1.3;color:#f3ede6}.phx-sec .ld b{color:#ff8a3d}' +
     '.phx-sec ul{list-style:none;margin:0 0 9px;padding:0}.phx-sec li{position:relative;padding-left:17px;margin:3px 0;font-size:11.5px;line-height:1.25;color:#b9b9c4}' +
     '.phx-sec li:before{content:"";position:absolute;left:2px;top:3px;width:9px;height:9px;background:linear-gradient(45deg,transparent 42%,#ff5a3a 42%,#ff5a3a 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#ff5a3a 42%,#ff5a3a 58%,transparent 58%)}' +
