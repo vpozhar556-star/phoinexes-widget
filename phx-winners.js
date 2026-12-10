@@ -299,7 +299,7 @@
   IMG[136] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-natchaya-lc1.webp'; AVP[136] = 'background-size:300% auto;background-position:50.0% 27.5%';
 
   /* cards hidden on request (sprite slot kept so the other images stay in place): 0 = July giveaway poster */
-  var HIDE = { 0: 1, 120: 1 }; /* 10.12.2026: Violetta Chekhova removed at the operator's request */
+  var HIDE = { 0: 1, 120: 1, 107: 1, 108: 1, 109: 1, 110: 1, 111: 1, 112: 1 }; /* 10.12.2026: turnover-growth posters (no bonus) hidden at the operator's request */ /* 10.12.2026: Violetta Chekhova removed at the operator's request */
 
   /* overall rating: every published result [person key, name, country, amount $, event, card] — posters + lists from the channel */
   var R = [
@@ -315,8 +315,8 @@
     ['radn','Yevgeniy Radnaev','ru',650,'ch1',39],['rashid','Faisal Abdul Rashid','gh',150,'ch1',40],['broudy','Artur Broudy','ae',4800,'ch1',41],
     ['malachy','Prince Malachy Chigozie Ezeiseh','ng',3600,'ch1',98],['nneoma','Nneoma Ezeiseh','ng',3200,'ch1',99],['sibley','Eric Sibley','us',3000,'ch1',100],['busch','Detlef Busch','de',2750,'ch1',103],['nabeel','Nabeel Mumtaz Khan','th',1000,'ch1',105],
     ['sarah','Princess Sarah','ke',650,'ch1',113],['zolt','Alexandra Zoltueva','ru',550,'ch1',95],['meik','Meik Link','de',550,'ch1',96],['sain','Walter Sainitzer','at',500,'ch1',114],['lubs','Anzana Lubsanova','ru',400,'ch1',97],
-    ['intap','Rachen Intapanya','th',250,'ch1',104],['hecht','Martin Hecht','de',200,'ch1',102],['bomb','Nadezhda Bomboeva','ru',100,'ch1',101],['wasim','Wasim Ahmed','',0,'ch1',107],['saqib','Saqib Akhter','',0,'ch1',108],
-    ['raja','Raja','',0,'ch1',111],['jilani','Jilani','',0,'ch1',112],['pstar','Phoinexstar','',0,'ch1',109],['myph','Myphoinex','',0,'ch1',110],
+    ['intap','Rachen Intapanya','th',250,'ch1',104],['hecht','Martin Hecht','de',200,'ch1',102],['bomb','Nadezhda Bomboeva','ru',100,'ch1',101],
+    
     ['wisdom','Dr. Wisdom Seshie','us',20000,'award',29],['malachy','Prince Malachy Chigozie Ezeiseh','ng',0,'award',32],['nyngo','NYNGO','us',0,'award',35],['olga','Olga Zandanova','ru',0,'award',3],
     ['vanida','Vanida Charoensuk','th',1000,'gw2',2],['wutir','Wutiruk aruck','th',50,'gw2',44],['dung','Dung Nguyen','vn',50,'gw2',45],['bator','Bator Zandynov','ru',50,'gw2',46],
     ['henr','Henrique Machado','',10,'chat',15],['henr','Henrique Machado','',10,'chatm',31],['eliz','Elizabeth','',10,'chat',28],['angel','Angelica Marchenko','gb',10,'chat',30],['angel','Angelica Marchenko','gb',10,'chatm',31],['soulj','Soul J','',10,'chatm',31],
