@@ -678,6 +678,9 @@
     var chainOf = function (n) { var c = [n]; while (n.par) { n = byName[n.par]; c.push(n); } return c; };
     /* event pop-ups go into a small feed at the BOTTOM-left, above the legend (newest at the bottom, max 4) — they no longer cover the constellation */
     var feed = document.createElement('div'); feed.className = 'csFeed'; view.appendChild(feed);
+    /* 10.12.2026: the legend under the map can wrap into 2–3 lines — the feed always sits just above it, so the pop-ups never cover its text */
+    var placeFeed = function () { try { var lg = view.querySelector('.csLg'); if (!lg || !lg.offsetHeight) return; var vr = view.getBoundingClientRect(), lr = lg.getBoundingClientRect(); feed.style.setProperty('bottom', Math.max(44, Math.round(vr.bottom - lr.top + 8)) + 'px', 'important'); } catch (e) {} };
+    setTimeout(placeFeed, 600); setTimeout(placeFeed, 3000); window.addEventListener('resize', function () { clearTimeout(placeFeed.t); placeFeed.t = setTimeout(placeFeed, 200); });
     var fst = document.createElement('style');
     fst.textContent = '.phx-cs .csFeed{position:absolute;left:10px;top:auto;bottom:44px;z-index:2600;width:250px;max-width:calc(100% - 20px);display:flex;flex-direction:column-reverse;gap:6px;pointer-events:none}' +
       '.phx-cs .csFeed .csBub{position:relative!important;left:auto!important;top:auto!important;transform:none!important;animation:phxFeedIn .35s ease-out both!important;white-space:normal;padding:5px 12px 5px 5px;transition:opacity .5s,transform .5s}' +
@@ -712,7 +715,7 @@
     var bubble = function (x, y, html, cls) {
       var rp0 = P[root.id]; if (rp0 && Math.abs(x - rp0.X) < 0.5 && y < rp0.Y) rootBadge(html, cls);
       var b = document.createElement('div'); b.className = 'csBub' + (cls ? ' ' + cls : ''); b.innerHTML = html;
-      feed.insertBefore(b, feed.firstChild);
+      feed.insertBefore(b, feed.firstChild); placeFeed();
       while (feed.children.length > 4) feed.removeChild(feed.lastChild);
       setTimeout(function () { b.classList.add('out'); setTimeout(function () { b.remove(); }, 520); }, 4200);
     };
