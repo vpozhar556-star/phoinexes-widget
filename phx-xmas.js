@@ -61,10 +61,11 @@
       'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp,html .planTabs>.tabsList li a.phx-nyp{background-position:left center!important;background-size:cover!important;background-repeat:no-repeat!important}' +
       '@media (max-width:700px){html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyp,html .planTabs>.tabsList li a.phx-nyp{background-size:contain!important;background-color:#070505!important}}' +
       'html.phx-inv .planTabs>.tabsList li a.phx-gl.phx-nyt,html .planTabs>.tabsList li a.phx-nyt{position:relative;overflow:hidden;box-sizing:border-box!important;cursor:not-allowed!important;border-color:rgba(255,196,90,.75)!important;box-shadow:0 0 18px -4px rgba(255,190,80,.55)!important;background:#070505!important}' +
-      'html .planTabs>.tabsList li a.phx-nyt .linkInner{position:relative;z-index:1;color:#efe4d4!important;text-shadow:none!important;filter:blur(1.4px);opacity:1;font-size:clamp(18px,1.9vw,38px)!important;white-space:nowrap;line-height:1.1!important}' +
+      'html .planTabs>.tabsList li a.phx-nyt{justify-content:flex-start!important}html .planTabs>.tabsList li a.phx-nyt .linkInner{text-align:left!important;margin-left:6%!important;margin-right:0!important}' +
+      'html .planTabs>.tabsList li a.phx-nyt .linkInner{position:relative;z-index:1;color:#efe4d4!important;text-shadow:none!important;filter:blur(1.4px);opacity:1;font-size:clamp(18px,1.9vw,38px)!important;white-space:nowrap;line-height:1.02!important}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nybg{position:absolute;inset:-6px;background-position:right center;background-size:cover;background-repeat:no-repeat;filter:blur(2px) brightness(.85);transform:scale(1.02);z-index:0}' +
       '@media (max-width:700px){.planTabs>.tabsList a.phx-nyt .phx-nybg{background-size:contain;background-position:center}}' +
-      '.planTabs>.tabsList a.phx-nyt .phx-nyk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:3;pointer-events:none;color:#ffe2a8;font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.9);background:radial-gradient(60% 70% at 50% 50%,rgba(0,0,0,.25),transparent)}' +
+      '.planTabs>.tabsList a.phx-nyt .phx-nyk{position:absolute;top:0;bottom:0;left:auto;right:3%;width:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:3;pointer-events:none;color:#ffe2a8;font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.9)}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nyk svg{width:54px;height:54px;opacity:.45;filter:drop-shadow(0 0 12px rgba(255,190,80,.7))}' +
       /* 10.12.2026: falling snow over the card + a soft snow drift along the bottom */
       '.phx-nysn{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit}' +
@@ -123,7 +124,7 @@
       var li = src.cloneNode(true); li.classList.remove('active'); li.removeAttribute('id');
       var a = li.querySelector('a'); a.classList.remove('active', 'phx-nyp'); a.classList.add('phx-nyt', 'phx-gl'); li.classList.add('phx-nyli'); /* phx-gl: same card look as the others even if the clone was taken before the cabinet styled them */ a.removeAttribute('style'); a.setAttribute('href', '#phx-ny'); a.removeAttribute('data-toggle'); a.removeAttribute('aria-controls');
       [].forEach.call(a.querySelectorAll('em, small, .ss, .ri'), function (x) { x.remove(); });
-      var inner = a.querySelector('.linkInner') || a; inner.textContent = 'Day-to-day Pulse';
+      var inner = a.querySelector('.linkInner') || a; inner.innerHTML = 'Day-to-day<br>Pulse';
       var bg = document.createElement('span'); bg.className = 'phx-nybg'; bg.style.backgroundImage = 'url("' + NB + 'ny-alldays.webp")'; a.insertBefore(bg, a.firstChild);
       var k = document.createElement('span'); k.className = 'phx-nyk';
       k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffe2a8" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="rgba(255,190,80,.25)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="#ffe2a8"/></svg><span>' + (RU ? 'Скоро' : 'Coming soon') + '</span>';
@@ -137,6 +138,9 @@
         setTimeout(function () { t.remove(); }, 2200);
       }, true);
       ul.appendChild(li); ul.classList.add('phx-has-ny');
+      /* 10.12.2026: the padlock sits on the right, over the gift — the title is sized to fit the free left part, so «Pulse» is never covered or cut */
+      var fitT = function () { if (!inner.isConnected) return; inner.style.removeProperty('font-size'); var rg = document.createRange(); rg.selectNodeContents(inner); var tr = rg.getBoundingClientRect(); if (!tr.width) return; var room = k.getBoundingClientRect().left - tr.left - 6, hroom = a.clientHeight * 0.72; var fs = parseFloat(getComputedStyle(inner).fontSize) || 18; var sc = Math.min(1, room / tr.width, hroom / tr.height); if (sc > 0 && sc < 1) inner.style.setProperty('font-size', Math.max(11, fs * sc).toFixed(1) + 'px', 'important'); };
+      fitT(); setTimeout(fitT, 600); setTimeout(fitT, 2000); window.addEventListener('resize', fitT);
       fit();
     };
     /* the copied card lost the rank pictures of the original, so it came out lower: take the height of the real cards */
