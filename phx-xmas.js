@@ -63,6 +63,14 @@
       '@media (max-width:700px){.planTabs>.tabsList a.phx-nyt .phx-nybg{background-size:contain;background-position:center}}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nyk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:3;pointer-events:none;color:#ffe2a8;font:700 11px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,0,0,.9);background:radial-gradient(60% 70% at 50% 50%,rgba(0,0,0,.45),transparent)}' +
       '.planTabs>.tabsList a.phx-nyt .phx-nyk svg{width:32px;height:32px;filter:drop-shadow(0 0 10px rgba(255,190,80,.85))}' +
+      /* 10.12.2026: falling snow over the card + a soft snow drift along the bottom */
+      '.phx-nysn{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit}' +
+      '.phx-nysn::before,.phx-nysn::after{content:"";position:absolute;inset:-130px 0 0 0;background-repeat:repeat;opacity:.9}' +
+      '.phx-nysn::before{background-image:radial-gradient(circle at 12% 18%,#fff 0 1.6px,transparent 2.2px),radial-gradient(circle at 37% 62%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 63% 31%,#fff 0 1.8px,transparent 2.4px),radial-gradient(circle at 84% 74%,#fff 0 1.3px,transparent 1.9px),radial-gradient(circle at 52% 90%,#fff 0 1px,transparent 1.6px);background-size:130px 130px;animation:phxSnowA 7s linear infinite}' +
+      '.phx-nysn::after{background-image:radial-gradient(circle at 22% 40%,rgba(255,255,255,.85) 0 2.4px,transparent 3px),radial-gradient(circle at 71% 12%,rgba(255,255,255,.8) 0 2px,transparent 2.6px),radial-gradient(circle at 90% 55%,rgba(255,255,255,.75) 0 2.6px,transparent 3.2px);background-size:180px 130px;animation:phxSnowB 10s linear infinite;filter:blur(.4px)}' +
+      '@keyframes phxSnowA{from{transform:translate(0,0)}to{transform:translate(14px,130px)}}@keyframes phxSnowB{from{transform:translate(0,0)}to{transform:translate(-18px,130px)}}' +
+      '.phx-nysd{position:absolute;left:-4px;right:-4px;bottom:-2px;height:16px;z-index:2;pointer-events:none;background:radial-gradient(18px 10px at 8% 100%,rgba(255,255,255,.75),transparent 70%),radial-gradient(26px 12px at 27% 100%,rgba(255,255,255,.7),transparent 70%),radial-gradient(22px 9px at 49% 100%,rgba(255,255,255,.65),transparent 70%),radial-gradient(30px 13px at 72% 100%,rgba(255,255,255,.72),transparent 70%),radial-gradient(20px 10px at 93% 100%,rgba(255,255,255,.7),transparent 70%),linear-gradient(to top,rgba(255,255,255,.35),transparent)}' +
+      '@media (prefers-reduced-motion:reduce){.phx-nysn::before,.phx-nysn::after{animation:none}}' +
       '.phx-nyt-tip{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);padding:6px 12px;border-radius:10px;background:#1a1208;border:1px solid rgba(255,196,90,.7);color:#fff;font:600 12px Arial,sans-serif;white-space:nowrap;z-index:5;pointer-events:none}';
     var nyCard = function () {
       var ul = document.querySelector('.planTabs > .tabsList'); if (!ul) return;
@@ -80,6 +88,8 @@
       var k = document.createElement('span'); k.className = 'phx-nyk';
       k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffe2a8" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="rgba(255,190,80,.25)"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="#ffe2a8"/></svg><span>' + (RU ? 'Скоро' : 'Coming soon') + '</span>';
       a.appendChild(k);
+      var sn = document.createElement('span'); sn.className = 'phx-nysn'; a.appendChild(sn);
+      var sd = document.createElement('span'); sd.className = 'phx-nysd'; a.appendChild(sd);
       a.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation && e.stopImmediatePropagation();
         if (li.querySelector('.phx-nyt-tip')) return; li.style.position = 'relative';
