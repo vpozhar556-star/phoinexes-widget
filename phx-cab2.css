@@ -2518,3 +2518,18 @@ html.phx-cab2 .cabRightContent .phx-bihb:hover{border-color:rgba(253,75,3,.6);ba
 /* right column: no «Пополнено и выведено» button either, only the PDF block */
 html.phx-cab2 .cabRightContent .phx-bihb{display:none!important}
 html.phx-cab2 .cabRightContent .balanceInner{display:none!important}html.phx-cab2 .cabRightContent .balancePanel{flex:none!important;min-height:0!important;height:auto!important}
+
+
+/* 09.12.2026: «Total earned» card gets the same green frame as «Nearest accrual» (same as live) */
+html.phx-cab2 .phx-d2 .c.t-ern{border-color:rgba(52,211,153,.6)!important;box-shadow:0 0 0 1px rgba(52,211,153,.25),0 12px 34px -18px rgba(16,185,129,.7)!important}
+
+/* 10.12.2026: tighter gaps between the cabinet blocks — partners found the empty strips between panels too wide (test build) */
+html.phx-cab2 .phx-d2,html.phx-cab2 .phx-d2on{gap:7px!important}
+html.phx-cab2 .phx-d2 .r2,html.phx-cab2 .phx-d2 .r3{gap:7px!important}
+html.phx-cab2 .cabContent.dashboard{gap:7px!important}
+html.phx-cab2 .cabContent.dashboard .totalInfo,html.phx-cab2 .cabContent.dashboard .incomeInfo{gap:7px!important}
+html.phx-cab2 .cabLeftContent{gap:7px!important;row-gap:7px!important}
+html.phx-cab2 .cabLeftContent>*{margin-top:0!important;margin-bottom:0!important}
+html.phx-cab2 .cabLeftContent>*+*{margin-top:7px!important}
+html.phx-cab2 .cabContainer,html.phx-cab2 .cabMiddle{column-gap:8px!important;gap:8px!important}
+html.phx-cab2 .cabContent>.cabPanel+.cabPanel{margin-top:7px!important}
