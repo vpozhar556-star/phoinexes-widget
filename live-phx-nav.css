@@ -232,7 +232,7 @@ html.phx-nav .siteHeader.phx-hfix .headerInner>.layoutItem,html.phx-nav .siteHea
 html.phx-nav .pageWrapper .stubItem,html.phx-nav .pageWrapper .backItem,html.phx-nav .pageWrapper .layoutItem.phx-hasimg{box-shadow:none!important}
 html.phx-nav .pageWrapper .imageItem>.layoutItem{background-color:transparent!important}
 /* computers: the content no longer sticks to the right edge of the screen */
-@media (min-width:1400px){html.phx-nav .pageWrapper .container,html.phx-nav .siteHeader .container{padding-right:clamp(16px,2.6vw,72px)!important;box-sizing:border-box}}
+@media (min-width:1400px){html.phx-nav .pageWrapper .container,html.phx-nav .siteHeader .container{padding-right:14px!important;box-sizing:border-box}}
 /* «Контакты» address card: no location icon, label and address together at the bottom */
 html.phx-nav .contactsLocation .addressCard{justify-content:flex-end!important;gap:6px!important}
 html.phx-nav .contactsLocation .addressCard .themeIcon,html.phx-nav .contactsLocation .addressCard .socIcon{display:none!important}
