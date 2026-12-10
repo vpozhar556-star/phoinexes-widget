@@ -887,10 +887,15 @@
       /* 08.12.2026: the cabinet menu items appear one by one, hologram style (computers, once per page) */
       if (!window.__phxCabHolo && window.innerWidth >= 1000) {
         window.__phxCabHolo = 1; HTOP = ul.getBoundingClientRect().top;
-        [].forEach.call(ul.querySelectorAll(':scope > li'), function (x) { var e = x.querySelector('a') || x; scramble(e, wave(e), 1100); });
-        /* the blocks under the menu («Сегодня» …) join the same wave */
+        /* 10.12.2026: no letter generation any more — the items and the blocks under the menu simply fade in one after another */
+        var fadeIn = function (e, d, dur) {
+          e.style.opacity = '0'; e.style.transform = 'translateX(-8px)';
+          setTimeout(function () { e.style.transition = 'opacity ' + dur + 'ms ease, transform ' + dur + 'ms ease'; e.style.opacity = '1'; e.style.transform = 'none';
+            setTimeout(function () { e.style.transition = ''; e.style.opacity = ''; e.style.transform = ''; }, dur + 80); }, d);
+        };
+        [].forEach.call(ul.querySelectorAll(':scope > li'), function (x) { var e = x.querySelector('a') || x; fadeIn(e, wave(e), 700); });
         var nx = ul.nextElementSibling, pn = ul.parentElement && ul.parentElement.nextElementSibling;
-        [nx, pn].forEach(function (e) { if (e && e.offsetHeight > 20 && !e.contains(ul)) holoIn(e, wave(e), 1800, 1); });
+        [nx, pn].forEach(function (e) { if (e && e.offsetHeight > 20 && !e.contains(ul)) fadeIn(e, wave(e), 900); });
       }
     });
   };
