@@ -613,6 +613,9 @@
     '#phx-wn .rw::after,#phx-wn .pd::after{mix-blend-mode:normal!important}#phx-wn .rw.g1::after,#phx-wn .rw.g2::after,#phx-wn .rw.g3::after{animation:none!important}',
     '#phx-wn .pfire .fl1,#phx-wn .pfire .fl2{filter:none!important;will-change:transform,opacity}#phx-wn .pd{animation:none!important}',
     '#phx-wn .nb .btn.vgo,.phx-wnc .tx .go{animation:none!important}',
+    /* 10.12.2026: 129 cards were too heavy for the video card on big screens (a blur behind every like button) — cards and the cabinet column vanished on hover;
+       now no background blur on the like buttons, and cards outside the screen are not drawn at all until scrolled to */
+    '#phx-wn .lk{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(12,7,4,.78)!important}#phx-wn .gr>.cd{content-visibility:auto;contain-intrinsic-size:auto 420px}',
     /* 10.12.2026: «Участвовать» / «Join now» — a glow that winks twice every few seconds plus a light sweep (opacity/transform only) */
     '.phx-wnc .tx .go,#phx-wn .nb .btn.vgo{position:relative;overflow:hidden}'+
     '.phx-wnc .tx .go::after,#phx-wn .nb .btn.vgo::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(120% 160% at 50% 50%,rgba(225,255,235,.5),rgba(110,255,165,.2) 45%,transparent 72%);opacity:0;animation:phxWink 3.4s ease-in-out infinite;will-change:opacity}'+
