@@ -79,7 +79,7 @@
       start: "2026-12-10T15:00:00+01:00",     // 08.12.2026: Live Zoom — full presentation of AI PULSE, 15:00 Monaco / 14:00 London
       link:  "https://us06web.zoom.us/j/82586638449?pwd=Am0W41u4ebvlp3p30r46QZyTKXwbmy.1",
       title: "Live Zoom: Full presentation of AI PULSE",
-      liveMinutes: 150,                       // how long "LIVE NOW" stays after start
+      liveMinutes: 125,                       // how long "LIVE NOW" stays after start (10.12: the meeting ended at 16:05 London)
       theme: "green",                         // "green" or "" (orange)
       kicker: "LIVE ZOOM",                    // pulsing label on top
       headline: "AI PULSE",                   // big glowing word ("" = no headline)
