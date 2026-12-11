@@ -4507,3 +4507,30 @@
   [800, 2000, 4000, 7000, 10000].forEach(function (t) { setTimeout(put, t); });
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(put, 250); });
 })();
+/* ---------- 11.12.2026: page title in the top bar («Вывести», «Мой офис» …) — on smaller monitors it no longer runs under the menu or gets cut to «М…»:
+   it starts after the last menu item, the font shrinks until the whole word fits, and if even 14px does not fit it is hidden ---------- */
+(function () {
+  if (window.__phxHtlFit) return; window.__phxHtlFit = 1;
+  var fit = function () {
+    var t = document.querySelector('.cabHeadContent>.phx-htl'); if (!t) return;
+    ['font-size', 'visibility', 'padding-left'].forEach(function (p) { t.style.removeProperty(p); });
+    var r = t.getBoundingClientRect(); if (!r.width) return;
+    var z = r.width / (t.offsetWidth || 1) || 1;
+    var ul = document.querySelector('.cabHeadContent .cabHeadMenu ul.menuList');
+    if (ul) {
+      var ov = ul.getBoundingClientRect().right - r.left;
+      if (ov > -10) t.style.setProperty('padding-left', Math.ceil(10 + (ov + 10) / z) + 'px', 'important');
+    }
+    var cs = getComputedStyle(t), fs = parseFloat(cs.fontSize) || 20;
+    var box = t.getBoundingClientRect().width - (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) * z;
+    var rg = document.createRange(); rg.selectNodeContents(t); var tw = rg.getBoundingClientRect().width;
+    if (tw > box) {
+      var nf = Math.floor(fs * box / tw * 0.97);
+      if (nf < 14) t.style.setProperty('visibility', 'hidden', 'important');
+      else t.style.setProperty('font-size', nf + 'px', 'important');
+    }
+  };
+  [300, 1200, 3000, 6000].forEach(function (ms) { setTimeout(fit, ms); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 200); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 50); });
+})();
