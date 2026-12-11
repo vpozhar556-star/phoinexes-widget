@@ -828,6 +828,21 @@
     var ek = function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }; document.addEventListener('keydown', ek, true);
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.vx')) close(); });
   };
+  window.phxVioOpen = vio;
+  /* 11.12.2026: the Violetta invitation to Challenge 2.0 opens by itself on entering the site / cabinet — for everyone, in their language,
+     once per visit, 2.5 s after the page loads; not on sign-up / login pages; stops by itself when Challenge 2.0 ends (NEXT.end) */
+  (function () {
+    try {
+      if (Date.now() > NEXT.end) return;
+      if (/^\/(signup|login|signup-confirm|request-password-reset)/.test(location.pathname)) return;
+      if (sessionStorage.getItem('phxVioAuto')) return;
+    } catch (e) { return; }
+    setTimeout(function () {
+      if (Date.now() > NEXT.end || document.querySelector('.phx-vio, #phx-ch2, #phx-zh, #phx-wn.on')) return;
+      try { sessionStorage.setItem('phxVioAuto', '1'); } catch (e) {}
+      vio();
+    }, 2500);
+  })();
   var renderNext = function () {
     var box = ov.querySelector('.nx'), ru = RU(); clearInterval(nxT);
     if (Date.now() > NEXT.end) { box.innerHTML = ''; return; }
