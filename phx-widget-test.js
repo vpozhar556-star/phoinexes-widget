@@ -1118,7 +1118,7 @@ window.__phxTestFile = true;
       var pf = document.createElement('style'); pf.textContent = 'html.phx-lg body{background-attachment:scroll!important}html.phx-lg .phx-lgc,html.phx-lg .phx-lgb .su,html.phx-lg .phx-lgb .langHead{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.phx-lg .phx-lgc{background:linear-gradient(160deg,rgba(30,20,17,.96),rgba(10,9,11,.97))!important}html.phx-lg .phx-eye{position:fixed!important;right:auto!important;bottom:auto!important;pointer-events:none;z-index:0}html.phx-lg .phx-lgc .rim{animation:none!important;opacity:.55}html.phx-lg .phx-lgc button.themeBtn .sh{display:none!important}html.phx-lg .phx-lgc{animation:none!important}'; document.head.appendChild(pf);
       /* background = phoenix eye (1672x941). The only motion: small fire sparks drifting up from the iris.
          Light by design: a small canvas just around the eye, pre-drawn glow sprites, ~30 fps, paused when the tab is hidden */
-      var IW = 1672, IH = 941, EYE = { x: 1357, y: 386, r: 132, lid: 318 }, HOLE = { x: 585, y: 470 };
+      var IW = 2560, IH = 1446, EYE = { x: 2075, y: 623, r: 212, lid: 495 }, HOLE = { x: 896, y: 720 }; /* 11.12.2026: real size of the current background (2560x1446), eye measured on it */
       var cv = document.createElement('canvas'); cv.className = 'phx-eye'; document.body.appendChild(cv);
       var g = cv.getContext('2d'), S = 1, BX = 0, BY = 0, BW = 0, BH = 0, OX = 0, OY = 0, eyeOn = true, runF = 0;
       var lay = function () {
@@ -1138,23 +1138,23 @@ window.__phxTestFile = true;
       var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (RM) return;
       var sp = [], last = 0, i;
       var spawn = function () {
-        var a = Math.random() * Math.PI * 2, rr = EYE.r * (.55 + Math.random() * .5), y = EYE.y + Math.sin(a) * rr; if (y < EYE.lid + 6) y = EYE.lid + 6 + Math.random() * 20;
-        sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (3 + Math.random() * 6), vy: -(8 + Math.random() * 14), life: 0, max: 2.4 + Math.random() * 2.2, s: 3 + Math.random() * 4, w: Math.random() * 6.28, f: .6 + Math.random() * .8, k: Math.random() < .5 ? 0 : 1 });
+        var a = Math.random() * Math.PI * 2, rr = EYE.r * (.35 + Math.random() * .55), y = EYE.y + Math.sin(a) * rr * .75; if (y < EYE.lid + 6) y = EYE.lid + 6 + Math.random() * 20;
+        sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (1 + Math.random() * 2.5), vy: -(2 + Math.random() * 5), life: 0, max: 1.6 + Math.random() * 1.6, s: 2.5 + Math.random() * 3.5, w: Math.random() * 6.28, f: .6 + Math.random() * .8, k: Math.random() < .5 ? 0 : 1 });
       };
       var frame = function (now) {
         if (!eyeOn) { runF = 0; return; }
         requestAnimationFrame(frame);
         if (document.hidden || now - last < 33) return;
         var dt = Math.min(.08, (now - (last || now)) / 1000); last = now;
-        g.clearRect(0, 0, BW, BH); g.globalCompositeOperation = 'lighter';
-        if (sp.length < 16 && Math.random() < .22) spawn();
+        g.clearRect(0, 0, BW, BH); g.save(); /* 11.12.2026: the fire stays inside the eye — clipped to the iris and below the eyelid, plus a soft breathing glow */ var ex0 = OX + EYE.x * S - BX, ey0 = OY + EYE.y * S - BY, er = EYE.r * S; g.beginPath(); g.ellipse(ex0, ey0, er, er * .75, 0, 0, 6.2832); g.clip(); g.beginPath(); g.rect(0, OY + EYE.lid * S - BY, BW, BH); g.clip(); g.globalCompositeOperation = 'lighter'; var gl = g.createRadialGradient(ex0, ey0, er * .3, ex0, ey0, er); gl.addColorStop(0, 'rgba(255,150,40,0)'); gl.addColorStop(.7, 'rgba(255,140,30,' + (.08 + .07 * Math.sin(now / 700)).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,90,0,0)'); g.fillStyle = gl; g.fillRect(0, 0, BW, BH);
+        if (sp.length < 22 && Math.random() < .3) spawn();
         for (i = sp.length - 1; i >= 0; i--) {
           var p = sp[i]; p.life += dt; if (p.life > p.max) { sp.splice(i, 1); continue; }
           p.x += (p.vx + Math.sin(p.w + p.life * p.f * 2) * 4) * dt; p.y += p.vy * dt; p.vy -= 3 * dt;
           var k = Math.sin(Math.PI * p.life / p.max), sz = p.s * Math.max(.7, S) * (.75 + k * .25);
           g.globalAlpha = k * .95; g.drawImage(SPR[p.k], OX + p.x * S - BX - sz / 2, OY + p.y * S - BY - sz / 2, sz, sz);
         }
-        g.globalAlpha = 1;
+        g.globalAlpha = 1; g.restore();
       };
       if (eyeOn) { runF = 1; requestAnimationFrame(frame); }
     })();
