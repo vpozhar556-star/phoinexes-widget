@@ -638,6 +638,13 @@
     '#phx-wn .lk.on svg{fill:#ff3b5c;stroke:#ff3b5c;filter:drop-shadow(0 0 6px rgba(255,59,92,.8))}#phx-wn .lk.on{box-shadow:inset 0 0 0 1px rgba(255,59,92,.65),0 0 16px -4px rgba(255,59,92,.8)}',
     '#phx-wn .lk.pop svg{animation:phxLkPop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes phxLkPop{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}',
     '#phx-wn .dt .lk{position:relative;top:auto;right:auto;height:46px;padding:0 18px;border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}#phx-wn .dt .lk svg{width:20px;height:20px}#phx-wn .dt .lk b{font-size:14px}',
+    /* 11.12.2026: the Telegram button says «Участвовать» (join) and is green, like the other join buttons */
+    '.phx-vio .btn.vtg{position:relative;overflow:hidden;background:linear-gradient(180deg,#34f08c,#12a85a)!important;color:#04170b!important;font-weight:700;box-shadow:0 0 0 1px rgba(120,255,180,.55),0 8px 26px -6px rgba(46,230,130,.65)!important;animation:phxVgW 3.4s ease-in-out infinite}' +
+    '@keyframes phxVgW{0%,60%,100%{box-shadow:0 0 0 1px rgba(120,255,180,.55),0 8px 26px -6px rgba(46,230,130,.65)}64%,72%{box-shadow:0 0 0 1px rgba(160,255,200,.9),0 0 34px 4px rgba(46,230,130,.85)}68%{box-shadow:0 0 0 1px rgba(120,255,180,.55),0 8px 26px -6px rgba(46,230,130,.4)}}' +
+    '.phx-vio .vcd{margin:2px 0 14px}.phx-vio .vcl{display:block;margin-bottom:7px;font:400 10.5px/1 ' + NAS + ';letter-spacing:2.2px;text-transform:uppercase;color:#ff8a3d}' +
+    '.phx-vio .vcn{display:flex;align-items:center;gap:6px}.phx-vio .vcn b{min-width:52px;padding:8px 6px 6px;text-align:center;font:400 34px/1 ' + NAS + ';color:#fff;border-radius:10px;background:linear-gradient(180deg,rgba(253,90,20,.28),rgba(40,14,4,.85));border:1px solid rgba(255,150,70,.55);box-shadow:0 0 18px rgba(253,75,3,.35),inset 0 1px 0 rgba(255,255,255,.18);text-shadow:0 0 14px rgba(255,140,40,.8)}' +
+    '.phx-vio .vcn i{font-style:normal;font:400 26px/1 ' + NAS + ';color:#ff8a3d;animation:phxVcB 1s steps(2) infinite}@keyframes phxVcB{50%{opacity:.35}}' +
+    '@media (max-width:760px){.phx-vio .vcn b{min-width:42px;font-size:26px}.phx-vio .vcn i{font-size:20px}}',
     '@media (max-width:999px){.phx-wnd{display:none!important}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -808,6 +815,8 @@
   };
   /* time left as [d, h, m, s] */
   var left4 = function () { var l = Math.max(0, NEXT.end - Date.now()); return [Math.floor(l / 864e5), Math.floor(l / 36e5) % 24, Math.floor(l / 6e4) % 60, Math.floor(l / 1e3) % 60]; };
+  /* 11.12.2026: «time left» label above the big countdown in the Violetta window */
+  var VCL = { en: 'Challenge ends in', ru: 'До конца конкурса', mn: 'Тэмцээн дуусахад', vi: 'Kết thúc sau', ms: 'Berakhir dalam', th: 'สิ้นสุดใน', pl: 'Do końca konkursu', de: 'Endet in', es: 'Termina en', fr: 'Se termine dans', it: 'Termina tra', pt: 'Termina em', ar: 'ينتهي خلال', fa: 'پایان تا', hi: 'समाप्त होने में', ja: '終了まで', ko: '종료까지', fil: 'Matatapos sa', ka: 'დასრულებამდე', am: 'ለማብቂያ የቀረው' };
   var VIO_IMG = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/32a9bb96-b763-45c7-a9f6-87478fe9f11d.webp';
   var vio = function () {
     if (document.querySelector('.phx-vio')) return;
@@ -820,11 +829,22 @@
       '<div class="vrole">' + esc(V[1]) + '</div>' +
       '<p>' + esc(V[2]) + '</p>' +
       '<ul><li>' + esc(V[3]) + '</li><li>' + esc(V[4]) + '</li></ul>' +
-      '<a class="btn vtg" href="' + NEXT.link + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.8 15.6l-.4 5.4c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-17c.3-1.5-.5-2.1-1.5-1.7L1.4 9.9c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2"/></svg>' + esc(V[5]) + '</a>' +
+      (Date.now() < NEXT.end ? '<div class="vcd"><span class="vcl">' + esc(VCL[lg] || VCL.en) + '</span><div class="vcn" dir="ltr"></div></div>' : '') +
+      '<a class="btn vtg" href="' + NEXT.link + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.8 15.6l-.4 5.4c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-17c.3-1.5-.5-2.1-1.5-1.7L1.4 9.9c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2"/></svg>' + esc(V[6]) + '</a>' +
       '<small class="vat">@' + NEXT.link.split('/').pop() + '</small></div></div>';
     document.body.appendChild(d);
+    /* 11.12.2026: big countdown to the end of Challenge 2.0 */
+    var vcn = d.querySelector('.vcn'), vcT = 0;
+    if (vcn) {
+      var vtick = function () {
+        var l = Math.max(0, NEXT.end - Date.now()), t = Math.floor(l / 1000), dd = Math.floor(t / 86400), hh = Math.floor(t / 3600) % 24, p2 = function (x) { return ('0' + x).slice(-2); };
+        vcn.innerHTML = (dd ? '<b>' + dd + '</b><i>d</i>' : '') + '<b>' + p2(hh) + '</b><i>:</i><b>' + p2(Math.floor(t / 60) % 60) + '</b><i>:</i><b>' + p2(t % 60) + '</b>';
+        if (!l) { clearInterval(vcT); var c = d.querySelector('.vcd'); if (c) c.remove(); }
+      };
+      vtick(); vcT = setInterval(vtick, 1000);
+    }
     requestAnimationFrame(function () { d.classList.add('on'); });
-    var close = function () { d.classList.remove('on'); document.removeEventListener('keydown', ek, true); setTimeout(function () { d.remove(); }, 250); };
+    var close = function () { clearInterval(vcT); d.classList.remove('on'); document.removeEventListener('keydown', ek, true); setTimeout(function () { d.remove(); }, 250); };
     var ek = function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }; document.addEventListener('keydown', ek, true);
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.vx')) close(); });
   };
