@@ -302,6 +302,7 @@ window.__phxTestFile = true;
       var q = location.search;
       if (/[?&]phxch2=1/.test(q)) { localStorage.removeItem('phxCh2Off'); sessionStorage.removeItem('phxCh2Seen'); }
       if (/[?&]phxch2=0/.test(q)) localStorage.setItem('phxCh2Off', '1');
+      return; /* 11.12.2026: replaced by the Violetta invitation on entry (phx-winners.js) — no second window */
       if (localStorage.getItem('phxCh2Off') === '1') return;
       if (Date.now() > Date.UTC(2026, 11, 11, 19, 59, 59)) return;
       if (sessionStorage.getItem('phxCh2Seen')) return;
