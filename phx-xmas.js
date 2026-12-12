@@ -110,9 +110,9 @@
     window.addEventListener('resize', function () { clearTimeout(placeEyes.t); placeEyes.t = setTimeout(placeEyes, 150); });
     setTimeout(placeEyes, 1500); setTimeout(placeEyes, 4000);
     /* 12.12.2026 (test mode): the New Year plans are on the server now (tab «Pro», pane #plans-pro) — that real tab becomes the «Day-to-day Pulse» card
-       (gift picture, open, no padlock) and the locked copy is no longer made, so the card is not shown twice; five cards in one row (phones: two, the New Year card full width) */
-    if (testOn) st.textContent += 'html .planTabs>.tabsList.phx-has-ny5{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important}' +
-      '@media (max-width:700px){html .planTabs>.tabsList.phx-has-ny5{grid-template-columns:repeat(2,minmax(0,1fr))!important}html .planTabs>.tabsList.phx-has-ny5>li.phx-nyli{grid-column:1/-1!important}}' +
+       (gift picture, open, no padlock) and the locked copy is no longer made, so the card is not shown twice; four cards in one row (phones: two by two) */
+    if (testOn) st.textContent += 'html .planTabs>.tabsList.phx-has-ny5{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}' +
+      '@media (max-width:700px){html .planTabs>.tabsList.phx-has-ny5{grid-template-columns:repeat(2,minmax(0,1fr))!important}}' +
       'html .planTabs>.tabsList li a.phx-nyr{position:relative;overflow:hidden;box-sizing:border-box!important;background:#070505!important;justify-content:flex-start!important;align-items:center!important}' +
       '.planTabs>.tabsList a.phx-nyr .phx-nybg{position:absolute;inset:0;background-position:right center;background-size:cover;background-repeat:no-repeat;z-index:0;pointer-events:none}' +
       '@media (max-width:700px){.planTabs>.tabsList a.phx-nyr .phx-nybg{background-size:cover;background-position:right center}}' +
