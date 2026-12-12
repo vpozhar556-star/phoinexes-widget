@@ -136,6 +136,9 @@
       var bg = document.createElement('span'); bg.className = 'phx-nybg'; bg.style.backgroundImage = 'url("' + NB + 'ny-alldays.webp")'; a.insertBefore(bg, a.firstChild);
       var sh = document.createElement('span'); sh.className = 'phx-shn'; sh.style.animationDelay = '3.9s'; a.appendChild(sh);
       var sd = document.createElement('span'); sd.className = 'phx-nysd'; a.appendChild(sd);
+      /* 13.12.2026: the New Year plans are the ones in force — «Инвестировать» opens on them (unless a link asked for another tab) */
+      var h = (location.hash || '').slice(1), id = (a.getAttribute('href') || '').split('#')[1];
+      if (location.pathname.indexOf('/invest/') === 0 && (!h || h === id) && !a.classList.contains('active')) setTimeout(function () { a.click(); }, 0);
     };
     var nyCard = function () {
       var ul = document.querySelector('.planTabs > .tabsList'); if (!ul) return;
