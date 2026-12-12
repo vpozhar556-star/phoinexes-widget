@@ -1073,6 +1073,19 @@ window.__phxTestFile = true;
       if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
     })();
 
+    /* 12.12.2026 (test): day (white) mode uses light versions of the plan pictures and plan tabs (day/<same name>.webp, the eye in the same place) */
+    (function(){
+      var H = document.documentElement, RX = /(phoinexes-widget\/)(day\/)?((?:plan-[a-z]+|ny-(?:medium|pulseplus|pulsepro|alldays))\.webp)/;
+      var swap = function () {
+        var on = H.classList.contains('phx-day');
+        var fix = function (u) { var m = RX.exec(u || ''); if (!m) return null; var want = m[1] + (on ? 'day/' : '') + m[3]; return m[0] === want ? null : u.replace(m[0], want); };
+        [].forEach.call(document.querySelectorAll('img[src*="phoinexes-widget/"]'), function (im) { var n = fix(im.getAttribute('src')); if (n) { im.removeAttribute('srcset'); im.src = n; } });
+        [].forEach.call(document.querySelectorAll('[style*="phoinexes-widget/"]'), function (el) { var bi = el.style.backgroundImage, n = fix(bi); if (n) el.style.setProperty('background-image', n, el.style.getPropertyPriority('background-image')); });
+      };
+      var go = function () { swap(); try { new MutationObserver(swap).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} setInterval(function () { if (H.classList.contains('phx-day') || document.querySelector('[src*="phoinexes-widget/day/"],[style*="phoinexes-widget/day/"]')) swap(); }, 1500); };
+      if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+    })();
+
     /* Public pages (test mode): new header — glass bar, icons, active pill, sticky bar, drop-down cards, phone menu (phx-nav.js / .css) */
     (function(){
       if (!document.querySelector('header.siteHeader')) return;

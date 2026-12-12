@@ -74,8 +74,8 @@ html.phx-nyday.phx-day body{background-image:radial-gradient(900px 520px at 92% 
 html.phx-day.phx-day.phx-home section.hero.phx-dz .layoutItem:not(.dark){background-color:transparent!important}
 /* pictures with soft (see-through) edges sit on a dark base, as at night — no grey «smoke» on the light page */
 html.phx-day.phx-day.phx-day.phx-day [class*="phx-bg-"][class],html.phx-day.phx-day.phx-day.phx-day .phx-dz.phx-hasimg[class]{background-color:#0d0d10!important}
-/* plan names over the dark plan pictures stay light */
-html.phx-day .tarifCard .planHead .name,html.phx-day .planCard .planHead .name{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.65)!important}
+/* plan names over the light plan pictures (day/…): warm dark, readable on cream */
+html.phx-day .tarifCard .planHead .name,html.phx-day .planCard .planHead .name{color:#2a1a10!important;-webkit-text-fill-color:#2a1a10!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important}
 
 /* ---------- 6) plan tabs: no yellow blinking glow ---------- */
 html.phx-inv .planTabs>.tabsList li,html .planTabs>.tabsList li{animation:none!important}
