@@ -155,13 +155,14 @@
     gl.addColorStop(0, rgba(col, br)); gl.addColorStop(1, rgba(col, 0)); cx.fillStyle = gl; cx.beginPath(); cx.arc(EX, EY, RI, 0, TAU); cx.fill();
 
     if (NY) {
-      /* New Year plans — tech: a thin HUD ring round the pupil (segments turning one way, a dotted ring the other, one scanning light) */
+      /* New Year plans — tech: a thin HUD ring round the pupil (segments turning one way, a dotted ring the other; 12.12: the running light ball removed) */
       var RH = RP + (RI - RP) * .8;
+      /* 12.12: no HUD lines on Aurora (the operator asked) */
+      if (kind !== 'aurora') {
       cx.lineWidth = 1.2; cx.strokeStyle = rgba(c2, .3);
       for (var hs = 0; hs < 4; hs++) { var h0 = t * .35 + hs * TAU / 4; cx.beginPath(); cx.arc(EX, EY, RH, h0, h0 + .85); cx.stroke(); }
       if (cx.setLineDash) { cx.setLineDash([2, 6]); cx.strokeStyle = rgba(c2, .22); cx.beginPath(); cx.arc(EX, EY, RH * .88, -t * .25, -t * .25 + TAU); cx.stroke(); cx.setLineDash([]); }
-      var sa0 = t * 1.1, sx = EX + Math.cos(sa0) * RH, sy = EY + Math.sin(sa0) * RH, sg = cx.createRadialGradient(sx, sy, 0, sx, sy, RP * .35);
-      sg.addColorStop(0, rgba([255, 255, 255], .8)); sg.addColorStop(.4, rgba(c2, .45)); sg.addColorStop(1, rgba(col, 0)); cx.fillStyle = sg; cx.beginPath(); cx.arc(sx, sy, RP * .35, 0, TAU); cx.fill();
+      }
       /* winter: a few soft snow points drifting down inside the eye */
       if (!SN.length) for (var sn = 0; sn < N(12); sn++) SN.push({ x: rnd(-RI, RI), y: rnd(-RI, RI), v: rnd(.12, .35), r: rnd(.7, 1.6), w: rnd(0, 6.28) });
       cx.fillStyle = 'rgba(255,255,255,.55)';
@@ -222,7 +223,7 @@
     if (MARK.complete && MARK.naturalWidth) {
       if (!tint || tintC !== c2.join()) { tintC = c2.join(); tint = document.createElement('canvas'); tint.width = tint.height = 80; var tg = tint.getContext('2d'); tg.drawImage(MARK, 0, 0, 80, 80); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = rgba(c2, 1); tg.fillRect(0, 0, 80, 80); }
       var S = STY[name] || STY._, shR = RP + (RI - RP) * .42, shZ = (RI - RP) * S.z, shA = t * S.sp * (S.rev ? -1 : 1), m = S.m;
-      cx.strokeStyle = rgba(c2, .14 * S.a / .4); cx.lineWidth = 1; cx.beginPath(); cx.arc(EX, EY, shR, 0, TAU); cx.stroke();
+      if (kind !== 'aurora') { cx.strokeStyle = rgba(c2, .14 * S.a / .4); cx.lineWidth = 1; cx.beginPath(); cx.arc(EX, EY, shR, 0, TAU); cx.stroke(); }
       var mk = function (x, y, rot, z, al) { cx.save(); cx.translate(x, y); cx.rotate(rot); cx.globalAlpha = Math.max(0, Math.min(1, al)); cx.drawImage(tint, -z / 2, -z / 2, z, z); cx.restore(); };
       cx.shadowColor = rgba(c2, .6); cx.shadowBlur = MOB ? 0 : 6;
       var pts = [];
