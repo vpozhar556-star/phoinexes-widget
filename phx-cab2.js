@@ -4558,49 +4558,78 @@
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 50); });
 })();
-/* 12.12.2026 (test): «Day-to-day Pulse» opens — the 6 New Year plans as preview cards under the 4th tab.
-   Preview only: the plans are not on the server yet, so there is no amount field and no invest button («Скоро» instead). */
+/* 12.12.2026 (test): «Day-to-day Pulse» opens — the 6 New Year plans under the 4th tab, laid out exactly like the other plan cards
+   (a copy of a real card: wallets, amount, Min / Max, calculation example, end date). Preview only: the plans are not on the server yet,
+   so the copy is not a form, sends nothing, and the invest button is a locked «Скоро». */
 ;(function () {
   if (location.pathname.indexOf('/invest/') !== 0 || window.__phxNyOpen) return; window.__phxNyOpen = 1;
   var RU = /^ru/i.test(document.documentElement.lang || ''), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
-  /* name, % per day, days, min, max, % for the whole term (when the plan states a total instead of a daily rate) */
-  var P = [['Vacuum', 1.5, 25, 100, 1000, 0], ['Skyline', 2, 35, 1000, 10000, 0], ['Immortal', 2.5, 45, 10000, 100000, 0],
-    ['Radiance', 3.5, 55, 100000, 500000, 0], ['Aurora', 0, 180, 100, 1000000, 2367], ['Eternity', 0, 365, 1000, 1000000, 6351]];
-  var fmt = function (n) { return n.toLocaleString('en-US'); };
+  /* name, % per day, days, min, max, % for the whole term (when the plan states a total), hue, saturation */
+  var P = [['Vacuum', 1.5, 25, 100, 1000, 0, 205, 85], ['Skyline', 2, 35, 1000, 10000, 0, 28, 95], ['Immortal', 2.5, 45, 10000, 100000, 0, 14, 95],
+    ['Radiance', 3.5, 55, 100000, 500000, 0, 40, 95], ['Aurora', 0, 180, 100, 1000000, 2367, 285, 80], ['Eternity', 0, 365, 1000, 1000000, 6351, 75, 75]];
+  var m2 = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var m0 = function (n) { return n.toLocaleString('en-US'); };
   var st = document.createElement('style');
   st.textContent = '.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt::after,.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt .phx-nyk{display:none!important}' +
     '.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt .phx-nybg{filter:brightness(.9)!important}' +
-    '.phx-nyc .phx-nyf{display:flex;flex-direction:column;gap:12px;justify-content:center}' +
-    '.phx-nyc .phx-nyf p{margin:0;color:#ffd9a0;font:600 14px/1.45 Arial,sans-serif;opacity:.9}' +
-    '.phx-nyc .phx-nyf .phx-nyb{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;border:1px solid rgba(255,190,90,.45);background:linear-gradient(180deg,rgba(255,150,40,.18),rgba(255,110,20,.08));color:#ffe2a8;font:700 15px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:default}' +
-    '.phx-nyc .phx-nyf .phx-nyb svg{width:18px;height:18px}';
+    '.phx-nyc .btnParent button.phx-nysoon{opacity:.6;cursor:not-allowed!important;filter:saturate(.7)}' +
+    '.phx-nyc .btnParent button.phx-nysoon svg{width:16px;height:16px;margin-right:8px;vertical-align:-2px}';
   document.head.appendChild(st);
   var tries = 0, go = function () {
-    var a = document.querySelector('.planTabs>.tabsList>li>a.phx-nyt'), tc = document.querySelector('.planTabs>.tabsContent'), tpl = document.querySelector('.planTabs .tarifCard');
+    var a = document.querySelector('.planTabs>.tabsList>li>a.phx-nyt'), tc = document.querySelector('.planTabs>.tabsContent');
+    var tpl = document.querySelector('.planTabs .tarifCard .cardResult') && document.querySelector('.planTabs .tarifCard .cardResult').closest('.tarifCard');
     if (!a || !tc || !tpl) { if (++tries < 30) setTimeout(go, 500); return; }
     var li = a.parentNode, ul = li.parentNode; if (li.classList.contains('phx-nyopen')) return;
     li.classList.add('phx-nyopen');
     var pane = document.createElement('div'); pane.className = 'tabContent'; pane.id = 'phx-ny';
     var list = document.createElement('div'); list.className = 'tarifsList'; pane.appendChild(list);
     P.forEach(function (p, i) {
-      var c = document.createElement('div'); c.className = 'tarifCard phx-nyc';
-      var h = tpl.querySelector('.planHead').cloneNode(true);
-      var q = function (s) { return h.querySelector(s) || {}; };
-      q('.count').textContent = (i < 9 ? '0' : '') + (i + 1); q('.name').textContent = p[0];
-      q('.profit').textContent = '(' + (p[5] ? p[5] + '% total' : p[1] + '% ' + (RU ? 'в день' : 'daily')) + ')';
-      c.appendChild(h);
-      var ic = document.createElement('div'); ic.className = 'imageContainer fill phx-pimgc';
-      var im = document.createElement('img'); im.className = 'phx-pimg'; im.alt = p[0]; im.src = B + p[0].toLowerCase() + '.webp'; ic.appendChild(im); c.appendChild(ic);
-      var info = tpl.querySelector('.cardInfo').cloneNode(true), it = info.querySelectorAll('.planCharItem');
-      var set = function (n, cap, vals) { var e = it[n]; if (!e) return; (e.querySelector('.caption') || {}).textContent = cap; var vs = e.querySelectorAll('.value'); [].forEach.call(vs, function (v, k) { if (k < vals.length) v.textContent = vals[k]; else v.remove(); }); };
+      var src = tpl.cloneNode(true), c = document.createElement('div');
+      c.className = 'tarifCard phx-pc phx-pk phx-nyc';
+      var hs = p[6] + ' ' + p[7] + '%', v = { '--pa': 'hsl(' + hs + ' 68%)', '--pb': 'hsl(' + hs + ' 54%)', '--oa': 'hsl(' + hs + ' 68%)', '--ob': 'hsl(' + hs + ' 52%)',
+        '--pbg': 'hsl(' + hs + ' 50% / 0.16)', '--pbd': 'hsl(' + hs + ' 56% / 0.45)', '--ga': 'hsl(' + hs + ' 70%)', '--gb': 'hsl(' + hs + ' 50%)',
+        '--gbg': 'hsl(' + hs + ' 45% / 0.2)', '--gbd': 'hsl(' + hs + ' 55% / 0.5)', '--ph': String(p[6]), '--ps': p[7] + '%' };
+      Object.keys(v).forEach(function (k) { c.style.setProperty(k, v[k]); });
+      while (src.firstChild) c.appendChild(src.firstChild);
+      /* nothing here may look like a real deposit form to the site */
+      [].forEach.call(c.querySelectorAll(':scope > input, .phx-mine, .paymentSelect, canvas, .error-form'), function (x) { x.remove(); });
+      [].forEach.call(c.querySelectorAll('[name]'), function (x) { x.removeAttribute('name'); });
+      [].forEach.call(c.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+      var q = function (s) { return c.querySelector(s) || document.createElement('i'); };
+      q('.planHead .count').textContent = (i < 9 ? '0' : '') + (i + 1); q('.planHead .name').textContent = p[0];
+      q('.planHead .profit').textContent = '(' + (p[5] ? p[5] + '% total' : p[1] + '% ' + (RU ? 'в день' : 'daily')) + ')';
+      var ic = q('.imageContainer'); ic.innerHTML = ''; var im = document.createElement('img'); im.className = 'phx-pimg'; im.alt = p[0]; im.src = B + p[0].toLowerCase() + '.webp'; ic.appendChild(im);
+      var it = c.querySelectorAll('.cardInfo .planCharItem');
+      var set = function (n, cap, vals) { var e = it[n]; if (!e) return; (e.querySelector('.caption') || {}).textContent = cap; [].forEach.call(e.querySelectorAll('.value'), function (x, k) { if (k < vals.length) x.textContent = vals[k]; else x.remove(); }); };
       set(0, p[5] ? (RU ? 'Итого за срок:' : 'Total for the term:') : (RU ? 'Ежедневная прибыль:' : 'Daily profit:'), [(p[5] || p[1]) + '%']);
       set(1, RU ? 'Срок работы:' : 'Term:', [p[2] + (RU ? ' дней · начисления 7 дней в неделю' : ' days · accruals 7 days a week')]);
-      set(2, 'Min/Max:', [fmt(p[3]) + ' USDT', fmt(p[4]) + ' USDT']);
+      set(2, 'Min/Max:', [m0(p[3]) + ' USDT', m0(p[4]) + ' USDT']);
       set(3, RU ? 'Возврат капитала:' : 'Capital return:', [RU ? 'Тело депозита возвращается в конце срока' : 'The deposit is returned at the end of the term']);
-      c.appendChild(info);
-      var f = document.createElement('div'); f.className = 'cardForm phx-nyf';
-      f.innerHTML = '<p>' + (RU ? 'Новогодний план Day-to-day Pulse. Инвестирование откроется скоро.' : 'Day-to-day Pulse New Year plan. Investing opens soon.') + '</p><div class="phx-nyb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>' + (RU ? 'Скоро' : 'Soon') + '</div>';
-      c.appendChild(f); list.appendChild(c);
+      /* wallets: pick one (only the look — nothing is sent) */
+      var cur = c.querySelector('.phx-cur');
+      if (cur) cur.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); [].forEach.call(cur.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); });
+      /* amount, Min / Max, hint and the calculation example */
+      var inp = c.querySelector('.amountContainer input'), pct = c.querySelectorAll('.phx-ipct button'), hint = c.querySelector('.phx-ihint');
+      var L = c.querySelectorAll('.cardResult .calcResultLine');
+      var lab = function (n, t) { var e = L[n] && L[n].querySelector('.itemLabel'); if (e) e.textContent = t; };
+      var val = function (n, t) { var e = L[n] && L[n].querySelector('.value span'); if (e) e.textContent = t; };
+      lab(0, RU ? 'Ежедневная прибыль:' : 'Daily profit:'); lab(1, RU ? 'Прибыль за 7 дней:' : 'Profit for 7 days:'); lab(2, RU ? 'Общая прибыль:' : 'Total profit:');
+      var end = new Date(Date.now() + p[2] * 864e5), ret = c.querySelector('.phx-ret');
+      if (ret) { var bs = ret.querySelectorAll('b'); if (bs[1]) bs[1].textContent = '≈ ' + ('0' + end.getDate()).slice(-2) + '.' + ('0' + (end.getMonth() + 1)).slice(-2) + '.' + end.getFullYear(); var em = ret.querySelector('em'); if (em) em.textContent = p[2] + (RU ? ' дней' : ' days'); }
+      var calc = function () {
+        var x = parseFloat(String(inp && inp.value || '0').replace(',', '.')) || 0, tot = p[5] ? x * p[5] / 100 : x * p[1] / 100 * p[2], day = tot / p[2];
+        val(0, m2(day) + ' USDT'); val(1, m2(day * 7) + ' USDT'); val(2, m2(tot) + ' USDT');
+        if (hint) { var ok = x >= p[3] && x <= p[4]; hint.className = 'phx-ihint ' + (ok ? 'ok' : 'bad'); hint.textContent = ok ? (RU ? '✓ Сумма подходит' : '✓ Amount fits') : (x < p[3] ? (RU ? 'Минимум ' : 'Minimum ') + m0(p[3]) + ' USDT' : (RU ? 'Максимум ' : 'Maximum ') + m0(p[4]) + ' USDT'); }
+      };
+      if (inp) { inp.value = p[3]; inp.setAttribute('min', p[3]); inp.setAttribute('max', p[4]); inp.addEventListener('input', calc); }
+      if (pct[0]) { pct[0].textContent = RU ? 'Мин' : 'Min'; pct[0].addEventListener('click', function (e) { e.preventDefault(); inp.value = p[3]; calc(); }); }
+      if (pct[1]) { pct[1].textContent = (RU ? 'Макс · ' : 'Max · ') + m2(p[4]); pct[1].addEventListener('click', function (e) { e.preventDefault(); inp.value = p[4]; calc(); }); }
+      calc();
+      /* the invest button: locked until the plans exist on the server */
+      var btn = c.querySelector('.btnParent button');
+      if (btn) { btn.type = 'button'; btn.classList.add('phx-nysoon'); btn.setAttribute('aria-disabled', 'true'); btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>' + (RU ? 'Скоро' : 'Soon');
+        btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); }, true); }
+      list.appendChild(c);
     });
     tc.appendChild(pane);
     var off = function () { li.classList.remove('active'); a.classList.remove('active'); pane.classList.remove('active'); };
