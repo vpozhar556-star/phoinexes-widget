@@ -1088,66 +1088,72 @@
       if (!/^\/login\/?$/.test(location.pathname)) return;
       var si = document.querySelector('.signWrapper .signInner'), form = si && si.querySelector('form.signForm');
       if (!si || !form || document.querySelector('.phx-lgc')) return;
-      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=5';
-      lk.onload = function(){ document.documentElement.classList.add('phx-lg'); };
-      document.head.appendChild(lk);
-      var card = document.createElement('div'); card.className = 'phx-lgc';
-      card.innerHTML = '<div class="rim"></div><i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i><div class="lgT"><span class="k">PHOINEXES &middot; SECURE ACCESS</span></div>';
-      var lg = document.querySelector('.siteHeader .logo img, .siteHeader a[href="/"] img, .siteHeader img');
-      var h1 = si.querySelector('.signTitle .heroTitle'); if (h1) card.appendChild(h1);
-      card.appendChild(form);
-      var sc = si.querySelector('.signContent') || si; sc.insertBefore(card, sc.firstChild);
-      /* only the window on screen: header hidden, Sign up + language moved under the card, logo leads home */
-      var lgL = card.querySelector('.lgL'); if (lgL) { var ha = document.createElement('a'); ha.href = '/'; ha.className = 'lgH'; lgL.parentNode.insertBefore(ha, lgL); ha.appendChild(lgL); }
-      var bar = document.createElement('div'); bar.className = 'phx-lgb';
-      var su = document.querySelector('.siteHeader .authLink a[href*="signup"]');
-      if (su) { var sa = document.createElement('a'); sa.href = su.getAttribute('href'); sa.className = 'su'; sa.textContent = (su.textContent || '').trim(); bar.appendChild(sa); }
-      var lc = document.querySelector('.siteHeader .langContainer'); if (lc) bar.appendChild(lc);
-      if (bar.children.length) card.parentNode.insertBefore(bar, card.nextSibling);
-      var btn = form.querySelector('button.themeBtn'); if (btn && !btn.querySelector('.sh')) { var sh = document.createElement('span'); sh.className = 'sh'; btn.appendChild(sh); }
-      /* performance: no live blur over the background, background not fixed, eye canvas only around the eye */
-      var pf = document.createElement('style'); pf.textContent = 'html.phx-lg body{background-attachment:scroll!important}html.phx-lg .phx-lgc,html.phx-lg .phx-lgb .su,html.phx-lg .phx-lgb .langHead{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.phx-lg .phx-lgc{background:linear-gradient(160deg,rgba(30,20,17,.96),rgba(10,9,11,.97))!important}html.phx-lg .phx-eye{position:fixed!important;right:auto!important;bottom:auto!important;pointer-events:none;z-index:0}html.phx-lg .phx-lgc .rim{animation:none!important;opacity:.55}html.phx-lg .phx-lgc button.themeBtn .sh{display:none!important}html.phx-lg .phx-lgc{animation:none!important}'; document.head.appendChild(pf);
-      /* background = phoenix eye (1672x941). The only motion: small fire sparks drifting up from the iris.
-         Light by design: a small canvas just around the eye, pre-drawn glow sprites, ~30 fps, paused when the tab is hidden */
-      var IW = 2560, IH = 1446, EYE = { x: 2075, y: 623, r: 212, lid: 495 }, HOLE = { x: 896, y: 720 }; /* 11.12.2026: real size of the current background (2560x1446), eye measured on it */
-      var cv = document.createElement('canvas'); cv.className = 'phx-eye'; document.body.appendChild(cv);
-      var g = cv.getContext('2d'), S = 1, BX = 0, BY = 0, BW = 0, BH = 0, OX = 0, OY = 0, eyeOn = true, runF = 0;
-      var lay = function () {
-        var W = innerWidth, H = innerHeight, wide = W >= 1000, ppx = wide ? .5 : .8, ppy = wide ? .5 : .35;
-        S = Math.max(W / IW, H / IH); OX = (W - IW * S) * ppx; OY = (H - IH * S) * ppy;
-        var cx = OX + EYE.x * S, cy = OY + EYE.y * S, R = EYE.r * S;
-        BX = Math.round(cx - R * 1.7); BY = Math.round(cy - R * 2.4); BW = Math.round(R * 3.4); BH = Math.round(R * 3.6);
-        cv.width = BW; cv.height = BH; cv.style.left = BX + 'px'; cv.style.top = BY + 'px'; cv.style.width = BW + 'px'; cv.style.height = BH + 'px';
-        document.documentElement.style.setProperty('--lgx', Math.round(Math.max(240, Math.min(W - 240, OX + HOLE.x * S))) + 'px');
-        /* run the sparks only when the eye is actually on screen and not hidden behind the login card (phones) */
-        var cr = card.getBoundingClientRect(), ex = cx, ey = cy, onS = ex > 0 && ex < W && ey > 0 && ey < H, under = ex > cr.left - R * .3 && ex < cr.right + R * .3 && ey > cr.top - R * .3 && ey < cr.bottom + R * .3;
-        eyeOn = onS && !under; cv.style.display = eyeOn ? '' : 'none'; if (eyeOn && typeof frame === 'function' && !runF) { runF = 1; requestAnimationFrame(frame); }
-      };
-      lay(); setTimeout(lay, 1200); var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(lay, 120); });
-      var sprite = function (c1, c2) { var s = document.createElement('canvas'); s.width = s.height = 32; var x = s.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff6d8'); gr.addColorStop(.25, c1); gr.addColorStop(.6, c2); gr.addColorStop(1, 'rgba(255,80,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return s; };
-      var SPR = [sprite('#ffc04a', 'rgba(255,110,20,.35)'), sprite('#ff8a2a', 'rgba(255,70,0,.3)')];
-      var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (RM) return;
-      var sp = [], last = 0, i;
-      var spawn = function () {
-        var a = Math.random() * Math.PI * 2, rr = EYE.r * (.35 + Math.random() * .55), y = EYE.y + Math.sin(a) * rr * .75; if (y < EYE.lid + 6) y = EYE.lid + 6 + Math.random() * 20;
-        sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (1 + Math.random() * 2.5), vy: -(2 + Math.random() * 5), life: 0, max: 1.6 + Math.random() * 1.6, s: 2.5 + Math.random() * 3.5, w: Math.random() * 6.28, f: .6 + Math.random() * .8, k: Math.random() < .5 ? 0 : 1 });
-      };
-      var frame = function (now) {
-        if (!eyeOn) { runF = 0; return; }
-        requestAnimationFrame(frame);
-        if (document.hidden || now - last < 33) return;
-        var dt = Math.min(.08, (now - (last || now)) / 1000); last = now;
-        g.clearRect(0, 0, BW, BH); g.save(); /* 11.12.2026: the fire stays inside the eye — clipped to the iris and below the eyelid, plus a soft breathing glow */ var ex0 = OX + EYE.x * S - BX, ey0 = OY + EYE.y * S - BY, er = EYE.r * S; g.beginPath(); g.ellipse(ex0, ey0, er, er * .75, 0, 0, 6.2832); g.clip(); g.beginPath(); g.rect(0, OY + EYE.lid * S - BY, BW, BH); g.clip(); g.globalCompositeOperation = 'lighter'; var gl = g.createRadialGradient(ex0, ey0, er * .3, ex0, ey0, er); gl.addColorStop(0, 'rgba(255,150,40,0)'); gl.addColorStop(.7, 'rgba(255,140,30,' + (.08 + .07 * Math.sin(now / 700)).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,90,0,0)'); g.fillStyle = gl; g.fillRect(0, 0, BW, BH);
-        if (sp.length < 22 && Math.random() < .3) spawn();
-        for (i = sp.length - 1; i >= 0; i--) {
-          var p = sp[i]; p.life += dt; if (p.life > p.max) { sp.splice(i, 1); continue; }
-          p.x += (p.vx + Math.sin(p.w + p.life * p.f * 2) * 4) * dt; p.y += p.vy * dt; p.vy -= 3 * dt;
-          var k = Math.sin(Math.PI * p.life / p.max), sz = p.s * Math.max(.7, S) * (.75 + k * .25);
-          g.globalAlpha = k * .95; g.drawImage(SPR[p.k], OX + p.x * S - BX - sz / 2, OY + p.y * S - BY - sz / 2, sz, sz);
-        }
-        g.globalAlpha = 1; g.restore();
-      };
-      if (eyeOn) { runF = 1; requestAnimationFrame(frame); }
+      /* 12.12.2026: the page is rebuilt only after phx-login.css (422 KB) has loaded, so a slow or failed load never leaves a half-built login.
+         Until then the native form is hidden (at most 8 s). GitHub fails -> a CDN copy is tried; both fail -> the native login stays as it was. */
+      var hd = document.createElement('style'); hd.textContent = 'html:not(.phx-lg) .signWrapper{visibility:hidden!important}'; document.head.appendChild(hd);
+      var built = 0, late = 0, ht = setTimeout(function(){ late = 1; hd.remove(); }, 8000);
+      function ok(){ if (built) return; if (late && document.activeElement && form.contains(document.activeElement)) return; built = 1; clearTimeout(ht); try { build(); } catch (e) {} document.documentElement.classList.add('phx-lg'); hd.remove(); }
+      function css(u, bad){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; l.onload = ok; l.onerror = bad; document.head.appendChild(l); }
+      css('https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=5', function(){ css('https://cdn.jsdelivr.net/gh/vpozhar556-star/phoinexes-widget@main/phx-login.css', function(){ clearTimeout(ht); hd.remove(); }); });
+      function build(){
+        var card = document.createElement('div'); card.className = 'phx-lgc';
+        card.innerHTML = '<div class="rim"></div><i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i><div class="lgT"><span class="k">PHOINEXES &middot; SECURE ACCESS</span></div>';
+        var lg = document.querySelector('.siteHeader .logo img, .siteHeader a[href="/"] img, .siteHeader img');
+        var h1 = si.querySelector('.signTitle .heroTitle'); if (h1) card.appendChild(h1);
+        card.appendChild(form);
+        var sc = si.querySelector('.signContent') || si; sc.insertBefore(card, sc.firstChild);
+        /* only the window on screen: header hidden, Sign up + language moved under the card, logo leads home */
+        var lgL = card.querySelector('.lgL'); if (lgL) { var ha = document.createElement('a'); ha.href = '/'; ha.className = 'lgH'; lgL.parentNode.insertBefore(ha, lgL); ha.appendChild(lgL); }
+        var bar = document.createElement('div'); bar.className = 'phx-lgb';
+        var su = document.querySelector('.siteHeader .authLink a[href*="signup"]');
+        if (su) { var sa = document.createElement('a'); sa.href = su.getAttribute('href'); sa.className = 'su'; sa.textContent = (su.textContent || '').trim(); bar.appendChild(sa); }
+        var lc = document.querySelector('.siteHeader .langContainer'); if (lc) bar.appendChild(lc);
+        if (bar.children.length) card.parentNode.insertBefore(bar, card.nextSibling);
+        var btn = form.querySelector('button.themeBtn'); if (btn && !btn.querySelector('.sh')) { var sh = document.createElement('span'); sh.className = 'sh'; btn.appendChild(sh); }
+        /* performance: no live blur over the background, background not fixed, eye canvas only around the eye */
+        var pf = document.createElement('style'); pf.textContent = 'html.phx-lg body{background-attachment:scroll!important}html.phx-lg .phx-lgc,html.phx-lg .phx-lgb .su,html.phx-lg .phx-lgb .langHead{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.phx-lg .phx-lgc{background:linear-gradient(160deg,rgba(30,20,17,.96),rgba(10,9,11,.97))!important}html.phx-lg .phx-eye{position:fixed!important;right:auto!important;bottom:auto!important;pointer-events:none;z-index:0}html.phx-lg .phx-lgc .rim{animation:none!important;opacity:.55}html.phx-lg .phx-lgc button.themeBtn .sh{display:none!important}html.phx-lg .phx-lgc{animation:none!important}'; document.head.appendChild(pf);
+        /* background = phoenix eye (1672x941). The only motion: small fire sparks drifting up from the iris.
+           Light by design: a small canvas just around the eye, pre-drawn glow sprites, ~30 fps, paused when the tab is hidden */
+        var IW = 2560, IH = 1446, EYE = { x: 2075, y: 623, r: 212, lid: 495 }, HOLE = { x: 896, y: 720 }; /* 11.12.2026: real size of the current background (2560x1446), eye measured on it */
+        var cv = document.createElement('canvas'); cv.className = 'phx-eye'; document.body.appendChild(cv);
+        var g = cv.getContext('2d'), S = 1, BX = 0, BY = 0, BW = 0, BH = 0, OX = 0, OY = 0, eyeOn = true, runF = 0;
+        var lay = function () {
+          var W = innerWidth, H = innerHeight, wide = W >= 1000, ppx = wide ? .5 : .8, ppy = wide ? .5 : .35;
+          S = Math.max(W / IW, H / IH); OX = (W - IW * S) * ppx; OY = (H - IH * S) * ppy;
+          var cx = OX + EYE.x * S, cy = OY + EYE.y * S, R = EYE.r * S;
+          BX = Math.round(cx - R * 1.7); BY = Math.round(cy - R * 2.4); BW = Math.round(R * 3.4); BH = Math.round(R * 3.6);
+          cv.width = BW; cv.height = BH; cv.style.left = BX + 'px'; cv.style.top = BY + 'px'; cv.style.width = BW + 'px'; cv.style.height = BH + 'px';
+          document.documentElement.style.setProperty('--lgx', Math.round(Math.max(240, Math.min(W - 240, OX + HOLE.x * S))) + 'px');
+          /* run the sparks only when the eye is actually on screen and not hidden behind the login card (phones) */
+          var cr = card.getBoundingClientRect(), ex = cx, ey = cy, onS = ex > 0 && ex < W && ey > 0 && ey < H, under = ex > cr.left - R * .3 && ex < cr.right + R * .3 && ey > cr.top - R * .3 && ey < cr.bottom + R * .3;
+          eyeOn = onS && !under; cv.style.display = eyeOn ? '' : 'none'; if (eyeOn && typeof frame === 'function' && !runF) { runF = 1; requestAnimationFrame(frame); }
+        };
+        lay(); setTimeout(lay, 1200); var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(lay, 120); });
+        var sprite = function (c1, c2) { var s = document.createElement('canvas'); s.width = s.height = 32; var x = s.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff6d8'); gr.addColorStop(.25, c1); gr.addColorStop(.6, c2); gr.addColorStop(1, 'rgba(255,80,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return s; };
+        var SPR = [sprite('#ffc04a', 'rgba(255,110,20,.35)'), sprite('#ff8a2a', 'rgba(255,70,0,.3)')];
+        var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; if (RM) return;
+        var sp = [], last = 0, i;
+        var spawn = function () {
+          var a = Math.random() * Math.PI * 2, rr = EYE.r * (.35 + Math.random() * .55), y = EYE.y + Math.sin(a) * rr * .75; if (y < EYE.lid + 6) y = EYE.lid + 6 + Math.random() * 20;
+          sp.push({ x: EYE.x + Math.cos(a) * rr, y: y, vx: Math.cos(a) * (1 + Math.random() * 2.5), vy: -(2 + Math.random() * 5), life: 0, max: 1.6 + Math.random() * 1.6, s: 2.5 + Math.random() * 3.5, w: Math.random() * 6.28, f: .6 + Math.random() * .8, k: Math.random() < .5 ? 0 : 1 });
+        };
+        var frame = function (now) {
+          if (!eyeOn) { runF = 0; return; }
+          requestAnimationFrame(frame);
+          if (document.hidden || now - last < 33) return;
+          var dt = Math.min(.08, (now - (last || now)) / 1000); last = now;
+          g.clearRect(0, 0, BW, BH); g.save(); /* 11.12.2026: the fire stays inside the eye — clipped to the iris and below the eyelid, plus a soft breathing glow */ var ex0 = OX + EYE.x * S - BX, ey0 = OY + EYE.y * S - BY, er = EYE.r * S; g.beginPath(); g.ellipse(ex0, ey0, er, er * .75, 0, 0, 6.2832); g.clip(); g.beginPath(); g.rect(0, OY + EYE.lid * S - BY, BW, BH); g.clip(); g.globalCompositeOperation = 'lighter'; var gl = g.createRadialGradient(ex0, ey0, er * .3, ex0, ey0, er); gl.addColorStop(0, 'rgba(255,150,40,0)'); gl.addColorStop(.7, 'rgba(255,140,30,' + (.08 + .07 * Math.sin(now / 700)).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,90,0,0)'); g.fillStyle = gl; g.fillRect(0, 0, BW, BH);
+          if (sp.length < 22 && Math.random() < .3) spawn();
+          for (i = sp.length - 1; i >= 0; i--) {
+            var p = sp[i]; p.life += dt; if (p.life > p.max) { sp.splice(i, 1); continue; }
+            p.x += (p.vx + Math.sin(p.w + p.life * p.f * 2) * 4) * dt; p.y += p.vy * dt; p.vy -= 3 * dt;
+            var k = Math.sin(Math.PI * p.life / p.max), sz = p.s * Math.max(.7, S) * (.75 + k * .25);
+            g.globalAlpha = k * .95; g.drawImage(SPR[p.k], OX + p.x * S - BX - sz / 2, OY + p.y * S - BY - sz / 2, sz, sz);
+          }
+          g.globalAlpha = 1; g.restore();
+        };
+        if (eyeOn) { runF = 1; requestAnimationFrame(frame); }
+      }
     })();
 
     /* PDF presentations: the header PDF icon opens a language chooser, plus a download block on the page (19 languages, files on GitHub Pages) */
