@@ -182,7 +182,7 @@
   /* ---------- plan pictures: the PHOINEXES eye set (plan-<name>.webp) on every plan card ---------- */
   (function () {
     /* Medium plans (nova … elysium) keep their own pictures everywhere, as on «Инвестировать» */
-    var PL = 'prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus pyrogenesis'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
+    var PL = 'prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus pyrogenesis vacuum skyline immortal radiance aurora eternity'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
     var run = function () {
       [].forEach.call(document.querySelectorAll('.planHead .name'), function (nm) {
         var k = (nm.textContent || '').trim().toLowerCase(); if (k === 'alpha') k = 'alfa'; if (PL.indexOf(k) < 0) return;

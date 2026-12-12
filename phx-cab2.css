@@ -2542,3 +2542,5 @@ html.phx-cab2 .cabContent>.cabPanel+.cabPanel{margin-top:7px!important}
 html.phx-cab2 .cabHeadContent>.phx-htl{display:none!important}
 /* 12.12.2026: the top bar (with the language list) stays above the page panels — on «Моя команда» the QR panel covered the language list on laptops */
 html.phx-cab2 .cabHeader{position:relative;z-index:100}
+/* 12.12.2026 (test): New Year plan pictures have the eye further left — crop a little left of the edge so the whole eye shows */
+html.phx-cab2 img.phx-pimg[src*="plan-vacuum"],html.phx-cab2 img.phx-pimg[src*="plan-skyline"],html.phx-cab2 img.phx-pimg[src*="plan-immortal"],html.phx-cab2 img.phx-pimg[src*="plan-radiance"],html.phx-cab2 img.phx-pimg[src*="plan-aurora"],html.phx-cab2 img.phx-pimg[src*="plan-eternity"]{object-position:85% 50%!important}

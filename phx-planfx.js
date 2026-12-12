@@ -1,4 +1,4 @@
-/* PHOINEXES — live effect in the eye of every plan picture (test mode): main page plan slider, «Инвестировать», «Мои активы» and wherever a PHOINEXES eye picture is shown.
+/* PHOINEXES — live effect in the eye of every plan picture (test mode, + New Year plans with their own eye): main page plan slider, «Инвестировать», «Мои активы» and wherever a PHOINEXES eye picture is shown.
    Each picture gets its own small canvas; the effect stays inside the eye opening (under the lids) and starts at the pupil.
    Only pictures on screen are animated (at most 3 at a time, 1 on phones); colours come from the picture itself. */
 (function () {
@@ -12,7 +12,8 @@
     firebird: 'embers', pyrogenesis: 'embers', wildfire: 'wild', prometheus: 'flame',
     alfa: 'rise', alpha: 'rise', enigma: 'mist', pulsar: 'rings', prime: 'twinkle', supreme: 'crown',
     triumph: 'glint', solaris: 'sun', titanus: 'arcs',
-    nova: 'twinkle', helix: 'rain', quantum: 'rings', titan: 'arcs', genesis: 'embers', elysium: 'crown'
+    nova: 'twinkle', helix: 'rain', quantum: 'rings', titan: 'arcs', genesis: 'embers', elysium: 'crown',
+    vacuum: 'mist', skyline: 'twinkle', immortal: 'embers', radiance: 'sun', aurora: 'rings', eternity: 'crown'
   };
   /* the PHOINEXES marks in the eye: how many (Pulse + → 2, Pulse Pro → 3), size, see-through level and each plan's own motion */
   var STY = {
@@ -22,6 +23,9 @@
     enigma: { n: 3, sp: .7, z: .3, a: .5, m: 'ghost' }, pulsar: { n: 3, sp: .5, z: .24, a: .38, m: 'pulse', rev: 1 },
     prime: { n: 3, sp: .3, z: .23, a: .4, m: 'twinkle' }, triumph: { n: 3, sp: .26, z: .25, a: .38, m: 'regal', rev: 1 },
     titanus: { n: 3, sp: .55, z: .24, a: .38, m: 'volt' }, pyrogenesis: { n: 2, sp: .5, z: .25, a: .36, m: 'trail', rev: 1 },
+    vacuum: { n: 3, sp: .5, z: .26, a: .45, m: 'ghost' }, skyline: { n: 3, sp: .3, z: .23, a: .4, m: 'twinkle' },
+    immortal: { n: 3, sp: .9, z: .22, a: .36, m: 'flick' }, radiance: { n: 3, sp: .35, z: .25, a: .38, m: 'pulse' },
+    aurora: { n: 3, sp: .5, z: .24, a: .4, m: 'pulse', rev: 1 }, eternity: { n: 3, sp: .26, z: .25, a: .38, m: 'regal' },
     _: { n: 1, sp: .3, z: .24, a: .32, m: '' }
   };
   /* fallback colours when the picture cannot be read */
@@ -30,6 +34,12 @@
      as shares of the picture's width / height — measured on the pictures themselves */
   var EYE0 = [0.792, 0.418], R_PUP = 0.095, R_IRIS = 0.44;
   var LID = [[0.722, 0.57], [0.733, 0.45], [0.75, 0.37], [0.775, 0.30], [0.81, 0.265], [0.85, 0.24], [0.885, 0.235], [0.9, 0.27], [0.902, 0.36], [0.895, 0.47], [0.877, 0.565], [0.848, 0.64], [0.81, 0.69], [0.772, 0.685], [0.742, 0.645]];
+  /* New Year plan pictures (12.12.2026) have their own eye: pupil [x, y, radius] and the iris ellipse [cx, cy, rx, ry], in pixels of the 1600x420 picture */
+  var GEO = {
+    vacuum: { p: [1218, 213, 36], e: [1222, 232, 165, 102] }, skyline: { p: [1272, 210, 32], e: [1262, 210, 170, 108] },
+    immortal: { p: [1215, 188, 32], e: [1205, 192, 153, 97] }, radiance: { p: [1225, 220, 40], e: [1220, 225, 158, 99] },
+    aurora: { p: [1232, 188, 45], e: [1222, 200, 175, 122] }, eternity: { p: [1210, 188, 34], e: [1195, 200, 188, 118] }
+  };
 
   var N = function (n) { return MOB ? Math.round(n * .55) : n; };
   var st = document.createElement('style');
@@ -116,8 +126,14 @@
       var pos = (el.tagName === 'IMG' ? cs.objectPosition : cs.backgroundPosition) || '50% 50%', fit = el.tagName === 'IMG' ? cs.objectFit : cs.backgroundSize;
       var pp = pos.split(/\s+/), px = /%$/.test(pp[0]) ? parseFloat(pp[0]) / 100 : .5, py = /%$/.test(pp[1] || '') ? parseFloat(pp[1]) / 100 : .5;
       var s = fit === 'contain' ? Math.min(W / NW, H / NH) : Math.max(W / NW, H / NH), dw = NW * s, dh = NH * s, ox = (W - dw) * px, oy = (H - dh) * py;
-      EX = ox + EYE0[0] * dw; EY = oy + EYE0[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
-      POLY = LID.map(function (q) { return [ox + q[0] * dw, oy + q[1] * dh]; });
+      var g = GEO[name];
+      if (g) {
+        EX = ox + g.p[0] * s; EY = oy + g.p[1] * s; RP = g.p[2] * s; RI = Math.max(g.e[2], g.e[3]) * 1.1 * s; POLY = [];
+        for (var q = 0; q < 28; q++) { var an = q / 28 * 6.2832; POLY.push([ox + (g.e[0] + Math.cos(an) * g.e[2] * .97) * s, oy + (g.e[1] + Math.sin(an) * g.e[3] * .97) * s]); }
+      } else {
+        EX = ox + EYE0[0] * dw; EY = oy + EYE0[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
+        POLY = LID.map(function (q) { return [ox + q[0] * dw, oy + q[1] * dh]; });
+      }
       reset();
     };
     var draw = function (now) {
