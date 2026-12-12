@@ -186,6 +186,9 @@
         var bi = getComputedStyle(e).backgroundImage; if (/url\(/.test(bi) && !/\.svg|data:image\/svg/i.test(bi)) e.classList.add('phx-dz');
       });
     };
+    /* 12.12.2026 (test): the switch is shown next to the language and the last choice is remembered on this device */
+    try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
+    mount(); setTimeout(mount, 1200);
     if (day) { mark(); setTimeout(mark, 1500); setTimeout(mark, 4000); set(true); }
     pics(); setTimeout(pics, 1500);
     /* styles added later by other parts (team page, widgets): rebuild once things settle */
