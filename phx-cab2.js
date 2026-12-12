@@ -4558,3 +4558,59 @@
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 50); });
 })();
+/* 12.12.2026 (test): «Day-to-day Pulse» opens — the 6 New Year plans as preview cards under the 4th tab.
+   Preview only: the plans are not on the server yet, so there is no amount field and no invest button («Скоро» instead). */
+;(function () {
+  if (location.pathname.indexOf('/invest/') !== 0 || window.__phxNyOpen) return; window.__phxNyOpen = 1;
+  var RU = /^ru/i.test(document.documentElement.lang || ''), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
+  /* name, % per day, days, min, max, % for the whole term (when the plan states a total instead of a daily rate) */
+  var P = [['Vacuum', 1.5, 25, 100, 1000, 0], ['Skyline', 2, 35, 1000, 10000, 0], ['Immortal', 2.5, 45, 10000, 100000, 0],
+    ['Radiance', 3.5, 55, 100000, 500000, 0], ['Aurora', 0, 180, 100, 1000000, 2367], ['Eternity', 0, 365, 1000, 1000000, 6351]];
+  var fmt = function (n) { return n.toLocaleString('en-US'); };
+  var st = document.createElement('style');
+  st.textContent = '.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt::after,.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt .phx-nyk{display:none!important}' +
+    '.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt .phx-nybg{filter:brightness(.9)!important}' +
+    '.phx-nyc .phx-nyf{display:flex;flex-direction:column;gap:12px;justify-content:center}' +
+    '.phx-nyc .phx-nyf p{margin:0;color:#ffd9a0;font:600 14px/1.45 Arial,sans-serif;opacity:.9}' +
+    '.phx-nyc .phx-nyf .phx-nyb{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;border:1px solid rgba(255,190,90,.45);background:linear-gradient(180deg,rgba(255,150,40,.18),rgba(255,110,20,.08));color:#ffe2a8;font:700 15px/1 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:default}' +
+    '.phx-nyc .phx-nyf .phx-nyb svg{width:18px;height:18px}';
+  document.head.appendChild(st);
+  var tries = 0, go = function () {
+    var a = document.querySelector('.planTabs>.tabsList>li>a.phx-nyt'), tc = document.querySelector('.planTabs>.tabsContent'), tpl = document.querySelector('.planTabs .tarifCard');
+    if (!a || !tc || !tpl) { if (++tries < 30) setTimeout(go, 500); return; }
+    var li = a.parentNode, ul = li.parentNode; if (li.classList.contains('phx-nyopen')) return;
+    li.classList.add('phx-nyopen');
+    var pane = document.createElement('div'); pane.className = 'tabContent'; pane.id = 'phx-ny';
+    var list = document.createElement('div'); list.className = 'tarifsList'; pane.appendChild(list);
+    P.forEach(function (p, i) {
+      var c = document.createElement('div'); c.className = 'tarifCard phx-nyc';
+      var h = tpl.querySelector('.planHead').cloneNode(true);
+      var q = function (s) { return h.querySelector(s) || {}; };
+      q('.count').textContent = (i < 9 ? '0' : '') + (i + 1); q('.name').textContent = p[0];
+      q('.profit').textContent = '(' + (p[5] ? p[5] + '% total' : p[1] + '% ' + (RU ? 'в день' : 'daily')) + ')';
+      c.appendChild(h);
+      var ic = document.createElement('div'); ic.className = 'imageContainer fill phx-pimgc';
+      var im = document.createElement('img'); im.className = 'phx-pimg'; im.alt = p[0]; im.src = B + p[0].toLowerCase() + '.webp'; ic.appendChild(im); c.appendChild(ic);
+      var info = tpl.querySelector('.cardInfo').cloneNode(true), it = info.querySelectorAll('.planCharItem');
+      var set = function (n, cap, vals) { var e = it[n]; if (!e) return; (e.querySelector('.caption') || {}).textContent = cap; var vs = e.querySelectorAll('.value'); [].forEach.call(vs, function (v, k) { if (k < vals.length) v.textContent = vals[k]; else v.remove(); }); };
+      set(0, p[5] ? (RU ? 'Итого за срок:' : 'Total for the term:') : (RU ? 'Ежедневная прибыль:' : 'Daily profit:'), [(p[5] || p[1]) + '%']);
+      set(1, RU ? 'Срок работы:' : 'Term:', [p[2] + (RU ? ' дней · начисления 7 дней в неделю' : ' days · accruals 7 days a week')]);
+      set(2, 'Min/Max:', [fmt(p[3]) + ' USDT', fmt(p[4]) + ' USDT']);
+      set(3, RU ? 'Возврат капитала:' : 'Capital return:', [RU ? 'Тело депозита возвращается в конце срока' : 'The deposit is returned at the end of the term']);
+      c.appendChild(info);
+      var f = document.createElement('div'); f.className = 'cardForm phx-nyf';
+      f.innerHTML = '<p>' + (RU ? 'Новогодний план Day-to-day Pulse. Инвестирование откроется скоро.' : 'Day-to-day Pulse New Year plan. Investing opens soon.') + '</p><div class="phx-nyb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>' + (RU ? 'Скоро' : 'Soon') + '</div>';
+      c.appendChild(f); list.appendChild(c);
+    });
+    tc.appendChild(pane);
+    var off = function () { li.classList.remove('active'); a.classList.remove('active'); pane.classList.remove('active'); };
+    li.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      [].forEach.call(ul.querySelectorAll(':scope>li, :scope>li>a'), function (x) { x.classList.remove('active'); });
+      [].forEach.call(tc.querySelectorAll(':scope>.tabContent'), function (x) { x.classList.remove('active'); });
+      li.classList.add('active'); a.classList.add('active'); pane.classList.add('active');
+    }, true);
+    [].forEach.call(ul.querySelectorAll(':scope>li>a:not(.phx-nyt)'), function (o) { o.addEventListener('click', off); });
+  };
+  go();
+})();
