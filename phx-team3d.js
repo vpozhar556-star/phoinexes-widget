@@ -721,9 +721,9 @@
     };
     /* ================= live team feed: real pulses only, new partners, sleeping branches, today's summary, rank ring, day replay ================= */
     var T3 = RU ? { nw: 'новый', nwB: 'Новый партнёр', dep: 'пополнил депозит', dn: 'депозит уменьшился', clB: 'Депозит закрыт', today: 'Сегодня', newP: 'Новые партнёры', ref: 'Реферальные', ups: 'Пополнения', cls: 'Закрытия', acc: 'Начислено вам',
-        wake: 'Реактивация', wakeH: 'Неактивные с командой', wakeS: 'кому написать в первую очередь — под ними больше всего партнёров', under: 'под ним', tov: 'оборот', none: 'Спящих веток нет — все с командой активны', rp: '▶ Повтор дня', rpN: 'Сегодня событий пока нет', ev: 'событий', to: 'до', left: 'осталось', top: 'максимальный ранг', live: 'искры — события за сутки', acB: 'начисление по депозиту', quiet: 'пока тихо' }
+        wake: 'Реактивация', wakeH: 'Неактивные с командой', wakeS: 'кому написать в первую очередь — под ними больше всего партнёров', under: 'под ним', tov: 'оборот', none: 'Спящих веток нет — все с командой активны', rp: '▶ Повтор дня', rpN: 'За последние 24 часа событий нет', ev: 'событий', to: 'до', left: 'осталось', top: 'максимальный ранг', live: 'искры — события за сутки', acB: 'начисление по депозиту', quiet: 'пока тихо' }
       : { nw: 'new', nwB: 'New partner', dep: 'topped up a deposit', dn: 'deposit went down', clB: 'Deposit closed', today: 'Today', newP: 'New partners', ref: 'Referral', ups: 'Top-ups', cls: 'Closed', acc: 'Accrued to you',
-        wake: 'Reactivation', wakeH: 'Inactive with a team', wakeS: 'who to message first — the biggest teams under them', under: 'under', tov: 'turnover', none: 'No sleeping branches — everyone with a team is active', rp: '▶ Replay the day', rpN: 'No events today yet', ev: 'events', to: 'to', left: 'left', top: 'top rank', live: 'sparks = events of the last 24 h', acB: 'deposit accrual', quiet: 'quiet so far' };
+        wake: 'Reactivation', wakeH: 'Inactive with a team', wakeS: 'who to message first — the biggest teams under them', under: 'under', tov: 'turnover', none: 'No sleeping branches — everyone with a team is active', rp: '▶ Replay the day', rpN: 'No events in the last 24 hours', ev: 'events', to: 'to', left: 'left', top: 'top rank', live: 'sparks = events of the last 24 h', acB: 'deposit accrual', quiet: 'quiet so far' };
     var esc3 = function (x) { return String(x == null ? '' : x).replace(/[<>&"]/g, ''); };
     function ltime(s) { var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(s || ''); return m ? new Date(+m[3], m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)).getTime() : 0; }
     function sodT() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
@@ -911,7 +911,7 @@
       if (flows.length < 14) startFlow(e, now, true);
     };
     var rpOpen = function () {
-      var sod = sodT(), ev = [];
+      var sod = Date.now() - 864e5, ev = []; /* 12.12.2026: replay = the last 24 hours (since the viewer's midnight it was often empty and the slider just ran through) */
       refRows.forEach(function (r) { var t = ltime(r.date), n = byName[r.user]; if (t >= sod && n && n !== root) ev.push({ t: t, kind: 'ref', n: n, b: '+' + (usd(r.amt) ? mny(usd(r.amt)) : fmtO(r.amt)), s: T2.ref + ' · ' + T2.from + ' ' + n.name }); });
       accRows.forEach(function (r) { var t = ltime(r.date); if (t >= sod) ev.push({ t: t, kind: 'acc', b: '+' + (usd(r.amt) ? mny(usd(r.amt)) : fmtO(r.amt)) }); });
       evs.forEach(function (x) { var n = byName[x.n]; if (x.t < sod || !n) return; ev.push(x.k === 'up' ? { t: x.t, kind: 'dep', n: n, b: '+' + mny(x.v), s: T3.dep + ' · ' + n.name } : { t: x.t, kind: x.k, n: n, b: x.k === 'close' ? T3.clB : '−' + mny(x.v), s: n.name }); });
