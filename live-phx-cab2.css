@@ -2540,3 +2540,5 @@ html.phx-cab2 .cabContent>.cabPanel+.cabPanel{margin-top:7px!important}
 @media (min-width:1800px){html.phx-cab2 .cabContainer{grid-template-columns:350px minmax(0,1fr) 292px!important}}
 /* 11.12.2026: the page title in the top bar («Мой офис», «Вывести» …) is removed at the operator's request */
 html.phx-cab2 .cabHeadContent>.phx-htl{display:none!important}
+/* 12.12.2026: the top bar (with the language list) stays above the page panels — on «Моя команда» the QR panel covered the language list on laptops */
+html.phx-cab2 .cabHeader{position:relative;z-index:100}
