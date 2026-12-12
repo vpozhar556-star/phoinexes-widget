@@ -1021,6 +1021,58 @@ window.__phxTestFile = true;
       document.addEventListener('click', function (e) { if (!pl.contains(e.target) && e.target !== b) { pl.classList.remove('on'); b.classList.remove('on'); } });
     })();
 
+    /* 12.12.2026 (test): one shared stylesheet (phx-ui-test.css) — header controls in one frame, menu without the orange pill,
+       «Инвесторам» page; plus the New Year look of the day (white) mode: snow, a garland on the top bar, a snow drift.
+       NY_DAY = false after the holidays → the day mode is plain white again. */
+    (function(){
+      var NY_DAY = true, H = document.documentElement;
+      try {
+        if (/^\/investors\/?$/.test(location.pathname)) H.classList.add('phx-invp');
+        if (NY_DAY) H.classList.add('phx-nyday');
+        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-ui-test.css?v=' + Date.now(); document.head.appendChild(l);
+      } catch (e) {}
+      /* «Инвесторам»: the first line of the long text becomes its heading */
+      var pre = function () {
+        var p = document.querySelector('.preambleSection .preambleContent.full p'); if (!p || p.querySelector('.phx-pt')) return;
+        var n = p.firstChild; while (n && !(n.nodeType === 3 && n.textContent.trim())) { var nx = n.nextSibling; if (n.nodeName === 'BR' || (n.nodeType === 3 && !n.textContent.trim())) p.removeChild(n); n = nx; }
+        if (!n) return; var b = document.createElement('b'); b.className = 'phx-pt'; b.textContent = n.textContent.trim(); p.replaceChild(b, n);
+        if (b.nextSibling && b.nextSibling.nodeName === 'BR') p.removeChild(b.nextSibling);
+      };
+      if (H.classList.contains('phx-invp')) { pre(); setTimeout(pre, 1500); setTimeout(pre, 4000); }
+      if (!NY_DAY) return;
+      /* New Year day mode: garland on the top bar + falling snow, only while html has .phx-day */
+      var cv = null, raf = 0, F = [], MOB = innerWidth < 900;
+      var garland = function () {
+        var hd = document.querySelector('header.siteHeader, .cabHeader'); if (!hd || hd.querySelector('.phx-garl')) return;
+        var g = document.createElement('div'); g.className = 'phx-garl'; g.setAttribute('aria-hidden', 'true');
+        var C = ['#e53935', '#ffc107', '#43a047', '#1e88e5', '#ff7a1a'], n = MOB ? 14 : 30, h = '';
+        for (var i = 0; i < n; i++) h += '<i style="left:' + ((i + .5) / n * 100).toFixed(2) + '%;top:' + (4 + 5 * Math.sin(i * 1.3)).toFixed(1) + 'px;background:' + C[i % C.length] + ';color:' + C[i % C.length] + ';animation-delay:' + (i % 4 * .45).toFixed(2) + 's"></i>';
+        g.innerHTML = h; hd.appendChild(g);
+      };
+      var frame = function () {
+        raf = 0; if (!cv || !H.classList.contains('phx-day') || document.hidden) return;
+        var x = cv.getContext('2d'), W = cv.width = innerWidth, Hh = cv.height = innerHeight; x.clearRect(0, 0, W, Hh);
+        F.forEach(function (f) {
+          f.y += f.v; f.w += .01 + f.v * .004; f.x += Math.sin(f.w) * .4; if (f.y > Hh + 8) { f.y = -8; f.x = Math.random() * W; }
+          x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.2832); x.fillStyle = 'rgba(160,196,232,' + f.a + ')'; x.fill();
+          x.beginPath(); x.arc(f.x, f.y, f.r * .5, 0, 6.2832); x.fillStyle = 'rgba(255,255,255,.95)'; x.fill();
+        });
+        raf = requestAnimationFrame(frame);
+      };
+      var sync = function () {
+        var on = H.classList.contains('phx-day');
+        if (on) {
+          garland();
+          if (!cv) { cv = document.createElement('canvas'); cv.className = 'phx-nysnow'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+            for (var i = 0; i < (MOB ? 35 : 80); i++) F.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1.2 + Math.random() * 2.6, v: .35 + Math.random() * 1.1, w: Math.random() * 6.28, a: (.45 + Math.random() * .4).toFixed(2) }); }
+          if (!document.querySelector('.phx-nydrift')) { var d = document.createElement('div'); d.className = 'phx-nydrift'; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); }
+          if (!raf) raf = requestAnimationFrame(frame);
+        }
+      };
+      var go = function () { sync(); try { new MutationObserver(sync).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} document.addEventListener('visibilitychange', sync); setTimeout(garland, 1500); };
+      if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+    })();
+
     /* Public pages (test mode): new header — glass bar, icons, active pill, sticky bar, drop-down cards, phone menu (phx-nav.js / .css) */
     (function(){
       if (!document.querySelector('header.siteHeader')) return;
