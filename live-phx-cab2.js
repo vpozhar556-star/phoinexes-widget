@@ -856,7 +856,7 @@
     })();
     /* nearest accrual: flip-digit countdown + LED cycle bar + accrual time in London (site time) */
     (function () {
-      if (!document.getElementById('phx-days-css')) { var dcs = document.createElement('style'); dcs.id = 'phx-days-css'; dcs.textContent = '.phx-days{position:relative}.phx-days::after{content:attr(data-u);align-self:center;margin-left:10px;font:600 11px/1.2 Arial,sans-serif;letter-spacing:.04em;color:#9a8f86;white-space:nowrap}'; document.head.appendChild(dcs); }
+      if (!document.getElementById('phx-days-css')) { var dcs = document.createElement('style'); dcs.id = 'phx-days-css'; dcs.textContent = '.phx-days{position:relative}.phx-days::after{content:attr(data-u);align-self:center;margin-left:10px;font:600 11px/1.2 Arial,sans-serif;letter-spacing:.04em;color:#9a8f86;white-space:nowrap}.phx-seg.phx-far .s,.phx-seg.phx-far .c>span:first-child,.nr.phx-far .nsg,.nr.phx-far .nft>span:first-child{display:none!important}.phx-seg.phx-far .phx-at,.nr.phx-far .nat{color:#ffb27a!important;font-weight:700}'; document.head.appendChild(dcs); }
       var tm = q('.totalItem .timer'), box = cE('.acc'), fl = cE('.acc .flip');
       var dg = ''; for (var z0 = 0; z0 < 6; z0++) dg += (z0 && z0 % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; fl.innerHTML = dg;
       if (!tm) return;
@@ -875,6 +875,8 @@
         /* 13.12.2026: more than a day to go (e.g. accruals from 15.01) — days : hours : minutes, with a small «дн · ч · мин» note (the hours used to stop at 99) */
         var dm = left >= 86400, str = dm ? two(Math.floor(left / 86400)) + two(Math.floor(left % 86400 / 3600)) + two(Math.floor(left % 3600 / 60)) : two(Math.floor(left / 3600)) + two(Math.floor(left % 3600 / 60)) + two(left % 60);
         if (dm !== fl.classList.contains('phx-days')) { fl.classList.toggle('phx-days', dm); fl.setAttribute('data-u', RU ? 'дн · ч · мин' : 'd · h · min'); }
+        /* 13.12.2026: accruals paused for days (old plans until 15.01.2027) — instead of the slow cycle bar: «начисления с 15.01.2027» */
+        var far = left > 345600; if (far !== seg.classList.contains('phx-far')) { var pa = seg.querySelector('.phx-at'); if (far) { pa.__t = pa.textContent; var mf = /\d\d\.\d\d\.\d{4}/.exec(pa.textContent); pa.textContent = (RU ? 'начисления с ' : 'accruals from ') + (mf ? mf[0] : ''); } else if (pa.__t) pa.textContent = pa.__t; seg.classList.toggle('phx-far', far); }
         for (var i = 0; i < 6; i++) if (ds[i].textContent !== str[i]) { ds[i].textContent = str[i]; ds[i].classList.remove('fx'); void ds[i].offsetWidth; ds[i].classList.add('fx'); }
         pcE.textContent = Math.floor(q2 * 100) + '%';
         if (kk !== lk) { lk = kk; [].forEach.call(segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
@@ -897,7 +899,7 @@
           });
           busy = false; if (!best) return;
           en = best.e; st = best.s; off = best.n - Date.now(); lk = -1;
-          try { var a2 = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); seg.querySelector('.phx-at').textContent = T.at + ' ' + a2 + ' ' + T.berlin; } catch (e2) {}
+          try { var a2 = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); seg.querySelector('.phx-at').textContent = T.at + ' ' + a2 + ' ' + T.berlin; seg.classList.remove('phx-far'); } catch (e2) {}
           var dp = box.querySelector('.phx-dpn'), nm = best.c.querySelector('.planHead .name'), am = best.c.querySelector('.depositBtn .value');
           if (dp) { dp.querySelector('b').textContent = nm ? nm.textContent.trim() : ''; dp.querySelector('span').textContent = am ? ' · ' + am.textContent.trim() : ''; dp.classList.remove('phx-dpnew'); void dp.offsetWidth; dp.classList.add('phx-dpnew'); }
           tick();
@@ -2346,8 +2348,10 @@
       vs.some(function (v) { var m = /(\d+)\s*(\D{0,30})/.exec(v); if (m && /day|дн|дне|день|tag|día|dia|jour|gün|giorn|hari|ngày|วัน|天|日/i.test(m[2])) { t = { n: +m[1], w: true /* 04.12.2026: every plan accrues on working days only */ }; return true; } return false; });
       return t;
     };
-    var retDate = function (t) {
-      var d = new Date(); if (!t) return null;
+    /* 13.12.2026: the old plans (all but the New Year ones) accrue from 15.01.2027 — their dates count from there */
+    var ACC0 = new Date(2027, 0, 15), oldOf = function (fm) { return Date.now() < ACC0.getTime() && !/^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test(nameOf(fm)); };
+    var retDate = function (t, late) {
+      var d = late ? new Date(2027, 0, 14) : new Date(); if (!t) return null;
       if (!t.w) { d.setDate(d.getDate() + t.n); return d; }
       var k = 0; while (k < t.n) { d.setDate(d.getDate() + 1); var w = d.getDay(); if (w !== 0 && w !== 6) k++; }
       return d;
@@ -2432,8 +2436,8 @@
       var t = termOf(fm), btnP = sb && sb.closest('.btnParent'), rt = document.createElement('div'); rt.className = 'phx-ret';
       if (t && btnP) btnP.parentNode.insertBefore(rt, btnP);
       var ret = function () {
-        if (!t) return; var d = retDate(t);
-        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b></span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>' + (incOf(fm) ? '' : '<small style="flex-basis:100%;font-size:10.5px;line-height:1.35;color:#7d7d88">' + (RU ? 'Возврат капитала: В конце начислений' : 'Capital return: At the end of the accruals') + '</small>');
+        if (!t) return; var lt = oldOf(fm), d = retDate(t, lt);
+        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b>' + (lt ? (RU ? ' · начисления с <b>15.01.2027</b>' : ' · accruals from <b>15.01.2027</b>') : '') + '</span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>' + (incOf(fm) ? '' : '<small style="flex-basis:100%;font-size:10.5px;line-height:1.35;color:#7d7d88">' + (RU ? 'Возврат капитала: В конце начислений' : 'Capital return: At the end of the accruals') + '</small>');
         if (rt.__h !== h) { rt.__h = h; rt.innerHTML = h; }
       };
 
@@ -3661,6 +3665,7 @@
         var now = Date.now() + d.off, left = Math.max(0, Math.floor((d.en - now) / 1000)), q = Math.max(0, Math.min(1, (now - d.st) / (d.en - d.st)));
         var dm = left >= 86400, s = dm ? two(Math.min(99, Math.floor(left / 86400))) + two(Math.floor(left % 86400 / 3600)) + two(Math.floor(left % 3600 / 60)) : two(Math.min(99, Math.floor(left / 3600))) + two(Math.floor(left % 3600 / 60)) + two(left % 60), kk = Math.min(23, Math.floor(q * 24));
         var fe = d.ds[0] && d.ds[0].parentNode; if (fe && dm !== fe.classList.contains('phx-days')) { fe.classList.toggle('phx-days', dm); fe.setAttribute('data-u', RU ? 'дн · ч · мин' : 'd · h · min'); }
+        var far = left > 345600; if (far !== d.r.classList.contains('phx-far')) { var na = d.r.querySelector('.nat'); if (far) { na.__t = na.textContent; var mf = /\d\d\.\d\d\.\d{4}/.exec(na.textContent); na.textContent = (RU ? 'начисления с ' : 'accruals from ') + (mf ? mf[0] : ''); } else if (na.__t) na.textContent = na.__t; d.r.classList.toggle('phx-far', far); }
         for (var i = 0; i < 6; i++) if (d.ds[i].textContent !== s[i]) { d.ds[i].textContent = s[i]; d.ds[i].classList.remove('fx'); void d.ds[i].offsetWidth; d.ds[i].classList.add('fx'); }
         d.pc.textContent = Math.floor(q * 100) + '%';
         if (kk !== d.lk) { d.lk = kk; [].forEach.call(d.sg, function (e, j) { e.className = j < kk ? 'on' : (j === kk ? 'cur' : ''); }); }
