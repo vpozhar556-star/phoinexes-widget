@@ -1084,7 +1084,7 @@
 
   /* ---------- «Инвестировать»: every next plan a step more orange, the last one red-orange ---------- */
   (function () {
-    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro', '#plans-pro'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
+    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro', '#plans-pro', '#phx-ny'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
     var hsl = function (h, s, l) { return 'hsl(' + h.toFixed(1) + ' ' + s + '% ' + l.toFixed(1) + '%)'; };
     var paint = function () {
       panes.forEach(function (p) {

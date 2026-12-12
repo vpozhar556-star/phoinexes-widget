@@ -1084,7 +1084,7 @@
 
   /* ---------- «Инвестировать»: every next plan a step more orange, the last one red-orange ---------- */
   (function () {
-    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro', '#plans-pro'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
+    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro', '#plans-pro', '#phx-ny'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
     var hsl = function (h, s, l) { return 'hsl(' + h.toFixed(1) + ' ' + s + '% ' + l.toFixed(1) + '%)'; };
     var paint = function () {
       panes.forEach(function (p) {
@@ -4576,7 +4576,7 @@
   document.head.appendChild(st);
   var tries = 0, go = function () {
     /* 12.12.2026: the real New Year plans are on the server (#plans-pro) — no preview copy any more */
-    var rp = document.getElementById('plans-pro'); if (rp && /vacuum|skyline|eternity/i.test(rp.textContent)) return;
+    if ([].some.call(document.querySelectorAll('.planTabs form.tarifCard .planHead .name'), function (n) { return /^(vacuum|skyline|eternity)$/i.test(n.textContent.trim()); })) return;
     var a = document.querySelector('.planTabs>.tabsList>li>a.phx-nyt'), tc = document.querySelector('.planTabs>.tabsContent');
     var tpl = document.querySelector('.planTabs .tarifCard .cardResult') && document.querySelector('.planTabs .tarifCard .cardResult').closest('.tarifCard');
     if (!a || !tc || !tpl) { if (++tries < 30) setTimeout(go, 500); return; }
