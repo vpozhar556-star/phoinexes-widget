@@ -4534,3 +4534,29 @@
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 200); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 50); });
 })();
+/* ---------- 12.12.2026: laptops — the cabinet top menu shrinks to fit its bar, so the language button and the clock stay inside it
+   (on 1366–1600 px screens the language button ran under the clock card: languages could not be picked and the clock was hidden / off screen) ---------- */
+(function () {
+  if (window.__phxMenuFit) return; window.__phxMenuFit = 1;
+  var st = document.createElement('style'); st.id = 'phx-menufit-css';
+  st.textContent = 'html.phx-cab2 .cabHeadContent>.cabHeadMenu{min-width:0}' +
+    'html.phx-cab2 .cabHeadContent>.langContainer,html.phx-cab2 .cabHeadContent>.datetimeContainer{flex-shrink:0;position:relative;z-index:5}' +
+    'html.phx-cab2 .cabHeadMenu ul.menuList.phx-noico .phx-ni{display:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+  var fit = function () {
+    var hc = document.querySelector('.cabHeadContent'); if (!hc) return;
+    var mw = hc.querySelector(':scope>.cabHeadMenu'), ul = mw && mw.querySelector('ul.menuList'); if (!ul) return;
+    ul.style.removeProperty('zoom'); ul.classList.remove('phx-noico');
+    if (innerWidth <= 1024) return;
+    var cs = getComputedStyle(hc), res = 0;
+    [].forEach.call(hc.children, function (c) { if (c !== mw && c.offsetWidth > 0) res += c.offsetWidth + 16; });
+    var avail = hc.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - res;
+    var need = ul.scrollWidth; if (need <= avail) return;
+    var z = avail / need;
+    if (z < .8) { ul.classList.add('phx-noico'); need = ul.scrollWidth; z = avail / need; }
+    ul.style.setProperty('zoom', Math.max(.55, Math.min(1, z * .985)).toFixed(3));
+  };
+  [200, 900, 2500, 5000, 9000].forEach(function (ms) { setTimeout(fit, ms); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 50); });
+})();
