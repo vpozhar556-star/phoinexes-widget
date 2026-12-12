@@ -4601,9 +4601,10 @@
       var it = c.querySelectorAll('.cardInfo .planCharItem');
       var set = function (n, cap, vals) { var e = it[n]; if (!e) return; (e.querySelector('.caption') || {}).textContent = cap; [].forEach.call(e.querySelectorAll('.value'), function (x, k) { if (k < vals.length) x.textContent = vals[k]; else x.remove(); }); };
       set(0, p[5] ? (RU ? 'Итого за срок:' : 'Total for the term:') : (RU ? 'Ежедневная прибыль:' : 'Daily profit:'), [(p[5] || p[1]) + '%']);
-      set(1, RU ? 'Срок работы:' : 'Term:', [p[2] + (RU ? ' дней · начисления 7 дней в неделю' : ' days · accruals 7 days a week')]);
+      set(1, RU ? 'Срок работы:' : 'Term:', [p[2] + (p[5] ? (RU ? ' дней · вся сумма в конце срока' : ' days · everything is paid at the end') : (RU ? ' дней · начисления 7 дней в неделю' : ' days · accruals 7 days a week'))]);
       set(2, 'Min/Max:', [m0(p[3]) + ' USDT', m0(p[4]) + ' USDT']);
-      set(3, RU ? 'Возврат капитала:' : 'Capital return:', [RU ? 'Тело депозита возвращается в конце срока' : 'The deposit is returned at the end of the term']);
+      /* Aurora / Eternity: no accruals during the term — the deposit and the profit are paid together at the end */
+      set(3, RU ? 'Возврат капитала:' : 'Capital return:', [p[5] ? (RU ? 'Тело и прибыль выплачиваются одной суммой в конце срока' : 'The deposit and the profit are paid together at the end of the term') : (RU ? 'Тело депозита возвращается в конце срока' : 'The deposit is returned at the end of the term')]);
       /* wallets: pick one (only the look — nothing is sent) */
       var cur = c.querySelector('.phx-cur');
       if (cur) cur.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); [].forEach.call(cur.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); });
@@ -4612,12 +4613,14 @@
       var L = c.querySelectorAll('.cardResult .calcResultLine');
       var lab = function (n, t) { var e = L[n] && L[n].querySelector('.itemLabel'); if (e) e.textContent = t; };
       var val = function (n, t) { var e = L[n] && L[n].querySelector('.value span'); if (e) e.textContent = t; };
-      lab(0, RU ? 'Ежедневная прибыль:' : 'Daily profit:'); lab(1, RU ? 'Прибыль за 7 дней:' : 'Profit for 7 days:'); lab(2, RU ? 'Общая прибыль:' : 'Total profit:');
+      if (p[5]) { lab(0, RU ? 'Сумма вклада:' : 'Deposit:'); lab(1, RU ? 'Прибыль за срок:' : 'Profit for the term:'); lab(2, RU ? 'Выплата в конце срока:' : 'Paid at the end:'); }
+      else { lab(0, RU ? 'Ежедневная прибыль:' : 'Daily profit:'); lab(1, RU ? 'Прибыль за 7 дней:' : 'Profit for 7 days:'); lab(2, RU ? 'Общая прибыль:' : 'Total profit:'); }
       var end = new Date(Date.now() + p[2] * 864e5), ret = c.querySelector('.phx-ret');
       if (ret) { var bs = ret.querySelectorAll('b'); if (bs[1]) bs[1].textContent = '≈ ' + ('0' + end.getDate()).slice(-2) + '.' + ('0' + (end.getMonth() + 1)).slice(-2) + '.' + end.getFullYear(); var em = ret.querySelector('em'); if (em) em.textContent = p[2] + (RU ? ' дней' : ' days'); }
       var calc = function () {
         var x = parseFloat(String(inp && inp.value || '0').replace(',', '.')) || 0, tot = p[5] ? x * p[5] / 100 : x * p[1] / 100 * p[2], day = tot / p[2];
-        val(0, m2(day) + ' USDT'); val(1, m2(day * 7) + ' USDT'); val(2, m2(tot) + ' USDT');
+        if (p[5]) { val(0, m2(x) + ' USDT'); val(1, m2(tot) + ' USDT'); val(2, m2(x + tot) + ' USDT'); }
+        else { val(0, m2(day) + ' USDT'); val(1, m2(day * 7) + ' USDT'); val(2, m2(tot) + ' USDT'); }
         if (hint) { var ok = x >= p[3] && x <= p[4]; hint.className = 'phx-ihint ' + (ok ? 'ok' : 'bad'); hint.textContent = ok ? (RU ? '✓ Сумма подходит' : '✓ Amount fits') : (x < p[3] ? (RU ? 'Минимум ' : 'Minimum ') + m0(p[3]) + ' USDT' : (RU ? 'Максимум ' : 'Maximum ') + m0(p[4]) + ' USDT'); }
       };
       if (inp) { inp.value = p[3]; inp.setAttribute('min', p[3]); inp.setAttribute('max', p[4]); inp.addEventListener('input', calc); }
