@@ -642,8 +642,8 @@
     if (location.pathname.indexOf('/invest/') !== 0) return;
     var root = document.querySelector('.planTabs'); if (!root || root.__phxInv) return; root.__phxInv = true;
     document.documentElement.classList.add('phx-inv');
-    /* Pulse Pro opens first, unless the link asks for another plan */
-    if (!/phxplan|plans-/.test(location.hash || '')) { var ppt = root.querySelector(':scope > .tabsList a[href="#plans-pulsepro"]'); if (ppt && !ppt.classList.contains('active')) { var psy = window.scrollY; ppt.click(); setTimeout(function () { if (Math.abs(window.scrollY - psy) > 2) window.scrollTo(0, psy); }, 40); } }
+    /* 13.12.2026: the New Year plans (Day-to-day Pulse) open first while they are in force, otherwise Pulse Pro — unless the link asks for another plan */
+    if (!/phxplan|plans-/.test(location.hash || '')) { var nyf = [].filter.call(root.querySelectorAll('form.tarifCard .planHead .name'), function (n) { return /^(vacuum|skyline|eternity)$/i.test(n.textContent.trim()); })[0], nyp = nyf && nyf.closest('.tabContent'), ppt = (nyp && nyp.id && root.querySelector(':scope > .tabsList a[href="#' + nyp.id + '"]')) || root.querySelector(':scope > .tabsList a[href="#plans-pulsepro"]'); if (ppt && !ppt.classList.contains('active')) { var psy = window.scrollY; ppt.click(); setTimeout(function () { if (Math.abs(window.scrollY - psy) > 2) window.scrollTo(0, psy); }, 40); } }
     var A = RU ? 'Сумма инвестиции' : 'Investment amount', E = RU ? 'Пример расчёта' : 'Calculation example';
     [].forEach.call(document.querySelectorAll('.planListCard, .tarifCard'), function (fm) {
       var cf = fm.querySelector('.cardForm');
