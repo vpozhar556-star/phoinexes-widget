@@ -862,7 +862,7 @@
       var p = function (a) { return Date.parse(tm.getAttribute(a) || ''); };
       var st = p('data-start'), en = p('data-end'), off = p('data-now') - Date.now();
       if (!(st && en && en > st) || isNaN(off)) return;
-      var at = ''; try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+      var at = ''; try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
       var sg = ''; for (var z = 0; z < 24; z++) sg += '<i></i>';
       var seg = document.createElement('div'); seg.className = 'phx-seg';
       seg.innerHTML = '<div class="s">' + sg + '</div><div class="c"><span><b></b> ' + T.cyc + '</span><span class="phx-at">' + T.at + ' ' + at + ' ' + T.berlin + '</span></div>';
@@ -894,7 +894,7 @@
           });
           busy = false; if (!best) return;
           en = best.e; st = best.s; off = best.n - Date.now(); lk = -1;
-          try { var a2 = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); seg.querySelector('.phx-at').textContent = T.at + ' ' + a2 + ' ' + T.berlin; } catch (e2) {}
+          try { var a2 = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); seg.querySelector('.phx-at').textContent = T.at + ' ' + a2 + ' ' + T.berlin; } catch (e2) {}
           var dp = box.querySelector('.phx-dpn'), nm = best.c.querySelector('.planHead .name'), am = best.c.querySelector('.depositBtn .value');
           if (dp) { dp.querySelector('b').textContent = nm ? nm.textContent.trim() : ''; dp.querySelector('span').textContent = am ? ' · ' + am.textContent.trim() : ''; dp.classList.remove('phx-dpnew'); void dp.offsetWidth; dp.classList.add('phx-dpnew'); }
           tick();
@@ -1183,7 +1183,7 @@
         var t0 = Date.parse(timer.getAttribute('data-start') || ''), t1 = Date.parse(timer.getAttribute('data-end') || ''), toff = Date.parse(timer.getAttribute('data-now') || '') - Date.now();
         if (active && t0 && t1 && t1 > t0 && !isNaN(toff)) {
           var dg = '', sg = '', at = ''; for (var z = 0; z < 8; z++) dg += (z && z % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; for (var z2 = 0; z2 < 24; z2++) sg += '<i></i>';
-          try { at = new Date(t1 - toff).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+          try { at = new Date(t1 - toff).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
           var fw = document.createElement('div'); fw.className = 'phx-flp';
           fw.innerHTML = '<div class="flip">' + dg + '</div><div class="phx-seg"><div class="s">' + sg + '</div><div class="c"><span><b></b> ' + esc(T.cyc) + '</span><span>' + esc(T.at + ' ' + at + ' ' + T.ber) + '</span></div></div>';
           q('.tmb').classList.add('fl'); q('.tmb').appendChild(fw);
@@ -3685,7 +3685,7 @@
           var ai = [].filter.call(its, function (x) { return x.querySelector('.num'); })[0], done = ai ? parseInt(tx(ai.querySelector('.accent')), 10) || 0 : 0, all = ai ? parseInt(tx(ai.querySelector('.num')), 10) || 0 : 0;
           var img = c.querySelector('.cardHead img'), nm = tx(c.querySelector('.planHead .name')), pf = tx(c.querySelector('.planHead .profit')).replace(/^\(|\)$/g, '');
           var am = dep.v || tx(c.querySelector('.depositBtn .value')), at = '';
-          try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
+          try { at = new Date(en - off).toLocaleString('ru-RU', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', ' ·'); } catch (e) {}
           var r = document.createElement('div'); r.className = 'nr';
           var dg = '', sg = ''; for (var z = 0; z < 6; z++) dg += (z && z % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; for (var z2 = 0; z2 < 24; z2++) sg += '<i></i>';
           r.innerHTML = '<button type="button" class="nt"><span class="nhd"><span class="ni"></span><span class="np"></span><span class="nn"><b></b><small></small></span><span class="na"></span><i class="nar">▾</i></span>' +
