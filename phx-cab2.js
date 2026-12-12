@@ -1084,7 +1084,7 @@
 
   /* ---------- «Инвестировать»: every next plan a step more orange, the last one red-orange ---------- */
   (function () {
-    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
+    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro', '#plans-pro'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
     var hsl = function (h, s, l) { return 'hsl(' + h.toFixed(1) + ' ' + s + '% ' + l.toFixed(1) + '%)'; };
     var paint = function () {
       panes.forEach(function (p) {
@@ -1097,7 +1097,7 @@
       });
     };
     /* each plan in the colours of its own picture (the eye set): hue, saturation */
-    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85], vacuum: [205, 85], skyline: [28, 95], immortal: [14, 95], radiance: [40, 95], aurora: [285, 80], eternity: [75, 75] };
     var tint = function () {
       panes.forEach(function (p) {
         if (p.id === 'plans-medium') return;
@@ -3591,7 +3591,7 @@
 
   /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
   (function () {
-    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85], vacuum: [205, 85], skyline: [28, 95], immortal: [14, 95], radiance: [40, 95], aurora: [285, 80], eternity: [75, 75] };
     var run = function () {
       [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
         var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
@@ -4575,6 +4575,8 @@
     '.phx-nyc .phx-nymsg{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:rgba(255,170,60,.12);border:1px solid rgba(255,170,60,.4);color:#ffd9a0;font:600 13px/1.4 Arial,sans-serif;text-align:center}';
   document.head.appendChild(st);
   var tries = 0, go = function () {
+    /* 12.12.2026: the real New Year plans are on the server (#plans-pro) — no preview copy any more */
+    var rp = document.getElementById('plans-pro'); if (rp && /vacuum|skyline|eternity/i.test(rp.textContent)) return;
     var a = document.querySelector('.planTabs>.tabsList>li>a.phx-nyt'), tc = document.querySelector('.planTabs>.tabsContent');
     var tpl = document.querySelector('.planTabs .tarifCard .cardResult') && document.querySelector('.planTabs .tarifCard .cardResult').closest('.tarifCard');
     if (!a || !tc || !tpl) { if (++tries < 30) setTimeout(go, 500); return; }

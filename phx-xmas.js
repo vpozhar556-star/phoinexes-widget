@@ -109,16 +109,43 @@
     };
     window.addEventListener('resize', function () { clearTimeout(placeEyes.t); placeEyes.t = setTimeout(placeEyes, 150); });
     setTimeout(placeEyes, 1500); setTimeout(placeEyes, 4000);
+    /* 12.12.2026 (test mode): the New Year plans are on the server now (tab «Pro», pane #plans-pro) — that real tab becomes the «Day-to-day Pulse» card
+       (gift picture, open, no padlock) and the locked copy is no longer made, so the card is not shown twice; five cards in one row (phones: two, the New Year card full width) */
+    if (testOn) st.textContent += 'html .planTabs>.tabsList.phx-has-ny5{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important}' +
+      '@media (max-width:700px){html .planTabs>.tabsList.phx-has-ny5{grid-template-columns:repeat(2,minmax(0,1fr))!important}html .planTabs>.tabsList.phx-has-ny5>li.phx-nyli{grid-column:1/-1!important}}' +
+      'html .planTabs>.tabsList li a.phx-nyr{position:relative;overflow:hidden;box-sizing:border-box!important;background:#070505!important;justify-content:flex-start!important;align-items:center!important}' +
+      '.planTabs>.tabsList a.phx-nyr .phx-nybg{position:absolute;inset:0;background-position:right center;background-size:cover;background-repeat:no-repeat;z-index:0;pointer-events:none}' +
+      '@media (max-width:700px){.planTabs>.tabsList a.phx-nyr .phx-nybg{background-size:cover;background-position:right center}}' +
+      'html .planTabs>.tabsList li a.phx-nyr .linkInner{position:relative;z-index:1;color:#f4ead9!important;-webkit-text-fill-color:#f4ead9!important;background:none!important;text-align:left!important;margin-left:6%!important;margin-right:0!important;font-size:clamp(18px,1.9vw,38px)!important;white-space:nowrap;line-height:1.02!important;text-shadow:0 2px 12px rgba(0,0,0,.85)!important;filter:none!important}' +
+      '@media (max-width:700px){html .planTabs>.tabsList li a.phx-nyr .linkInner{font-size:22px!important}}' +
+      'html .planTabs>.tabsList li a.phx-nyr>:not(.phx-nybg):not(.linkInner):not(.phx-nysd):not(.phx-shn):not(.phx-emb){position:relative;z-index:1}';
+    var realNy = function (ul) {
+      if (!testOn) return null; var rp = document.getElementById('plans-pro'); if (!rp || !/vacuum|skyline|eternity/i.test(rp.textContent)) return null;
+      return ul.querySelector(':scope > li > a[href$="#plans-pro"], :scope > li > a[data-target="#plans-pro"], :scope > li > a[aria-controls="plans-pro"]');
+    };
+    var nyReal = function (ul, a) {
+      [].forEach.call(ul.querySelectorAll(':scope > li.phx-nyli'), function (x) { if (!x.contains(a)) x.remove(); });
+      ul.classList.remove('phx-has-ny'); ul.classList.add('phx-has-ny5'); a.parentNode.classList.add('phx-nyli');
+      if (a.classList.contains('phx-nyr')) return;
+      a.classList.add('phx-nyr'); a.classList.remove('phx-nyp');
+      [].forEach.call(a.querySelectorAll('.phx-nyk, .phx-nyt-tip'), function (x) { x.remove(); });
+      var inner = a.querySelector('.linkInner') || a; inner.innerHTML = 'Day-to-day<br>Pulse';
+      var bg = document.createElement('span'); bg.className = 'phx-nybg'; bg.style.backgroundImage = 'url("' + NB + 'ny-alldays.webp")'; a.insertBefore(bg, a.firstChild);
+      var sh = document.createElement('span'); sh.className = 'phx-shn'; sh.style.animationDelay = '3.9s'; a.appendChild(sh);
+      var sd = document.createElement('span'); sd.className = 'phx-nysd'; a.appendChild(sd);
+    };
     var nyCard = function () {
       var ul = document.querySelector('.planTabs > .tabsList'); if (!ul) return;
+      var ra = realNy(ul);
       [].forEach.call(ul.querySelectorAll(':scope > li > a:not(.phx-nyt)'), function (a) {
-        if (a.classList.contains('phx-nyp')) return; var t = a.textContent.replace(/\s+/g, ' ');
+        if (a === ra || a.classList.contains('phx-nyp')) return; var t = a.textContent.replace(/\s+/g, ' ');
         PIC.some(function (p) { if (!p[0].test(t)) return false; a.classList.add('phx-nyp'); a.style.setProperty('background-image', 'url("' + NB + p[1] + '")', 'important');
           var em = document.createElement('span'); em.className = 'phx-emb'; a.appendChild(em); parts(em, 16, 'ember');
           var sh = document.createElement('span'); sh.className = 'phx-shn'; sh.style.animationDelay = (PIC.indexOf(p) * 1.3) + 's'; a.appendChild(sh);
           if (/pro/i.test(p[1])) { var ey = document.createElement('span'); ey.className = 'phx-eye'; a.appendChild(ey); eyes.push([a, ey]); placeEyes(); }
           return true; });
       });
+      if (ra) { nyReal(ul, ra); return; }
       if (ul.querySelector('.phx-nyt')) return;
       var src = ul.lastElementChild; if (!src || !src.querySelector('a')) return;
       var li = src.cloneNode(true); li.classList.remove('active'); li.removeAttribute('id');
