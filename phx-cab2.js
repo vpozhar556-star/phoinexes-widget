@@ -4560,7 +4560,7 @@
 })();
 /* 12.12.2026 (test): «Day-to-day Pulse» opens — the 6 New Year plans under the 4th tab, laid out exactly like the other plan cards
    (a copy of a real card: wallets, amount, Min / Max, calculation example, end date). Preview only: the plans are not on the server yet,
-   so the copy is not a form, sends nothing, and the invest button is a locked «Скоро». */
+   so the copy is not a form and sends nothing; its invest button only says that this is a preview. */
 ;(function () {
   if (location.pathname.indexOf('/invest/') !== 0 || window.__phxNyOpen) return; window.__phxNyOpen = 1;
   var RU = /^ru/i.test(document.documentElement.lang || ''), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
@@ -4572,8 +4572,7 @@
   var st = document.createElement('style');
   st.textContent = '.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt::after,.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt .phx-nyk{display:none!important}' +
     '.planTabs>.tabsList>li.phx-nyopen>a.phx-nyt .phx-nybg{filter:brightness(.9)!important}' +
-    '.phx-nyc .btnParent button.phx-nysoon{opacity:.6;cursor:not-allowed!important;filter:saturate(.7)}' +
-    '.phx-nyc .btnParent button.phx-nysoon svg{width:16px;height:16px;margin-right:8px;vertical-align:-2px}';
+    '.phx-nyc .phx-nymsg{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:rgba(255,170,60,.12);border:1px solid rgba(255,170,60,.4);color:#ffd9a0;font:600 13px/1.4 Arial,sans-serif;text-align:center}';
   document.head.appendChild(st);
   var tries = 0, go = function () {
     var a = document.querySelector('.planTabs>.tabsList>li>a.phx-nyt'), tc = document.querySelector('.planTabs>.tabsContent');
@@ -4625,10 +4624,12 @@
       if (pct[0]) { pct[0].textContent = RU ? 'Мин' : 'Min'; pct[0].addEventListener('click', function (e) { e.preventDefault(); inp.value = p[3]; calc(); }); }
       if (pct[1]) { pct[1].textContent = (RU ? 'Макс · ' : 'Max · ') + m2(p[4]); pct[1].addEventListener('click', function (e) { e.preventDefault(); inp.value = p[4]; calc(); }); }
       calc();
-      /* the invest button: locked until the plans exist on the server */
+      /* the invest button looks like the real one; in this preview it creates nothing and says so */
       var btn = c.querySelector('.btnParent button');
-      if (btn) { btn.type = 'button'; btn.classList.add('phx-nysoon'); btn.setAttribute('aria-disabled', 'true'); btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>' + (RU ? 'Скоро' : 'Soon');
-        btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); }, true); }
+      if (btn) { btn.type = 'button'; btn.textContent = RU ? 'Инвестировать' : 'Invest';
+        btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var o = c.querySelector('.phx-nymsg'); if (o) o.remove();
+          var m = document.createElement('div'); m.className = 'phx-nymsg'; m.textContent = RU ? 'Тестовый режим: новогодние планы ещё не подключены на сервере — депозит не создаётся.' : 'Test mode: the New Year plans are not on the server yet — no deposit is made.';
+          btn.parentNode.parentNode.insertBefore(m, btn.parentNode); setTimeout(function () { m.remove(); }, 3500); }, true); }
       list.appendChild(c);
     });
     tc.appendChild(pane);
