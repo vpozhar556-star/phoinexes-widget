@@ -3576,15 +3576,13 @@
       var lh = document.querySelector('.cabHeadContent .langHead');
       b = document.createElement('button'); b.type = 'button'; b.className = 'phx-dn' + (lh ? '' : ' fx');
       b.innerHTML = '<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-      b.addEventListener('click', function () {
-        var old = document.querySelector('.phx-dsoon'); if (old) old.remove();
-        var t = document.createElement('div'), r = b.getBoundingClientRect(); t.className = 'phx-dsoon'; t.textContent = RU ? 'Светлая тема — в ближайших обновлениях' : 'Light mode is coming in the next updates';
-        t.style.cssText = 'position:fixed;z-index:100000;left:' + Math.max(8, Math.min(innerWidth - 268, r.left + r.width / 2 - 130)) + 'px;top:' + (r.bottom + 10) + 'px;width:260px;padding:10px 12px;border-radius:12px;background:rgba(14,14,20,.97);border:1px solid rgba(253,75,3,.5);color:#fff;font:600 12px/1.4 Arial,sans-serif;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.6)';
-        document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600);
-      });
+      /* 12.12.2026 (test): the switch really changes day / night (live still shows «coming soon») */
+      b.addEventListener('click', function () { set(!day); });
       if (lh) lh.parentNode.insertBefore(b, lh); else document.body.appendChild(b);
       set(day);
     };
+    /* test: the last choice is remembered on this device */
+    try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
     if (day) set(true);
     mount(); setTimeout(mount, 1200);
     /* styles added later by other parts (team page, widgets): rebuild once things settle */
