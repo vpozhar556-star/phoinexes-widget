@@ -856,6 +856,7 @@
     })();
     /* nearest accrual: flip-digit countdown + LED cycle bar + accrual time in London (site time) */
     (function () {
+      if (!document.getElementById('phx-days-css')) { var dcs = document.createElement('style'); dcs.id = 'phx-days-css'; dcs.textContent = '.phx-days{position:relative}.phx-days::after{content:attr(data-u);align-self:center;margin-left:10px;font:600 11px/1.2 Arial,sans-serif;letter-spacing:.04em;color:#9a8f86;white-space:nowrap}'; document.head.appendChild(dcs); }
       var tm = q('.totalItem .timer'), box = cE('.acc'), fl = cE('.acc .flip');
       var dg = ''; for (var z0 = 0; z0 < 6; z0++) dg += (z0 && z0 % 2 === 0 ? '<i>:</i>' : '') + '<span>0</span>'; fl.innerHTML = dg;
       if (!tm) return;
@@ -871,7 +872,9 @@
       var two = function (v) { v = Math.min(99, v); return (v < 10 ? '0' : '') + v; };
       var tick = function () {
         var now = Date.now() + off, left = Math.max(0, Math.floor((en - now) / 1000)), q2 = Math.max(0, Math.min(1, (now - st) / (en - st))), kk = Math.min(23, Math.floor(q2 * 24));
-        var str = two(Math.floor(left / 3600)) + two(Math.floor(left % 3600 / 60)) + two(left % 60);
+        /* 13.12.2026: more than a day to go (e.g. accruals from 15.01) — days : hours : minutes, with a small «дн · ч · мин» note (the hours used to stop at 99) */
+        var dm = left >= 86400, str = dm ? two(Math.floor(left / 86400)) + two(Math.floor(left % 86400 / 3600)) + two(Math.floor(left % 3600 / 60)) : two(Math.floor(left / 3600)) + two(Math.floor(left % 3600 / 60)) + two(left % 60);
+        if (dm !== fl.classList.contains('phx-days')) { fl.classList.toggle('phx-days', dm); fl.setAttribute('data-u', RU ? 'дн · ч · мин' : 'd · h · min'); }
         for (var i = 0; i < 6; i++) if (ds[i].textContent !== str[i]) { ds[i].textContent = str[i]; ds[i].classList.remove('fx'); void ds[i].offsetWidth; ds[i].classList.add('fx'); }
         pcE.textContent = Math.floor(q2 * 100) + '%';
         if (kk !== lk) { lk = kk; [].forEach.call(segs, function (e, i) { e.className = i < kk ? 'on' : (i === kk ? 'cur' : ''); }); }
@@ -3654,7 +3657,8 @@
     var tick = function () {
       L.forEach(function (d) {
         var now = Date.now() + d.off, left = Math.max(0, Math.floor((d.en - now) / 1000)), q = Math.max(0, Math.min(1, (now - d.st) / (d.en - d.st)));
-        var s = two(Math.min(99, Math.floor(left / 3600))) + two(Math.floor(left % 3600 / 60)) + two(left % 60), kk = Math.min(23, Math.floor(q * 24));
+        var dm = left >= 86400, s = dm ? two(Math.min(99, Math.floor(left / 86400))) + two(Math.floor(left % 86400 / 3600)) + two(Math.floor(left % 3600 / 60)) : two(Math.min(99, Math.floor(left / 3600))) + two(Math.floor(left % 3600 / 60)) + two(left % 60), kk = Math.min(23, Math.floor(q * 24));
+        var fe = d.ds[0] && d.ds[0].parentNode; if (fe && dm !== fe.classList.contains('phx-days')) { fe.classList.toggle('phx-days', dm); fe.setAttribute('data-u', RU ? 'дн · ч · мин' : 'd · h · min'); }
         for (var i = 0; i < 6; i++) if (d.ds[i].textContent !== s[i]) { d.ds[i].textContent = s[i]; d.ds[i].classList.remove('fx'); void d.ds[i].offsetWidth; d.ds[i].classList.add('fx'); }
         d.pc.textContent = Math.floor(q * 100) + '%';
         if (kk !== d.lk) { d.lk = kk; [].forEach.call(d.sg, function (e, j) { e.className = j < kk ? 'on' : (j === kk ? 'cur' : ''); }); }
