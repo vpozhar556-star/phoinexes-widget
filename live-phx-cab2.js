@@ -182,7 +182,7 @@
   /* ---------- plan pictures: the PHOINEXES eye set (plan-<name>.webp) on every plan card ---------- */
   (function () {
     /* Medium plans (nova … elysium) keep their own pictures everywhere, as on «Инвестировать» */
-    var PL = 'prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus pyrogenesis'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
+    var PL = 'prometheus supreme solaris firebird wildfire alfa enigma pulsar prime triumph titanus pyrogenesis vacuum skyline immortal radiance aurora eternity'.split(' '), B = 'https://vpozhar556-star.github.io/phoinexes-widget/plan-';
     var run = function () {
       [].forEach.call(document.querySelectorAll('.planHead .name'), function (nm) {
         var k = (nm.textContent || '').trim().toLowerCase(); if (k === 'alpha') k = 'alfa'; if (PL.indexOf(k) < 0) return;
@@ -1084,7 +1084,7 @@
 
   /* ---------- «Инвестировать»: every next plan a step more orange, the last one red-orange ---------- */
   (function () {
-    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
+    var panes = ['#plans-medium', '#plans-pulse', '#plans-pulsepro', '#plans-pro'].map(function (s) { return document.querySelector(s); }).filter(Boolean); if (!panes.length) return;
     var hsl = function (h, s, l) { return 'hsl(' + h.toFixed(1) + ' ' + s + '% ' + l.toFixed(1) + '%)'; };
     var paint = function () {
       panes.forEach(function (p) {
@@ -1097,7 +1097,7 @@
       });
     };
     /* each plan in the colours of its own picture (the eye set): hue, saturation */
-    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85], vacuum: [205, 85], skyline: [28, 95], immortal: [14, 95], radiance: [40, 95], aurora: [285, 80], eternity: [75, 75] };
     var tint = function () {
       panes.forEach(function (p) {
         if (p.id === 'plans-medium') return;
@@ -3593,7 +3593,7 @@
 
   /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
   (function () {
-    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85] };
+    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85], vacuum: [205, 85], skyline: [28, 95], immortal: [14, 95], radiance: [40, 95], aurora: [285, 80], eternity: [75, 75] };
     var run = function () {
       [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
         var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
