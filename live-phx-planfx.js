@@ -1,4 +1,4 @@
-/* PHOINEXES — live effect in the eye of every plan picture (test mode): main page plan slider, «Инвестировать», «Мои активы» and wherever a PHOINEXES eye picture is shown.
+/* PHOINEXES — live effect in the eye of every plan picture (test mode, + New Year plans with their own eye): main page plan slider, «Инвестировать», «Мои активы» and wherever a PHOINEXES eye picture is shown.
    Each picture gets its own small canvas; the effect stays inside the eye opening (under the lids) and starts at the pupil.
    Only pictures on screen are animated (at most 3 at a time, 1 on phones); colours come from the picture itself. */
 (function () {
@@ -12,7 +12,8 @@
     firebird: 'embers', pyrogenesis: 'embers', wildfire: 'wild', prometheus: 'flame',
     alfa: 'rise', alpha: 'rise', enigma: 'mist', pulsar: 'rings', prime: 'twinkle', supreme: 'crown',
     triumph: 'glint', solaris: 'sun', titanus: 'arcs',
-    nova: 'twinkle', helix: 'rain', quantum: 'rings', titan: 'arcs', genesis: 'embers', elysium: 'crown'
+    nova: 'twinkle', helix: 'rain', quantum: 'rings', titan: 'arcs', genesis: 'embers', elysium: 'crown',
+    vacuum: 'frost', skyline: 'fireworks', immortal: 'embers', radiance: 'starburst', aurora: 'aurora', eternity: 'infinity'
   };
   /* the PHOINEXES marks in the eye: how many (Pulse + → 2, Pulse Pro → 3), size, see-through level and each plan's own motion */
   var STY = {
@@ -22,18 +23,30 @@
     enigma: { n: 3, sp: .7, z: .3, a: .5, m: 'ghost' }, pulsar: { n: 3, sp: .5, z: .24, a: .38, m: 'pulse', rev: 1 },
     prime: { n: 3, sp: .3, z: .23, a: .4, m: 'twinkle' }, triumph: { n: 3, sp: .26, z: .25, a: .38, m: 'regal', rev: 1 },
     titanus: { n: 3, sp: .55, z: .24, a: .38, m: 'volt' }, pyrogenesis: { n: 2, sp: .5, z: .25, a: .36, m: 'trail', rev: 1 },
+    vacuum: { n: 3, sp: .5, z: .26, a: .45, m: 'ghost' }, skyline: { n: 3, sp: .3, z: .23, a: .4, m: 'twinkle' },
+    immortal: { n: 3, sp: .9, z: .22, a: .36, m: 'flick' }, radiance: { n: 3, sp: .35, z: .25, a: .38, m: 'pulse' },
+    aurora: { n: 3, sp: .5, z: .24, a: .4, m: 'pulse', rev: 1 }, eternity: { n: 3, sp: .26, z: .25, a: .38, m: 'regal' },
     _: { n: 1, sp: .3, z: .24, a: .32, m: '' }
   };
   /* fallback colours when the picture cannot be read */
-  var COL = { embers: [255, 120, 30], wild: [255, 70, 20], flame: [255, 140, 40], rain: [52, 211, 153], rise: [52, 211, 153], mist: [168, 85, 247], rings: [80, 180, 255], twinkle: [255, 210, 120], crown: [255, 200, 90], glint: [255, 200, 90], sun: [255, 170, 60], arcs: [150, 200, 255] };
+  var COL = { embers: [255, 120, 30], wild: [255, 70, 20], flame: [255, 140, 40], rain: [52, 211, 153], rise: [52, 211, 153], mist: [168, 85, 247], rings: [80, 180, 255], twinkle: [255, 210, 120], crown: [255, 200, 90], glint: [255, 200, 90], sun: [255, 170, 60], arcs: [150, 200, 255], frost: [140, 205, 255], fireworks: [255, 190, 90], starburst: [255, 210, 110], aurora: [150, 120, 255], infinity: [235, 200, 90] };
   /* the PHOINEXES eye pictures share one layout: the pupil's centre, its size and the eye opening (between the lids),
      as shares of the picture's width / height — measured on the pictures themselves */
   var EYE0 = [0.792, 0.418], R_PUP = 0.095, R_IRIS = 0.44;
   var LID = [[0.722, 0.57], [0.733, 0.45], [0.75, 0.37], [0.775, 0.30], [0.81, 0.265], [0.85, 0.24], [0.885, 0.235], [0.9, 0.27], [0.902, 0.36], [0.895, 0.47], [0.877, 0.565], [0.848, 0.64], [0.81, 0.69], [0.772, 0.685], [0.742, 0.645]];
+  /* New Year plan pictures (12.12.2026) have their own eye: pupil [x, y, radius] and the iris ellipse [cx, cy, rx, ry], in pixels of the 1600x420 picture */
+  var GEO = {
+    vacuum: { p: [1219, 213, 34], l: [[1062, 245], [1090, 182], [1150, 150], [1220, 141], [1290, 144], [1345, 165], [1375, 215], [1378, 260], [1355, 300], [1300, 325], [1220, 334], [1140, 321], [1085, 290]] },
+    skyline: { p: [1273, 200, 30], l: [[1093, 225], [1120, 165], [1170, 131], [1240, 116], [1320, 113], [1395, 123], [1427, 180], [1420, 250], [1390, 290], [1320, 315], [1240, 318], [1160, 305], [1110, 270]] },
+    immortal: { p: [1217, 182, 30], l: [[1047, 220], [1087, 148], [1167, 122], [1267, 120], [1333, 134], [1377, 193], [1360, 253], [1280, 287], [1200, 293], [1107, 273], [1060, 253]] },
+    radiance: { p: [1225, 223, 38], l: [[1060, 253], [1113, 178], [1200, 145], [1287, 141], [1347, 154], [1370, 207], [1347, 280], [1267, 322], [1173, 326], [1093, 303]] },
+    aurora: { p: [1232, 187, 44], l: [[1040, 227], [1087, 134], [1167, 99], [1267, 92], [1347, 114], [1400, 193], [1373, 273], [1280, 316], [1187, 319], [1080, 287]] },
+    eternity: { p: [1190, 190, 32], l: [[1017, 213], [1067, 141], [1133, 111], [1233, 106], [1313, 124], [1367, 193], [1347, 260], [1267, 306], [1167, 309], [1060, 280]] }
+  };
 
   var N = function (n) { return MOB ? Math.round(n * .55) : n; };
   var st = document.createElement('style');
-  st.textContent = 'canvas.phx-pfx{position:absolute;pointer-events:none;z-index:1;mix-blend-mode:screen}';
+  st.textContent = 'canvas.phx-pfx{position:absolute;pointer-events:none;z-index:1;mix-blend-mode:screen}html.phx-day canvas.phx-pfx{mix-blend-mode:normal}';
   document.head.appendChild(st);
 
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
@@ -68,13 +81,13 @@
 
   /* the PHOINEXES mark (white on transparent) for the «sharingan» */
   var MARK = new Image(); MARK.src = 'data:image/png;base64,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';
-  var RE = /phoinexes-widget\/plan-([a-z]+)\.webp/i;
+  var RE = /phoinexes-widget\/(?:day\/)?plan-([a-z]+)\.webp/i;
   var srcOf = function (el) { if (el.tagName === 'IMG') return el.currentSrc || el.src || ''; var m = /url\(["']?([^"')]+)/.exec(getComputedStyle(el).backgroundImage || ''); return m ? m[1] : ''; };
 
   /* one effect on one picture element (an <img> with object-fit, or a block with a background picture) */
   var Fx = function (el, name) {
     var cv = document.createElement('canvas'); cv.className = 'phx-pfx'; cv.setAttribute('aria-hidden', 'true');
-    var tint = null, tintC = '', cx = cv.getContext('2d'), BLUR = 'filter' in cx, W = 0, H = 0, P = [], EX = 0, EY = 0, RP = 0, RI = 0, POLY = [], arcsT = 0, arcsNow = [];
+    var NY = 0, FW = [], fwT = 0, SN = [], tint = null, tintC = '', cx = cv.getContext('2d'), BLUR = 'filter' in cx, W = 0, H = 0, P = [], EX = 0, EY = 0, RP = 0, RI = 0, POLY = [], arcsT = 0, arcsNow = [];
     var kind = KIND[name] || 'twinkle', col = name === 'alfa' ? [52, 211, 153] : COL[kind];
     var parent = el.parentNode; if (!parent) return null;
     if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
@@ -90,13 +103,17 @@
         case 'mist': p.r = rnd(RI * .18, RI * .34); p.va = rnd(.002, .005); p.max = rnd(300, 520); break;
         case 'rings': p.r = rnd(.6, 1.4); p.va = rnd(.004, .01); break;
         case 'sun': p.vd = rnd(-.15, .15); p.va = rnd(.003, .008); break;
+        case 'frost': p.r = rnd(2.4, 5.5); p.va = rnd(.0015, .004) * (Math.random() < .5 ? -1 : 1); p.rot = rnd(0, 6.28); p.spin = rnd(-.02, .02); p.max = rnd(160, 320); break;
+        case 'starburst': p.va = rnd(.001, .003); p.r = rnd(1.2, 2.6); p.max = rnd(90, 180); break;
+        case 'aurora': p.va = rnd(.004, .01); p.r = rnd(.8, 1.8); p.hue = rnd(0, 360); break;
+        case 'infinity': p.u = rnd(0, 6.2832); p.vu = rnd(.006, .013); p.off = rnd(-1, 1); p.r = rnd(.9, 2.1); p.max = rnd(220, 420); break;
         default: p.va *= .4;
       }
       if (fresh) p.life = rnd(0, p.max);
       return p;
     };
     var reset = function () {
-      var n = { embers: 46, flame: 52, wild: 56, rain: 40, rise: 80, mist: 14, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
+      var n = { frost: 20, starburst: 24, aurora: 26, infinity: 44, fireworks: 0, embers: 46, flame: 52, wild: 56, rain: 40, rise: 80, mist: 14, twinkle: 30, crown: 34, rings: 22, glint: 24, sun: 30, arcs: 14 }[kind] || 30;
       P = []; for (var i = 0; i < N(n); i++) P.push(spawn(true));
     };
     var bolt = function (x1, y1, x2, y2, c, a) {
@@ -116,8 +133,16 @@
       var pos = (el.tagName === 'IMG' ? cs.objectPosition : cs.backgroundPosition) || '50% 50%', fit = el.tagName === 'IMG' ? cs.objectFit : cs.backgroundSize;
       var pp = pos.split(/\s+/), px = /%$/.test(pp[0]) ? parseFloat(pp[0]) / 100 : .5, py = /%$/.test(pp[1] || '') ? parseFloat(pp[1]) / 100 : .5;
       var s = fit === 'contain' ? Math.min(W / NW, H / NH) : Math.max(W / NW, H / NH), dw = NW * s, dh = NH * s, ox = (W - dw) * px, oy = (H - dh) * py;
-      EX = ox + EYE0[0] * dw; EY = oy + EYE0[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
-      POLY = LID.map(function (q) { return [ox + q[0] * dw, oy + q[1] * dh]; });
+      var g = GEO[name];
+      if (g) {
+        /* the traced eye opening; the effect's radius = the free room round the pupil, so nothing reaches the lids or the brow */
+        EX = ox + g.p[0] * s; EY = oy + g.p[1] * s; RP = g.p[2] * s; POLY = g.l.map(function (q) { return [ox + q[0] * s, oy + q[1] * s]; });
+        var dm = 1e9; for (var q = 0; q < g.l.length; q++) { var A = g.l[q], Bq = g.l[(q + 1) % g.l.length], vx = Bq[0] - A[0], vy = Bq[1] - A[1], tt = Math.max(0, Math.min(1, ((g.p[0] - A[0]) * vx + (g.p[1] - A[1]) * vy) / (vx * vx + vy * vy))), dx = A[0] + vx * tt - g.p[0], dy = A[1] + vy * tt - g.p[1]; dm = Math.min(dm, Math.sqrt(dx * dx + dy * dy)); }
+        RI = dm * .96 * s; NY = 1;
+      } else {
+        EX = ox + EYE0[0] * dw; EY = oy + EYE0[1] * dh; RP = R_PUP * dh; RI = R_IRIS * dh;
+        POLY = LID.map(function (q) { return [ox + q[0] * dw, oy + q[1] * dh]; });
+      }
       reset();
     };
     var draw = function (now) {
@@ -129,6 +154,45 @@
     var br = .10 + .06 * Math.sin(t * 1.6), gl = cx.createRadialGradient(EX, EY, RP * .9, EX, EY, RI);
     gl.addColorStop(0, rgba(col, br)); gl.addColorStop(1, rgba(col, 0)); cx.fillStyle = gl; cx.beginPath(); cx.arc(EX, EY, RI, 0, TAU); cx.fill();
 
+    if (NY) {
+      /* New Year plans — tech: a thin HUD ring round the pupil (segments turning one way, a dotted ring the other; 12.12: the running light ball removed) */
+      var RH = RP + (RI - RP) * .8;
+      /* 12.12: no HUD lines on Aurora (the operator asked) */
+      if (kind !== 'aurora') {
+      cx.lineWidth = 1.2; cx.strokeStyle = rgba(c2, .3);
+      for (var hs = 0; hs < 4; hs++) { var h0 = t * .35 + hs * TAU / 4; cx.beginPath(); cx.arc(EX, EY, RH, h0, h0 + .85); cx.stroke(); }
+      if (cx.setLineDash) { cx.setLineDash([2, 6]); cx.strokeStyle = rgba(c2, .22); cx.beginPath(); cx.arc(EX, EY, RH * .88, -t * .25, -t * .25 + TAU); cx.stroke(); cx.setLineDash([]); }
+      }
+      /* winter: a few soft snow points drifting down inside the eye */
+      if (!SN.length) for (var sn = 0; sn < N(12); sn++) SN.push({ x: rnd(-RI, RI), y: rnd(-RI, RI), v: rnd(.12, .35), r: rnd(.7, 1.6), w: rnd(0, 6.28) });
+      cx.fillStyle = 'rgba(255,255,255,.55)';
+      SN.forEach(function (f) { f.y += f.v; f.w += .02; if (f.y > RI) { f.y = -RI; f.x = rnd(-RI, RI); } var fx = EX + f.x + Math.sin(f.w) * 3, fy = EY + f.y; cx.beginPath(); cx.arc(fx, fy, f.r, 0, TAU); cx.fill(); });
+    }
+    if (kind === 'fireworks') {
+      /* Skyline: small fireworks popping inside the eye */
+      if (now - fwT > (fwT ? rnd(550, 1200) : 0)) { fwT = now; var fa = rnd(0, TAU), fd = rnd(RP * 1.7, RI * .72), bx = EX + Math.cos(fa) * fd, by = EY + Math.sin(fa) * fd, hue = [[255, 210, 120], [255, 160, 70], [255, 240, 200], [255, 120, 90]][Math.random() * 4 | 0];
+        for (var fk2 = 0, fn = N(20); fk2 < fn; fk2++) { var fan = fk2 / fn * TAU + rnd(-.1, .1), sp = rnd(.5, 1.25) * RI * .012; FW.push({ x: bx, y: by, vx: Math.cos(fan) * sp, vy: Math.sin(fan) * sp, l: 0, c: hue }); } }
+      cx.lineCap = 'round';
+      FW = FW.filter(function (k) { k.l += 1; k.x += k.vx; k.y += k.vy; k.vx *= .965; k.vy = k.vy * .965 + .012; var al = 1 - k.l / 60; if (al <= 0) return false;
+        cx.strokeStyle = rgba(k.c, al * .9); cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(k.x - k.vx * 3, k.y - k.vy * 3); cx.lineTo(k.x, k.y); cx.stroke(); return true; });
+    }
+    if (kind === 'starburst') {
+      /* Radiance: the star's four long rays turning slowly and breathing */
+      for (var rs = 0; rs < 4; rs++) { var ra = t * .12 + rs * Math.PI / 2 + Math.PI / 4, rl = RP + (RI - RP) * (.75 + .2 * Math.sin(t * 1.7 + rs)), rg = cx.createLinearGradient(EX, EY, EX + Math.cos(ra) * rl, EY + Math.sin(ra) * rl);
+        rg.addColorStop(0, rgba([255, 250, 230], .55)); rg.addColorStop(1, rgba(col, 0)); cx.strokeStyle = rg; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(EX + Math.cos(ra) * RP, EY + Math.sin(ra) * RP); cx.lineTo(EX + Math.cos(ra) * rl, EY + Math.sin(ra) * rl); cx.stroke(); }
+    }
+    if (kind === 'aurora') {
+      /* Aurora: northern-light ribbons flowing round the pupil, colours slowly changing */
+      cx.lineCap = 'round';
+      for (var ab = 0; ab < 3; ab++) { var arr = RP * 1.25 + (RI - RP) * (.18 + .22 * ab), ast = t * (.3 + .1 * ab) * (ab % 2 ? -1 : 1) + ab * 2.1, hh = (t * 30 + ab * 110) % 360;
+        cx.strokeStyle = 'hsla(' + hh.toFixed(0) + ',90%,65%,.34)'; cx.lineWidth = 3.2 - ab * .6; cx.beginPath();
+        for (var ai = 0; ai <= 30; ai++) { var aa = ast + ai / 30 * 2.2, ar = arr * (1 + .06 * Math.sin(aa * 3 + t * 2)); if (ai) cx.lineTo(EX + Math.cos(aa) * ar, EY + Math.sin(aa) * ar); else cx.moveTo(EX + Math.cos(aa) * ar, EY + Math.sin(aa) * ar); }
+        cx.stroke(); }
+    }
+    if (kind === 'frost') {
+      /* Vacuum: a cold breathing halo round the snowflake */
+      var fh = cx.createRadialGradient(EX, EY, RP * .8, EX, EY, RI * .85); fh.addColorStop(0, rgba(c2, .2 + .1 * Math.sin(t * 1.2))); fh.addColorStop(1, rgba(col, 0)); cx.fillStyle = fh; cx.beginPath(); cx.arc(EX, EY, RI * .85, 0, TAU); cx.fill();
+    }
     if (kind === 'rings') {
       for (var r = 0; r < 3; r++) { var ph = (t * .45 + r / 3) % 1, rr = RP + ph * (RI - RP), al = Math.sin(ph * Math.PI) * .6; cx.strokeStyle = rgba(c2, al); cx.lineWidth = 1.6; cx.beginPath(); cx.arc(EX, EY, rr, 0, TAU); cx.stroke(); }
     }
@@ -159,7 +223,7 @@
     if (MARK.complete && MARK.naturalWidth) {
       if (!tint || tintC !== c2.join()) { tintC = c2.join(); tint = document.createElement('canvas'); tint.width = tint.height = 80; var tg = tint.getContext('2d'); tg.drawImage(MARK, 0, 0, 80, 80); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = rgba(c2, 1); tg.fillRect(0, 0, 80, 80); }
       var S = STY[name] || STY._, shR = RP + (RI - RP) * .42, shZ = (RI - RP) * S.z, shA = t * S.sp * (S.rev ? -1 : 1), m = S.m;
-      cx.strokeStyle = rgba(c2, .14 * S.a / .4); cx.lineWidth = 1; cx.beginPath(); cx.arc(EX, EY, shR, 0, TAU); cx.stroke();
+      if (kind !== 'aurora') { cx.strokeStyle = rgba(c2, .14 * S.a / .4); cx.lineWidth = 1; cx.beginPath(); cx.arc(EX, EY, shR, 0, TAU); cx.stroke(); }
       var mk = function (x, y, rot, z, al) { cx.save(); cx.translate(x, y); cx.rotate(rot); cx.globalAlpha = Math.max(0, Math.min(1, al)); cx.drawImage(tint, -z / 2, -z / 2, z, z); cx.restore(); };
       cx.shadowColor = rgba(c2, .6); cx.shadowBlur = MOB ? 0 : 6;
       var pts = [];
@@ -202,9 +266,32 @@
         cx.strokeStyle = gr; cx.lineWidth = p.r; cx.beginPath(); cx.moveTo(x, y - p.len); cx.lineTo(x, y); cx.stroke();
         continue;
       }
+      if (kind === 'infinity') {
+        /* Eternity: golden sparks running along the ∞ of the pupil */
+        p.u += p.vu; if (p.life > p.max) { P[n] = spawn(false); continue; }
+        var ia = Math.min(RI * .95, RP * 2.7), den = 1 + Math.sin(p.u) * Math.sin(p.u), ix = EX + ia * Math.cos(p.u) / den, iy = EY + ia * Math.sin(p.u) * Math.cos(p.u) / den + p.off * RP * .25;
+        var ig = cx.createRadialGradient(ix, iy, 0, ix, iy, p.r * 3); ig.addColorStop(0, rgba([255, 250, 220], .95 * fade)); ig.addColorStop(.4, rgba(c2, .6 * fade)); ig.addColorStop(1, rgba(col, 0));
+        cx.fillStyle = ig; cx.beginPath(); cx.arc(ix, iy, p.r * 3, 0, TAU); cx.fill();
+        continue;
+      }
       p.a += p.va; p.d += p.vd;
       if (p.life > p.max || p.d > RI * 1.02 || p.d < RP * .9) { P[n] = spawn(false); continue; }
       var px2 = EX + Math.cos(p.a) * p.d, py2 = EY + Math.sin(p.a) * p.d;
+      if (kind === 'frost') {
+        /* a small six-armed snowflake turning slowly */
+        p.rot += p.spin; cx.save(); cx.translate(px2, py2); cx.rotate(p.rot); cx.strokeStyle = rgba([235, 248, 255], .85 * fade); cx.lineWidth = .9; cx.beginPath();
+        for (var fa2 = 0; fa2 < 6; fa2++) { var cs = Math.cos(fa2 * Math.PI / 3), sn2 = Math.sin(fa2 * Math.PI / 3); cx.moveTo(0, 0); cx.lineTo(cs * p.r, sn2 * p.r); cx.moveTo(cs * p.r * .55 - sn2 * p.r * .22, sn2 * p.r * .55 + cs * p.r * .22); cx.lineTo(cs * p.r * .55 + sn2 * p.r * .22, sn2 * p.r * .55 - cs * p.r * .22); }
+        cx.stroke(); cx.restore(); continue;
+      }
+      if (kind === 'starburst') {
+        var sb = (.5 + .5 * Math.sin(t * 3.4 + n * 1.9)) * fade, sz = p.r * (1.5 + sb * 2.5);
+        cx.fillStyle = rgba([255, 245, 210], .85 * sb); cx.beginPath(); cx.moveTo(px2, py2 - sz); cx.quadraticCurveTo(px2, py2, px2 + sz, py2); cx.quadraticCurveTo(px2, py2, px2, py2 + sz); cx.quadraticCurveTo(px2, py2, px2 - sz, py2); cx.quadraticCurveTo(px2, py2, px2, py2 - sz); cx.fill();
+        continue;
+      }
+      if (kind === 'aurora') {
+        p.hue = (p.hue + .6) % 360; cx.fillStyle = 'hsla(' + p.hue.toFixed(0) + ',95%,72%,' + (.85 * fade).toFixed(3) + ')'; cx.beginPath(); cx.arc(px2, py2, p.r, 0, TAU); cx.fill();
+        continue;
+      }
       if (kind === 'mist') {
         var gm = cx.createRadialGradient(px2, py2, 0, px2, py2, p.r); gm.addColorStop(0, rgba(c2, .5 * fade)); gm.addColorStop(.45, rgba(col, .28 * fade)); gm.addColorStop(1, rgba(col, 0));
         cx.fillStyle = gm; cx.beginPath(); cx.arc(px2, py2, p.r, 0, TAU); cx.fill();
