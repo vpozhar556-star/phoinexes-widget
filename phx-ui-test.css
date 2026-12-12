@@ -68,3 +68,16 @@ html.phx-nyday.phx-day .phx-nydrift{display:block;position:fixed;left:0;right:0;
   filter:drop-shadow(0 -2px 5px rgba(110,155,210,.35))}
 html.phx-nyday.phx-day body{background-image:radial-gradient(900px 520px at 92% -8%,rgba(150,195,240,.28),transparent 60%),radial-gradient(800px 520px at -8% 32%,rgba(150,195,240,.2),transparent 60%)!important}
 @media (prefers-reduced-motion:reduce){html.phx-nyday.phx-day .phx-nysnow{display:none}html.phx-nyday.phx-day .phx-garl i{animation:none}}
+
+/* ---------- 5) day mode fixes (12.12) ---------- */
+/* main page: the hero picture shows through again (the dark base is only for page banners) */
+html.phx-day.phx-day.phx-home section.hero.phx-dz .layoutItem:not(.dark){background-color:transparent!important}
+/* pictures with soft (see-through) edges sit on a dark base, as at night — no grey «smoke» on the light page */
+html.phx-day.phx-day.phx-day.phx-day [class*="phx-bg-"][class],html.phx-day.phx-day.phx-day.phx-day .phx-dz.phx-hasimg[class]{background-color:#0d0d10!important}
+/* plan names over the dark plan pictures stay light */
+html.phx-day .tarifCard .planHead .name,html.phx-day .planCard .planHead .name{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.65)!important}
+
+/* ---------- 6) plan tabs: no yellow blinking glow ---------- */
+html.phx-inv .planTabs>.tabsList li,html .planTabs>.tabsList li{animation:none!important}
+html.phx-inv .planTabs>.tabsList li:nth-child(n+2)>a.phx-gl:not(.active)::after{display:none!important;animation:none!important;box-shadow:none!important}
+html .planTabs>.tabsList>li.phx-nyli>a.phx-nyt::after{animation:none!important}
