@@ -2345,7 +2345,7 @@
     /* term → capital return date (working days skip Sat/Sun) */
     var termOf = function (fm) {
       var vs = [].map.call(fm.querySelectorAll('.planCharItem .value'), tx), t = null;
-      vs.some(function (v) { var m = /(\d+)\s*(\D{0,30})/.exec(v); if (m && /day|дн|дне|день|tag|día|dia|jour|gün|giorn|hari|ngày|วัน|天|日/i.test(m[2])) { t = { n: +m[1], w: true /* 04.12.2026: every plan accrues on working days only */ }; return true; } return false; });
+      vs.some(function (v) { var m = /(\d+)\s*(\D{0,30})/.exec(v); if (m && /day|дн|дне|день|tag|día|dia|jour|gün|giorn|hari|ngày|วัน|天|日/i.test(m[2])) { t = { n: +m[1], w: !/^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test(nameOf(fm)) /* 04.12.2026: every plan accrues on working days only — 13.12.2026: the New Year plans every day */ }; return true; } return false; });
       return t;
     };
     /* 13.12.2026: the old plans (all but the New Year ones) accrue from 15.01.2027 — their dates count from there */
@@ -2437,7 +2437,7 @@
       if (t && btnP) btnP.parentNode.insertBefore(rt, btnP);
       var ret = function () {
         if (!t) return; var lt = oldOf(fm), d = retDate(t, lt);
-        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b>' + (lt ? (RU ? ' · начисления с <b>15.01.2027</b>' : ' · accruals from <b>15.01.2027</b>') : '') + '</span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>' + (incOf(fm) ? '' : '<small style="flex-basis:100%;font-size:10.5px;line-height:1.35;color:#7d7d88">' + (RU ? 'Возврат капитала: В конце начислений' : 'Capital return: At the end of the accruals') + '</small>');
+        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b>' + (lt ? (RU ? ' · начисления с <b>15.01.2027</b>' : ' · accruals from <b>15.01.2027</b>') : '') + '</span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>'; /* 13.12.2026: no «Возврат капитала: В конце начислений» line — the plan card already says it */
         if (rt.__h !== h) { rt.__h = h; rt.innerHTML = h; }
       };
 
@@ -2482,7 +2482,7 @@
       var so = selOf(fm), oo = so && so.options[so.selectedIndex], net = oo ? tx(oo).replace(c, '').replace(/[\d.,\s]+$/, '').trim() : '';
       /* first accrual: in 24 h, Monday if that falls on a weekend; times shown in the visitor's own clock */
       var lon = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
-      var fa = Date.now() + 864e5, wd = new Date(fa).getUTCDay(); if (wd === 6) fa += 2 * 864e5; else if (wd === 0) fa += 864e5;
+      var fa = Date.now() + 864e5, wd = new Date(fa).getUTCDay(); if (!/^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test(nameOf(fm))) { if (wd === 6) fa += 2 * 864e5; else if (wd === 0) fa += 864e5; } /* New Year plans: every day, weekends too */
       var fp = lon(fa), faS = fp.day + '.' + fp.month + ' ' + fp.hour + ':' + fp.minute;
       var im = fm.querySelector('.imageContainer img, img'), src = im ? (im.currentSrc || im.src) : '';
       var bx = ov.querySelector('.bx'); bx.classList.add('phx-ik2');
@@ -2507,7 +2507,7 @@
       /* «Старт» shows the current time (London) and keeps it fresh while the window is open */
       var nwb = ln.children[0].querySelector('b'), nwT = setInterval(function () { if (!document.body.contains(nwb)) return clearInterval(nwT); nwb.textContent = nowS(); }, 10000);
       /* 13.12.2026: the New Year plans accrue every day — no «кроме выходных» for them */
-      var nyP = /^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test(nameOf(fm)), nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = RU ? 'Начисления каждые 24 часа' + (nyP ? '' : ', кроме выходных') : 'Accruals every 24 hours' + (nyP ? '' : ' except weekends');
+      var nyP = /^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test(nameOf(fm)), nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = RU ? 'Начисления каждые 24 часа' + (nyP ? '' : ', кроме выходных') : 'Accruals every 24 hours' + (nyP ? '' : ' except weekends'); if (/^(aurora|eternity)$/i.test(nameOf(fm))) nt.textContent += RU ? ' · вывод — в конце срока' : ' · withdrawal at the end of the term';
       rw.appendChild(nt);
       ov.querySelector('.no').textContent = RU ? 'Отмена' : 'Cancel'; ov.querySelector('.yes').textContent = (RU ? 'Подтвердить' : 'Confirm') + ' →';
       askFor = fm; ov.classList.add('on');
@@ -3394,7 +3394,7 @@
       var day2 = amv * pd2 / 100, all2 = day2 * aN, back2 = inc ? all2 : all2 + amv;
       /* first accrual: open time (London) + 24 h, Monday if that is a weekend */
       var tmm = /(\d{2})\.(\d{2})\.(\d{4})\s+(\d{1,2}):(\d{2})/.exec(tm), t0 = tmm ? Date.UTC(+tmm[3], +tmm[2] - 1, +tmm[1], +tmm[4], +tmm[5]) : lonNow();
-      var fa = t0 + 864e5, w = new Date(fa).getUTCDay(); if (w === 6) fa += 2 * 864e5; else if (w === 0) fa += 864e5;
+      var fa = t0 + 864e5, w = new Date(fa).getUTCDay(); if (!/\b(vacuum|skyline|immortal|radiance|aurora|eternity)\b/i.test(String(pn || pl || ''))) { if (w === 6) fa += 2 * 864e5; else if (w === 0) fa += 864e5; } /* New Year plans: every day, weekends too */
       /* shown in the visitor's own clock (the count itself runs on site time) */
       var lnF = new Date(), dLoc = Date.UTC(lnF.getFullYear(), lnF.getMonth(), lnF.getDate(), lnF.getHours(), lnF.getMinutes(), lnF.getSeconds()) - lonNow(), fd = new Date(fa + Math.round(dLoc / 9e5) * 9e5), faS = ('0' + fd.getUTCDate()).slice(-2) + '.' + ('0' + (fd.getUTCMonth() + 1)).slice(-2) + ' ' + ('0' + fd.getUTCHours()).slice(-2) + ':' + ('0' + fd.getUTCMinutes()).slice(-2);
 
@@ -3424,7 +3424,7 @@
       tick(); var iv = setInterval(function () { if (!document.body.contains(S)) return clearInterval(iv); tick(); }, 1000);
       q('.pg .t span').textContent = RU ? 'Начисления' : 'Accruals'; q('.pg .t b').textContent = aN ? aD + ' / ' + aN : ac;
       requestAnimationFrame(function () { q('.pg s').style.width = aN ? Math.max(2, aD / aN * 100) + '%' : '2%'; });
-      var nyS = /\b(vacuum|skyline|immortal|radiance|aurora|eternity)\b/i.test(String(pn || pl || '').trim()); q('.rw').textContent = RU ? 'Начисления каждые 24 часа' + (nyS ? '' : ', кроме выходных') + '. Все депозиты — в «Мои активы».' : 'Accruals every 24 hours' + (nyS ? '' : ' except weekends') + '. All deposits are in «My assets».';
+      var nyS = /\b(vacuum|skyline|immortal|radiance|aurora|eternity)\b/i.test(String(pn || pl || '').trim()); var enS = /\b(aurora|eternity)\b/i.test(String(pn || pl || '')); q('.rw').textContent = RU ? 'Начисления каждые 24 часа' + (nyS ? '' : ', кроме выходных') + (enS ? ', вывод — в конце срока' : '') + '. Все депозиты — в «Мои активы».' : 'Accruals every 24 hours' + (nyS ? '' : ' except weekends') + (enS ? ', withdrawal at the end of the term' : '') + '. All deposits are in «My assets».';
       var go = q('.go'); go.href = link.href; go.textContent = (RU ? 'Мои планы' : 'My plans') + ' →';
       var closeIt = function () { var x = M.querySelector('[data-micromodal-close]'); if (x) x.click(); else M.classList.remove('is-open'); };
       q('.more').textContent = RU ? 'Открыть ещё' : 'Open another'; q('.more').addEventListener('click', function () { closeIt(); if (!/\/invest\//.test(location.pathname)) location.href = '/invest/'; });

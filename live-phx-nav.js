@@ -267,8 +267,8 @@
         var p = P[cur], a = num(inp.value), ok = a >= p.mn && (!p.mx || a <= p.mx), dl = a * p.d / 100, tot = dl * p.days, back = /конц|end/i.test(p.ret);
         q('.r1').textContent = f2(dl) + ' USDT'; q('.r2').textContent = f2(dl * 5) + ' USDT'; q('.r3').textContent = f2(tot) + ' USDT';
         q('.l4').textContent = back ? L.tc : L.tp; q('.r4').textContent = f2(back ? tot + a : tot) + ' USDT';
-        /* AURORA / ETERNITY: everything in one sum at the end — no daily / 5-day lines */
-        q('.r1').parentNode.style.display = p.end ? 'none' : ''; q('.r2').parentNode.style.display = p.end ? 'none' : ''; if (p.end) { q('.l4').textContent = RU ? 'Всего к получению в конце срока (тело + прибыль):' : 'Total paid at the end of the term (capital + profit):'; q('.r4').textContent = f2(tot + a) + ' USDT'; }
+        /* AURORA / ETERNITY: accrue every day, withdrawn at the end of the term */
+        if (p.end) { q('.l4').textContent = RU ? 'К выводу в конце срока (тело + прибыль):' : 'Withdrawn at the end of the term (capital + profit):'; q('.r4').textContent = f2(tot + a) + ' USDT'; }
         q('.amt small').innerHTML = ok ? L.mm + ' <b>' + f2(p.mn) + ' USDT - ' + f2(p.mx) + ' USDT</b>' : '<em>' + L.bad + ': ' + f2(p.mn) + ' - ' + f2(p.mx) + ' USDT</em>';
         w.classList.toggle('bad', !ok);
       };
@@ -276,7 +276,7 @@
         cur = (i + P.length) % P.length; var p = P[cur], im = p.c.querySelector('.imageContainer img');
         q('.im img').src = im ? (im.currentSrc || im.src) : ''; q('.im img').alt = p.n;
         q('.nm b').textContent = p.n; q('.nm span').textContent = p.pr; q('.v1').textContent = p.term; q('.v3').textContent = p.ret;
-        w.querySelectorAll('.in .rw')[1].querySelector('b').textContent = p.end ? (RU ? 'Одной суммой в конце срока' : 'One sum at the end of the term') : L.accV;
+        w.querySelectorAll('.in .rw')[1].querySelector('b').textContent = p.end ? (RU ? 'Каждые 24 часа · вывод — в конце срока' : 'Every 24 hours · withdrawal at the end of the term') : L.accV;
         var go2 = q('.go'); go2.href = p.href; go2.textContent = L.inv;
         inp.value = String(p.mn); calc();
         [].forEach.call(q('.dots').children, function (d, k) { d.classList.toggle('on', k === cur); });
