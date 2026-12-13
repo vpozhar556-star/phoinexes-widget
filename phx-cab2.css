@@ -2544,3 +2544,15 @@ html.phx-cab2 .cabHeadContent>.phx-htl{display:none!important}
 html.phx-cab2 .cabHeader{position:relative;z-index:100}
 /* 12.12.2026 (test): New Year plan pictures have the eye further left — crop a little left of the edge so the whole eye shows */
 html.phx-cab2 img.phx-pimg[src*="plan-vacuum"],html.phx-cab2 img.phx-pimg[src*="plan-skyline"],html.phx-cab2 img.phx-pimg[src*="plan-immortal"],html.phx-cab2 img.phx-pimg[src*="plan-radiance"],html.phx-cab2 img.phx-pimg[src*="plan-aurora"],html.phx-cab2 img.phx-pimg[src*="plan-eternity"]{object-position:85% 50%!important}
+
+/* 13.12.2026: «Моя команда» — the four top blocks (last partner, bonuses, referral payouts, turnover) half as tall */
+html.phx-cab2 body .cabContent.teamDashboard>.lastPartner,html.phx-cab2 body .cabContent.teamDashboard>.itemPanel.phx-glass.o{padding:12px 16px!important}
+html.phx-cab2 body .cabContent.teamDashboard>.lastPartner .cabLabel,html.phx-cab2 body .cabContent.teamDashboard>.itemPanel.phx-glass.o .cabLabel{font-size:13px!important;line-height:15px!important}
+html.phx-cab2 body .cabContent.teamDashboard>.lastPartner .cabValue,html.phx-cab2 body .cabContent.teamDashboard>.itemPanel.phx-glass.o .cabValue{font-size:21px!important;line-height:24px!important}
+html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3{padding:10px 16px!important}
+html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .items{margin-top:0!important;row-gap:8px!important;column-gap:12px!important}
+html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabIconItem{gap:8px!important;align-items:center!important;min-height:0!important}
+html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabIconItem>*:not(.cabIcon){min-width:0}
+html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabIcon{font-size:20px!important;width:24px!important;height:24px!important;flex:none!important}
+html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabLabel{font-size:11px!important;line-height:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabValue{font-size:13px!important;line-height:16px!important;white-space:nowrap!important}
