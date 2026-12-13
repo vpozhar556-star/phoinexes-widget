@@ -188,7 +188,7 @@
     var dash = $('.cabContent.dashboard'), li = dash && $('.linkInfo', dash); if (!dash || !li || !$('.phx-d2 .orbit .ctr')) return false;
     var sec = el('section', 'cabPanel phx-tools'); sec.innerHTML = '<div class="tth"><h3><i></i><span></span></h3><div class="tbs"></div></div>';
     $('h3 span', sec).textContent = T.h;
-    var tabs = [['goal', '🎯', T.goal], ['snow', '📈', T.snow], ['card', '🪪', T.card], ['ach', '🏆', T.ach], ['lead', '📊', T.lead]];
+    var tabs = [['goal', '🎯', T.goal], ['ach', '🏆', T.ach], ['lead', '📊', T.lead]]; /* 13.12.2026: «Сила реинвеста» and «Карточка» removed */
     var cur = ls('phxToolTab') || 'goal', P = {};
     tabs.forEach(function (t) {
       var b = el('button'); b.type = 'button'; b.dataset.k = t[0]; b.appendChild(icn(t[1])); b.appendChild(el('span', '', t[2])); $('.tbs', sec).appendChild(b);
