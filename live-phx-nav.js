@@ -242,12 +242,13 @@
   var num = function (s) { return parseFloat(String(s || '').replace(/,/g, '.').replace(/[^\d.]/g, '')) || 0; };
   var f2 = function (v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var go = function () {
-    [].forEach.call(document.querySelectorAll('#plans-pulse .tarifsList, #plans-pulsepro .tarifsList'), function (list) {
+    /* 13.12.2026: + the New Year plans (tab «Day-to-day Pulse», pane #phx-ny) */
+    [].forEach.call(document.querySelectorAll('#plans-pulse .tarifsList, #plans-pulsepro .tarifsList, #phx-ny .tarifsList'), function (list) {
       if (list.__phxPs) return;
       var cards = [].slice.call(list.querySelectorAll('.tarifCard')); if (!cards.length) return; list.__phxPs = 1;
       var P = cards.map(function (c) {
         var it = c.querySelectorAll('.planCharItem'), v = function (i) { return it[i] ? [].map.call(it[i].querySelectorAll('.value'), tx) : []; }, a = c.querySelector('.cardResult a[href]');
-        return { c: c, n: tx(c.querySelector('.planHead .name')), pr: tx(c.querySelector('.planHead .profit')), d: num(v(0)[0]), term: v(1)[0] || '', days: num(v(1)[0]), mn: num(v(2)[0]), mx: num(v(2)[1]), ret: v(3)[0] || '', href: a ? a.getAttribute('href') : '/account/' };
+        return { end: /^(aurora|eternity)$/i.test(tx(c.querySelector('.planHead .name'))), c: c, n: tx(c.querySelector('.planHead .name')), pr: tx(c.querySelector('.planHead .profit')), d: num(v(0)[0]), term: v(1)[0] || '', days: num(v(1)[0]), mn: num(v(2)[0]), mx: num(v(2)[1]), ret: v(3)[0] || '', href: a ? a.getAttribute('href') : '/account/' };
       });
       var w = document.createElement('div'); w.className = 'phx-ps';
       w.innerHTML = '<button type="button" class="ar l" aria-label="‹"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
@@ -266,6 +267,8 @@
         var p = P[cur], a = num(inp.value), ok = a >= p.mn && (!p.mx || a <= p.mx), dl = a * p.d / 100, tot = dl * p.days, back = /конц|end/i.test(p.ret);
         q('.r1').textContent = f2(dl) + ' USDT'; q('.r2').textContent = f2(dl * 5) + ' USDT'; q('.r3').textContent = f2(tot) + ' USDT';
         q('.l4').textContent = back ? L.tc : L.tp; q('.r4').textContent = f2(back ? tot + a : tot) + ' USDT';
+        /* AURORA / ETERNITY: everything in one sum at the end — no daily / 5-day lines */
+        q('.r1').parentNode.style.display = p.end ? 'none' : ''; q('.r2').parentNode.style.display = p.end ? 'none' : ''; if (p.end) { q('.l4').textContent = RU ? 'Всего к получению в конце срока (тело + прибыль):' : 'Total paid at the end of the term (capital + profit):'; q('.r4').textContent = f2(tot + a) + ' USDT'; }
         q('.amt small').innerHTML = ok ? L.mm + ' <b>' + f2(p.mn) + ' USDT - ' + f2(p.mx) + ' USDT</b>' : '<em>' + L.bad + ': ' + f2(p.mn) + ' - ' + f2(p.mx) + ' USDT</em>';
         w.classList.toggle('bad', !ok);
       };
@@ -273,6 +276,7 @@
         cur = (i + P.length) % P.length; var p = P[cur], im = p.c.querySelector('.imageContainer img');
         q('.im img').src = im ? (im.currentSrc || im.src) : ''; q('.im img').alt = p.n;
         q('.nm b').textContent = p.n; q('.nm span').textContent = p.pr; q('.v1').textContent = p.term; q('.v3').textContent = p.ret;
+        w.querySelectorAll('.in .rw')[1].querySelector('b').textContent = p.end ? (RU ? 'Одной суммой в конце срока' : 'One sum at the end of the term') : L.accV;
         var go2 = q('.go'); go2.href = p.href; go2.textContent = L.inv;
         inp.value = String(p.mn); calc();
         [].forEach.call(q('.dots').children, function (d, k) { d.classList.toggle('on', k === cur); });

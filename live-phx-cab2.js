@@ -2506,7 +2506,8 @@
       rw.appendChild(ln);
       /* «Старт» shows the current time (London) and keeps it fresh while the window is open */
       var nwb = ln.children[0].querySelector('b'), nwT = setInterval(function () { if (!document.body.contains(nwb)) return clearInterval(nwT); nwb.textContent = nowS(); }, 10000);
-      var nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = RU ? 'Начисления каждые 24 часа, кроме выходных' : 'Accruals every 24 hours except weekends';
+      /* 13.12.2026: the New Year plans accrue every day — no «кроме выходных» for them */
+      var nyP = /^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test(nameOf(fm)), nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = RU ? 'Начисления каждые 24 часа' + (nyP ? '' : ', кроме выходных') : 'Accruals every 24 hours' + (nyP ? '' : ' except weekends');
       rw.appendChild(nt);
       ov.querySelector('.no').textContent = RU ? 'Отмена' : 'Cancel'; ov.querySelector('.yes').textContent = (RU ? 'Подтвердить' : 'Confirm') + ' →';
       askFor = fm; ov.classList.add('on');
@@ -3423,7 +3424,7 @@
       tick(); var iv = setInterval(function () { if (!document.body.contains(S)) return clearInterval(iv); tick(); }, 1000);
       q('.pg .t span').textContent = RU ? 'Начисления' : 'Accruals'; q('.pg .t b').textContent = aN ? aD + ' / ' + aN : ac;
       requestAnimationFrame(function () { q('.pg s').style.width = aN ? Math.max(2, aD / aN * 100) + '%' : '2%'; });
-      q('.rw').textContent = RU ? 'Начисления каждые 24 часа, кроме выходных. Все депозиты — в «Мои активы».' : 'Accruals every 24 hours except weekends. All deposits are in «My assets».';
+      var nyS = /\b(vacuum|skyline|immortal|radiance|aurora|eternity)\b/i.test(String(pn || pl || '').trim()); q('.rw').textContent = RU ? 'Начисления каждые 24 часа' + (nyS ? '' : ', кроме выходных') + '. Все депозиты — в «Мои активы».' : 'Accruals every 24 hours' + (nyS ? '' : ' except weekends') + '. All deposits are in «My assets».';
       var go = q('.go'); go.href = link.href; go.textContent = (RU ? 'Мои планы' : 'My plans') + ' →';
       var closeIt = function () { var x = M.querySelector('[data-micromodal-close]'); if (x) x.click(); else M.classList.remove('is-open'); };
       q('.more').textContent = RU ? 'Открыть ещё' : 'Open another'; q('.more').addEventListener('click', function () { closeIt(); if (!/\/invest\//.test(location.pathname)) location.href = '/invest/'; });

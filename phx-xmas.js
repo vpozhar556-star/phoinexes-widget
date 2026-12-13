@@ -123,7 +123,8 @@
       'html .planTabs>.tabsList li a.phx-nyr>:not(.phx-nybg):not(.linkInner):not(.phx-nysd):not(.phx-shn):not(.phx-emb){position:relative;z-index:1}';
     var realNy = function (ul) {
       /* the developer's New Year tab: the pane that holds a real plan form VACUUM / SKYLINE / … and the site tab that opens it (its id may change: #plans-pro, #phx-ny …) */
-      var f = [].filter.call(document.querySelectorAll('.planTabs form.tarifCard'), function (x) { return /^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test((((x.querySelector('.planHead .name') || {}).textContent) || '').trim()); })[0];
+      /* cabinet: form.tarifCard; «Инвесторам»: div.tarifCard (13.12.2026) — not our own preview copies (.phx-nyc) */
+      var f = [].filter.call(document.querySelectorAll('.planTabs .tarifCard'), function (x) { return !x.classList.contains('phx-nyc') && /^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test((((x.querySelector('.planHead .name') || {}).textContent) || '').trim()); })[0];
       var rp = f && f.closest('.tabContent'); if (!rp || !rp.id) return null;
       return [].filter.call(ul.querySelectorAll(':scope > li > a'), function (a) { return !a.classList.contains('phx-nyt') && (a.getAttribute('href') || '').split('#')[1] === rp.id; })[0] || null;
     };
