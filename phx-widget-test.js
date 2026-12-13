@@ -56,7 +56,9 @@ window.__phxTestFile = true;
 })();
 /* 13.12.2026: top menu items never get a pill (background / frame) — not even for a moment while a page loads; only the line under the item */
 (function(){ try { if (document.getElementById('phx-navflat')) return; var n = document.createElement('style'); n.id = 'phx-navflat';
-  n.textContent = 'html .menuList>li>a,html .menuList a.phx-nl,html .menuList a.phx-nl:hover,html .menuList a.phx-nl.phx-on{background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;transition:color .2s!important}';
+  n.textContent = 'html .menuList>li>a,html .menuList a.phx-nl,html .menuList a.phx-nl:hover,html .menuList a.phx-nl.phx-on{background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;transition:color .2s!important}' +
+    /* the left menu column and the right cards scroll together with the page (no sticky) */
+    'html.phx-cab2 .cabLeftContent,html.phx-cab2 .cabRightContent{position:relative!important;top:auto!important}';
   (document.head || document.documentElement).appendChild(n); } catch (e) {} })();
 /* PHOINEXES site widget — Jivo chat (Cyber Frame) + SUPPORT button + Zoom countdown.
    Edit ONLY the CONFIG block below; the site loads this file automatically. */

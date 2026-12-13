@@ -1099,7 +1099,7 @@
         window.__phxCabHolo = 1; HTOP = ul.getBoundingClientRect().top;
         /* 10.12.2026: no letter generation any more — the items and the blocks under the menu simply fade in one after another */
         var fadeIn = function (e, d, dur) {
-          e.style.opacity = '0'; e.style.transform = 'translateX(-8px)';
+          e.style.opacity = '0'; dur = 500; /* 13.12.2026: plain fade from dark, no slide */
           setTimeout(function () { e.style.transition = 'opacity ' + dur + 'ms ease, transform ' + dur + 'ms ease'; e.style.opacity = '1'; e.style.transform = 'none';
             setTimeout(function () { e.style.transition = ''; e.style.opacity = ''; e.style.transform = ''; }, dur + 80); }, d);
         };
@@ -1127,7 +1127,7 @@
   var GLH = '01#%$▲▼/AIX<>';
   /* 08.12.2026: one top-to-bottom wave for the left menu and the right cards — each piece starts by its height on the screen */
   var HTOP = null;
-  var wave = function (el) { var t = el.getBoundingClientRect().top; if (HTOP === null) HTOP = t; return 200 + Math.max(0, t - HTOP) * 5.6; };
+  var wave = function (el) { return 200; }; /* 13.12.2026: everything appears together */
 
   /* 08.12.2026: menu items — only the letters are generated: random code characters settle into the real text, left to right */
   var SCH = '01#%$<>/\\|AIX*+=';
@@ -1159,6 +1159,10 @@
     }, delay);
   };
   var holoIn = function (el, delay, dur, sm) {
+    /* 13.12.2026: no code-glyph hologram (heavy) — the card simply fades in from dark, together with the rest */
+    if (el.__phxFd) return; el.__phxFd = 1; el.style.opacity = '0';
+    setTimeout(function () { el.style.transition = 'opacity .5s ease'; el.style.opacity = '1'; setTimeout(function () { el.style.transition = ''; el.style.opacity = ''; }, 600); }, 200);
+    return;
     dur = dur || 1700;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     el.classList.add('phx-hz');
