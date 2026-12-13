@@ -42,6 +42,10 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', idle); else idle();
   } catch (e) { try { document.documentElement.classList.remove('phx-veil'); } catch (x) {} }
 })();
+/* 13.12.2026: top menu items never get a pill (background / frame) — not even for a moment while a page loads; only the line under the item */
+(function(){ try { if (document.getElementById('phx-navflat')) return; var n = document.createElement('style'); n.id = 'phx-navflat';
+  n.textContent = 'html .menuList>li>a,html .menuList a.phx-nl,html .menuList a.phx-nl:hover,html .menuList a.phx-nl.phx-on{background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important;transition:color .2s!important}';
+  (document.head || document.documentElement).appendChild(n); } catch (e) {} })();
 /* PHOINEXES site widget — Jivo chat (Cyber Frame) + SUPPORT button + Zoom countdown.
    Edit ONLY the CONFIG block below; the site loads this file automatically. */
 (function(){
