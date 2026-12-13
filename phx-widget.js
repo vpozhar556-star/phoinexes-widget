@@ -72,6 +72,49 @@
   if (window.__phxWidget) return; window.__phxWidget = true;
   /* 13.12.2026: FAQ on phones — the tab row was 16px wider than the screen (sideways scroll) */
   (function(){ try { var s = document.createElement('style'); s.textContent = '@media (max-width:767px){.faqTabs.siteTabs .tabsList{margin-left:0!important;margin-right:0!important}}'; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+  /* 13.12.2026: lighter pages — 1) no live blur behind panels: the panels get a denser background instead;
+     2) cabinet: endless decorative animations play one round, then rest; they play again while the mouse is over their block */
+  (function(){
+    if (window.__phxPerf) return; window.__phxPerf = 1;
+    var R = document.documentElement;
+    var noBlur = function(){
+      try {
+        var all = document.body ? document.body.getElementsByTagName('*') : [], i, e, c, m, a;
+        for (i = 0; i < all.length; i++) {
+          e = all[i]; if (e.__phxNb) continue; c = getComputedStyle(e);
+          if (!c.backdropFilter || c.backdropFilter === 'none') continue; e.__phxNb = 1;
+          m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(c.backgroundColor || ''); a = m ? (m[4] == null ? 1 : +m[4]) : 0;
+          if (a < .8) e.style.setProperty('background-color', m && a > 0 && (+m[1] + +m[2] + +m[3]) < 300 ? 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + Math.min(.92, Math.max(.84, a + .5)).toFixed(2) + ')' : 'rgba(16,16,20,.88)', 'important');
+        }
+      } catch (x) {}
+      if (!document.getElementById('phx-noblur')) { var s = document.createElement('style'); s.id = 'phx-noblur'; s.textContent = '*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'; document.head.appendChild(s); }
+    };
+    var go = function(){ setTimeout(noBlur, 900); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+
+    /* cabinet animations */
+    if (!document.getAnimations) return;
+    var SKIP = /load|spinn|preload|skeleton|progress/i;
+    var soft = function(an){ try { var ci = an.effect.getComputedTiming().currentIteration; if (ci == null) return; an.effect.updateTiming({ iterations: ci + 1 }); } catch (x) { try { an.pause(); } catch (y) {} } };
+    var wake = function(an){ try { an.effect.updateTiming({ iterations: Infinity }); an.play(); } catch (x) {} };
+    var hostOf = function(t){ return (t.closest && t.closest('.cabPanel, .welcomePanel, .phx-d2 > div, .cabContent > *, .cabLeftContent, .cabRightContent')) || t.parentElement || t; };
+    var bind = function(h){
+      if (h.__phxAh) return; h.__phxAh = 1; h.__phxA = [];
+      h.addEventListener('mouseenter', function(){ h.__phxIn = 1; h.__phxA.forEach(wake); });
+      h.addEventListener('mouseleave', function(){ h.__phxIn = 0; h.__phxA.forEach(soft); });
+    };
+    var sweep = function(){
+      if (document.hidden || !document.querySelector('.cabWrapper')) return;
+      document.getAnimations().forEach(function(an){
+        if (an.__phxH) return; var ef = an.effect, t = ef && ef.target; if (!t || !ef.getTiming || ef.getTiming().iterations !== Infinity) return;
+        var cn = (t.getAttribute && (t.getAttribute('class') || '')) + ' ' + (an.animationName || '');
+        if (SKIP.test(cn) || (t.closest && t.closest('jdiv, .phx-zh, [class*="loader"], [class*="Loader"]'))) return;
+        an.__phxH = 1; var h = hostOf(t); bind(h); h.__phxA.push(an); if (!h.__phxIn) soft(an);
+      });
+    };
+    var start = function(){ setTimeout(function(){ sweep(); setInterval(sweep, 4000); }, 3500); };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  })();
 
   /* ===================== CONFIG ===================== */
   var CONFIG = {
