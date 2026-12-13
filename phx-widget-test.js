@@ -1116,6 +1116,32 @@ window.__phxTestFile = true;
       run(); setTimeout(run, 1200); setTimeout(run, 3000);
     })();
 
+    /* 13.12.2026: New Year plans AURORA / ETERNITY pay everything in one sum at the end of the term — the site's own texts showed them as «13.15% daily»,
+       «Every 24 hours» and a daily / 5-day profit. Main page and «Инвесторам»: the card shows the % for the whole term and «one sum at the end»; the calculator hides the daily lines for them. */
+    (function(){
+      if (document.querySelector('.cabLeftContent')) return;
+      var END = /^(aurora|eternity)$/i, RU = /^ru/i.test(document.documentElement.lang || '');
+      var TXT = RU ? 'Тело и прибыль — одной суммой в конце срока' : 'Capital and profit in one sum at the end of the term';
+      var pct = function(nm){ var o = [].filter.call(document.querySelectorAll('select[data-plan-select] option'), function(x){ return (x.value || '').trim().toLowerCase() === nm.toLowerCase(); })[0]; if (!o) return 0; return Math.round((parseFloat(o.getAttribute('data-percent')) || 0) * (parseFloat(o.getAttribute('data-term')) || 0)); };
+      var cards = function(){
+        [].forEach.call(document.querySelectorAll('.planCard .planHead .name, .tarifCard .planHead .name'), function(n){
+          var k = (n.textContent || '').trim(); if (!END.test(k)) return; var c = n.closest('.planCard, .tarifCard'); if (!c || c.__phxEnd) return; c.__phxEnd = 1;
+          var p = pct(k), pf = c.querySelector('.planHead .profit'); if (pf && p) pf.textContent = '(' + p + '% ' + (RU ? 'за срок' : 'total') + ')';
+          /* only the «Accruals» line (on «Инвесторам» the dollar icon is Min / Max) */
+          [].forEach.call(c.querySelectorAll('.planCharItem'), function(it){ var cp = it.querySelector('.caption'), av = it.querySelector('.value'); if (cp && av && /начисл|accrual/i.test(cp.textContent)) av.textContent = TXT; });
+        });
+      };
+      var calc = function(){
+        var sel = document.querySelector('.calcSection select[data-plan-select]'); if (!sel) return;
+        var on = END.test((sel.value || '').trim());
+        ['[data-profit1]', '[data-profit5]'].forEach(function(q){ var e = document.querySelector('.calcSection ' + q), l = e && e.closest('.calcResultLine'); if (l) l.style.display = on ? 'none' : ''; });
+        var pc = document.querySelector('.calcSection .planSlider .swiper-slide-active .planHead .name');
+        [].forEach.call(document.querySelectorAll('.calcSection select[data-plan-select] option'), function(o){ if (END.test((o.value || '').trim()) && !o.__phxEnd) { o.__phxEnd = 1; var p = pct(o.value.trim()); if (p) o.textContent = o.textContent.replace(/\([^)]*\)/, '(' + p + '% ' + (RU ? 'за срок' : 'total') + ')'); } });
+      };
+      var run = function(){ cards(); calc(); };
+      run(); setTimeout(run, 1200); setTimeout(run, 3000); setInterval(calc, 700);
+    })();
+
     /* Plan pictures everywhere (test mode): a live effect in the eye of each plan picture (phx-planfx.js) */
     (function(){
       var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-planfx.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
