@@ -76,6 +76,12 @@
      2) cabinet: endless decorative animations play one round, then rest; they play again while the mouse is over their block */
   (function(){
     if (window.__phxPerf) return; window.__phxPerf = 1;
+    /* top menu: on hover / current page only an orange line under the item — no background, glow or running spark */
+    (function(){ var n = document.createElement('style'); n.id = 'phx-navline'; n.textContent =
+      'html .menuList>li>a:hover,html .menuList a.phx-nl:hover,html .menuList a.phx-nl.phx-on{background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important}' +
+      'html .menuList>li>a:hover::before{animation:none!important;opacity:0!important}' +
+      'html .menuList a.phx-nl.phx-on::after{display:block!important;transform:scaleX(1)!important}';
+      (document.head || R).appendChild(n); })();
     var R = document.documentElement;
     var noBlur = function(){
       try {
@@ -604,6 +610,7 @@
 
     /* Header icon buttons (PDF, YouTube, language, Telegram): "generate" with a scan reveal, once on load and on hover */
     (function(){
+      return; /* 13.12.2026: «generation» effect removed (heavy) */
       var css = document.createElement('style');
       css.textContent = '.phx-gn{position:relative}' +
         '.phx-gn .phx-sc{position:absolute;left:-2px;right:-2px;top:0;height:2px;background:#FD4B03;box-shadow:0 0 8px #FD4B03,0 0 2px #fff;opacity:0;pointer-events:none;z-index:3}' +
@@ -883,6 +890,7 @@
       document.head.appendChild(st);
       var GLC = '01#%$<>/AIX';
       var fx = function(card){
+        return; /* 13.12.2026: plan picture «generation» removed — it made the page hang */
         var ic = card && card.querySelector('.imageContainer'), im = ic && ic.querySelector('img'); if (!im) return;
         im.classList.remove('phx-gen'); void im.offsetWidth; im.classList.add('phx-gen');
         var old = ic.querySelector('canvas.phx-gc'); if (old) old.remove();
