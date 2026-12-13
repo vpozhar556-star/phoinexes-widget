@@ -113,7 +113,7 @@
        (gift picture, open, no padlock) and the locked copy is no longer made, so the card is not shown twice; four cards in one row (phones: two by two) */
     st.textContent += 'html .planTabs>.tabsList.phx-has-ny5{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}html .planTabs .tabsList.phx-has-ny5>li{width:auto!important;max-width:none!important;min-width:0!important}' +
       '@media (max-width:700px){html .planTabs>.tabsList.phx-has-ny5{grid-template-columns:repeat(2,minmax(0,1fr))!important}}' +
-      /* 13.12.2026: no yellow blinking glow on the plan cards */ 'html.phx-inv.phx-inv.phx-inv .planTabs.planTabs>.tabsList>li:nth-child(n){animation:none!important;filter:none!important}' +
+      /* 13.12.2026: no yellow blinking glow on the plan cards */ 'html.phx-inv.phx-inv.phx-inv .planTabs.planTabs>.tabsList>li:nth-child(n){animation:none!important;filter:none!important}html.phx-inv.phx-inv.phx-inv .planTabs.planTabs>.tabsList>li:nth-child(n)>a.phx-gl:not(.active)::after{animation:none!important;opacity:0!important}' +
       /* same width and height as the other plan cards */ 'html .planTabs>.tabsList>li.phx-nyli>a.phx-nyr{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:100%!important;margin:0!important}' +
       'html .planTabs>.tabsList li a.phx-nyr{position:relative;overflow:hidden;box-sizing:border-box!important;background:#070505!important;justify-content:flex-start!important;align-items:center!important}' +
       '.planTabs>.tabsList a.phx-nyr .phx-nybg{position:absolute;inset:0;background-position:right center;background-size:cover;background-repeat:no-repeat;z-index:0;pointer-events:none}' +
