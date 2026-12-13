@@ -70,6 +70,8 @@
     return;
   }
   if (window.__phxWidget) return; window.__phxWidget = true;
+  /* 13.12.2026: FAQ on phones — the tab row was 16px wider than the screen (sideways scroll) */
+  (function(){ try { var s = document.createElement('style'); s.textContent = '@media (max-width:767px){.faqTabs.siteTabs .tabsList{margin-left:0!important;margin-right:0!important}}'; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
 
   /* ===================== CONFIG ===================== */
   var CONFIG = {
@@ -93,11 +95,11 @@
   /* ================================================== */
 
   /* 04.12.2026: «Zoom» tab in the menu — next meeting, live stream, time by country, recordings (phx-zoomhub.js + zoom.json) */
-  (function(){ if (window.__phxZhL) return; window.__phxZhL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomhub.js?v=' + Math.floor(Date.now() / 6e4); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+  (function(){ if (window.__phxZhL) return; window.__phxZhL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomhub.js?v=' + Math.floor(Date.now() / 6e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
   /* 07.12.2026: «Обучение» tab — menu item after «Главная» (site + cabinet header) and after «Мой офис» (cabinet side menu); 5 video lessons, 14 languages, computer / phone, download; English from YouTube (phx-learn.js) */
-  (function(){ if (window.__phxLnL) return; window.__phxLnL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-learn.js?v=' + Math.floor(Date.now() / 6e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+  (function(){ if (window.__phxLnL) return; window.__phxLnL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-learn.js?v=' + Math.floor(Date.now() / 36e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
   /* 08.12.2026: «Победители» tab + «Партнёр дня» and Challenge 2.0 cards in the cabinet sidebar (phx-winners.js) */
-  (function(){ if (window.__phxWnL) return; window.__phxWnL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-winners.js?v=' + Math.floor(Date.now() / 6e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+  (function(){ if (window.__phxWnL) return; window.__phxWnL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-winners.js?v=' + Math.floor(Date.now() / 36e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
   /* 08.12.2026: sign-up confirmation page redesign — big code field, paste, 60 s tips (phx-confirm.js) */
   (function(){ if (window.__phxCfL || !/^\/signup-confirm\/?$/.test(location.pathname)) return; window.__phxCfL = 1; try { var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-confirm.js?v=' + Math.floor(Date.now() / 6e5); s.async = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
   /* 09.12.2026: holiday logo — red knitted Santa hat on the phoenix of the top-left logo (phx-xmas.js); remove after the holidays */
@@ -1536,7 +1538,7 @@
       }
       sync(); setInterval(sync, 1000);
       Object.keys(rows).forEach(function(sym){
-        fetch('https://api.binance.com/api/v3/klines?symbol=' + sym + 'USDT&interval=1h&limit=24').then(function(r){ return r.json(); }).then(function(k){
+        fetch('https://data-api.binance.vision/api/v3/klines?symbol=' + sym + 'USDT&interval=1h&limit=24').then(function(r){ return r.json(); }).then(function(k){
           var cl = k.map(function(x){ return +x[4]; }), mn = Math.min.apply(0, cl), mx = Math.max.apply(0, cl), up = cl[cl.length - 1] >= cl[0];
           var pts = cl.map(function(v, i){ return (i * 54 / (cl.length - 1)).toFixed(1) + ',' + (15 - (v - mn) / ((mx - mn) || 1) * 14).toFixed(1); }).join(' ');
           rows[sym].row.querySelector('svg').innerHTML = '<polyline fill="none" stroke="' + (up ? '#2ee682' : '#ff5a5a') + '" stroke-width="1.2" points="' + pts + '"/>';

@@ -1730,7 +1730,20 @@
       })();
       if (others(oth)) rh.querySelector('.rhK .t').parentNode.appendChild(othBtn(others(oth)));
       if (!X.length) { var m0 = document.createElement('div'); m0.className = 'rhM'; m0.textContent = T.none; L1.appendChild(m0); }
-      X.forEach(function (x) { L1.appendChild(item(x)); });
+      /* 13.12.2026: 30 rows at a time (some partners have 900+ payouts — the full list made the page heavy) */
+      (function () {
+        var RUm = /^ru/i.test(document.documentElement.lang || ''), sh = 0, more = null;
+        var add = function () {
+          var end = Math.min(X.length, sh + 30), fr = document.createDocumentFragment();
+          for (; sh < end; sh++) fr.appendChild(item(X[sh]));
+          if (more) more.remove(); L1.appendChild(fr);
+          if (sh < X.length) {
+            if (!more) { more = document.createElement('button'); more.type = 'button'; more.className = 'phx-rhMore'; more.style.cssText = 'flex:none;margin:4px 0 2px;padding:9px 12px;border-radius:10px;border:1px solid rgba(253,75,3,.45);background:rgba(253,75,3,.1);color:#ffb38a;font:inherit;font-size:13px;cursor:pointer'; more.addEventListener('click', add); }
+            more.textContent = (RUm ? 'Показать ещё' : 'Show more') + ' (' + (X.length - sh) + ')'; L1.appendChild(more);
+          }
+        };
+        add();
+      })();
 
       /* bottom: partners ranked by referral income + payout history of the selected partner */
       var P = {}; X.forEach(function (x) { var p = P[x.user] = P[x.user] || { user: x.user, lvl: x.lvl, usd: 0, oth: {}, list: [] }; if (x.usd) p.usd += x.v; else p.oth[x.cur] = (p.oth[x.cur] || 0) + x.v; p.list.push(x); });
