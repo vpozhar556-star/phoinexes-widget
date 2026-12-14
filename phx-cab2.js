@@ -4729,3 +4729,47 @@
   [300, 1200, 3000, 6000].forEach(function (ms) { setTimeout(run, ms); });
   document.addEventListener('click', function () { setTimeout(run, 400); }, true);
 })();
+
+/* PHX-WDCD 14.12.2026 (test): AURORA / ETERNITY deposits («Мои активы») — countdown to the moment the profit and the deposit can be withdrawn,
+   with an orange bar of the whole term, placed above the next-accrual counter */
+;(function () {
+  var LONG = /^(aurora|eternity)$/i;
+  var RU = function () { return /^ru/i.test(document.documentElement.lang || ''); };
+  var st = document.createElement('style'); st.id = 'phx-wd-css';
+  st.textContent = '.phx-wd{margin:0 0 12px;padding:12px 14px 10px;border-radius:12px;background:linear-gradient(135deg,rgba(255,130,30,.10),rgba(255,90,0,.04));box-shadow:0 0 0 1px rgba(255,140,40,.45) inset}' +
+    '.phx-wd .h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}' +
+    '.phx-wd .h span{font-size:12.5px;font-weight:600;color:#ffcf9a}' +
+    '.phx-wd .h .t{font-size:18px;font-weight:800;color:#ff8a1e;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}' +
+    '.phx-wd .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}' +
+    '.phx-wd .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff5a00,#ff9a2e 70%,#ffc35a);box-shadow:0 0 10px rgba(255,130,30,.7)}' +
+    '.phx-wd small{display:block;margin-top:7px;font-size:11.5px;color:#c9b7a6}';
+  (document.head || document.documentElement).appendChild(st);
+  var two = function (n) { return (n < 10 ? '0' : '') + n; };
+  var fmtD = function (ms) { var d = new Date(ms); return two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + two(d.getHours()) + ':' + two(d.getMinutes()); };
+  var build = function () {
+    [].forEach.call(document.querySelectorAll('.assetsCard'), function (c) {
+      if (c.querySelector('.phx-wd')) return;
+      var nm = c.querySelector('.pn b'); if (!nm || !LONG.test(nm.textContent.trim())) return;
+      var end = +c.dataset.phxEnd, tmb = c.querySelector('.acR .tmb'); if (!end || !tmb) return;
+      var tr = c.querySelector('.acR .tr b'), n = tr ? parseInt(tr.textContent, 10) : 0, start = end - (n || 180) * 864e5;
+      var w = document.createElement('div'); w.className = 'phx-wd';
+      w.innerHTML = '<div class="h"><span></span><b class="t"></b></div><div class="bar"><i></i></div><small></small>';
+      w.querySelector('.h span').textContent = RU() ? 'До вывода средств' : 'Until withdrawal';
+      w.querySelector('small').textContent = (RU() ? 'Вывод прибыли и депозита — ' : 'Profit and deposit withdrawal — ') + fmtD(end);
+      w.__s = start; w.__e = end; tmb.parentNode.insertBefore(w, tmb);
+    });
+  };
+  var k = 0;
+  var tick = function () {
+    if (document.hidden) return;
+    if (k++ % 3 === 0) build();
+    [].forEach.call(document.querySelectorAll('.phx-wd'), function (w) {
+      if (!w.offsetParent || !w.__e) return;
+      var now = Date.now(), left = Math.max(0, w.__e - now), s = Math.floor(left / 1000);
+      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+      w.querySelector('.t').textContent = left ? d + (RU() ? ' д ' : 'd ') + two(h) + ':' + two(m) + ':' + two(x) : (RU() ? 'вывод доступен' : 'available');
+      w.querySelector('.bar i').style.width = (Math.min(1, Math.max(0, (now - w.__s) / (w.__e - w.__s))) * 100).toFixed(2) + '%';
+    });
+  };
+  if (/\/deposits\//.test(location.pathname)) { tick(); setInterval(tick, 1000); }
+})();
