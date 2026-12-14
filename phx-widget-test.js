@@ -18,17 +18,17 @@ window.__phxTestFile = true;
   var fix = function () {
     [].forEach.call(document.querySelectorAll('.planCharItem .value'), function (e) {
       if (e.children.length) return;
-      /* 14.12.2026: VACUUM, SKYLINE, IMMORTAL, RADIANCE accrue every day incl. weekends: show «N дней» / «N days», not «рабочих» */
+      /* 14.12.2026: VACUUM, SKYLINE, IMMORTAL, RADIANCE accrue every day incl. weekends: show «N дней» / «N days», not «рабочих». Wrapped in a <span> so the working-days rule (here and in the live file) skips it. */
       var pc = e.closest('.planCard') || e.closest('.swiper-slide');
       var pn = pc && pc.querySelector('.name');
       var EVD = { VACUUM: 25, SKYLINE: 35, IMMORTAL: 45, RADIANCE: 55 };
       var key = pn ? pn.textContent.trim().toUpperCase() : '';
       if (key && Object.prototype.hasOwnProperty.call(EVD, key)) {
-        if (e.getAttribute('data-phx-evd')) return;
         var tv = e.textContent.trim(), mn = /^(\d+)\s*[^\d%.,\s]/.exec(tv);
         if (mn && +mn[1] === EVD[key] && !/%|USDT|\$/.test(tv)) {
-          e.setAttribute('data-phx-evd', '1');
-          e.textContent = mn[1] + (/^ru/i.test(document.documentElement.lang || '') ? ' дней' : ' days');
+          var sp = document.createElement('span');
+          sp.textContent = mn[1] + (/^ru/i.test(document.documentElement.lang || '') ? ' дней' : ' days');
+          e.textContent = ''; e.appendChild(sp);
         }
         return;
       }
