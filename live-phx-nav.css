@@ -260,3 +260,6 @@ html body .heroInner .layoutGrid>.layoutItem::before{display:none!important}
 /* PHX-PT-SLEEP: the snow/ember particles on the plan tabs (41 endless animations) sleep and wake up only under the mouse — the page stays light */
 html body .phx-pt{animation-play-state:paused!important;will-change:auto!important;box-shadow:none!important}
 html body .planTabs li:hover .phx-pt,html body a:hover .phx-pt{animation-play-state:running!important}
+
+/* PHX-HDR-GAP: the black strip between the logo and the menu — the bar behind them gets the same colour as the blocks */
+html body .siteHeader .headerInner{background-color:rgb(16,16,20)!important}
