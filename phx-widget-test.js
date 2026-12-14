@@ -19,7 +19,7 @@ window.__phxTestFile = true;
     [].forEach.call(document.querySelectorAll('.planCharItem .value'), function (e) {
       if (e.children.length) return;
       /* 14.12.2026: VACUUM, SKYLINE, IMMORTAL, RADIANCE accrue every day incl. weekends: show «N дней» / «N days», not «рабочих». Wrapped in a <span> so the working-days rule (here and in the live file) skips it. */
-      var pc = e.closest('.planCard') || e.closest('.swiper-slide');
+      var pc = e.closest('.planCard, .tarifCard, form') || e.closest('.swiper-slide');
       var pn = pc && pc.querySelector('.name');
       var EVD = { VACUUM: 25, SKYLINE: 35, IMMORTAL: 45, RADIANCE: 55 };
       var key = pn ? pn.textContent.trim().toUpperCase() : '';
