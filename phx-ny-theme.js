@@ -90,7 +90,7 @@
   };
   var caps = function () {
     [].forEach.call(document.querySelectorAll(CAPSEL), function (el) {
-      if (el.__phxNyCap || el.closest('.heroInner') || el.offsetWidth < 160 || el.offsetHeight < 60) return;
+      if (el.__phxNyCap || el.closest('.heroInner, .siteHeader, .cabHeader') || el.offsetWidth < 160 || el.offsetHeight < 60) return;
       el.__phxNyCap = 1; if (!boxed(el)) return;
       var s = getComputedStyle(el); if (s.position === 'static') el.style.position = 'relative';
       var m = /inset\(\s*([\d.]+)px/.exec(s.clipPath || ''), k = m ? parseFloat(m[1]) : 0;
