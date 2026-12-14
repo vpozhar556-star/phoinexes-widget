@@ -4698,11 +4698,13 @@
     var L = ru ? [
       'Начисления <b>каждый день, включая выходные</b>' + (daily ? ' — <b>' + esc(daily) + '</b> в день' : ''),
       'Вывод прибыли и депозита — <b>одной суммой в конце срока</b>',
-      total ? 'Итог за весь срок — <b>' + esc(total) + '</b> от суммы вклада' : ''
+      total ? 'Итог за весь срок — <b>' + esc(total) + '</b> от суммы вклада' : '',
+      'Весь срок ради максимального результата'
     ] : [
       'Accruals <b>every day, weekends included</b>' + (daily ? ' — <b>' + esc(daily) + '</b> a day' : ''),
       'Profit and deposit are withdrawn <b>in one sum at the end of the term</b>',
-      total ? 'Result for the whole term — <b>' + esc(total) + '</b> of the deposit' : ''
+      total ? 'Result for the whole term — <b>' + esc(total) + '</b> of the deposit' : '',
+      'The whole term for the maximum result'
     ];
     it.innerHTML = '<span class="bd">★ ' + (ru ? 'Особый долгосрочный план' : 'Special long-term plan') + '</span><ul>' + L.filter(Boolean).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     term.parentNode.insertBefore(it, term.nextSibling);
