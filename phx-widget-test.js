@@ -18,23 +18,18 @@ window.__phxTestFile = true;
   var fix = function () {
     [].forEach.call(document.querySelectorAll('.planCharItem .value'), function (e) {
       if (e.children.length) return;
-      /* 14.12.2026: all New Year plans (VACUUM, SKYLINE, IMMORTAL, RADIANCE, AURORA, ETERNITY) accrue every day incl. weekends: show «N дней» / «N days», not «рабочих». Wrapped in a <span> so the working-days rule (here and in the live file) skips it. */
-      var pc = e.closest('.planCard, .tarifCard, form') || e.closest('.swiper-slide');
-      var pn = pc && pc.querySelector('.name');
-      var EVD = { VACUUM: 25, SKYLINE: 35, IMMORTAL: 45, RADIANCE: 55, AURORA: 180, ETERNITY: 365 };
-      var key = pn ? pn.textContent.trim().toUpperCase() : '';
-      if (key && Object.prototype.hasOwnProperty.call(EVD, key)) {
-        var tv = e.textContent.trim(), mn = /^(\d+)\s*[^\d%.,\s]/.exec(tv);
-        if (mn && +mn[1] === EVD[key] && !/%|USDT|\$/.test(tv)) {
-          var sp = document.createElement('span');
-          sp.textContent = mn[1] + (/^ru/i.test(document.documentElement.lang || '') ? ' дней' : ' days');
-          e.textContent = ''; e.appendChild(sp);
-        }
-        return;
+      /* 14.12.2026: every plan's term shows «N дней» / «N days» (no «рабочих» / «working»), as asked; wrapped in a <span> so the working-days rule in the live file skips it */
+      var tv = e.textContent.trim(), mn, ru = false;
+      if ((mn = /^(\d+)\s*(?:рабочих\s+)?(?:дней|дня|день)$/i.exec(tv))) ru = true;
+      else if (!(mn = /^(\d+)\s*(?:working\s+)?days?$/i.exec(tv))) {
+        /* other languages already translated: a value that starts with a whole number of days (not %, money or the 24-hour accrual) */
+        mn = /^(\d+)\s*[^\d%.,\s]/.exec(tv);
+        if (!mn || /%|USDT|\$|hour|час|stund|heure|hora|ora|godz|saat/i.test(tv) || +mn[1] === 24) return;
       }
-      var v = e.textContent, t = v.trim(), m;
-      if ((m = /^(\d+)\s*(дней|дня|день)$/i.exec(t))) e.textContent = v.replace(t, m[1] + ' рабочих дней');
-      else if ((m = /^(\d+)\s*days?$/i.exec(t))) e.textContent = v.replace(t, m[1] + ' working days');
+      var k = +mn[1];
+      var w = ru ? ((k % 10 === 1 && k % 100 !== 11) ? 'день' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? 'дня' : 'дней') : (k === 1 ? 'day' : 'days');
+      var sp = document.createElement('span'); sp.textContent = k + ' ' + w;
+      e.textContent = ''; e.appendChild(sp);
     });
   };
   var go = function () { fix(); [700, 2000, 5000].forEach(function (t) { setTimeout(fix, t); }); };
