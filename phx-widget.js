@@ -1183,7 +1183,7 @@
       var built = 0, late = 0, ht = setTimeout(function(){ late = 1; hd.remove(); }, 8000);
       function ok(){ if (built) return; if (late && document.activeElement && form.contains(document.activeElement)) return; built = 1; clearTimeout(ht); try { build(); } catch (e) {} document.documentElement.classList.add('phx-lg'); hd.remove(); }
       function css(u, bad){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; l.onload = ok; l.onerror = bad; document.head.appendChild(l); }
-      css('https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=5', function(){ css('https://cdn.jsdelivr.net/gh/vpozhar556-star/phoinexes-widget@main/phx-login.css', function(){ clearTimeout(ht); hd.remove(); }); });
+      css('https://vpozhar556-star.github.io/phoinexes-widget/phx-login.css?v=6', function(){ css('https://cdn.jsdelivr.net/gh/vpozhar556-star/phoinexes-widget@main/phx-login.css?v=6', function(){ clearTimeout(ht); hd.remove(); }); });
       function build(){
         var card = document.createElement('div'); card.className = 'phx-lgc';
         card.innerHTML = '<div class="rim"></div><i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i><div class="lgT"><span class="k">PHOINEXES &middot; SECURE ACCESS</span></div>';
