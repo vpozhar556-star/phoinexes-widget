@@ -1494,7 +1494,7 @@
         var t = usd > 0 ? Math.min(1, Math.log(usd + 1) / Math.log(10001)) : (a > 0 ? 0.08 : 0);
         c.classList.toggle('phx-bz', !(a > 0)); c.classList.toggle('phx-bg', a > 0);
         c.style.setProperty('--gt', (0.07 + 0.43 * t).toFixed(3));
-        c.title = a > 0 ? (RU ? 'На балансе: ' : 'On balance: ') + a + ' ' + base + (usd ? ' ≈ ' + money(usd) : '') : '';
+        c.title = a > 0 ? (RU ? 'На балансе: ' : 'On balance: ') + a + ' ' + base + (usd ? ' · ' + money(usd) : '') : '';
         var zs = a > 0 && ![].some.call(c.querySelectorAll('.cabLabel + .cabValue'), function (x) { return parseFloat((x.textContent || '').replace(/,/g, '')) > 0; });
         c.classList.toggle('phx-bd', zs); if (zs) c.classList.remove('phx-bg');
         c._phxS = a > 0 ? (zs ? 1e6 : 1e12) + usd : 0;
@@ -2085,7 +2085,7 @@
     }).catch(function () {});
   })();
 
-  /* ---------- «Пополнение» extras: empty coins folded, ≈ $ value of coins, crediting time per network, big QR, last top-ups, live «waiting for the transfer» ---------- */
+  /* ---------- «Пополнение» extras: empty coins folded, · $ value of coins, crediting time per network, big QR, last top-ups, live «waiting for the transfer» ---------- */
   (function () {
     if (location.pathname.indexOf('/wallets/') !== 0) return;
     var f = document.querySelector('.cabContent.transactionForm'); if (!f || f.__phxW2) return; f.__phxW2 = true;
@@ -2112,13 +2112,13 @@
     if (mq.addEventListener) mq.addEventListener('change', fold);
     setTimeout(fold, 350); setTimeout(fold, 1000); setTimeout(fold, 2800); f.addEventListener('change', function () { setTimeout(fold, 80); });
 
-    /* 3 · ≈ $ value under each coin that has something on it */
+    /* 3 · $ value under each coin that has something on it */
     var SY = { BNB: 'BNBUSDT', BTC: 'BTCUSDT', ETH: 'ETHUSDT', TRX: 'TRXUSDT', LTC: 'LTCUSDT', XRP: 'XRPUSDT', DASH: 'DASHUSDT', SOL: 'SOLUSDT', TON: 'TONUSDT', DOGE: 'DOGEUSDT' };
     [].forEach.call(f.querySelectorAll('.currencyLabel'), function (l) {
       var c = tx(l.querySelector('.name')).toUpperCase(), s = l.querySelector('.sum'), a = nm(s && s.textContent); if (!SY[c] || !(a > 0) || l.querySelector('.phx-usd')) return;
       fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=' + SY[c]).then(function (r) { return r.json(); }).then(function (j) {
         var p = parseFloat(j && j.price); if (!(p > 0)) return; var v = a * p, e = document.createElement('em'); e.className = 'phx-usd';
-        e.textContent = '≈ $' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)); s.parentNode.insertBefore(e, s.nextSibling);
+        e.textContent = '$' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)); s.parentNode.insertBefore(e, s.nextSibling);
       }).catch(function () {});
     });
 
@@ -2185,7 +2185,7 @@
   })();
 
   /* ---------- «Вывод» extras: wallet with money chosen by default, empty wallets folded, 25/50/75 %, live check of the amount (the button works only for a valid amount),
-     the payout address from «Платёжные данные», ≈ $ for coins, last withdrawals, steps ticked as they are done. Nothing is sent by this code — only the site's own button sends. ---------- */
+     the payout address from «Платёжные данные», · $ for coins, last withdrawals, steps ticked as they are done. Nothing is sent by this code — only the site's own button sends. ---------- */
   (function () {
     if (location.pathname.indexOf('/withdraw/') !== 0) return;
     var f = document.getElementById('withdraw-form'); if (!f || f.__phxWd2) return; f.__phxWd2 = true;
@@ -2265,8 +2265,8 @@
       /* 8 · steps ticked as they are done */
       var hs = f.querySelectorAll('.stepHead'); if (hs[0]) hs[0].classList.toggle('phx-done', !!c && b > 0); if (hs[1]) hs[1].classList.toggle('phx-done', ok && codeOk()); if (hs[2]) hs[2].classList.toggle('phx-done', ok && codeOk());
       f.classList.toggle('phx-ready', ok && codeOk());
-      /* 6 · ≈ $ for coins */
-      if (!stable(k) && v > 0) price(k, function (p) { usdEl.textContent = p > 0 ? '≈ $' + (v * p >= 100 ? Math.round(v * p).toLocaleString('en-US') : (v * p).toFixed(2)) : ''; }); else usdEl.textContent = '';
+      /* 6 · $ for coins */
+      if (!stable(k) && v > 0) price(k, function (p) { usdEl.textContent = p > 0 ? '$' + (v * p >= 100 ? Math.round(v * p).toLocaleString('en-US') : (v * p).toFixed(2)) : ''; }); else usdEl.textContent = '';
     };
     if (amt) ['input', 'change', 'keyup'].forEach(function (e) { amt.addEventListener(e, check); });
     f.addEventListener('input', function (e) { if (e.target && e.target.closest && e.target.closest('.codeInput')) check(); });
@@ -2338,7 +2338,7 @@
   })();
 
   /* ---------- «Инвестировать» extras: empty currencies folded, Мин/25/50/Макс, live check of the amount (Invest works only for a valid amount),
-     plan bar on top, capital return date, ≈ $ for coins, confirmation before investing, what is already in each plan. The calculation stays the site's own. ---------- */
+     plan bar on top, capital return date, · $ for coins, confirmation before investing, what is already in each plan. The calculation stays the site's own. ---------- */
   (function () {
     if (location.pathname.indexOf('/invest/') !== 0) return;
     var root = document.querySelector('.planTabs'); if (!root || root.__phxInv2) return; root.__phxInv2 = true;
@@ -2374,7 +2374,7 @@
     var incOf = function (fm) { var it = fm.querySelector('.planCharItem .icon-refresh'), v = it && it.closest('.planCharItem'); return !!v && /includ|включ|входит|enthalt|inclu|dahil|termasuk|包含|含ま/i.test(tx(v.querySelector('.value'))); };
     var dW = function (t) { if (!t) return ''; if (RU) { var n = t.n % 100, k = t.n % 10, w = (n > 10 && n < 20) ? 'дней' : k === 1 ? 'день' : (k > 1 && k < 5) ? 'дня' : 'дней'; return t.n + ' ' + (t.w ? (k === 1 && !(n > 10 && n < 20) ? 'рабочий ' : 'рабочих ') : '') + w; } return t.n + (t.w ? ' working' : '') + ' days'; };
 
-    /* coin prices for ≈ $ */
+    /* coin prices for · $ */
     var PX = {}, price = function (c, cb) {
       if (stable(c)) return cb(1); if (PX[c] != null) return cb(PX[c]);
       fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=' + c + 'USDT').then(function (r) { return r.json(); }).then(function (j) { PX[c] = parseFloat(j && j.price) || 0; cb(PX[c]); }).catch(function () { PX[c] = 0; cb(0); });
@@ -2450,15 +2450,15 @@
       if (t && btnP) btnP.parentNode.insertBefore(rt, btnP);
       var ret = function () {
         if (!t) return; var lt = oldOf(fm), d = retDate(t, lt);
-        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b>' + (lt ? (RU ? ' · начисления с <b>15.01.2027</b>' : ' · accruals from <b>15.01.2027</b>') : '') + '</span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>≈ ' + dS(d) + '</b></span><em>' + dW(t) + '</em>'; /* 13.12.2026: no «Возврат капитала: В конце начислений» line — the plan card already says it */
+        var h = '<span>' + (RU ? 'Старт' : 'Start') + ' <b>' + (RU ? 'сегодня' : 'today') + '</b>' + (lt ? (RU ? ' · начисления с <b>15.01.2027</b>' : ' · accruals from <b>15.01.2027</b>') : '') + '</span><i>→</i><span>' + (incOf(fm) ? (RU ? 'последнее начисление' : 'last accrual') : (RU ? 'капитал вернётся' : 'capital returns')) + ' <b>' + dS(d) + '</b></span><em>' + dW(t) + '</em>'; /* 13.12.2026: no «Возврат капитала: В конце начислений» line — the plan card already says it */
         if (rt.__h !== h) { rt.__h = h; rt.innerHTML = h; }
       };
 
-      /* 6 · ≈ $ for coins under the total */
+      /* 6 · $ for coins under the total */
       var tot = fm.querySelector('[data-profitall2]'), tl = tot && tot.closest('.calcResultLine'), ue = document.createElement('div'); ue.className = 'phx-iusd'; if (tl) tl.appendChild(ue);
       var usd = function () {
         var c = curOf(fm); if (stable(c) || !tot) { ue.textContent = ''; return; }
-        var v = nm(tot.textContent); price(c, function (p) { ue.textContent = p > 0 && v > 0 ? '≈ $' + (v * p >= 100 ? Math.round(v * p).toLocaleString('en-US') : (v * p).toFixed(2)) : ''; });
+        var v = nm(tot.textContent); price(c, function (p) { ue.textContent = p > 0 && v > 0 ? '$' + (v * p >= 100 ? Math.round(v * p).toLocaleString('en-US') : (v * p).toFixed(2)) : ''; });
       };
 
       ['input', 'change', 'keyup'].forEach(function (e) { inp.addEventListener(e, chk); }); sel && sel.addEventListener('change', function () { setTimeout(chk, 80); });
@@ -2514,7 +2514,7 @@
       var ln = document.createElement('div'); ln.className = 'tln';
       ln.innerHTML = '<div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div><div><i></i><span></span><b></b></div>';
       var nowS = function () { var q2 = lon(Date.now()); return q2.day + '.' + q2.month + ' ' + q2.hour + ':' + q2.minute; };
-      var L3 = [[RU ? 'Старт' : 'Start', nowS()], [RU ? 'Первое начисление' : 'First accrual', '≈ ' + faS], [inc ? (RU ? 'Последнее начисление' : 'Last accrual') : (RU ? 'Возврат капитала' : 'Capital back'), d ? '≈ ' + dS(d) : '—']];
+      var L3 = [[RU ? 'Старт' : 'Start', nowS()], [RU ? 'Первое начисление' : 'First accrual', '' + faS], [inc ? (RU ? 'Последнее начисление' : 'Last accrual') : (RU ? 'Возврат капитала' : 'Capital back'), d ? '' + dS(d) : '—']];
       [].forEach.call(ln.children, function (e, i) { e.querySelector('span').textContent = L3[i][0]; e.querySelector('b').textContent = L3[i][1]; });
       rw.appendChild(ln);
       /* «Старт» shows the current time (London) and keeps it fresh while the window is open */
@@ -3431,7 +3431,7 @@
       var T3 = S.querySelectorAll('.tl3 > div');
       [[RU ? 'В день' : 'A day', '+' + f2(day) + (pd2 ? ' – ' + f2(day2) : '') + ' ' + cur], [RU ? 'За весь период' : 'For the whole period', '+' + f2(all) + (pd2 ? ' – ' + f2(all2) : '') + ' ' + cur], [inc ? (RU ? 'Итог' : 'Total') : (RU ? 'Итог с капиталом' : 'Total with capital'), f2(back) + (pd2 ? ' – ' + f2(back2) : '') + ' ' + cur]].forEach(function (x, i) { T3[i].querySelector('span').textContent = x[0]; T3[i].querySelector('b').textContent = x[1]; });
       if (!pd) q('.tl3').style.display = 'none';
-      q('.fa > div:first-child span').textContent = RU ? 'Первое начисление' : 'First accrual'; q('.fa > div:first-child b').textContent = '≈ ' + faS;
+      q('.fa > div:first-child span').textContent = RU ? 'Первое начисление' : 'First accrual'; q('.fa > div:first-child b').textContent = '' + faS;
       q('.fa .cd span').textContent = RU ? 'Осталось' : 'In';
       var cdB = q('.fa .cd b'), tick = function () { var l = Math.max(0, fa - lonNow()), h = Math.floor(l / 36e5), m = Math.floor(l % 36e5 / 6e4), s = Math.floor(l % 6e4 / 1e3); cdB.textContent = (h < 10 ? '0' : '') + h + ':' + ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2); };
       tick(); var iv = setInterval(function () { if (!document.body.contains(S)) return clearInterval(iv); tick(); }, 1000);
@@ -4152,7 +4152,7 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(check, 800); });
 })();
 
-/* ---------- «Вывод»: ≈ $ value under each coin that has something on it (the same as on «Пополнение») ---------- */
+/* ---------- «Вывод»: · $ value under each coin that has something on it (the same as on «Пополнение») ---------- */
 (function () {
   if (location.pathname.indexOf('/withdraw/') !== 0) return;
   var f = document.getElementById('withdraw-form'); if (!f || f.__phxWdUsd) return; f.__phxWdUsd = true;
@@ -4163,7 +4163,7 @@
     var c = tx(l.querySelector('.name')).toUpperCase(), s = l.querySelector('.sum'), a = nm(s && s.textContent); if (!SY[c] || !(a > 0) || l.querySelector('.phx-usd')) return;
     fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=' + SY[c]).then(function (r) { return r.json(); }).then(function (j) {
       var p = parseFloat(j && j.price); if (!(p > 0)) return; var v = a * p, e = document.createElement('em'); e.className = 'phx-usd';
-      e.textContent = '≈ $' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)); s.parentNode.insertBefore(e, s.nextSibling);
+      e.textContent = '$' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)); s.parentNode.insertBefore(e, s.nextSibling);
     }).catch(function () {});
   });
 })();
@@ -4360,7 +4360,7 @@
   var fmt = function (n) { return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
   /* tile labels */
   var low = {};
-  /* 04.12.2026: crypto too — the minimum in the coin and ≈ $ by the site's own rate (data-currs) */
+  /* 04.12.2026: crypto too — the minimum in the coin and · $ by the site's own rate (data-currs) */
   var fmtC = function (v) { return v >= 1 ? v.toLocaleString('en-US', { maximumFractionDigits: 4 }) : String(+v.toFixed(8)); };
   var fmtU = function (v) { return v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2); };
   radios.forEach(function (r) {
@@ -4373,8 +4373,8 @@
     } else {
       var rate = num(r.dataset.currs);
       var u = rate && rate > 0 ? mn * rate : 0;
-      s.textContent = (RU ? 'мин. ' : 'min ') + (u ? '≈ $' + (u >= 10 ? Math.round(u) : u.toFixed(2)) : fmtC(mn) + ' ' + c);
-      s.title = (RU ? 'Минимальный вывод: ' : 'Minimum withdrawal: ') + fmtC(mn) + ' ' + c + (u ? ' ≈ $' + fmtU(u) : '');
+      s.textContent = (RU ? 'мин. ' : 'min ') + (u ? '$' + (u >= 10 ? Math.round(u) : u.toFixed(2)) : fmtC(mn) + ' ' + c);
+      s.title = (RU ? 'Минимальный вывод: ' : 'Minimum withdrawal: ') + fmtC(mn) + ' ' + c + (u ? ' · $' + fmtU(u) : '');
       s.classList.add('cr');
     }
     lb.appendChild(s); r.__phxMin = s;
@@ -4403,7 +4403,7 @@
   var sync = function () {
     var r = f.querySelector('input[name="WithdrawForm[id_wallet]"]:checked'); if (!r) return;
     var c = (r.dataset.currency || '').trim();
-    var rt = num(r.dataset.currs), m0 = num(r.dataset.min); mU.textContent = !stable(r) && rt && m0 ? '≈ $' + fmtU(m0 * rt) : '';
+    var rt = num(r.dataset.currs), m0 = num(r.dataset.min); mU.textContent = !stable(r) && rt && m0 ? '$' + fmtU(m0 * rt) : '';
     [[mb, r.dataset.min], [mxb, r.dataset.max]].forEach(function (p) {
       if (!p[0] || p[1] === undefined || p[1] === '') return; var want = parseFloat(p[1]), have = parseFloat(String(p[0].textContent).replace(/[^0-9.]/g, ''));
       if (!isNaN(want) && want !== have) p[0].textContent = fm3(p[1]) + (c ? ' ' + c : '');
