@@ -2535,7 +2535,7 @@ window.__phxTestFile = true;
     var tabs = document.querySelector('.faqTabs .tabsList'), box = document.querySelector('.faqTabs .tabsContent'); if (!tabs || !box || document.getElementById('faq-newyear')) return;
     var srv = (document.documentElement.lang || '').slice(0, 2).toLowerCase(), L = srv;
     if (srv === 'en') { try { var x = localStorage.getItem('phxLang'); if (x && D[x]) L = x; } catch (e) {} }
-    var t = D[L] || D.en;
+    var t = D[L] || D.en; t.tab = 'Day-to-day Pulse'; /* the tab carries the plans tab's name */
     /* «Investing» → «How often are accruals made?»: the answer with «24» in the third item */
     try { var inv = document.querySelectorAll('#faq-investing .faqList > .faqItem'), it3 = inv[2], tc3 = it3 && it3.querySelector('.textContainer'); if (tc3 && /24/.test(tc3.textContent)) { tc3.innerHTML = ''; var p3 = document.createElement('p'); p3.textContent = t.fix; tc3.appendChild(p3); } } catch (e) {}
     /* the tab */
