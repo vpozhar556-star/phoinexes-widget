@@ -76,7 +76,9 @@
     /* light hero: winter-night blue shade under the text instead of black; countdown readable on white */
     D + '.heroInner .contentItem{background-image:linear-gradient(90deg,rgba(12,24,42,.8) 0%,rgba(12,24,42,.58) 38%,rgba(12,24,42,.18) 100%)!important}',
     D + '.phx-ny-cd{color:#c2560b}',
-    D + '.phx-ny-cd span{color:#1d2633}'
+    D + '.phx-ny-cd span{color:#1d2633}',
+    /* inner pages: New Year version of the shared light title banner */
+    'html.phx-day.phx-day.phx-ny section.hero.phx-dz .layoutItem.phx-hday{background-image:url(' + BASE + 'nyd-pub.webp)!important}'
   ].join('\n');
   var st = document.createElement('style'); st.id = 'phx-ny-css'; st.textContent = css; (document.head || H).appendChild(st);
 
@@ -94,6 +96,18 @@
     });
     if (im) { if (want === 'day') { im.removeAttribute('srcset'); im.src = BASE + 'hero-nyd-1920.webp'; } else if (o.img) { if (o.img[1] != null) im.setAttribute('srcset', o.img[1]); if (o.img[0] != null) im.setAttribute('src', o.img[0]); } }
     p.__phxNy = want;
+  };
+
+  /* ---------- inner pages: New Year versions of the light page pictures (phx-day.js sets them inline, so they are set back here) ---------- */
+  var PG = ['about', 'industry', 'investors', 'partners', 'faq', 'contacts'];
+  var pages = function () {
+    if (!DAY()) return;
+    PG.forEach(function (k) {
+      [].forEach.call(document.querySelectorAll('.phx-bg-hero-' + k), function (e) {
+        var u = 'url("' + BASE + 'nyd-' + k + '.webp")';
+        if (e.style.getPropertyValue('background-image') !== u) e.style.setProperty('background-image', u, 'important');
+      });
+    });
   };
 
   /* ---------- garland ---------- */
@@ -176,7 +190,7 @@
   };
 
   /* ---------- run ---------- */
-  var all = function () { try { hero(); garland(); caps(); greet(); } catch (e) {} };
+  var all = function () { try { hero(); pages(); garland(); caps(); greet(); } catch (e) {} };
   var mode = function () { all(); if (DAY()) startSnow(); else stopSnow(); };
   var mt; try { new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(mode, 120); }).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
   var go = function () { all(); sw(); startSnow(); tick(); setInterval(tick, 1000); [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(all, ms); }); document.addEventListener('click', function () { setTimeout(all, 500); }, true); };
