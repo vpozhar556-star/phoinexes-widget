@@ -47,12 +47,12 @@
   var css = [
     /* garland under the top bar */
     D + '.phx-ny-gar{display:block;position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;z-index:60;background:' + SVG(bulbs) + ' repeat-x 0 0/160px 34px}',
-    D + '.phx-ny-gar i{position:absolute;inset:0;background-repeat:repeat-x;background-size:160px 34px;opacity:0;will-change:opacity}',
-    D + '.phx-ny-gar i.a{background-image:' + SVG(glowA) + ';animation:phxNyTw 2.4s ease-in-out infinite}',
-    D + '.phx-ny-gar i.b{background-image:' + SVG(glowB) + ';animation:phxNyTw 2.4s ease-in-out 1.2s infinite}',
+    D + '.phx-ny-gar i{position:absolute;inset:0;background-repeat:repeat-x;background-size:160px 34px;opacity:0}',
+    D + '.phx-ny-gar i.a{background-image:' + SVG(glowA) + ';animation:phxNyTw 2.4s steps(2) infinite}',
+    D + '.phx-ny-gar i.b{background-image:' + SVG(glowB) + ';animation:phxNyTw 2.4s steps(2) 1.2s infinite}',
     '@keyframes phxNyTw{0%,100%{opacity:.15}50%{opacity:1}}',
     /* snow caps on blocks */
-    D + '.phx-ny-cap{display:block;position:absolute;left:14px;right:14px;top:-5px;height:14px;pointer-events:none;z-index:6;background:' + CAP + ' center top/100% 100% no-repeat;filter:drop-shadow(0 1px 1.5px rgba(60,95,140,.45));border-radius:0 0 6px 6px}',
+    D + '.phx-ny-cap{display:block;position:absolute;left:14px;right:14px;top:-5px;height:14px;pointer-events:none;z-index:6;background:' + CAP + ' center top/100% 100% no-repeat;border-radius:0 0 6px 6px}',
     /* buttons: warm gold glow + gold top edge */
     D + '.themeBtn:not(.xs){box-shadow:0 0 0 1px rgba(255,205,110,.55) inset,0 6px 22px rgba(255,150,40,.35)!important}',
     /* greeting pill in the hero and the countdown next to the clock */
@@ -69,7 +69,7 @@
     /* dark theme (night): none of the New Year decoration */
     '.phx-ny-gar,.phx-ny-cap,.phx-ny-hi,.phx-ny-cd,#phx-ny-snow,#phx-ny-sw{display:none}',
     /* light theme: winter background — pale ice-blue sky with a quiet snowflake pattern */
-    D + 'body{background-color:#f3f7fb!important;background-image:' + FLAKE + ',radial-gradient(1100px 600px at 85% -10%,rgba(176,205,235,.55),transparent 60%),radial-gradient(900px 520px at 5% 0%,rgba(255,214,150,.28),transparent 60%),linear-gradient(180deg,#eaf2fa 0%,#f6f9fc 45%,#fbf8f3 100%)!important;background-size:220px 220px,auto,auto,auto!important;background-attachment:scroll,fixed,fixed,fixed!important}',
+    D + 'body{background-color:#f3f7fb!important;background-image:' + FLAKE + ',radial-gradient(1100px 600px at 85% -10%,rgba(176,205,235,.55),transparent 60%),radial-gradient(900px 520px at 5% 0%,rgba(255,214,150,.28),transparent 60%),linear-gradient(180deg,#eaf2fa 0%,#f6f9fc 45%,#fbf8f3 100%)!important;background-size:220px 220px,auto,auto,auto!important;background-attachment:scroll!important}',
     /* light cards: frosty edge + soft cold shadow */
     D + '.pageWrapper .layoutItem:not(.heroInner .layoutItem),' + D + '.cabContent .itemContainer{box-shadow:0 0 0 1px rgba(170,198,228,.55) inset,0 10px 28px rgba(70,110,160,.10)!important}',
     D + '.siteHeader,' + D + '.cabHeader{box-shadow:0 1px 0 rgba(170,198,228,.6)}',
