@@ -27,6 +27,10 @@ window.__phxTestFile = true;
         if (!mn || /%|USDT|\$|hour|час|stund|heure|hora|ora|godz|saat/i.test(tv) || +mn[1] === 24) return;
       }
       var k = +mn[1];
+      /* 14.12.2026: only the New Year plans accrue every day, weekends too; Medium, Pulse+, Pulse Pro and the rest — working days only */
+      var cd = e.closest('.tarifCard, .planCard, form, .planListCard, .assetsCard'), nmE = cd && cd.querySelector('.planHead .name, .name');
+      var ny = !!(nmE && /^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test((nmE.textContent || '').trim()));
+      if (!ny) { if (ru) { e.textContent = k + ' рабочих дней'; return; } if (/^(\d+)\s*(?:working\s+)?days?$/i.test(tv)) { e.textContent = k + ' working days'; return; } return; }
       var w = ru ? ((k % 10 === 1 && k % 100 !== 11) ? 'день' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? 'дня' : 'дней') : (k === 1 ? 'day' : 'days');
       var sp = document.createElement('span'); sp.textContent = k + ' ' + w;
       e.textContent = ''; e.appendChild(sp);
