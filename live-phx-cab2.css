@@ -2554,3 +2554,30 @@ html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabIconIte
 html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabIcon{font-size:20px!important;width:24px!important;height:24px!important;flex:none!important}
 html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabLabel{font-size:11px!important;line-height:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabValue{font-size:13px!important;line-height:16px!important;white-space:nowrap!important}
+
+
+/* PHX-FIT: «Пример расчёта» и выбор монет подстраиваются под ширину экрана (ноутбуки, планшеты) */
+html.phx-cab2 body .cardResult{container-type:inline-size;min-width:0}
+html.phx-cab2 body .cardResult .resultList{min-width:0}
+html.phx-cab2 body .cardResult .resultList>.calcResultLine{min-width:0;flex-wrap:wrap!important}
+html.phx-cab2 body .cardResult .resultList>.calcResultLine>p.value{max-width:100%;min-width:0}
+html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(-n+3)>p.value,html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(-n+3)>p.value>span{font-size:clamp(14px,3.6cqw,18px)!important;white-space:normal!important;overflow:visible!important}
+html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4){justify-content:center!important;align-items:center!important;gap:4px 14px!important}
+html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4)>.itemLabel{flex:1 1 150px;min-width:0}
+html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4)>p.value{flex:0 1 auto;text-align:center}
+html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4)>p.value,html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4)>p.value>span{font-size:clamp(20px,6.6cqw,40px)!important}
+@container (max-width:470px){
+ html.phx-cab2 body .cardResult .resultList{grid-template-columns:1fr!important;gap:8px!important}
+ html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(-n+3){flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;padding:10px 14px!important;text-align:left!important;gap:10px}
+ html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(-n+3)>.itemLabel{text-align:left!important;margin:0!important}
+ html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(-n+3)>p.value{overflow:visible!important;margin:0!important;text-align:right}
+ html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(-n+3)>p.value,html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(-n+3)>p.value>span{font-size:16px!important}
+ html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4){flex-direction:column!important;text-align:center!important;padding:14px 12px!important}
+ html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4)>.itemLabel{flex:none;text-align:center!important;max-width:none!important}
+ html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4)>p.value,html.phx-cab2 body .cardResult .resultList>.calcResultLine:nth-child(4)>p.value>span{font-size:clamp(20px,8.4cqw,34px)!important}
+}
+html.phx-cab2 body .phx-cur.phx-cur{container-type:inline-size;grid-template-columns:repeat(auto-fill,minmax(min(172px,calc(50% - 5px)),1fr))!important}
+@container (max-width:380px){
+ html.phx-cab2 body .phx-cur.phx-cur button{grid-template-columns:26px minmax(0,1fr)!important;column-gap:7px!important;padding:9px 9px!important}
+}
+html.phx-cab2 body .planListCard .planHead .name{display:inline-block;max-width:100%;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
