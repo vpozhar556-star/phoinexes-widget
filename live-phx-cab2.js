@@ -4582,3 +4582,31 @@
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fit, 50); });
 })();
+
+/* PHX-FIT: calc sums and plan names adapt to the screen width (laptops, tablets) — works with the PHX-FIT css */
+;(function () {
+  var SEL = '.cardResult .resultList p.value, .cardResult .resultList p.value span';
+  function clean(root) { (root || document).querySelectorAll(SEL).forEach(function (e) { if (e.style.getPropertyValue('font-size')) e.style.removeProperty('font-size'); }); }
+  function names() {
+    document.querySelectorAll('.planListCard .planHead .name').forEach(function (n) {
+      if (!n.offsetWidth) return;
+      n.style.removeProperty('font-size');
+      var p = n.parentElement, cs = getComputedStyle(p);
+      var av = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var fs = parseFloat(getComputedStyle(n).fontSize) || 40, k = 0;
+      while (n.scrollWidth > av + 1 && fs > 20 && k++ < 40) { fs -= 2; n.style.setProperty('font-size', fs + 'px', 'important'); }
+    });
+  }
+  function watch() {
+    document.querySelectorAll('.cardResult').forEach(function (c) {
+      if (c.__phxFitObs) return; c.__phxFitObs = 1;
+      try { new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var e = ms[i].target; if (e.matches && e.matches(SEL) && e.style.getPropertyValue('font-size')) e.style.removeProperty('font-size'); } }).observe(c, { subtree: true, attributes: true, attributeFilter: ['style'] }); } catch (e) {}
+    });
+  }
+  function fit() { try { clean(); watch(); names(); } catch (e) {} }
+  var t; function later() { clearTimeout(t); t = setTimeout(fit, 150); }
+  fit(); [400, 1200, 2500, 5000].forEach(function (ms) { setTimeout(fit, ms); });
+  addEventListener('resize', later); addEventListener('load', later);
+  document.addEventListener('click', function () { setTimeout(fit, 350); }, true);
+  document.addEventListener('input', function (e) { if (e.target && e.target.closest && e.target.closest('.planListCard')) later(); }, true);
+})();
