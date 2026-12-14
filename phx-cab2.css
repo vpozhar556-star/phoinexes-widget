@@ -2566,3 +2566,7 @@ html body .phx-pbar{background:rgba(9,9,13,.96)!important;-webkit-backdrop-filte
 /* PHX-NO-INVESTED: «История» — no «Вложено» total and no red minus sum next to each day */
 html body .phx-tsum>.co{display:none!important}
 html body .ds>em.m{display:none!important}
+
+/* PHX-GEAR-CLICK: the cabinet header (transparent, over the left column) swallowed clicks on the settings gear — only the menu bar itself catches clicks now */
+html body header.cabHeader{pointer-events:none!important}
+html body header.cabHeader>.cabHeadContent{pointer-events:auto!important}
