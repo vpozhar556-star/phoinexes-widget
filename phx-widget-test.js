@@ -18,10 +18,10 @@ window.__phxTestFile = true;
   var fix = function () {
     [].forEach.call(document.querySelectorAll('.planCharItem .value'), function (e) {
       if (e.children.length) return;
-      /* 14.12.2026: VACUUM, SKYLINE, IMMORTAL, RADIANCE accrue every day incl. weekends: show «N дней» / «N days», not «рабочих». Wrapped in a <span> so the working-days rule (here and in the live file) skips it. */
+      /* 14.12.2026: all New Year plans (VACUUM, SKYLINE, IMMORTAL, RADIANCE, AURORA, ETERNITY) accrue every day incl. weekends: show «N дней» / «N days», not «рабочих». Wrapped in a <span> so the working-days rule (here and in the live file) skips it. */
       var pc = e.closest('.planCard, .tarifCard, form') || e.closest('.swiper-slide');
       var pn = pc && pc.querySelector('.name');
-      var EVD = { VACUUM: 25, SKYLINE: 35, IMMORTAL: 45, RADIANCE: 55 };
+      var EVD = { VACUUM: 25, SKYLINE: 35, IMMORTAL: 45, RADIANCE: 55, AURORA: 180, ETERNITY: 365 };
       var key = pn ? pn.textContent.trim().toUpperCase() : '';
       if (key && Object.prototype.hasOwnProperty.call(EVD, key)) {
         var tv = e.textContent.trim(), mn = /^(\d+)\s*[^\d%.,\s]/.exec(tv);
