@@ -4684,7 +4684,9 @@
     '.phx-nyx ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}' +
     '.phx-nyx li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.4;color:#f3e9dc}' +
     '.phx-nyx li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:#ffc24d;box-shadow:0 0 8px rgba(255,190,70,.8)}' +
-    '.phx-nyx li b{color:#ffd27a;font-weight:700}';
+    '.phx-nyx li b{color:#ffd27a;font-weight:700}' +
+    'html body .planCharItem.phx-nyx{display:block!important;grid-template-columns:none!important;flex-direction:column!important}' +
+    'html body .planCharItem.phx-nyx .bd{display:inline-flex!important;width:max-content!important;max-width:100%;height:auto!important}';
   (document.head || document.documentElement).appendChild(css);
   var line = function (k) {
     return RU() ? 'Каждый день, включая выходные · вывод — каждый день' : 'Every day, weekends included · withdrawal any day';
