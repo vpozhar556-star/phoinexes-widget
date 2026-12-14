@@ -2594,4 +2594,6 @@ html body .ds>em.m{display:none!important}
 
 /* PHX-GEAR-CLICK: the cabinet header (transparent, over the left column) swallowed clicks on the settings gear — only the menu bar itself catches clicks now */
 html body header.cabHeader{pointer-events:none!important}
-html body header.cabHeader>.cabHeadContent{pointer-events:auto!important}
+html body header.cabHeader>*{pointer-events:auto!important}
+/* 14.12.2026: every header part stays clickable (the phone menu «burger» lives in .cabHeadRight); only the header box itself lets clicks through */
+html body header.cabHeader>.phx-garl{pointer-events:none!important}
