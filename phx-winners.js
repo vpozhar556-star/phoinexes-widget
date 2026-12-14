@@ -1099,6 +1099,7 @@
         window.__phxCabHolo = 1; HTOP = ul.getBoundingClientRect().top;
         /* 10.12.2026: no letter generation any more — the items and the blocks under the menu simply fade in one after another */
         var fadeIn = function (e, d, dur) {
+          return; /* 14.12.2026: no fade — the menu is already on screen, hiding it made it blink after F5 */
           e.style.opacity = '0'; dur = 500; /* 13.12.2026: plain fade from dark, no slide */
           setTimeout(function () { e.style.transition = 'opacity ' + dur + 'ms ease, transform ' + dur + 'ms ease'; e.style.opacity = '1'; e.style.transform = 'none';
             setTimeout(function () { e.style.transition = ''; e.style.opacity = ''; e.style.transform = ''; }, dur + 80); }, d);
