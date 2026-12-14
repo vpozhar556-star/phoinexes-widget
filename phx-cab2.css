@@ -2556,3 +2556,6 @@ html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabIconIte
 html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabIcon{font-size:20px!important;width:24px!important;height:24px!important;flex:none!important}
 html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabLabel{font-size:11px!important;line-height:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html.phx-cab2 body .cabContent.teamDashboard>.leadersResults.phx-lr3 .cabValue{font-size:13px!important;line-height:16px!important;white-space:nowrap!important}
+
+/* PHX-NO-DHM: no «дн · ч · мин» note next to the «Ближайшее начисление» counter */
+html body .phx-days::after{content:none!important;display:none!important}
