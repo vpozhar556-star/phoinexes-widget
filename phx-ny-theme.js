@@ -1,5 +1,6 @@
-/* PHOINEXES — New Year festive look. TEST MODE ONLY: loaded by phx-widget-test.js, never by the live loader.
-   14.12.2026. Everything is decoration on top of the site: garland under the top bar, light snowfall (can be switched off),
+/* PHOINEXES — New Year festive look for the LIGHT (day) theme. TEST MODE ONLY: loaded by phx-widget-test.js, never by the live loader.
+   14.12.2026: works only while the day/night switch is on «day» (html.phx-day); the dark theme stays exactly as it was.
+   Everything is decoration on top of the site: winter background, garland under the top bar, light snowfall (can be switched off),
    snow caps on the blocks, New Year hero picture, gold glow on the main buttons, greeting in the hero, countdown to New Year next to the clock.
    Light on the computer: one small canvas at 30 fps, stops when the tab is hidden, nothing animates layout. */
 ;(function () {
@@ -41,36 +42,58 @@
   var glowA = GLOW(1, P[0][0], P[0][1]) + GLOW(3, P[2][0], P[2][1]);
   var glowB = GLOW(2, P[1][0], P[1][1]) + GLOW(4, P[3][0], P[3][1]);
   var CAP = "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='16' viewBox='0 0 240 16' preserveAspectRatio='none'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='1' stop-color='%23dbe9f7'/></linearGradient></defs><path d='M0 0H240V5C228 5 226 11 214 10C204 9 200 4 188 5C176 6 174 13 160 12C148 11 146 5 134 6C122 7 120 11 106 10C94 9 92 4 80 5C66 6 64 14 50 12C40 11 36 5 26 6C14 7 12 10 0 9Z' fill='url(%23s)'/></svg>\")";
+  var D = 'html.phx-day.phx-ny ';
+  var FLAKE = "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'><g fill='none' stroke='%23a9c3df' stroke-width='1.3' stroke-linecap='round' opacity='.55'><g transform='translate(40 46)'><path d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-5 3-8M-3 8 0 5 3 8'/></g><g transform='translate(160 30) scale(.7)'><path d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5'/></g><g transform='translate(120 130) scale(1.15)'><path d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-5 3-8M-3 8 0 5 3 8'/></g><g transform='translate(30 175) scale(.6)'><path d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5'/></g><g transform='translate(195 185) scale(.8)'><path d='M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5'/></g></g></svg>\")";
   var css = [
     /* garland under the top bar */
-    '.phx-ny-gar{position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;z-index:60;background:' + SVG(bulbs) + ' repeat-x 0 0/160px 34px}',
-    '.phx-ny-gar i{position:absolute;inset:0;background-repeat:repeat-x;background-size:160px 34px;opacity:0;will-change:opacity}',
-    '.phx-ny-gar i.a{background-image:' + SVG(glowA) + ';animation:phxNyTw 2.4s ease-in-out infinite}',
-    '.phx-ny-gar i.b{background-image:' + SVG(glowB) + ';animation:phxNyTw 2.4s ease-in-out 1.2s infinite}',
+    D + '.phx-ny-gar{display:block;position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;z-index:60;background:' + SVG(bulbs) + ' repeat-x 0 0/160px 34px}',
+    D + '.phx-ny-gar i{position:absolute;inset:0;background-repeat:repeat-x;background-size:160px 34px;opacity:0;will-change:opacity}',
+    D + '.phx-ny-gar i.a{background-image:' + SVG(glowA) + ';animation:phxNyTw 2.4s ease-in-out infinite}',
+    D + '.phx-ny-gar i.b{background-image:' + SVG(glowB) + ';animation:phxNyTw 2.4s ease-in-out 1.2s infinite}',
     '@keyframes phxNyTw{0%,100%{opacity:.15}50%{opacity:1}}',
     /* snow caps on blocks */
-    '.phx-ny-cap{position:absolute;left:14px;right:14px;top:-5px;height:14px;pointer-events:none;z-index:6;background:' + CAP + ' center top/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));border-radius:0 0 6px 6px}',
+    D + '.phx-ny-cap{display:block;position:absolute;left:14px;right:14px;top:-5px;height:14px;pointer-events:none;z-index:6;background:' + CAP + ' center top/100% 100% no-repeat;filter:drop-shadow(0 1px 1.5px rgba(60,95,140,.45));border-radius:0 0 6px 6px}',
     /* buttons: warm gold glow + gold top edge */
-    'html.phx-ny .themeBtn:not(.xs){box-shadow:0 0 0 1px rgba(255,205,110,.55) inset,0 6px 22px rgba(255,150,40,.35)!important}',
+    D + '.themeBtn:not(.xs){box-shadow:0 0 0 1px rgba(255,205,110,.55) inset,0 6px 22px rgba(255,150,40,.35)!important}',
     /* greeting pill in the hero and the countdown next to the clock */
-    '.phx-ny-hi{position:absolute;left:28px;top:46px;z-index:5;display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px 6px 10px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.02em;color:#ffe6ad;background:linear-gradient(90deg,rgba(40,20,5,.85),rgba(60,25,0,.6));box-shadow:0 0 0 1px rgba(255,205,110,.45) inset,0 0 18px rgba(255,160,40,.25)}',
-    '.phx-ny-hi b{font-size:16px}',
-    '.phx-ny-cd{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#ffd58a;letter-spacing:.03em;white-space:nowrap}',
-    '.phx-ny-cd span{color:#fff;font-variant-numeric:tabular-nums}',
+    D + '.phx-ny-hi{position:absolute;left:28px;top:46px;z-index:5;display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px 6px 10px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.02em;color:#ffe6ad;background:linear-gradient(90deg,rgba(40,20,5,.85),rgba(60,25,0,.6));box-shadow:0 0 0 1px rgba(255,205,110,.45) inset,0 0 18px rgba(255,160,40,.25)}',
+    D + '.phx-ny-hi b{font-size:16px}',
+    D + '.phx-ny-cd{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#ffd58a;letter-spacing:.03em;white-space:nowrap}',
+    D + '.phx-ny-cd span{color:#fff;font-variant-numeric:tabular-nums}',
     /* snow canvas + switch */
-    '#phx-ny-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}',
-    '#phx-ny-sw{position:fixed;right:200px;bottom:34px;z-index:2147483001;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,205,110,.55);background:rgba(20,12,6,.85);color:#ffe2a0;font-size:19px;line-height:36px;text-align:center;cursor:pointer;box-shadow:0 0 14px rgba(255,160,40,.3)}',
-    '#phx-ny-sw.off{opacity:.55;filter:grayscale(1)}',
-    '@media (max-width:767px){.phx-ny-hi{left:14px;top:40px;font-size:12px}#phx-ny-sw{right:auto;left:14px;bottom:74px;width:34px;height:34px;line-height:32px;font-size:17px}.phx-ny-gar{height:26px;background-size:120px 26px}.phx-ny-gar i{background-size:120px 26px}}',
-    '@media (prefers-reduced-motion:reduce){.phx-ny-gar i{animation:none;opacity:.6}}'
+    D + '#phx-ny-snow{display:block;position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}',
+    D + '#phx-ny-sw{display:block;position:fixed;right:200px;bottom:34px;z-index:2147483001;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,205,110,.55);background:rgba(20,12,6,.85);color:#ffe2a0;font-size:19px;line-height:36px;text-align:center;cursor:pointer;box-shadow:0 0 14px rgba(255,160,40,.3)}',
+    D + '#phx-ny-sw.off{opacity:.55;filter:grayscale(1)}',
+    '@media (max-width:767px){' + D + '.phx-ny-hi{left:14px;top:40px;font-size:12px}' + D + '#phx-ny-sw{right:auto;left:14px;bottom:74px;width:34px;height:34px;line-height:32px;font-size:17px}' + D + '.phx-ny-gar{height:26px;background-size:120px 26px}' + D + '.phx-ny-gar i{background-size:120px 26px}}',
+    '@media (prefers-reduced-motion:reduce){' + D + '.phx-ny-gar i{animation:none;opacity:.6}}',
+    /* dark theme (night): none of the New Year decoration */
+    '.phx-ny-gar,.phx-ny-cap,.phx-ny-hi,.phx-ny-cd,#phx-ny-snow,#phx-ny-sw{display:none}',
+    /* light theme: winter background — pale ice-blue sky with a quiet snowflake pattern */
+    D + 'body{background-color:#f3f7fb!important;background-image:' + FLAKE + ',radial-gradient(1100px 600px at 85% -10%,rgba(176,205,235,.55),transparent 60%),radial-gradient(900px 520px at 5% 0%,rgba(255,214,150,.28),transparent 60%),linear-gradient(180deg,#eaf2fa 0%,#f6f9fc 45%,#fbf8f3 100%)!important;background-size:220px 220px,auto,auto,auto!important;background-attachment:scroll,fixed,fixed,fixed!important}',
+    /* light cards: frosty edge + soft cold shadow */
+    D + '.pageWrapper .layoutItem:not(.heroInner .layoutItem),' + D + '.cabContent .itemContainer{box-shadow:0 0 0 1px rgba(170,198,228,.55) inset,0 10px 28px rgba(70,110,160,.10)!important}',
+    D + '.siteHeader,' + D + '.cabHeader{box-shadow:0 1px 0 rgba(170,198,228,.6)}',
+    /* light hero: winter-night blue shade under the text instead of black; countdown readable on white */
+    D + '.heroInner .contentItem{background-image:linear-gradient(90deg,rgba(12,24,42,.8) 0%,rgba(12,24,42,.58) 38%,rgba(12,24,42,.18) 100%)!important}',
+    D + '.phx-ny-cd{color:#c2560b}',
+    D + '.phx-ny-cd span{color:#1d2633}'
   ].join('\n');
   var st = document.createElement('style'); st.id = 'phx-ny-css'; st.textContent = css; (document.head || H).appendChild(st);
 
-  /* ---------- New Year hero picture ---------- */
+  /* ---------- New Year hero picture: light version in the day theme, the original back in the night theme ---------- */
+  var DAY = function () { return H.classList.contains('phx-day'); };
   var hero = function () {
-    var p = document.querySelector('.heroInner .phx-hero-pic, .heroInner picture'); if (!p || p.__phxNy) return; p.__phxNy = 1;
-    [].forEach.call(p.querySelectorAll('source'), function (s) { s.srcset = /max-width/.test(s.media || '') ? BASE + 'hero-ny-m.webp' : BASE + 'hero-ny-1920.webp'; s.removeAttribute('sizes'); });
-    var im = p.querySelector('img'); if (im) { im.removeAttribute('srcset'); im.src = BASE + 'hero-ny-1920.webp'; }
+    var p = document.querySelector('.heroInner .phx-hero-pic, .heroInner picture'); if (!p) return;
+    var want = DAY() ? 'day' : 'night'; if ((p.__phxNy || 'night') === want) return;
+    var im = p.querySelector('img');
+    if (!p.__phxOrig) p.__phxOrig = { src: [].map.call(p.querySelectorAll('source'), function (s) { return [s.getAttribute('srcset'), s.getAttribute('sizes')]; }), img: im ? [im.getAttribute('src'), im.getAttribute('srcset')] : null };
+    var o = p.__phxOrig;
+    [].forEach.call(p.querySelectorAll('source'), function (s, i) {
+      if (want === 'day') { s.srcset = /max-width/.test(s.media || '') ? BASE + 'hero-nyd-m.webp' : BASE + 'hero-nyd-1920.webp'; s.removeAttribute('sizes'); }
+      else { if (o.src[i][0] != null) s.setAttribute('srcset', o.src[i][0]); if (o.src[i][1] != null) s.setAttribute('sizes', o.src[i][1]); }
+    });
+    if (im) { if (want === 'day') { im.removeAttribute('srcset'); im.src = BASE + 'hero-nyd-1920.webp'; } else if (o.img) { if (o.img[1] != null) im.setAttribute('srcset', o.img[1]); if (o.img[0] != null) im.setAttribute('src', o.img[0]); } }
+    p.__phxNy = want;
   };
 
   /* ---------- garland ---------- */
@@ -123,11 +146,11 @@
   var snowOn = true; try { snowOn = localStorage.getItem('phxNySnow') !== '0'; } catch (e) {}
   var cv, ctx, flakes = [], raf = 0, last = 0, W = 0, Hh = 0;
   var size = function () { if (!cv) return; W = cv.width = innerWidth; Hh = cv.height = innerHeight; };
-  var mk = function (top) { return { x: Math.random() * W, y: top ? -10 : Math.random() * Hh, r: 0.8 + Math.random() * 2.2, v: 0.35 + Math.random() * 0.9, w: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5 }; };
+  var mk = function (top) { return { x: Math.random() * W, y: top ? -10 : Math.random() * Hh, r: 1 + Math.random() * 2.4, v: 0.35 + Math.random() * 0.9, w: Math.random() * 6.28, a: 0.45 + Math.random() * 0.45 }; };
   var frame = function (now) {
     raf = requestAnimationFrame(frame);
     if (now - last < 33) return; last = now;
-    ctx.clearRect(0, 0, W, Hh); ctx.fillStyle = '#fff';
+    ctx.clearRect(0, 0, W, Hh); ctx.fillStyle = '#8fb0d4';
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i]; f.y += f.v; f.w += 0.02; f.x += Math.sin(f.w) * 0.35;
       if (f.y > Hh + 6) { flakes[i] = mk(true); continue; }
@@ -136,7 +159,7 @@
     ctx.globalAlpha = 1;
   };
   var startSnow = function () {
-    if (RM || !snowOn || raf) return;
+    if (RM || !snowOn || raf || !DAY()) return;
     if (!cv) { cv = document.createElement('canvas'); cv.id = 'phx-ny-snow'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); ctx = cv.getContext('2d'); size(); addEventListener('resize', size); }
     cv.style.display = '';
     var n = innerWidth < 768 ? 26 : 60; flakes = []; for (var i = 0; i < n; i++) flakes.push(mk(false));
@@ -154,6 +177,8 @@
 
   /* ---------- run ---------- */
   var all = function () { try { hero(); garland(); caps(); greet(); } catch (e) {} };
+  var mode = function () { all(); if (DAY()) startSnow(); else stopSnow(); };
+  var mt; try { new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(mode, 120); }).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
   var go = function () { all(); sw(); startSnow(); tick(); setInterval(tick, 1000); [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(all, ms); }); document.addEventListener('click', function () { setTimeout(all, 500); }, true); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
