@@ -17,9 +17,18 @@
   var fix = function () {
     [].forEach.call(document.querySelectorAll('.planCharItem .value'), function (e) {
       if (e.children.length) return;
-      var v = e.textContent, t = v.trim(), m;
-      if ((m = /^(\d+)\s*(дней|дня|день)$/i.exec(t))) e.textContent = v.replace(t, m[1] + ' рабочих дней');
-      else if ((m = /^(\d+)\s*days?$/i.exec(t))) e.textContent = v.replace(t, m[1] + ' working days');
+      /* 14.12.2026: every plan's term shows «N дней» / «N days» (no «рабочих» / «working»), as asked; wrapped in a <span> so the working-days rule in the live file skips it */
+      var tv = e.textContent.trim(), mn, ru = false;
+      if ((mn = /^(\d+)\s*(?:рабочих\s+)?(?:дней|дня|день)$/i.exec(tv))) ru = true;
+      else if (!(mn = /^(\d+)\s*(?:working\s+)?days?$/i.exec(tv))) {
+        /* other languages already translated: a value that starts with a whole number of days (not %, money or the 24-hour accrual) */
+        mn = /^(\d+)\s*[^\d%.,\s]/.exec(tv);
+        if (!mn || /%|USDT|\$|hour|час|stund|heure|hora|ora|godz|saat/i.test(tv) || +mn[1] === 24) return;
+      }
+      var k = +mn[1];
+      var w = ru ? ((k % 10 === 1 && k % 100 !== 11) ? 'день' : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? 'дня' : 'дней') : (k === 1 ? 'day' : 'days');
+      var sp = document.createElement('span'); sp.textContent = k + ' ' + w;
+      e.textContent = ''; e.appendChild(sp);
     });
   };
   var go = function () { fix(); [700, 2000, 5000].forEach(function (t) { setTimeout(fix, t); }); };
