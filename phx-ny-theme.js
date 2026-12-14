@@ -128,8 +128,8 @@
   };
   var caps = function () {
     [].forEach.call(document.querySelectorAll(CAPSEL), function (el) {
-      if (el.__phxNyCap || el.closest('.heroInner, .siteHeader, .cabHeader') || el.offsetWidth < 160 || el.offsetHeight < 60) return;
-      el.__phxNyCap = 1; if (!boxed(el)) return;
+      if (el.__phxNyCap) return; el.__phxNyCap = 1;
+      if (el.closest('.heroInner, .siteHeader, .cabHeader, .cabWrapper') || el.offsetWidth < 160 || el.offsetHeight < 60 || !boxed(el)) return;
       var s = getComputedStyle(el); if (s.position === 'static') el.style.position = 'relative';
       var m = /inset\(\s*([\d.]+)px/.exec(s.clipPath || ''), k = m ? parseFloat(m[1]) : 0;
       var c = document.createElement('i'); c.className = 'phx-ny-cap'; c.style.top = (k ? k : -5) + 'px'; c.style.left = c.style.right = (k + 14) + 'px';
@@ -147,6 +147,7 @@
   var NY = new Date(2027, 0, 1, 0, 0, 0).getTime();
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var tick = function () {
+    if (!DAY()) return;
     var ms = NY - Date.now(), tx = T();
     [].forEach.call(document.querySelectorAll('.datetimeContainer'), function (d) {
       var c = d.querySelector('.phx-ny-cd'); if (!c) { c = document.createElement('span'); c.className = 'phx-ny-cd'; d.appendChild(c); }
@@ -191,9 +192,10 @@
   };
 
   /* ---------- run ---------- */
-  var all = function () { try { hero(); pages(); garland(); caps(); greet(); } catch (e) {} };
-  var mode = function () { all(); if (DAY()) startSnow(); else stopSnow(); };
+  /* 14.12.2026: in the dark theme nothing at all is done — no checks, no extra elements (the dark site stays as light as before) */
+  var all = function () { if (!DAY()) { hero(); return; } try { hero(); pages(); garland(); caps(); greet(); } catch (e) {} };
+  var mode = function () { all(); if (DAY()) { startSnow(); tick(); } else stopSnow(); };
   var mt; try { new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(mode, 120); }).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
-  var go = function () { all(); sw(); startSnow(); tick(); setInterval(tick, 1000); [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(all, ms); }); document.addEventListener('click', function () { setTimeout(all, 500); }, true); };
+  var go = function () { all(); sw(); startSnow(); tick(); setInterval(tick, 1000); [600, 1500, 3000, 6000].forEach(function (ms) { setTimeout(all, ms); }); document.addEventListener('click', function () { if (DAY()) setTimeout(all, 500); }, true); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
