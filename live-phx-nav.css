@@ -253,3 +253,6 @@ html.phx-nav .layoutGrid.addGrid:has(.iconTextItem)>.layoutItem{min-height:72px!
 /* PHX-HERO-LINES: home hero — no grey grid lines or corner stars between blocks */
 html body .heroInner .layoutGrid>.layoutItem{box-shadow:none!important}
 html body .heroInner .layoutGrid>.layoutItem::before{display:none!important}
+
+/* PHX-NODUP: the left cabinet menu does not repeat links that are already in the top bar (Обучение, Победители); on phones and tablets the top bar is a burger, so they stay */
+@media (min-width:992px){html body .cabMenuList>li:has(a[href="#learn"]),html body .cabMenuList>li:has(a[href="#winners"]){display:none!important}}
