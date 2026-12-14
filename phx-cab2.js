@@ -1102,7 +1102,7 @@
       });
     };
     /* each plan in the colours of its own picture (the eye set): hue, saturation */
-    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85], vacuum: [205, 85], skyline: [28, 95], immortal: [14, 95], radiance: [40, 95], aurora: [285, 80], eternity: [75, 75] };
+    var PK = { nova: [178, 85], helix: [24, 95], quantum: [272, 80], titan: [26, 95], genesis: [128, 75], elysium: [36, 55], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85], vacuum: [205, 85], skyline: [28, 95], immortal: [14, 95], radiance: [40, 95], aurora: [285, 80], eternity: [75, 75], 'skyline vip': [42, 92] };
     var tint = function () {
       panes.forEach(function (p) {
         if (p.id === 'plans-medium') return;
@@ -3612,7 +3612,7 @@
 
   /* ---------- «Мои активы»: each deposit card in the colours of its plan picture (not the Medium plans) ---------- */
   (function () {
-    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85], vacuum: [205, 85], skyline: [28, 95], immortal: [14, 95], radiance: [40, 95], aurora: [285, 80], eternity: [75, 75] };
+    var PK = { pyrogenesis: [18, 100], prometheus: [22, 100], supreme: [358, 85], solaris: [36, 100], firebird: [18, 100], wildfire: [8, 95], alfa: [155, 80], alpha: [155, 80], enigma: [290, 75], pulsar: [228, 85], prime: [26, 95], triumph: [42, 90], titanus: [6, 85], vacuum: [205, 85], skyline: [28, 95], immortal: [14, 95], radiance: [40, 95], aurora: [285, 80], eternity: [75, 75], 'skyline vip': [42, 92] };
     var run = function () {
       [].forEach.call(document.querySelectorAll('.phx-ac:not(.phx-pk)'), function (b) {
         var k = (((b.querySelector('.nm b') || {}).textContent) || '').trim().toLowerCase(), c = PK[k]; if (!c) return;
@@ -4772,4 +4772,57 @@
     });
   };
   if (/\/deposits\//.test(location.pathname)) { tick(); setInterval(tick, 1000); }
+})();
+
+/* PHX-SKYVIP 14.12.2026: SKYLINE VIP (a plan opened by hand for chosen partners) — its own golden eye picture, and the eye is alive: a looping video where the pupil moves. Plays only while visible. */
+;(function () {
+  'use strict';
+  if (window.__phxSkyVip) return; window.__phxSkyVip = 1;
+  var B = 'https://vpozhar556-star.github.io/phoinexes-widget/', IMG = B + 'plan-skyline-vip.webp', VID = B + 'plan-skyline-vip.mp4';
+  var isV = function (s) { return /^skyline\s*vip$/i.test(String(s || '').replace(/\s+/g, ' ').trim()); };
+  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }, { threshold: 0.05 }) : null;
+  var vid = function (host, fit, pos, after) {
+    if (RM || !host) return;
+    for (var i = 0; i < host.children.length; i++) if (host.children[i].classList && host.children[i].classList.contains('phx-vipv')) return;
+    var v = document.createElement('video'); v.className = 'phx-vipv';
+    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('loop', '');
+    v.preload = 'auto'; v.poster = IMG; v.src = VID;
+    v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:' + (fit || 'cover') + ';object-position:' + (pos || '72% 50%') + ';pointer-events:none;border-radius:inherit';
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    /* right above the picture, under the name / particles laid over it */
+    host.insertBefore(v, after && after.parentNode === host ? after.nextSibling : host.firstChild);
+    if (io) io.observe(v); else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  };
+  var run = function () {
+    /* plan cards: «Инвестировать» and other plan lists */
+    [].forEach.call(document.querySelectorAll('.planHead .name'), function (nm) {
+      if (!isV(nm.textContent)) return;
+      var c = nm.closest('.planListCard,.tarifCard,.itemContainer'); if (!c) return;
+      var im = c.querySelector('.imageContainer img, img.planImage, .planImage img'); if (!im) return;
+      if (im.getAttribute('src') !== IMG) { im.removeAttribute('srcset'); im.src = IMG; }
+      im.classList.add('phx-pimg'); if (im.parentNode) im.parentNode.classList.add('phx-pimgc');
+      im.style.setProperty('object-position', '78% 50%', 'important'); /* the eye sits at ~72% of this picture */
+      vid(im.parentNode, 'cover', '78% 50%', im);
+      /* «SKYLINE VIP» on one line: shrink the big name until it fits the picture */
+      if (!nm.dataset.phxVf) {
+        nm.style.whiteSpace = 'nowrap'; var box = (im.parentNode.getBoundingClientRect().width || 0) * 0.84, fs = parseFloat(getComputedStyle(nm).fontSize) || 0, k = 0;
+        if (box > 40) { while (nm.scrollWidth > box && fs > 16 && k++ < 40) { fs -= 2; nm.style.setProperty('font-size', fs + 'px', 'important'); } nm.dataset.phxVf = '1'; }
+      }
+    });
+    /* «Мои активы»: deposit cards */
+    [].forEach.call(document.querySelectorAll('.phx-ac'), function (b) {
+      var n = b.querySelector('.nm b'); if (!n || !isV(n.textContent)) return;
+      var bg = b.querySelector('.bg'); if (!bg) return;
+      if ((bg.style.backgroundImage || '').indexOf('plan-skyline-vip') < 0) bg.style.backgroundImage = 'url("' + IMG + '")';
+      b.style.setProperty('--ph', 42); b.style.setProperty('--ps', '92%');
+      var tg = b.querySelector('.phx-spt'); if (tg && !tg.classList.contains('phx-vipt')) { tg.classList.add('phx-vipt'); tg.textContent = '★ VIP'; }
+      bg.style.setProperty('background-position', '78% 50%', 'important');
+      vid(bg, 'cover', '78% 50%');
+    });
+  };
+  run(); [600, 1500, 3000, 6000, 10000].forEach(function (ms) { setTimeout(run, ms); });
+  document.addEventListener('click', function () { setTimeout(run, 500); }, true);
 })();
