@@ -2584,7 +2584,7 @@ window.__phxTestFile = true;
 /* PHX-MAILBLOCK 14.12.2026 (test): registration form — e-mails on blocked domains (euploading.com) are refused before sending, with a message under the field */
 ;(function () { try {
   if (window.__phxMailBlock) return; window.__phxMailBlock = 1;
-  var BAD = ['euploading.com', 'outlook.com'];
+  var BAD = ['euploading.com'];
   var RU = /^ru/i.test(document.documentElement.lang || '');
   var MSG = RU ? 'Эта почта не принимается, используйте другую' : 'This e-mail is not accepted, please use another one';
   var bad = function (v) {
