@@ -2587,3 +2587,7 @@ html body .phx-days::after{content:none!important;display:none!important}
 
 /* PHX-PBAR-SOLID: the sticky plan bar in «Инвестировать» gets a solid backdrop — the page no longer shows through between the plan tiles */
 html body .phx-pbar{background:rgba(9,9,13,.96)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:14px;padding:6px!important;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+
+/* PHX-NO-INVESTED: «История» — no «Вложено» total and no red minus sum next to each day */
+html body .phx-tsum>.co{display:none!important}
+html body .ds>em.m{display:none!important}
