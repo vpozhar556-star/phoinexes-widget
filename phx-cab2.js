@@ -4673,14 +4673,39 @@
   go();
 })();
 
-/* PHX-NYDESC 14.12.2026: the Day-to-day Pulse plans get one more line — accruals every day (weekends too) and when the money can be taken out; AURORA and ETERNITY: only at the end of the term (half a year / a year) */
+/* PHX-NYDESC 14.12.2026: the Day-to-day Pulse plans get one more line — accruals every day (weekends too) and when the money can be taken out.
+   AURORA and ETERNITY (TEST, 14.12.2026): a special, more detailed block of their own — they are the long plans, the money comes out only at the end */
 ;(function () {
   var D = { vacuum: 0, skyline: 0, immortal: 0, radiance: 0, aurora: 6, eternity: 12 };
   var RU = function () { return /^ru/i.test(document.documentElement.lang || ''); };
-  var txt = function (k) {
-    var m = D[k], ru = RU();
-    if (!m) return ru ? 'Каждый день, включая выходные · вывод — каждый день' : 'Every day, weekends included · withdrawal any day';
-    return ru ? 'Каждый день, включая выходные · вывод — только в конце срока' : 'Every day, weekends included · withdrawal only at the end of the term';
+  var css = document.createElement('style'); css.id = 'phx-nyx-css';
+  css.textContent = '.phx-nyx{display:block!important;position:relative;padding:16px 18px 14px!important;border-radius:14px;background:linear-gradient(135deg,rgba(255,196,90,.10),rgba(255,120,40,.06) 45%,rgba(255,255,255,.02))!important;box-shadow:0 0 0 1px rgba(255,200,110,.55) inset,0 0 22px rgba(255,170,60,.18)!important}' +
+    '.phx-nyx .bd{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1b1206;background:linear-gradient(90deg,#ffd57a,#ffb13d)}' +
+    '.phx-nyx ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}' +
+    '.phx-nyx li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.4;color:#f3e9dc}' +
+    '.phx-nyx li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:#ffc24d;box-shadow:0 0 8px rgba(255,190,70,.8)}' +
+    '.phx-nyx li b{color:#ffd27a;font-weight:700}';
+  (document.head || document.documentElement).appendChild(css);
+  var line = function (k) {
+    return RU() ? 'Каждый день, включая выходные · вывод — каждый день' : 'Every day, weekends included · withdrawal any day';
+  };
+  var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  var special = function (f, term) {
+    var vals = [].map.call(f.querySelectorAll('.planCharItem .value'), function (v) { return v.textContent.trim(); });
+    var daily = (vals.filter(function (v) { return /%/.test(v); })[0] || '').replace(/\s+/g, '');
+    var tm = /([\d.,]+)\s*%\s*total/i.exec(f.textContent || ''), total = tm ? tm[1] + '%' : '';
+    var ru = RU(), it = document.createElement('div'); it.className = 'planCharItem phx-nyd phx-nyx';
+    var L = ru ? [
+      'Начисления <b>каждый день, включая выходные</b>' + (daily ? ' — <b>' + esc(daily) + '</b> в день' : ''),
+      'Вывод прибыли и депозита — <b>одной суммой в конце срока</b>',
+      total ? 'Итог за весь срок — <b>' + esc(total) + '</b> от суммы вклада' : ''
+    ] : [
+      'Accruals <b>every day, weekends included</b>' + (daily ? ' — <b>' + esc(daily) + '</b> a day' : ''),
+      'Profit and deposit are withdrawn <b>in one sum at the end of the term</b>',
+      total ? 'Result for the whole term — <b>' + esc(total) + '</b> of the deposit' : ''
+    ];
+    it.innerHTML = '<span class="bd">★ ' + (ru ? 'Особый долгосрочный план' : 'Special long-term plan') + '</span><ul>' + L.filter(Boolean).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    term.parentNode.insertBefore(it, term.nextSibling);
   };
   var run = function () {
     [].forEach.call(document.querySelectorAll('form'), function (f) {
@@ -4689,10 +4714,11 @@
       if (!D.hasOwnProperty(k)) return;
       var items = f.querySelectorAll('.planCharItem'); if (!items.length) return;
       var term = [].filter.call(items, function (i) { return i.querySelector('.icon-calendar'); })[0] || items[0];
+      if (D[k]) { special(f, term); return; }
       var it = term.cloneNode(true); it.classList.add('phx-nyd');
       var cap = it.querySelector('.caption'), val = it.querySelector('.value');
       if (cap) cap.textContent = RU() ? 'Начисления и вывод:' : 'Accruals and withdrawal:';
-      if (val) val.textContent = txt(k);
+      if (val) val.textContent = line(k);
       term.parentNode.insertBefore(it, term.nextSibling);
     });
   };
