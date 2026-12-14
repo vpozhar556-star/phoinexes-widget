@@ -281,7 +281,7 @@
       var o = -new Date().getTimezoneOffset(), city = (tzn.split('/').pop() || '').replace(/_/g, ' ');
       var utc = 'UTC' + (o >= 0 ? '+' : '-') + Math.floor(Math.abs(o) / 60) + (Math.abs(o) % 60 ? ':' + ('0' + Math.abs(o) % 60).slice(-2) : '');
       var r = [[L2.sig, (city ? city + ' · ' : '') + utc], [L2.reg, CC], [L2.ping, last == null ? '…' : last + ' ' + L2.ms]];
-      if (cn.effectiveType) r.push([L2.net, String(cn.effectiveType).toUpperCase() + (cn.downlink ? ' · ≈ ' + cn.downlink + ' ' + L2.mb : '')]);
+      if (cn.effectiveType) r.push([L2.net, String(cn.effectiveType).toUpperCase() + (cn.downlink ? ' · ' + cn.downlink + ' ' + L2.mb : '')]);
       r.push([RU ? 'Устройство' : 'Device', os + ' · ' + br]);
       r.push([RU ? 'Экран' : 'Screen', screen.width + '×' + screen.height]);
       r.push([L2.st, (on ? '● ' + L2.on : '● ' + L2.off)]);
@@ -294,7 +294,7 @@
       pgEl.innerHTML = '<i style="color:' + c + '"></i>' + (!on ? L2.off : last == null ? '…' : last + ' ' + L2.ms);
       var cn = navigator.connection || {}, rows = [[L2.reg, CC], [L2.sig, (function () { var o = -new Date().getTimezoneOffset(), h = Math.floor(Math.abs(o) / 60), m = Math.abs(o) % 60, city = (tzn.split('/').pop() || '').replace(/_/g, ' '); return (city ? city + ' · ' : '') + 'UTC' + (o >= 0 ? '+' : '-') + h + (m ? ':' + ('0' + m).slice(-2) : ''); })()], [L2.ping, last == null ? '…' : last + ' ' + L2.ms + (k >= 0 ? ' · ' + L2.q[k] : '')]];
       if (cn.effectiveType) rows.push([L2.net, String(cn.effectiveType).toUpperCase() + (cn.rtt ? ' · ' + cn.rtt + ' ' + L2.ms : '')]);
-      if (cn.downlink) rows.push([L2.sp, '≈ ' + cn.downlink + ' ' + L2.mb]);
+      if (cn.downlink) rows.push([L2.sp, '' + cn.downlink + ' ' + L2.mb]);
       rows.push([L2.st, '<span style="color:' + (on ? '#34d399' : '#ff5a4c') + '">● ' + (on ? L2.on : L2.off) + '</span>']);
       var jit = null; if (samples.length > 1) { var sum = 0; for (var i = 1; i < samples.length; i++) sum += Math.abs(samples[i] - samples[i - 1]); jit = Math.round(sum / (samples.length - 1)); }
       var rt = ttfb != null ? ttfb : last, lvl = rt == null ? -1 : rt < 300 ? 0 : rt < 800 ? 1 : 2, w = rt == null ? 0 : Math.min(100, Math.max(6, rt / 12));
