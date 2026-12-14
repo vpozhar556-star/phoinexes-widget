@@ -2565,10 +2565,11 @@ window.__phxTestFile = true;
     });
     [].forEach.call(tabs.querySelectorAll('a'), function (o) { if (o !== a) o.addEventListener('click', function () { a.classList.remove('active'); pane.classList.remove('active'); }); });
     /* accordion for our items */
+    /* 14.12.2026: another FAQ script also toggles accordion items on click — ours toggles only if nothing else did */
     list.addEventListener('click', function (e) {
-      var at = e.target.closest && e.target.closest('.accordTitle'); if (!at) return; e.preventDefault();
-      var it = at.parentNode, ac = it.querySelector('.accordContent'), on = !it.classList.contains('active');
-      it.classList.toggle('active', on); at.classList.toggle('active', on); ac.classList.toggle('active', on); ac.style.maxHeight = on ? ac.scrollHeight + 'px' : '';
+      var at = e.target.closest && e.target.closest('.accordTitle'); if (!at) return; e.preventDefault(); e.stopPropagation();
+      var it = at.parentNode, ac = it.querySelector('.accordContent'), was = it.classList.contains('active');
+      setTimeout(function () { if (it.classList.contains('active') !== was) { ac.style.maxHeight = it.classList.contains('active') ? ac.scrollHeight + 'px' : ''; return; } var on = !was; it.classList.toggle('active', on); at.classList.toggle('active', on); ac.classList.toggle('active', on); ac.style.maxHeight = on ? ac.scrollHeight + 'px' : ''; }, 30);
     });
     if (location.hash === '#faq-newyear') setTimeout(function () { a.click(); }, 300);
   };
