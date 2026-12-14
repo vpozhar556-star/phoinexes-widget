@@ -2483,7 +2483,7 @@
           setTimeout(function () { f.__phxOk = false; }, 8000);
         });
       }
-      var c = curOf(fm), v = parseFloat(String((inpOf(fm) || {}).value || '').replace(',', '.')) || 0, t = termOf(fm), d = retDate(t), inc = incOf(fm);
+      var c = curOf(fm), v = parseFloat(String((inpOf(fm) || {}).value || '').replace(',', '.')) || 0, t = termOf(fm), d = retDate(t, oldOf(fm)) /* 14.12.2026: old plans count from 15.01.2027 */, inc = incOf(fm);
       /* % a day from the plan's figures, then the example: a day, for the whole term, and the total back */
       var pd = 0; [].some.call(fm.querySelectorAll('.planCharItem .value'), function (x) { var m = /([\d.,]+)\s*%/.exec(tx(x)); if (m) { pd = parseFloat(m[1].replace(',', '.')) || 0; return true; } return false; });
       if (!pd) { var mh = /([\d.,]+)\s*%/.exec(tx(fm.querySelector('.planHead .profit'))); if (mh) pd = (parseFloat(mh[1].replace(',', '.')) || 0) / (/total|всего|итого/i.test(tx(fm.querySelector('.planHead .profit'))) && t ? t.n : 1); }
@@ -2496,7 +2496,7 @@
       /* first accrual: in 24 h, Monday if that falls on a weekend; times shown in the visitor's own clock */
       var lon = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
       var fa = Date.now() + 864e5, wd = new Date(fa).getUTCDay(); if (!/^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test(nameOf(fm))) { if (wd === 6) fa += 2 * 864e5; else if (wd === 0) fa += 864e5; } /* New Year plans: every day, weekends too */
-      var fp = lon(fa), faS = fp.day + '.' + fp.month + ' ' + fp.hour + ':' + fp.minute;
+      var fp = lon(fa), faS = fp.day + '.' + fp.month + ' ' + fp.hour + ':' + fp.minute; if (oldOf(fm)) faS = '15.01.2027'; /* 14.12.2026: old plans accrue from 15.01.2027 */
       var im = fm.querySelector('.imageContainer img, img'), src = im ? (im.currentSrc || im.src) : '';
       var bx = ov.querySelector('.bx'); bx.classList.add('phx-ik2');
       bx.querySelector('.hd').innerHTML = '<div class="pic"></div><div class="pt"><small></small><b></b><span></span></div>';
