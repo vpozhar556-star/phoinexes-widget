@@ -2577,3 +2577,6 @@ window.__phxTestFile = true;
   };
   run();
 } catch (e) {} })();
+
+/* 14.12.2026 (test): full New Year festive look — garland, snowfall with an on/off switch, snow caps, New Year hero picture, countdown (phx-ny-theme.js) */
+;(function () { try { if (window.__phxNyLoad) return; window.__phxNyLoad = 1; var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-ny-theme.js?v=' + Math.floor(Date.now() / 6e5); (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
