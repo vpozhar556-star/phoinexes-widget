@@ -4672,3 +4672,31 @@
   };
   go();
 })();
+
+/* PHX-NYDESC 14.12.2026: the Day-to-day Pulse plans get one more line — accruals every day (weekends too) and when the money can be taken out; AURORA and ETERNITY: only at the end of the term (half a year / a year) */
+;(function () {
+  var D = { vacuum: 0, skyline: 0, immortal: 0, radiance: 0, aurora: 6, eternity: 12 };
+  var RU = function () { return /^ru/i.test(document.documentElement.lang || ''); };
+  var txt = function (k) {
+    var m = D[k], ru = RU();
+    if (!m) return ru ? 'Каждый день, включая выходные · вывод — каждый день' : 'Every day, weekends included · withdrawal any day';
+    return ru ? 'Каждый день, включая выходные · вывод — только в конце срока (' + (m === 6 ? 'полгода' : '1 год') + ')'
+              : 'Every day, weekends included · withdrawal only at the end of the term (' + (m === 6 ? '6 months' : '1 year') + ')';
+  };
+  var run = function () {
+    [].forEach.call(document.querySelectorAll('form'), function (f) {
+      if (f.querySelector('.phx-nyd')) return;
+      var nm = f.querySelector('.planHead .name, .name'), k = nm ? nm.textContent.trim().toLowerCase() : '';
+      if (!D.hasOwnProperty(k)) return;
+      var items = f.querySelectorAll('.planCharItem'); if (!items.length) return;
+      var term = [].filter.call(items, function (i) { return i.querySelector('.icon-calendar'); })[0] || items[0];
+      var it = term.cloneNode(true); it.classList.add('phx-nyd');
+      var cap = it.querySelector('.caption'), val = it.querySelector('.value');
+      if (cap) cap.textContent = RU() ? 'Начисления и вывод:' : 'Accruals and withdrawal:';
+      if (val) val.textContent = txt(k);
+      term.parentNode.insertBefore(it, term.nextSibling);
+    });
+  };
+  [300, 1200, 3000, 6000].forEach(function (ms) { setTimeout(run, ms); });
+  document.addEventListener('click', function () { setTimeout(run, 400); }, true);
+})();
