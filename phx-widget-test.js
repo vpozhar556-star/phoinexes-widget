@@ -2535,7 +2535,7 @@ window.__phxTestFile = true;
     var tabs = document.querySelector('.faqTabs .tabsList'), box = document.querySelector('.faqTabs .tabsContent'); if (!tabs || !box || document.getElementById('faq-newyear')) return;
     var srv = (document.documentElement.lang || '').slice(0, 2).toLowerCase(), L = srv;
     if (srv === 'en') { try { var x = localStorage.getItem('phxLang'); if (x && D[x]) L = x; } catch (e) {} }
-    var t = D[L] || D.en; t.tab = 'Day-to-day Pulse'; /* the tab carries the plans tab's name */
+    var t = D[L] || D.en; t.tab = ({"ru":"Планы Day-to-day Pulse","en":"Day-to-day Pulse plans","vi":"Gói Day-to-day Pulse","ms":"Pelan Day-to-day Pulse","th":"แพ็กเกจ Day-to-day Pulse","pl":"Plany Day-to-day Pulse","de":"Day-to-day Pulse Pläne","es":"Planes Day-to-day Pulse","fr":"Plans Day-to-day Pulse","it":"Piani Day-to-day Pulse","pt":"Planos Day-to-day Pulse","ar":"خطط Day-to-day Pulse","fa":"طرح‌های Day-to-day Pulse","hi":"Day-to-day Pulse प्लान","ja":"Day-to-day Pulse プラン","ko":"Day-to-day Pulse 플랜","fil":"Mga plan na Day-to-day Pulse","ka":"Day-to-day Pulse გეგმები","am":"የDay-to-day Pulse ዕቅዶች"})[L] || 'Day-to-day Pulse plans'; /* the tab carries the plans tab's name */
     /* «Investing» → «How often are accruals made?»: the answer with «24» in the third item */
     try { var inv = document.querySelectorAll('#faq-investing .faqList > .faqItem'), it3 = inv[2], tc3 = it3 && it3.querySelector('.textContainer'); if (tc3 && /24/.test(tc3.textContent)) { tc3.innerHTML = ''; var p3 = document.createElement('p'); p3.textContent = t.fix; tc3.appendChild(p3); } } catch (e) {}
     /* the tab */
