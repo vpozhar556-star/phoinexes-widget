@@ -75,10 +75,11 @@
     D + '.siteHeader,' + D + '.cabHeader{box-shadow:0 1px 0 rgba(170,198,228,.6)}',
     /* light hero: winter-night blue shade under the text instead of black; countdown readable on white */
     D + '.heroInner .contentItem{background-image:linear-gradient(90deg,rgba(12,24,42,.8) 0%,rgba(12,24,42,.58) 38%,rgba(12,24,42,.18) 100%)!important}',
-    D + '.phx-ny-cd{color:#c2560b}',
-    D + '.phx-ny-cd span{color:#1d2633}',
+    D + '.phx-ny-cd{color:#e8731a}',
     /* inner pages: New Year version of the shared light title banner */
-    'html.phx-day.phx-day.phx-ny section.hero.phx-dz .layoutItem.phx-hday{background-image:url(' + BASE + 'nyd-pub.webp)!important}'
+    'html.phx-day.phx-day.phx-ny section.hero.phx-dz .layoutItem.phx-hday{background-image:url(' + BASE + 'nyd-pub.webp)!important}',
+    /* the page picture on the right sits under the block; the block's own dark fill hid it in the light theme */
+    'html.phx-day.phx-day.phx-ny section.hero.phx-dz .layoutItem.backItem.phx-hasimg{background-color:transparent!important;isolation:isolate}'
   ].join('\n');
   var st = document.createElement('style'); st.id = 'phx-ny-css'; st.textContent = css; (document.head || H).appendChild(st);
 
@@ -151,7 +152,7 @@
       var c = d.querySelector('.phx-ny-cd'); if (!c) { c = document.createElement('span'); c.className = 'phx-ny-cd'; d.appendChild(c); }
       if (ms <= 0) { c.textContent = tx[0]; return; }
       var s = Math.floor(ms / 1000), dd = Math.floor(s / 86400), hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
-      c.innerHTML = ''; c.appendChild(document.createTextNode(tx[1] + ' ')); var v = document.createElement('span'); v.textContent = dd + tx[2] + ' ' + pad(hh) + ':' + pad(mm) + ':' + pad(ss); c.appendChild(v);
+      c.innerHTML = ''; c.appendChild(document.createTextNode(tx[1] + ' ')); var v = document.createElement('span'); var tm = d.querySelector('.time'); if (tm) v.style.color = getComputedStyle(tm).color; v.textContent = dd + tx[2] + ' ' + pad(hh) + ':' + pad(mm) + ':' + pad(ss); c.appendChild(v);
     });
     var g = document.querySelector('.phx-ny-hi span'); if (g && g.textContent !== tx[0]) g.textContent = tx[0];
   };
