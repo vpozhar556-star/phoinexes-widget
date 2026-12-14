@@ -4618,8 +4618,7 @@
   var txt = function (k) {
     var m = D[k], ru = RU();
     if (!m) return ru ? 'Каждый день, включая выходные · вывод — каждый день' : 'Every day, weekends included · withdrawal any day';
-    return ru ? 'Каждый день, включая выходные · вывод — только в конце срока (' + (m === 6 ? 'полгода' : '1 год') + ')'
-              : 'Every day, weekends included · withdrawal only at the end of the term (' + (m === 6 ? '6 months' : '1 year') + ')';
+    return ru ? 'Каждый день, включая выходные · вывод — только в конце срока' : 'Every day, weekends included · withdrawal only at the end of the term';
   };
   var run = function () {
     [].forEach.call(document.querySelectorAll('form'), function (f) {
