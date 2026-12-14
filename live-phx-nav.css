@@ -263,3 +263,6 @@ html body .planTabs li:hover .phx-pt,html body a:hover .phx-pt{animation-play-st
 
 /* PHX-HDR-GAP: the black strip between the logo and the menu — the bar behind them gets the same colour as the blocks */
 html body .siteHeader .headerInner{background-color:rgb(16,16,20)!important}
+
+/* PHX-CALC-STRIP: «Наши предложения» — no grey strip above the plan picture */
+html.phx-nav body .calcSection .layoutGrid .layoutItem.sliderItem.sliderItem{padding-top:0!important;background:transparent!important}
