@@ -18,6 +18,20 @@ window.__phxTestFile = true;
   var fix = function () {
     [].forEach.call(document.querySelectorAll('.planCharItem .value'), function (e) {
       if (e.children.length) return;
+      /* 14.12.2026: VACUUM, SKYLINE, IMMORTAL, RADIANCE accrue every day incl. weekends: show «N дней» / «N days», not «рабочих» */
+      var pc = e.closest('.planCard') || e.closest('.swiper-slide');
+      var pn = pc && pc.querySelector('.name');
+      var EVD = { VACUUM: 25, SKYLINE: 35, IMMORTAL: 45, RADIANCE: 55 };
+      var key = pn ? pn.textContent.trim().toUpperCase() : '';
+      if (key && Object.prototype.hasOwnProperty.call(EVD, key)) {
+        if (e.getAttribute('data-phx-evd')) return;
+        var tv = e.textContent.trim(), mn = /^(\d+)\s*[^\d%.,\s]/.exec(tv);
+        if (mn && +mn[1] === EVD[key] && !/%|USDT|\$/.test(tv)) {
+          e.setAttribute('data-phx-evd', '1');
+          e.textContent = mn[1] + (/^ru/i.test(document.documentElement.lang || '') ? ' дней' : ' days');
+        }
+        return;
+      }
       var v = e.textContent, t = v.trim(), m;
       if ((m = /^(\d+)\s*(дней|дня|день)$/i.exec(t))) e.textContent = v.replace(t, m[1] + ' рабочих дней');
       else if ((m = /^(\d+)\s*days?$/i.exec(t))) e.textContent = v.replace(t, m[1] + ' working days');
