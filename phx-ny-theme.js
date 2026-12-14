@@ -80,6 +80,12 @@
     'html.phx-day.phx-day.phx-ny section.hero.phx-dz .layoutItem.phx-hday{background-image:url(' + BASE + 'nyd-pub.webp)!important}',
     /* the page picture on the right sits under the block; the block's own dark fill hid it in the light theme */
     'html.phx-day.phx-day.phx-ny section.hero.phx-dz .layoutItem.backItem.phx-hasimg{background-color:transparent!important;isolation:isolate}'
+    ,
+    /* 14.12.2026 (test): public pages — plan tabs taller on big screens; the Day-to-day Pulse tab gets its own picture in the same style as the other tabs (title drawn in, arrow, gift) */
+    'html:not(.phx-cab2) .planTabs .tabsList>li>a{height:clamp(68px,4.6vw,118px)!important}',
+    'html:not(.phx-cab2) .planTabs .tabsList>li>a.phx-nyr{background:#0b0b0d url(' + BASE + 'ny-d2d-tab.webp) left center/cover no-repeat!important}',
+    'html:not(.phx-cab2) .planTabs .tabsList>li>a.phx-nyr .phx-nybg{display:none!important}',
+    'html:not(.phx-cab2) .planTabs .tabsList>li>a.phx-nyr .linkInner{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}'
   ].join('\n');
   var st = document.createElement('style'); st.id = 'phx-ny-css'; st.textContent = css; (document.head || H).appendChild(st);
 
