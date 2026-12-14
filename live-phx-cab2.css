@@ -2581,3 +2581,6 @@ html.phx-cab2 body .phx-cur.phx-cur{container-type:inline-size;grid-template-col
  html.phx-cab2 body .phx-cur.phx-cur button{grid-template-columns:26px minmax(0,1fr)!important;column-gap:7px!important;padding:9px 9px!important}
 }
 html.phx-cab2 body .planListCard .planHead .name{display:inline-block;max-width:100%;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+
+/* PHX-NO-DHM: no «дн · ч · мин» note next to the «Ближайшее начисление» counter */
+html body .phx-days::after{content:none!important;display:none!important}
