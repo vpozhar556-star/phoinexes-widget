@@ -1,4 +1,4 @@
-html.phx-lg{--phxLgBg:url('login-bg.webp')}
+html.phx-lg{--phxLgBg:url('https://vpozhar556-star.github.io/phoinexes-widget/login-bg.webp')}
 /* PHOINEXES login (test mode): fiery glass background + animated glass card */
 @property --phxA{syntax:'<angle>';inherits:false;initial-value:0deg}
 html.phx-lg,html.phx-lg body{background:#070506!important}
