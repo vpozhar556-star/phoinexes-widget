@@ -2580,3 +2580,36 @@ window.__phxTestFile = true;
 
 /* 14.12.2026 (test): full New Year festive look — garland, snowfall with an on/off switch, snow caps, New Year hero picture, countdown (phx-ny-theme.js) */
 ;(function () { try { if (window.__phxNyLoad) return; window.__phxNyLoad = 1; var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-ny-theme.js?v=' + Math.floor(Date.now() / 6e5); (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+
+/* PHX-MAILBLOCK 14.12.2026 (test): registration form — e-mails on blocked domains (euploading.com) are refused before sending, with a message under the field */
+;(function () { try {
+  if (window.__phxMailBlock) return; window.__phxMailBlock = 1;
+  var BAD = ['euploading.com'];
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var MSG = RU ? 'Эта почта не принимается, используйте другую' : 'This e-mail is not accepted, please use another one';
+  var bad = function (v) {
+    var m = String(v || '').trim().toLowerCase().match(/@([^@\s]+)$/); if (!m) return false;
+    var d = m[1].replace(/\.+$/, '');
+    return BAD.some(function (b) { return d === b || d.slice(-(b.length + 1)) === '.' + b; });
+  };
+  var field = function () { return document.querySelector('input[name="SignupForm[email]"]'); };
+  var show = function (on) {
+    var f = field(); if (!f) return;
+    var p = f.parentNode, box = p.querySelector('.error-form'), mine = p.querySelector('.phx-mb');
+    if (on) {
+      if (!mine) { mine = document.createElement('div'); mine.className = 'phx-mb'; mine.style.cssText = 'color:#ff4d4f;font-size:13px;margin-top:6px;line-height:1.35'; p.appendChild(mine); }
+      mine.textContent = MSG; f.style.borderColor = '#ff4d4f'; if (box) box.style.display = 'none';
+    } else {
+      if (mine) mine.parentNode.removeChild(mine); f.style.borderColor = ''; if (box) box.style.display = '';
+    }
+  };
+  var check = function () { var f = field(); if (!f) return false; var b = bad(f.value); show(b); return b; };
+  var stop = function (e) { e.preventDefault(); e.stopImmediatePropagation(); try { field().focus(); } catch (x) {} };
+  document.addEventListener('submit', function (e) { var f = field(); if (f && e.target && e.target.contains && e.target.contains(f) && check()) stop(e); }, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('button[type="submit"],input[type="submit"]'); var f = field();
+    if (b && f && b.form && b.form.contains(f) && check()) stop(e);
+  }, true);
+  ['input', 'change', 'blur'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target === field()) setTimeout(check, 60); }, true); });
+  if (window.jQuery) window.jQuery(function ($) { $(document).on('beforeSubmit', '#as-login-form', function () { return !check(); }); });
+} catch (e) {} })();
