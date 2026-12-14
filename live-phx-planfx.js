@@ -337,10 +337,21 @@
   /* the slider on the main page: only the slide that is showing */
   var shown = function (f) { var s = f.el.closest && f.el.closest('.swiper-slide'); return !s || s.classList.contains('swiper-slide-active'); };
   var pick = function () {
-    var cand = all.filter(function (f) { return f.vis > 0 && document.body.contains(f.el) && shown(f); }).sort(function (a, b) { return b.vis - a.vis; }).slice(0, MAXN);
+    var cand = all.filter(function (f) { return f.hov && f.vis > 0 && document.body.contains(f.el) && shown(f); }).sort(function (a, b) { return b.vis - a.vis; }).slice(0, MAXN);
     all.forEach(function (f) { var on = cand.indexOf(f) >= 0; if (f.on && !on) f.clear(); if (on && !f.on) f.size(); f.on = on; });
     kick();
   };
+
+  /* 14.12.2026: the effect runs ONLY on the picture under the mouse (on phones: for 6 s after a tap) — nothing animates by itself, so the pages stay light */
+  var HV = null, hvT = 0;
+  var cardOf = function (el) { return (el.closest && el.closest('.phx-ac,.tarifCard,.planListCard,.assetsCard,.swiper-slide,.layoutItem')) || el.parentNode || el; };
+  var setHv = function (f) { if (HV === f) return; if (HV) HV.hov = false; HV = f; if (f) f.hov = true; pick(); };
+  var hitOf = function (t) { for (var i = 0; i < all.length; i++) { var f = all[i], c = f.card || (f.card = cardOf(f.el)); if (c && t && c.contains(t)) return f; } return null; };
+  document.addEventListener('pointerover', function (e) {
+    var f = hitOf(e.target); setHv(f); clearTimeout(hvT);
+    if (f && e.pointerType && e.pointerType !== 'mouse') hvT = setTimeout(function () { setHv(null); }, 6000);
+  }, { passive: true });
+  document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) setHv(null); }, { passive: true });
   var raf = 0, frame = function (now) { raf = 0; if (document.hidden) return; var any = false; all.forEach(function (f) { if (f.on) { any = true; f.draw(now); } }); if (any) raf = requestAnimationFrame(frame); };
   var kick = function () { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
   document.addEventListener('visibilitychange', kick);
