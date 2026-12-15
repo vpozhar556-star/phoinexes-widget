@@ -411,7 +411,7 @@
       if (/[?&]phxzm=1/.test(q)) { localStorage.removeItem('phxZm15Off'); sessionStorage.removeItem('phxZm15Seen'); }
       if (/[?&]phxzm=0/.test(q)) localStorage.setItem('phxZm15Off', '1');
       if (localStorage.getItem('phxZm15Off') === '1') return;
-      if (Date.now() > Date.UTC(2026, 11, 15, 14, 30, 0)) return;
+      if (Date.now() > Date.UTC(2026, 11, 15, 12, 50, 0)) return;
       if (sessionStorage.getItem('phxZm15Seen')) return;
       var s = document.createElement('script');
       s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomad.js?v=15';
