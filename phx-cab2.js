@@ -4846,3 +4846,49 @@
   run(); [600, 1500, 3000, 6000, 10000].forEach(function (ms) { setTimeout(run, ms); });
   document.addEventListener('click', function () { setTimeout(run, 500); }, true);
 })();
+
+/* PHX-ZMCARD 15.12.2026: cabinet right column — today's Zoom poster under «Партнёр дня» with a countdown and the «Войти в Zoom» button; disappears by itself when the meeting is over */
+;(function () {
+  'use strict';
+  if (window.__phxZmCard) return; window.__phxZmCard = 1;
+  var START = Date.UTC(2026, 11, 15, 12, 0, 0), END = START + 150 * 60000;
+  if (Date.now() > END) return;
+  var B = 'https://vpozhar556-star.github.io/phoinexes-widget/';
+  var LINK = 'https://us06web.zoom.us/j/87917700035?pwd=VO3IlCdJ6PIwh6qmCRZjkl7WRG73o1.1';
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var T = RU ? ['Zoom сегодня', '12:00 Лондон', 'Начало через', 'СЕЙЧАС В ЭФИРЕ', 'Войти в Zoom'] : ['Zoom today', '12:00 London', 'Starts in', 'LIVE NOW', 'Join Zoom'];
+  var st = document.createElement('style');
+  st.textContent = '.phx-zmc{margin-top:10px;padding:10px;border-radius:14px;border:1px solid rgba(255,140,60,.5);background:linear-gradient(180deg,#1a0f08,#0d0805);box-shadow:0 0 24px rgba(255,100,20,.18)}' +
+    '.phx-zmc .k{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#ff9a52;font-weight:700}' +
+    '.phx-zmc .k b{color:#fff;letter-spacing:.04em;font-weight:700}' +
+    '.phx-zmc .im{display:block;border-radius:10px;overflow:hidden;line-height:0}.phx-zmc .im img{width:100%;height:auto;display:block}' +
+    '.phx-zmc .cd{margin:8px 0 6px;text-align:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)}' +
+    '.phx-zmc .cd b{display:block;margin-top:2px;font-size:22px;letter-spacing:.06em;color:#fff;font-variant-numeric:tabular-nums}' +
+    '.phx-zmc.live .cd b{color:#3ee07a;font-size:15px;animation:phxZmcP 1.4s ease-in-out infinite}@keyframes phxZmcP{50%{opacity:.45}}' +
+    '.phx-zmc .jn{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;color:#fff;border:1px solid #ffb27a;background:linear-gradient(180deg,#ff8b40,#e8420a);box-shadow:0 6px 18px rgba(255,90,0,.35)}' +
+    '.phx-zmc .jn:hover{filter:brightness(1.08)}';
+  (document.head || document.documentElement).appendChild(st);
+  var card = null, tm = null;
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var tick = function () {
+    var now = Date.now();
+    if (now > END) { if (card && card.parentNode) card.parentNode.removeChild(card); clearInterval(tm); return; }
+    if (!card || !document.body.contains(card)) build();
+    if (!card) return;
+    var b = card.querySelector('.cd b'), s = card.querySelector('.cd span');
+    if (now >= START) { card.classList.add('live'); s.textContent = ''; b.textContent = T[3]; }
+    else { var d = Math.floor((START - now) / 1000); s.textContent = T[2]; b.textContent = pad(Math.floor(d / 3600)) + ':' + pad(Math.floor(d / 60) % 60) + ':' + pad(d % 60); }
+  };
+  var build = function () {
+    var host = document.querySelector('.cabRightContent'); if (!host) return;
+    card = host.querySelector('.phx-zmc');
+    if (card) return;
+    card = document.createElement('div'); card.className = 'phx-zmc';
+    card.innerHTML = '<div class="k"><span>' + T[0] + '</span><b>' + T[1] + '</b></div>' +
+      '<a class="im" href="' + LINK + '" target="_blank" rel="noopener"><img src="' + B + 'zoom-dec15.webp" alt="PHOINEXES Zoom Meeting" loading="lazy"></a>' +
+      '<div class="cd"><span></span><b></b></div>' +
+      '<a class="jn" href="' + LINK + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm14 3 4-2.5v9L17 14z"/></svg>' + T[4] + '</a>';
+    host.appendChild(card);
+  };
+  tick(); tm = setInterval(tick, 1000);
+})();
