@@ -2650,7 +2650,16 @@ window.__phxTestFile = true;
     '.phx-pt2 button:not(.on):hover{color:#fff;border-color:#FD4B03}' +
     '.phx-pdfc .phx-pt2{margin:10px 0 10px}' +
     '.phx-pdfc.vt .phx-pt2{flex-direction:column;gap:5px}.phx-pdfc.vt .phx-pt2 button{flex:none;height:28px;font-size:10px;letter-spacing:1px}' +
-    '.phx-p2h{display:none!important}';
+    '.phx-p2h{display:none!important}' +
+    /* PHX-PDF23-BLUE: Day-to-day Pulse tab in blue so the two lists look different */
+    '.phx-pt2 button[data-k="2"]{border-color:rgba(63,196,255,.4)}' +
+    '.phx-pt2 button[data-k="2"].on{background:linear-gradient(180deg,#2bb5ff,#0a64c8);border-color:#7fd8ff;color:#fff}' +
+    '.phx-pt2 button[data-k="2"]:not(.on):hover{border-color:#3fc4ff}' +
+    '.g.phx-g2{background:linear-gradient(180deg,rgba(20,120,230,.16),rgba(10,60,150,.08));border-radius:10px;padding:6px}' +
+    '.g.phx-g2 a.phx-pdl{background:rgba(25,130,255,.10)!important;border-color:rgba(63,196,255,.30)!important}' +
+    '.g.phx-g2 a.phx-pdl:hover,.g.phx-g2 a.phx-pdl.cur{border-color:#3fc4ff!important;background:rgba(25,130,255,.18)!important}' +
+    '.g.phx-g2 a.phx-pdl b,.g.phx-g2 a.phx-pdl>i{color:#3fc4ff!important}' +
+    '.g.phx-g2 a.phx-pdl>i svg{stroke:#3fc4ff!important}';
   (document.head || document.documentElement).appendChild(st);
   var tabs = function (on) {
     var t = document.createElement('div'); t.className = 'phx-pt2';
