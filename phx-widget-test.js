@@ -2665,8 +2665,9 @@ window.__phxTestFile = true;
   (document.head || document.documentElement).appendChild(st);
   var tabs = function (on) {
     var t = document.createElement('div'); t.className = 'phx-pt2';
-    t.innerHTML = '<button type="button" data-k="1" class="on">PHOINEXES PDF</button><button type="button" data-k="2">' + N + '</button>';
+    t.innerHTML = '<button type="button" data-k="1">PHOINEXES PDF</button><button type="button" data-k="2" class="on">' + N + '</button>';
     t.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); on(b.getAttribute('data-k')); [].forEach.call(t.children, function (x) { x.classList.toggle('on', x === b); }); });
+    on('2'); /* 15.12: Day-to-day Pulse opens first */
     return t;
   };
   var setMenu = function () {
