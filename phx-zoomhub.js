@@ -14,13 +14,22 @@
 
   /* time by country: [flag, country RU, country EN, IANA zone] */
   var Z = [
-    ['🇺🇸', 'Нью-Йорк', 'New York', 'America/New_York', 'us'], ['🇬🇧', 'Великобритания', 'United Kingdom', 'Europe/London', 'gb'], ['🇬🇭', 'Гана', 'Ghana', 'Africa/Accra', 'gh'],
-    ['🇳🇬', 'Нигерия', 'Nigeria', 'Africa/Lagos', 'ng'], ['🇩🇪', 'Германия', 'Germany', 'Europe/Berlin', 'de'], ['🇫🇷', 'Франция', 'France', 'Europe/Paris', 'fr'],
-    ['🇮🇹', 'Италия', 'Italy', 'Europe/Rome', 'it'], ['🇪🇸', 'Испания', 'Spain', 'Europe/Madrid', 'es'], ['🇵🇱', 'Польша', 'Poland', 'Europe/Warsaw', 'pl'],
-    ['🇦🇹', 'Австрия', 'Austria', 'Europe/Vienna', 'at'], ['🇨🇭', 'Швейцария', 'Switzerland', 'Europe/Zurich', 'ch'], ['🇨🇿', 'Чехия', 'Czechia', 'Europe/Prague', 'cz'],
-    ['🇿🇼', 'Зимбабве', 'Zimbabwe', 'Africa/Harare', 'zw'], ['🇿🇦', 'ЮАР', 'South Africa', 'Africa/Johannesburg', 'za'], ['🇷🇺', 'Москва', 'Moscow', 'Europe/Moscow', 'ru'],
-    ['🇰🇪', 'Кения', 'Kenya', 'Africa/Nairobi', 'ke'], ['🇦🇪', 'ОАЭ', 'UAE', 'Asia/Dubai', 'ae'], ['🇮🇳', 'Индия', 'India', 'Asia/Kolkata', 'in'],
-    ['🇹🇭', 'Таиланд', 'Thailand', 'Asia/Bangkok', 'th'], ['🇵🇭', 'Филиппины', 'Philippines', 'Asia/Manila', 'ph']
+    /* 15.12.2026: more countries (by time zone order) */
+    ['🇲🇽', 'Мексика', 'Mexico', 'America/Mexico_City', 'mx'], ['🇺🇸', 'Нью-Йорк', 'New York', 'America/New_York', 'us'], ['🇨🇴', 'Колумбия', 'Colombia', 'America/Bogota', 'co'],
+    ['🇧🇷', 'Бразилия', 'Brazil', 'America/Sao_Paulo', 'br'], ['🇬🇧', 'Великобритания', 'United Kingdom', 'Europe/London', 'gb'], ['🇬🇭', 'Гана', 'Ghana', 'Africa/Accra', 'gh'],
+    ['🇵🇹', 'Португалия', 'Portugal', 'Europe/Lisbon', 'pt'], ['🇳🇬', 'Нигерия', 'Nigeria', 'Africa/Lagos', 'ng'], ['🇩🇪', 'Германия', 'Germany', 'Europe/Berlin', 'de'],
+    ['🇫🇷', 'Франция', 'France', 'Europe/Paris', 'fr'], ['🇮🇹', 'Италия', 'Italy', 'Europe/Rome', 'it'], ['🇪🇸', 'Испания', 'Spain', 'Europe/Madrid', 'es'],
+    ['🇵🇱', 'Польша', 'Poland', 'Europe/Warsaw', 'pl'], ['🇦🇹', 'Австрия', 'Austria', 'Europe/Vienna', 'at'], ['🇨🇭', 'Швейцария', 'Switzerland', 'Europe/Zurich', 'ch'],
+    ['🇨🇿', 'Чехия', 'Czechia', 'Europe/Prague', 'cz'], ['🇳🇱', 'Нидерланды', 'Netherlands', 'Europe/Amsterdam', 'nl'], ['🇦🇱', 'Албания', 'Albania', 'Europe/Tirane', 'al'],
+    ['🇿🇼', 'Зимбабве', 'Zimbabwe', 'Africa/Harare', 'zw'], ['🇿🇦', 'ЮАР', 'South Africa', 'Africa/Johannesburg', 'za'], ['🇺🇦', 'Украина', 'Ukraine', 'Europe/Kiev', 'ua'],
+    ['🇪🇬', 'Египет', 'Egypt', 'Africa/Cairo', 'eg'], ['🇷🇺', 'Москва', 'Moscow', 'Europe/Moscow', 'ru'], ['🇰🇪', 'Кения', 'Kenya', 'Africa/Nairobi', 'ke'],
+    ['🇹🇷', 'Турция', 'Turkey', 'Europe/Istanbul', 'tr'], ['🇪🇹', 'Эфиопия', 'Ethiopia', 'Africa/Addis_Ababa', 'et'], ['🇸🇦', 'Саудовская Аравия', 'Saudi Arabia', 'Asia/Riyadh', 'sa'],
+    ['🇧🇭', 'Бахрейн', 'Bahrain', 'Asia/Bahrain', 'bh'], ['🇮🇷', 'Иран', 'Iran', 'Asia/Tehran', 'ir'], ['🇦🇪', 'ОАЭ', 'UAE', 'Asia/Dubai', 'ae'],
+    ['🇬🇪', 'Грузия', 'Georgia', 'Asia/Tbilisi', 'ge'], ['🇰🇿', 'Казахстан', 'Kazakhstan', 'Asia/Almaty', 'kz'], ['🇵🇰', 'Пакистан', 'Pakistan', 'Asia/Karachi', 'pk'],
+    ['🇮🇳', 'Индия', 'India', 'Asia/Kolkata', 'in'], ['🇧🇩', 'Бангладеш', 'Bangladesh', 'Asia/Dhaka', 'bd'], ['🇹🇭', 'Таиланд', 'Thailand', 'Asia/Bangkok', 'th'],
+    ['🇻🇳', 'Вьетнам', 'Vietnam', 'Asia/Ho_Chi_Minh', 'vn'], ['🇮🇩', 'Индонезия', 'Indonesia', 'Asia/Jakarta', 'id'], ['🇵🇭', 'Филиппины', 'Philippines', 'Asia/Manila', 'ph'],
+    ['🇲🇾', 'Малайзия', 'Malaysia', 'Asia/Kuala_Lumpur', 'my'], ['🇭🇰', 'Гонконг', 'Hong Kong', 'Asia/Hong_Kong', 'hk'], ['🇯🇵', 'Япония', 'Japan', 'Asia/Tokyo', 'jp'],
+    ['🇰🇷', 'Южная Корея', 'South Korea', 'Asia/Seoul', 'kr'], ['🇦🇺', 'Австралия (Сидней)', 'Australia (Sydney)', 'Australia/Sydney', 'au']
   ];
   var LOC = LG === 'en' ? 'en-GB' : LG === 'fil' ? 'fil-PH' : LG;
   var DN = null; try { DN = new Intl.DisplayNames([LOC], { type: 'region' }); } catch (e) {}
