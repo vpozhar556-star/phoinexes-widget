@@ -2618,6 +2618,8 @@ window.__phxTestFile = true;
 ;(function () {
   if (window.__phxPdf23) return; window.__phxPdf23 = 1;
   var B = 'https://vpozhar556-star.github.io/phoinexes-widget/pdf23/PHOINEXES_23_Presentation_';
+  /* 15.12: 10 of the files were uploaded to the repo root instead of pdf23/ */
+  var U = function (c) { return (/^(AM|AR|DE|EN|ES|FA|FIL|FR|HI|IT)$/.test(c) ? B.replace('pdf23/', '') : B) + c + '.pdf'; };
   var L2 = [['EN', 'English', '3.3'], ['RU', 'Русский', '3.3'], ['DE', 'Deutsch', '3.3'], ['ES', 'Español', '3.3'], ['FR', 'Français', '3.3'], ['IT', 'Italiano', '3.3'],
     ['PT', 'Português', '3.3'], ['PL', 'Polski', '3.3'], ['AR', 'العربية', '3.4'], ['FA', 'فارسی', '3.4'], ['HI', 'हिन्दी', '3.4'], ['JA', '日本語', '3.4'],
     ['KO', '한국어', '3.4'], ['TH', 'ไทย', '3.4'], ['VI', 'Tiếng Việt', '3.3'], ['MY', 'Bahasa Melayu', '3.3'], ['FIL', 'Filipino', '3.3'], ['KA', 'ქართული', '3.4'],
@@ -2640,7 +2642,7 @@ window.__phxTestFile = true;
   var list2 = function () {
     return '<div class="g phx-g2">' + L2.map(function (p) {
       var n = 'PHOINEXES_Day-to-day_Pulse_' + p[0] + '.pdf';
-      return '<a class="phx-pdl' + (isCur(p[0]) ? ' cur' : '') + '" href="' + B + p[0] + '.pdf" download="' + n + '" target="_blank" rel="noopener" data-n="' + n + '"><s class="fl">' + flagOf(p[0]) + '</s><span>' + p[1] + '<b>' + p[0] + '</b></span><em>' + p[2] + ' MB</em>' + ico() + '</a>';
+      return '<a class="phx-pdl' + (isCur(p[0]) ? ' cur' : '') + '" href="' + U(p[0]) + '" download="' + n + '" target="_blank" rel="noopener" data-n="' + n + '"><s class="fl">' + flagOf(p[0]) + '</s><span>' + p[1] + '<b>' + p[0] + '</b></span><em>' + p[2] + ' MB</em>' + ico() + '</a>';
     }).join('') + '</div>';
   };
   var st = document.createElement('style');
