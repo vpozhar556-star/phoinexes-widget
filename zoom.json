@@ -2,21 +2,26 @@
   "v": 1,
   "meetings": [
     {
-      "start": "2026-12-10T14:00:00Z",
-      "minutes": 125,
-      "title": "Live Zoom — Full Presentation of AI PULSE",
-      "sub": "CEO Sergey Bogdanov and the PHOINEXES team present AI PULSE live",
-      "about": "How AI PULSE reads the market 24/7, tracks volatility, liquidity and liquidation pressure, and why it waits for confirmed signals instead of reacting to emotions. Live Q&A with the team — come early and invite your team.",
-      "id": "825 8663 8449",
-      "link": "https://us06web.zoom.us/j/82586638449?pwd=Am0W41u4ebvlp3p30r46QZyTKXwbmy.1",
-      "web": "https://app.zoom.us/wc/join/82586638449?pwd=Am0W41u4ebvlp3p30r46QZyTKXwbmy.1",
-      "poster": "zoom-dec10-m.webp",
+      "start": "2026-12-15T12:00:00Z",
+      "minutes": 120,
+      "title": "Zoom Meeting — Winter Holidays at PHOINEXES",
+      "sub": "How PHOINEXES works through the winter holidays",
+      "about": "You can keep earning through the holidays: the New Year 7-day plans pay accruals every day, and you can withdraw them every day. Join and invite your team.",
+      "id": "879 1770 0035",
+      "link": "https://us06web.zoom.us/j/87917700035?pwd=VO3IlCdJ6PIwh6qmCRZjkl7WRG73o1.1",
+      "web": "https://app.zoom.us/wc/join/87917700035?pwd=VO3IlCdJ6PIwh6qmCRZjkl7WRG73o1.1",
+      "poster": "zoom-dec15.webp",
       "ytLive": "",
-      "sub_ru": "CEO Сергей Богданов и команда PHOINEXES в прямом эфире представят AI PULSE",
-      "about_ru": "Как AI PULSE читает рынок 24/7, отслеживает волатильность, ликвидность и давление ликвидаций и почему ждёт подтверждённых сигналов, а не реагирует на эмоции. Живые вопросы и ответы с командой — приходите заранее и зовите свою команду."
+      "sub_ru": "Как PHOINEXES работает в зимние каникулы",
+      "about_ru": "В каникулы можно продолжать зарабатывать: новогодние планы на 7 дней начисляют каждый день, и выводить можно каждый день. Заходите и приглашайте свою команду."
     }
   ],
-  "records": [{"yt": "KS-UYlroJ0k", "title": "Full Presentation of AI PULSE — the Technology at the Heart of PHOINEXES", "start": "2026-12-10T14:00:00Z"}, 
+  "records": [
+    {
+      "yt": "KS-UYlroJ0k",
+      "title": "Full Presentation of AI PULSE — the Technology at the Heart of PHOINEXES",
+      "start": "2026-12-10T14:00:00Z"
+    },
     {
       "yt": "bV3cCJYGmUA",
       "title": "PHOINEXES Zoom with CEO Sergey Bogdanov — All Company Products in One Meeting",
