@@ -241,3 +241,34 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* 15.12.2026: «Время встречи по странам» folds — the main countries and the visitor's own stay open, the rest open with «Все страны (44)» */
+;(function () {
+  if (window.__phxZnFold) return; window.__phxZnFold = 1;
+  var PIN = ['gb', 'ng', 'gh', 'de', 'us', 'ru', 'ae', 'in', 'th', 'ph'], open = false;
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var L = RU ? ['Все страны', 'Свернуть'] : ['All countries', 'Show less'];
+  var st = document.createElement('style');
+  st.textContent = '.zn.phx-zf>div:not(.phx-pin):not(.me){display:none!important}' +
+    '.phx-zft{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;height:38px;padding:0 20px;border-radius:10px;border:1px solid rgba(255,140,60,.55);background:rgba(255,110,30,.08);color:#ffb27a;font:700 13px/1 inherit;cursor:pointer}' +
+    '.phx-zft:hover{background:rgba(255,110,30,.18);color:#fff}.phx-zft i{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}.phx-zft.op i{transform:rotate(-135deg) translateY(-2px)}';
+  (document.head || document.documentElement).appendChild(st);
+  var apply = function () {
+    var zn = document.querySelector('.zn'); if (!zn) return;
+    [].forEach.call(zn.children, function (d) {
+      var im = d.querySelector('img.f'), m = im && /\/([a-z]{2})\.(?:png|svg|webp|jpg)/i.exec(im.getAttribute('src') || '');
+      d.classList.toggle('phx-pin', !!m && PIN.indexOf(m[1].toLowerCase()) >= 0);
+    });
+    zn.classList.toggle('phx-zf', !open);
+    var b = zn.nextElementSibling;
+    if (!b || !b.classList.contains('phx-zft')) {
+      b = document.createElement('button'); b.type = 'button'; b.className = 'phx-zft';
+      b.addEventListener('click', function () { open = !open; apply(); });
+      zn.parentNode.insertBefore(b, zn.nextSibling);
+    }
+    var txt = (open ? L[1] : L[0] + ' (' + zn.children.length + ')');
+    if (b.__t !== txt) { b.__t = txt; b.innerHTML = txt + '<i></i>'; }
+    b.classList.toggle('op', open);
+  };
+  apply(); setInterval(apply, 1000);
+})();
