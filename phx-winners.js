@@ -12,6 +12,13 @@
 
   /* events: [category, date, title ru, title en, story ru, story en] */
   var EV = {
+    /* 15.12.2026: new results from t.me/phoinexesofficial (posts 606, 627) */
+    lc3: ['ch', '2026-12-15', 'Leadership Challenge · декабрь', 'Leadership Challenge · December',
+      'Итоги Leadership Challenge (декабрь 2026): 25 лидеров со всего мира получили бонусы почти на $150,000. Лидерство, командная работа и преданность делу дают реальный результат.',
+      'Leadership Challenge results (December 2026): 25 leaders from around the world won bonuses totalling almost $150,000. Leadership, teamwork and dedication bring real results.'],
+    chatw: ['chat', '2026-12-14', 'Топ недели в чате', 'Top of the week in chat',
+      'Самые активные участники чата за неделю получают по +2 билета на следующий розыгрыш.',
+      'The most active chat members of the week get +2 tickets each for the next draw.'],
     gw1: ['gw', '2026-07-31', 'Глобальный розыгрыш PHOINEXES', 'PHOINEXES Global Giveaway',
       'Первый международный розыгрыш компании. 9 победителей, призовой фонд: 1 × 500 USDT, 3 × 200 USDT и 5 × 100 USDT. Все призы зачислены в течение 24 часов.',
       'The company’s first international giveaway. 9 winners, prize pool: 1 × 500 USDT, 3 × 200 USDT and 5 × 100 USDT. All prizes were credited within 24 hours.'],
@@ -200,7 +207,16 @@
     ['Bair Garmaev', 'ru', '$743', '$743', 'lc1', '2026-11-10'],
     ['Natchaya Wongwai', 'th', '$374', '$374', 'lc1', '2026-11-10'],
     /* 10.12.2026: Theresa Wonderfullymade — new rank, $250,000 structure turnover (company award) */
-    ['Theresa Wonderfullymade', 'us', 'Новый ранг · $250,000 оборота', 'New rank · $250,000 turnover', 'award', '2026-12-10']
+    ['Theresa Wonderfullymade', 'us', 'Новый ранг · $250,000 оборота', 'New rank · $250,000 turnover', 'award', '2026-12-10'],
+    /* 15.12.2026 */
+    ['Angelica Marchenko', 'gb', '$60,000', '$60,000', 'lc3', '2026-12-15'],
+    ['Kim Johnson', 'al', '$9,700', '$9,700', 'lc3', '2026-12-15'],
+    ['PavlovProfitGold', '', '$7,000', '$7,000', 'lc3', '2026-12-15'],
+    ['Cindyjj', 'es', '$1,250', '$1,250', 'lc3', '2026-12-15'],
+    ['Mario Brücher', 'de', '$1,200', '$1,200', 'lc3', '2026-12-15'],
+    ['Henrique Machado · Violetta Chekhova · Angelica Marchenko', '', 'по +2 билета на розыгрыш', '+2 draw tickets each', 'chatw', '2026-12-14',
+      'Самые активные за неделю: Henrique Machado — 118 XP, Violetta Chekhova — 83 XP, Angelica Marchenko — 53 XP.',
+      'Most active of the week: Henrique Machado — 118 XP, Violetta Chekhova — 83 XP, Angelica Marchenko — 53 XP.', 1]
   ];
   /* cards with their own picture instead of a sprite cell */
   var IMG = {}; IMG[42] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-unstoppable.webp'; IMG[43] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-vetkova.webp';
@@ -300,6 +316,12 @@
   IMG[135] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-bairg-lc1.webp'; AVP[135] = 'background-size:300% auto;background-position:50.0% 27.5%';
   IMG[136] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-natchaya-lc1.webp'; AVP[136] = 'background-size:300% auto;background-position:50.0% 27.5%';
   IMG[137] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-theresaw-award.webp'; AVP[137] = 'background-size:300% auto;background-position:46.0% 25.0%';
+  /* 15.12.2026: Leadership Challenge · December */
+  IMG[138] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-angelica-lc3.webp'; AVP[138] = 'background-size:220% auto;background-position:44.5% 9%';
+  IMG[139] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-kimjohnson-lc3.webp'; AVP[139] = 'background-size:220% auto;background-position:53.7% 6%';
+  IMG[140] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-pavlov-lc3.webp'; AVP[140] = 'background-size:300% auto;background-position:51.5% 5%';
+  IMG[141] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-cindyjj-lc3.webp'; AVP[141] = 'background-size:220% auto;background-position:44.5% 20%';
+  IMG[142] = 'https://vpozhar556-star.github.io/phoinexes-widget/win-bruecher-lc3.webp'; AVP[142] = 'background-size:240% auto;background-position:70.6% 8%';
 
   /* cards hidden on request (sprite slot kept so the other images stay in place): 0 = July giveaway poster */
   var HIDE = { 0: 1, 120: 1, 107: 1, 108: 1, 109: 1, 110: 1, 111: 1, 112: 1 }; /* 10.12.2026: turnover-growth posters (no bonus) hidden at the operator's request */ /* 10.12.2026: Violetta Chekhova removed at the operator's request */
@@ -324,7 +346,9 @@
     ['vanida','Vanida Charoensuk','th',1000,'gw2',2],['wutir','Wutiruk aruck','th',50,'gw2',44],['dung','Dung Nguyen','vn',50,'gw2',45],['bator','Bator Zandynov','ru',50,'gw2',46],
     ['henr','Henrique Machado','',10,'chat',15],['henr','Henrique Machado','',10,'chatm',31],['eliz','Elizabeth','',10,'chat',28],['angel','Angelica Marchenko','gb',10,'chat',30],['angel','Angelica Marchenko','gb',10,'chatm',31],['soulj','Soul J','',10,'chatm',31],
     /* 10.12.2026: partners added from the «КОНКУРС» folder */
-    ['symrak','Symrak','ru',500,'ch1',61],['golovkov','Kirill Golovkov','ru',500,'ch1',62],['maks888','Maks888','ru',1300,'ch1',64],['scholz','Carol Mooke Scholz','ke',450,'ch1',65],['tgarm','Tatyana Garmaeva','ru',250,'ch1',66],['boontha','Onanong Boontha','th',250,'ch1',68],['mitanya','Mitanya6','ru',500,'ch1',69],['fuchs','Andrea Fuchs','de',155,'ch1',70],['nghi','Nghi Nguyen','vn',250,'ch1',72],['bruech','Mario Brücher','de',1000,'ch1',73],['cindyjj','Cindyjj','es',1000,'ch1',74],['florence','Florence Waruguru Kariithi','ke',100,'ch1',76],['richart','Richart Nguyen','vn',150,'ch1',77],['yeboah','Eastwood E. Yeboah','gh',350,'ch1',78],['ngoc','Nguyễn Ánh Ngọc','vn',300,'ch1',79],['amoh','Pastor Jonathan Amoh','gh',550,'ch1',80],['bair8583','Bair8583','ru',1900,'ch1',81],['izob','Izobilie6','ru',200,'ch1',82],['budaeva','Nelya Budaeva','ru',100,'ch1',83],['dondok','Tsyren-Dulma Dondokova','ru',100,'ch1',84],['mutea','James Mutea','ke',100,'ch1',85],['olawale','Sanni Olawale Idris','ng',600,'ch1',87],['gbugu','Gbugu Ngozi Hope','ng',250,'ch1',88],['thanit','Thanitsak Tassanaudomsit','th',300,'ch1',89],['echik','Yana Echik','ru',1000,'ch1',91],['bayar','Bayar Garmaev','ru',700,'ch1',92],['govind','Govind Kumar Sahu','in',500,'ch1',94],['unstop','UNSTOPPABLE','ng',3200,'ch1',106],['mungen','Mungen','ru',150,'ch1',115],['olga','Olga Zandynova','ru',1000,'ch1',116],['anele','Anele Favour','ng',805,'lc1',117],['katriel','Ken-Ediale Katriel','ng',805,'lc1',118],['lizzie','Ken-Ediale Lizzie','ng',1310,'lc1',119],['nyngo','NYNGO','us',325,'lc1',121],['ruslan','Ruslan Vakhovsky','ru',700,'lc1',122],['tom','Tom the Furry Hat Guy','ph',2200,'lc1',123],['tariq','Tariq Anwar','in',353,'lc1',124],['nneoma','Ezeiseh Goodness’s Nneoma','ng',950,'lc1',125],['malachy','Prince Malachy Chigozie Ezeiseh','ng',1366,'lc1',126],['govind','Govind Kumar Sahu','in',590,'lc1',127],['teus','Bernadette Teuschl','at',1096,'lc1',128],['sain','Walter Sainitzer','at',554,'lc1',129],['sibley','Eric Sibley','us',5170,'lc1',130],['bruech','Mario Bruecher','es',513,'lc1',131],['yeboah','Eastwood E. Yeboah','gh',1951,'lc1',132],['willie','Willie Davis','ph',5170,'lc1',133],['wasim','Wasim Ahmed','bh',454,'lc1',134],['bairg','Bair Garmaev','ru',743,'lc1',135],['natchaya','Natchaya Wongwai','th',374,'lc1',136]
+    ['symrak','Symrak','ru',500,'ch1',61],['golovkov','Kirill Golovkov','ru',500,'ch1',62],['maks888','Maks888','ru',1300,'ch1',64],['scholz','Carol Mooke Scholz','ke',450,'ch1',65],['tgarm','Tatyana Garmaeva','ru',250,'ch1',66],['boontha','Onanong Boontha','th',250,'ch1',68],['mitanya','Mitanya6','ru',500,'ch1',69],['fuchs','Andrea Fuchs','de',155,'ch1',70],['nghi','Nghi Nguyen','vn',250,'ch1',72],['bruech','Mario Brücher','de',1000,'ch1',73],['cindyjj','Cindyjj','es',1000,'ch1',74],['florence','Florence Waruguru Kariithi','ke',100,'ch1',76],['richart','Richart Nguyen','vn',150,'ch1',77],['yeboah','Eastwood E. Yeboah','gh',350,'ch1',78],['ngoc','Nguyễn Ánh Ngọc','vn',300,'ch1',79],['amoh','Pastor Jonathan Amoh','gh',550,'ch1',80],['bair8583','Bair8583','ru',1900,'ch1',81],['izob','Izobilie6','ru',200,'ch1',82],['budaeva','Nelya Budaeva','ru',100,'ch1',83],['dondok','Tsyren-Dulma Dondokova','ru',100,'ch1',84],['mutea','James Mutea','ke',100,'ch1',85],['olawale','Sanni Olawale Idris','ng',600,'ch1',87],['gbugu','Gbugu Ngozi Hope','ng',250,'ch1',88],['thanit','Thanitsak Tassanaudomsit','th',300,'ch1',89],['echik','Yana Echik','ru',1000,'ch1',91],['bayar','Bayar Garmaev','ru',700,'ch1',92],['govind','Govind Kumar Sahu','in',500,'ch1',94],['unstop','UNSTOPPABLE','ng',3200,'ch1',106],['mungen','Mungen','ru',150,'ch1',115],['olga','Olga Zandynova','ru',1000,'ch1',116],['anele','Anele Favour','ng',805,'lc1',117],['katriel','Ken-Ediale Katriel','ng',805,'lc1',118],['lizzie','Ken-Ediale Lizzie','ng',1310,'lc1',119],['nyngo','NYNGO','us',325,'lc1',121],['ruslan','Ruslan Vakhovsky','ru',700,'lc1',122],['tom','Tom the Furry Hat Guy','ph',2200,'lc1',123],['tariq','Tariq Anwar','in',353,'lc1',124],['nneoma','Ezeiseh Goodness’s Nneoma','ng',950,'lc1',125],['malachy','Prince Malachy Chigozie Ezeiseh','ng',1366,'lc1',126],['govind','Govind Kumar Sahu','in',590,'lc1',127],['teus','Bernadette Teuschl','at',1096,'lc1',128],['sain','Walter Sainitzer','at',554,'lc1',129],['sibley','Eric Sibley','us',5170,'lc1',130],['bruech','Mario Bruecher','es',513,'lc1',131],['yeboah','Eastwood E. Yeboah','gh',1951,'lc1',132],['willie','Willie Davis','ph',5170,'lc1',133],['wasim','Wasim Ahmed','bh',454,'lc1',134],['bairg','Bair Garmaev','ru',743,'lc1',135],['natchaya','Natchaya Wongwai','th',374,'lc1',136],
+    /* 15.12.2026: Leadership Challenge · December */
+    ['angel','Angelica Marchenko','gb',60000,'lc3',138],['kim','Kim Johnson','al',9700,'lc3',139],['pavlov','PavlovProfitGold','',7000,'lc3',140],['cindyjj','Cindyjj','es',1250,'lc3',141],['bruech','Mario Brücher','de',1200,'lc3',142]
   ];
   var RANK = (function () {
     var m = {}, out = [];
