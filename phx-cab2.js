@@ -4851,7 +4851,7 @@
 ;(function () {
   'use strict';
   if (window.__phxZmCard) return; window.__phxZmCard = 1;
-  var START = Date.UTC(2026, 11, 15, 12, 0, 0), END = START + 150 * 60000;
+  var START = Date.UTC(2026, 11, 15, 12, 0, 0), END = Date.UTC(2026, 11, 15, 12, 50, 0); /* meeting over — card off */
   if (Date.now() > END) return;
   var B = 'https://vpozhar556-star.github.io/phoinexes-widget/';
   var LINK = 'https://us06web.zoom.us/j/87917700035?pwd=VO3IlCdJ6PIwh6qmCRZjkl7WRG73o1.1';
