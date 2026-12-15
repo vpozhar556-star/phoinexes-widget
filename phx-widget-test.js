@@ -2626,7 +2626,7 @@ window.__phxTestFile = true;
     pt: 'Planos de Ano Novo', pl: 'Plany noworoczne', ar: 'خطط رأس السنة', fa: 'طرح‌های سال نو', hi: 'नववर्ष योजनाएँ', ja: '新年プラン', ko: '신년 플랜',
     th: 'แผนปีใหม่', vi: 'Gói Năm Mới', ms: 'Pelan Tahun Baru', fil: 'Mga plano sa Bagong Taon', ka: 'საახალწლო გეგმები', am: 'የአዲስ ዓመት እቅዶች', mn: 'Шинэ жилийн төлөвлөгөө' };
   var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-  var N = NY[lang] || NY.en;
+  var N = 'Day-to-day Pulse';
   var isCur = function (c) { var k = c.slice(0, 2).toLowerCase(); return k === lang || (lang === 'ms' && c === 'MY'); };
   L2.sort(function (a, b) { return isCur(b[0]) - isCur(a[0]); });
   var MNF = '<svg viewBox="0 0 30 20" width="30" height="20"><rect width="30" height="20" fill="#C4272F"/><rect x="10" width="10" height="20" fill="#015197"/><circle cx="5" cy="7" r="1.6" fill="#F9CF02"/><rect x="3.4" y="9.4" width="3.2" height="6" fill="#F9CF02"/></svg>';
@@ -2639,7 +2639,7 @@ window.__phxTestFile = true;
   var ico = function () { var i = document.querySelector('a.phx-pdl > i'); return i ? i.outerHTML : ''; };
   var list2 = function () {
     return '<div class="g phx-g2">' + L2.map(function (p) {
-      var n = 'PHOINEXES_NewYear_Plans_' + p[0] + '.pdf';
+      var n = 'PHOINEXES_Day-to-day_Pulse_' + p[0] + '.pdf';
       return '<a class="phx-pdl' + (isCur(p[0]) ? ' cur' : '') + '" href="' + B + p[0] + '.pdf" download="' + n + '" target="_blank" rel="noopener" data-n="' + n + '"><s class="fl">' + flagOf(p[0]) + '</s><span>' + p[1] + '<b>' + p[0] + '</b></span><em>' + p[2] + ' MB</em>' + ico() + '</a>';
     }).join('') + '</div>';
   };
