@@ -1,3 +1,23 @@
+/* PHX-ACCT 15.12.2026: logging into another account in the same tab showed the previous account's cached numbers (referral income chart, best day, team…) — these caches now belong to one login: a new login wipes them and reloads once */
+;(function () {
+  try {
+    var S = window.sessionStorage, DATA = /^phx(Part1|RefTx3|RankNx1|EarnD2|DepEarn90|TeamL1|BalCur|RefLink1|LvlCnt1|WalSel|Focus|Qr|Dl:)/;
+    var cached = function () { return Object.keys(S).filter(function (k) { return DATA.test(k); }); };
+    var who = function () { var n = document.querySelector('.welcomeItem .name, .cabValue.name'); return n ? (n.textContent || '').trim() : ''; };
+    var check = function () {
+      var u = who(); if (!u) return false;
+      var was = S.getItem('phxAcct');
+      if (was !== u) {
+        S.setItem('phxAcct', u);
+        var old = cached(); old.forEach(function (k) { S.removeItem(k); });
+        if (old.length) location.reload();
+      }
+      return true;
+    };
+    if (!check()) document.addEventListener('DOMContentLoaded', check);
+  } catch (e) {}
+})();
+
 /* PHOINEXES cabinet «Созвездие» — behaviour for the test build (loaded by phx-widget-test.js on cabinet pages).
    Read-only: only reads what the page shows and the user's own /transactions/ list; nothing is sent or changed. */
 (function () {
