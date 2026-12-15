@@ -2692,3 +2692,11 @@ window.__phxTestFile = true;
   var n = 0, run = function () { var a = setMenu(), b = setSec(); if ((a && b) || ++n > 20) return; setTimeout(run, 500); };
   run();
 })();
+
+/* PHX-PDF-UPD 15.12.2026: orange «UPDATE» badge on the header PDF icon (new Day-to-day Pulse presentation) */
+;(function () { try {
+  if (window.__phxPdfUpd || document.getElementById('phxPdfUpd')) return; window.__phxPdfUpd = 1;
+  var s = document.createElement('style'); s.id = 'phxPdfUpd';
+  s.textContent = ".fileLink>a{position:relative}.fileLink>a::after{content:'UPDATE';position:absolute;top:-9px;right:-16px;z-index:3;padding:2px 4px 1px;border-radius:5px;background:linear-gradient(180deg,#ff6a1a,#d93d00);border:1px solid #ffa066;color:#fff;font:700 7.5px/1 Arial,sans-serif;letter-spacing:.6px;pointer-events:none;box-shadow:0 0 8px rgba(253,75,3,.75);animation:phxUpd 1.8s ease-in-out infinite}@keyframes phxUpd{0%,100%{box-shadow:0 0 4px rgba(253,75,3,.5)}50%{box-shadow:0 0 12px rgba(253,75,3,1)}}";
+  (document.head || document.documentElement).appendChild(s);
+} catch (e) {} })();
