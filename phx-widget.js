@@ -145,7 +145,7 @@
   var CONFIG = {
     jivoWidgetId: "WLWwgYq30l",
     zoom: {
-      enabled: true,                          // true = show countdown, false = hide
+      enabled: false,                          // true = show countdown, false = hide
       start: "2026-12-15T12:00:00+00:00",     // 15.12.2026: Zoom Meeting — Winter Holidays at PHOINEXES, 12:00 London
       link:  "https://us06web.zoom.us/j/87917700035?pwd=VO3IlCdJ6PIwh6qmCRZjkl7WRG73o1.1",
       title: "Zoom Meeting: Winter Holidays at PHOINEXES",
