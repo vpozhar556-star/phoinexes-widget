@@ -1431,7 +1431,7 @@
     });
     /* summary strip for the transactions on this page */
     if (TOT.n && !document.querySelector('.phx-tsum')) {
-      var TL = RU ? { n: 'Операций на странице', inn: 'Всего получено', out: 'Вложено', acc: 'Начисления', ref: 'Реферальные', bon: 'Бонусы', add: 'Пополнения', close: 'Возвраты депозитов' } : { n: 'Transactions on page', inn: 'Total received', out: 'Invested', acc: 'Accruals', ref: 'Referral', bon: 'Bonuses', add: 'Top-ups', close: 'Deposits returned' };
+      var TL = RU ? { n: 'Операций на странице', inn: 'Всего получено', out: 'Вложено', acc: 'Начисления', ref: 'Реферальные', bon: 'Бонусы', add: 'Пополнения', close: 'Возвраты депозитов', wd: 'Выводы', crs: 'Курсы', dep: 'Депозиты' } : { n: 'Transactions on page', inn: 'Total received', out: 'Invested', acc: 'Accruals', ref: 'Referral', bon: 'Bonuses', add: 'Top-ups', close: 'Deposits returned', wd: 'Withdrawals', crs: 'Courses', dep: 'Deposits' };
       var top = Object.keys(TOT.k).sort(function (a, b) { return TOT.k[b] - TOT.k[a]; }).slice(0, 2);
       var cell = function (cl, lb, v, c) { return '<div class="' + cl + '"' + (c ? ' style="--kc:' + c + '"' : '') + '><span>' + esc(lb) + '</span><b>' + v + '</b></div>'; };
       var html = cell('c0', TL.n, String(TOT.n)) + cell('c1', TL.inn, '+' + f2(TOT.inn) + ' <small>USDT</small>');
