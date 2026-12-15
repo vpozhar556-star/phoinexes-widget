@@ -2539,3 +2539,82 @@
   ['input', 'change', 'blur'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target === field()) setTimeout(check, 60); }, true); });
   if (window.jQuery) window.jQuery(function ($) { $(document).on('beforeSubmit', '#as-login-form', function () { return !check(); }); });
 } catch (e) {} })();
+
+/* PHX-PDF23 15.12.2026 (live, released from test; tab named «Day-to-day Pulse», blue list): «Презентация новогодних планов» — a second tab next to «PHOINEXES PDF» in the header PDF chooser and in the PDF block (20 languages, files in pdf23/). The old 19-language presentation stays as it was. */
+;(function () {
+  if (window.__phxPdf23) return; window.__phxPdf23 = 1;
+  var B = 'https://vpozhar556-star.github.io/phoinexes-widget/pdf23/PHOINEXES_23_Presentation_';
+  var L2 = [['EN', 'English', '3.3'], ['RU', 'Русский', '3.3'], ['DE', 'Deutsch', '3.3'], ['ES', 'Español', '3.3'], ['FR', 'Français', '3.3'], ['IT', 'Italiano', '3.3'],
+    ['PT', 'Português', '3.3'], ['PL', 'Polski', '3.3'], ['AR', 'العربية', '3.4'], ['FA', 'فارسی', '3.4'], ['HI', 'हिन्दी', '3.4'], ['JA', '日本語', '3.4'],
+    ['KO', '한국어', '3.4'], ['TH', 'ไทย', '3.4'], ['VI', 'Tiếng Việt', '3.3'], ['MY', 'Bahasa Melayu', '3.3'], ['FIL', 'Filipino', '3.3'], ['KA', 'ქართული', '3.4'],
+    ['AM', 'አማርኛ', '3.4'], ['MN', 'Монгол', '3.3']];
+  var NY = { en: 'New Year plans', ru: 'Новогодние планы', de: 'Neujahrspläne', es: 'Planes de Año Nuevo', fr: 'Plans du Nouvel An', it: 'Piani di Capodanno',
+    pt: 'Planos de Ano Novo', pl: 'Plany noworoczne', ar: 'خطط رأس السنة', fa: 'طرح‌های سال نو', hi: 'नववर्ष योजनाएँ', ja: '新年プラン', ko: '신년 플랜',
+    th: 'แผนปีใหม่', vi: 'Gói Năm Mới', ms: 'Pelan Tahun Baru', fil: 'Mga plano sa Bagong Taon', ka: 'საახალწლო გეგმები', am: 'የአዲስ ዓመት እቅዶች', mn: 'Шинэ жилийн төлөвлөгөө' };
+  var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  var N = 'Day-to-day Pulse';
+  var isCur = function (c) { var k = c.slice(0, 2).toLowerCase(); return k === lang || (lang === 'ms' && c === 'MY'); };
+  L2.sort(function (a, b) { return isCur(b[0]) - isCur(a[0]); });
+  var MNF = '<svg viewBox="0 0 30 20" width="30" height="20"><rect width="30" height="20" fill="#C4272F"/><rect x="10" width="10" height="20" fill="#015197"/><circle cx="5" cy="7" r="1.6" fill="#F9CF02"/><rect x="3.4" y="9.4" width="3.2" height="6" fill="#F9CF02"/></svg>';
+  var flagOf = function (c) {
+    if (c === 'MN') return MNF;
+    var alias = c === 'PT' ? 'PT-BR' : c === 'MY' ? 'MS' : c, out = '';
+    [].some.call(document.querySelectorAll('a.phx-pdl'), function (a) { var b = a.querySelector('b'); if (b && b.textContent.trim() === alias) { var s = a.querySelector('s.fl'); out = s ? s.innerHTML : ''; return true; } });
+    return out;
+  };
+  var ico = function () { var i = document.querySelector('a.phx-pdl > i'); return i ? i.outerHTML : ''; };
+  var list2 = function () {
+    return '<div class="g phx-g2">' + L2.map(function (p) {
+      var n = 'PHOINEXES_Day-to-day_Pulse_' + p[0] + '.pdf';
+      return '<a class="phx-pdl' + (isCur(p[0]) ? ' cur' : '') + '" href="' + B + p[0] + '.pdf" download="' + n + '" target="_blank" rel="noopener" data-n="' + n + '"><s class="fl">' + flagOf(p[0]) + '</s><span>' + p[1] + '<b>' + p[0] + '</b></span><em>' + p[2] + ' MB</em>' + ico() + '</a>';
+    }).join('') + '</div>';
+  };
+  var st = document.createElement('style');
+  st.textContent = '.phx-pt2{flex:1;display:flex;gap:6px;min-width:0}' +
+    '.phx-pt2 button{flex:1 1 0;min-width:0;height:30px;padding:0 8px;border-radius:8px;border:1px solid rgba(253,75,3,.35);background:transparent;color:#aaa;font:10.5px/1 "Nasalization Rg",Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.phx-pt2 button.on{background:linear-gradient(180deg,#ff6a1a,#d93d00);border-color:#ff8a4a;color:#fff}' +
+    '.phx-pt2 button:not(.on):hover{color:#fff;border-color:#FD4B03}' +
+    '.phx-pdfc .phx-pt2{margin:10px 0 10px}' +
+    '.phx-pdfc.vt .phx-pt2{flex-direction:column;gap:5px}.phx-pdfc.vt .phx-pt2 button{flex:none;height:28px;font-size:10px;letter-spacing:1px}' +
+    '.phx-p2h{display:none!important}' +
+    /* PHX-PDF23-BLUE: Day-to-day Pulse tab in blue so the two lists look different */
+    '.phx-pt2 button[data-k="2"]{border-color:rgba(63,196,255,.4)}' +
+    '.phx-pt2 button[data-k="2"].on{background:linear-gradient(180deg,#2bb5ff,#0a64c8);border-color:#7fd8ff;color:#fff}' +
+    '.phx-pt2 button[data-k="2"]:not(.on):hover{border-color:#3fc4ff}' +
+    '.g.phx-g2{background:linear-gradient(180deg,rgba(20,120,230,.16),rgba(10,60,150,.08));border-radius:10px;padding:6px}' +
+    '.g.phx-g2 a.phx-pdl{background:rgba(25,130,255,.10)!important;border-color:rgba(63,196,255,.30)!important}' +
+    '.g.phx-g2 a.phx-pdl:hover,.g.phx-g2 a.phx-pdl.cur{border-color:#3fc4ff!important;background:rgba(25,130,255,.18)!important}' +
+    '.g.phx-g2 a.phx-pdl b,.g.phx-g2 a.phx-pdl>i{color:#3fc4ff!important}' +
+    '.g.phx-g2 a.phx-pdl>i svg{stroke:#3fc4ff!important}';
+  (document.head || document.documentElement).appendChild(st);
+  var tabs = function (on) {
+    var t = document.createElement('div'); t.className = 'phx-pt2';
+    t.innerHTML = '<button type="button" data-k="1" class="on">PHOINEXES PDF</button><button type="button" data-k="2">' + N + '</button>';
+    t.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); on(b.getAttribute('data-k')); [].forEach.call(t.children, function (x) { x.classList.toggle('on', x === b); }); });
+    return t;
+  };
+  var setMenu = function () {
+    var m = document.querySelector('.phx-pdfm'); if (!m || m.__p2) return !!m;
+    var t = m.querySelector('.t'), g1 = m.querySelector('.g'); if (!t || !g1 || !document.querySelector('a.phx-pdl')) return false;
+    m.__p2 = 1;
+    [].slice.call(t.childNodes).forEach(function (n) { if (!(n.nodeType === 1 && n.tagName === 'I')) t.removeChild(n); });
+    var w = document.createElement('div'); w.innerHTML = list2(); var g2 = w.firstChild; g2.classList.add('phx-p2h'); g1.parentNode.insertBefore(g2, g1.nextSibling);
+    t.insertBefore(tabs(function (k) { g1.classList.toggle('phx-p2h', k === '2'); g2.classList.toggle('phx-p2h', k !== '2'); }), t.firstChild);
+    return true;
+  };
+  var setSec = function () {
+    var s = document.querySelector('section.phx-pdfc'); if (!s || s.__p2) return !!s;
+    var g1 = s.querySelector('.g'); if (!g1) return false;
+    s.__p2 = 1;
+    var w = document.createElement('div'); w.innerHTML = list2(); var g2 = w.firstChild; g2.classList.add('phx-p2h');
+    var mb = g1.querySelector('.more');
+    if (mb) { var m2 = document.createElement('button'); m2.type = 'button'; m2.className = 'more'; m2.textContent = mb.textContent.replace(/19/, '20'); m2.addEventListener('click', function () { mb.click(); m2.textContent = /▴/.test(mb.textContent) ? mb.textContent : mb.textContent.replace(/19/, '20'); }); g2.appendChild(m2); }
+    g1.parentNode.insertBefore(g2, g1.nextSibling);
+    g1.parentNode.insertBefore(tabs(function (k) { g1.classList.toggle('phx-p2h', k === '2'); g2.classList.toggle('phx-p2h', k !== '2'); }), g1);
+    return true;
+  };
+  var n = 0, run = function () { var a = setMenu(), b = setSec(); if ((a && b) || ++n > 20) return; setTimeout(run, 500); };
+  /* live: show the tab only once the PDFs are really in pdf23/ (otherwise downloads would be broken) */
+  var ok = false; try { ok = sessionStorage.getItem('phxPdf23Ok') === '1'; } catch (e) {}
+  if (ok) run(); else fetch(B + 'EN.pdf', { method: 'HEAD', cache: 'no-store' }).then(function (r) { if (r.ok) { try { sessionStorage.setItem('phxPdf23Ok', '1'); } catch (e) {} run(); } }).catch(function () {});
+})();
