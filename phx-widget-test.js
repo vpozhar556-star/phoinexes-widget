@@ -445,11 +445,39 @@ window.__phxTestFile = true;
       document.body.appendChild(s);
     }
 
+    /* PHX-CHAT 16.12.2026: Live chat / SUPPORT never "does nothing". If Jivo is not ready yet we show «Loading chat…» and wait up to 10 s;
+       if it still did not load (slow network, Brave / ad blocker) we offer the Telegram support instead. */
+    window.phxChat = function () {
+      try {
+        if (window.jivo_api && typeof jivo_api.open === 'function') { jivo_api.open(); return; }
+        var RU = /^ru/i.test(document.documentElement.lang || '') || /\/ru(\/|$)/.test(location.pathname);
+        var tgA = document.querySelector('#phx-sup-menu [data-k="tg"]');
+        var tgU = (tgA && tgA.href) || 'https://t.me/phoinexessupportreserve';
+        if (!document.querySelector('script[src*="code.jivosite.com/widget/"]') && CONFIG.jivoWidgetId) {
+          var js = document.createElement('script'); js.async = true; js.src = 'https://code.jivosite.com/widget/' + CONFIG.jivoWidgetId; document.body.appendChild(js);
+        }
+        var w = document.getElementById('phx-chat-wait');
+        if (!w) { w = document.createElement('div'); w.id = 'phx-chat-wait'; document.body.appendChild(w); }
+        w.style.cssText = 'position:fixed;right:24px;bottom:86px;z-index:2147483002;width:260px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 14px;background:rgba(20,20,20,.97);box-shadow:inset 0 0 0 1px #FD4B03,0 12px 30px rgba(0,0,0,.55);color:#ddd;font:13px/1.45 Arial,sans-serif';
+        w.innerHTML = RU ? 'Загружаем чат…' : 'Loading chat…';
+        clearInterval(w._iv); var n = 0;
+        w._iv = setInterval(function () {
+          if (window.jivo_api && typeof jivo_api.open === 'function') { clearInterval(w._iv); if (w.parentNode) w.parentNode.removeChild(w); jivo_api.open(); return; }
+          if (++n < 20) return;
+          clearInterval(w._iv);
+          w.innerHTML = (RU ? 'Чат не открылся — возможно, его блокирует браузер или блокировщик рекламы. Напишите нам в Telegram:' : 'The chat could not open — your browser or ad blocker may be blocking it. Message us on Telegram:') +
+            '<a href="' + tgU + '" target="_blank" rel="noopener" style="display:block;margin-top:9px;padding:9px;text-align:center;background:#FD4B03;color:#fff;text-decoration:none;font-weight:700;border-radius:4px">TELEGRAM SUPPORT</a>' +
+            '<span style="position:absolute;top:4px;right:8px;cursor:pointer;color:#888;font-size:16px" onclick="this.parentNode.remove()">×</span>';
+          setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 20000);
+        }, 500);
+      } catch (e) { try { if (window.jivo_api) jivo_api.open(); } catch (e2) {} }
+    };
+
     /* SUPPORT launcher */
     var b = document.createElement('button');
     b.id = 'phx-support-btn'; b.type = 'button'; b.setAttribute('aria-label', 'Open support chat');
     b.innerHTML = LOGO + '<span>SUPPORT</span>';
-    b.onclick = function(){ if (window.jivo_api) jivo_api.open(); };
+    b.onclick = function(){ window.phxChat(); };
     document.body.appendChild(b);
     var po = window.jivo_onOpen, pc = window.jivo_onClose;
     window.jivo_onOpen = function(){ b.classList.add('phx-hidden'); if (po) po.apply(this, arguments); };
@@ -513,7 +541,7 @@ window.__phxTestFile = true;
       };
       var close = function(){ m.classList.remove('open'); b.classList.remove('act'); };
       b.onclick = function(e){ e.stopPropagation(); if (m.classList.contains('open')) close(); else open(); };
-      m.querySelector('[data-k="chat"]').onclick = function(e){ e.preventDefault(); close(); if (window.jivo_api) jivo_api.open(); };
+      m.querySelector('[data-k="chat"]').onclick = function(e){ e.preventDefault(); close(); window.phxChat(); };
       m.querySelector('[data-k="tg"]').addEventListener('click', function(){ setTimeout(close, 150); });
       document.addEventListener('click', function(e){ if (m.classList.contains('open') && !m.contains(e.target)) close(); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
