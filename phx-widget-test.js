@@ -2729,3 +2729,41 @@ window.__phxTestFile = true;
   s.textContent = ".fileLink>a{position:relative}.fileLink>a::after{content:'UPDATE';position:absolute;top:-9px;right:-16px;z-index:3;padding:2px 4px 1px;border-radius:5px;background:linear-gradient(180deg,#ff6a1a,#d93d00);border:1px solid #ffa066;color:#fff;font:700 7.5px/1 Arial,sans-serif;letter-spacing:.6px;pointer-events:none;box-shadow:0 0 8px rgba(253,75,3,.75);animation:phxUpd 1.8s ease-in-out infinite}@keyframes phxUpd{0%,100%{box-shadow:0 0 4px rgba(253,75,3,.5)}50%{box-shadow:0 0 12px rgba(253,75,3,1)}}";
   (document.head || document.documentElement).appendChild(s);
 } catch (e) {} })();
+
+/* PHX-7D 16.12.2026: New Year plans (Day-to-day Pulse: VACUUM, SKYLINE, IMMORTAL, RADIANCE, AURORA, ETERNITY) accrue 7 days a week,
+   so their calculators show «profit for 7 days» (daily x 7) instead of «5 days». Old plans (and SKYLINE VIP) keep 5 working days. */
+;(function () { try {
+  if (window.__phx7d) return; window.__phx7d = 1;
+  var NEW = /\b(VACUUM|SKYLINE|IMMORTAL|RADIANCE|AURORA|ETERNITY)\b/i, RB = '.resultList, .rs';
+  var FIVE = /(^|[^\d.,])5([^\d.,%]|$)/;
+  var box = function (r) { var c = r; while (c.parentElement && c.parentElement !== document.body && c.parentElement.querySelectorAll(RB).length === 1) c = c.parentElement; return c; };
+  var fmt = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var setVal = function (v) {
+    if (v.__p7v === v.textContent) return;
+    var w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT, null, false), n;
+    while ((n = w.nextNode())) {
+      var m = n.nodeValue.match(/\d[\d,]*(\.\d+)?/);
+      if (!m) continue;
+      var x = parseFloat(m[0].replace(/,/g, '')); if (isNaN(x)) return;
+      n.nodeValue = n.nodeValue.replace(m[0], fmt(x * 7 / 5));
+      break;
+    }
+    v.__p7v = v.textContent;
+  };
+  var fix = function () {
+    [].forEach.call(document.querySelectorAll(RB), function (r) {
+      var t = box(r).textContent; if (!NEW.test(t) || /SKYLINE\s*VIP/i.test(t)) return;
+      [].forEach.call(r.querySelectorAll('span, label, div, p, b, i, em, strong'), function (el) {
+        if (el.children.length) return;
+        var s = el.textContent;
+        if (el.__p7l !== s && /:\s*$/.test(s) && FIVE.test(s) && s.length < 60) { s = s.replace(FIVE, '$17$2'); el.textContent = s; el.__p7l = s; el.__p7 = 1; }
+        if (!el.__p7) return;
+        var v = el.nextElementSibling || (el.parentElement && el.parentElement.nextElementSibling);
+        if (v && /\d/.test(v.textContent)) setVal(v);
+      });
+    });
+  };
+  var tm = 0, run = function () { if (tm) return; tm = setTimeout(function () { tm = 0; try { fix(); } catch (e) {} }, 150); };
+  var go = function () { run(); try { new MutationObserver(run).observe(document.body, { subtree: true, childList: true, characterData: true }); } catch (e) {} document.addEventListener('input', run, true); document.addEventListener('click', run, true); };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+} catch (e) {} })();
