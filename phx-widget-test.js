@@ -2767,3 +2767,66 @@ window.__phxTestFile = true;
   var go = function () { run(); try { new MutationObserver(run).observe(document.body, { subtree: true, childList: true, characterData: true }); } catch (e) {} document.addEventListener('input', run, true); document.addEventListener('click', run, true); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-PULSE7 17.12.2026: entry window — Day-to-day Pulse plans VACUUM, SKYLINE, IMMORTAL, RADIANCE accrue 7 days a week with withdrawal every day.
+   Shown at most twice a day (once before and once after 12:00 London time), not on sign-in / sign-up pages. */
+;(function () { try {
+  if (window.__phxP7) return; window.__phxP7 = 1;
+  if (/login|signin|signup|register|registration|password|reset|verify/i.test(location.pathname)) return;
+  var G = 'https://vpozhar556-star.github.io/phoinexes-widget/';
+  var slot = function () {
+    var p = {}; try { new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); } catch (e) { var d = new Date(); p = { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours() }; }
+    return p.year + '-' + p.month + '-' + p.day + (+p.hour < 12 ? 'a' : 'b');
+  };
+  var K = 'phxP7seen', s = slot();
+  try { if (/[?&]phxp7=1/.test(location.search)) localStorage.removeItem(K); if (localStorage.getItem(K) === s) return; } catch (e) {}
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  var T = RU ? { t: 'Работают 7 дней в неделю', s: 'Начисления каждый день, включая выходные и праздники · вывод каждый день', d: 'в день', term: 'дней', min: 'от', w: 'Вывод каждый день', go: 'Инвестировать', later: 'Позже' }
+             : { t: 'Working 7 days a week', s: 'Accruals every day, weekends and holidays included · withdrawal any day', d: 'daily', term: 'days', min: 'from', w: 'Daily withdrawal', go: 'Invest now', later: 'Later' };
+  var P = [['VACUUM', '1.5%', 25, '100', 'vacuum'], ['SKYLINE', '2%', 35, '1,000', 'skyline'], ['IMMORTAL', '2.5%', 45, '10,000', 'immortal'], ['RADIANCE', '3.5%', 55, '100,000', 'radiance']];
+  var css = '#phx-p7{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s}' +
+    '#phx-p7.on{opacity:1}#phx-p7 *{box-sizing:border-box}' +
+    '#phx-p7 .bx{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px 20px 18px;background:linear-gradient(180deg,#141414,#0b0b0b);border:1px solid rgba(253,75,3,.55);border-radius:16px;box-shadow:0 0 40px rgba(253,75,3,.28),0 20px 60px rgba(0,0,0,.6);color:#fff;font-family:Arial,sans-serif;transform:translateY(14px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1)}' +
+    '#phx-p7.on .bx{transform:none}' +
+    '#phx-p7 .x{position:absolute;top:10px;right:12px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#bbb;font-size:18px;line-height:30px;cursor:pointer}#phx-p7 .x:hover{color:#fff;background:rgba(253,75,3,.5)}' +
+    '#phx-p7 .lg{display:block;height:30px;margin:0 auto 10px}' +
+    '#phx-p7 .k{text-align:center;font:12px/1 "Nasalization Rg",Arial,sans-serif;letter-spacing:3px;color:#FD4B03;text-transform:uppercase}' +
+    '#phx-p7 h3{margin:8px 0 6px;text-align:center;font:22px/1.2 "Nasalization Rg",Arial,sans-serif;color:#fff}' +
+    '#phx-p7 .sb{margin:0 auto 14px;max-width:440px;text-align:center;font-size:13px;line-height:1.45;color:#c9c9c9}' +
+    '#phx-p7 .bd{display:flex;justify-content:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}#phx-p7 .bd span{padding:5px 10px;border-radius:20px;background:rgba(253,75,3,.14);border:1px solid rgba(253,75,3,.45);font:700 11px/1 Arial,sans-serif;letter-spacing:.5px;color:#ffb48a}' +
+    '#phx-p7 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+    '#phx-p7 .c{position:relative;min-height:112px;padding:12px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#111 center/cover no-repeat;text-decoration:none;color:#fff;transition:border-color .2s,transform .2s}' +
+    '#phx-p7 .c::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.25) 100%)}' +
+    '#phx-p7 .c:hover{border-color:#FD4B03;transform:translateY(-2px)}#phx-p7 .c>*{position:relative}' +
+    '#phx-p7 .n{font:15px/1 "Nasalization Rg",Arial,sans-serif;letter-spacing:1px}' +
+    '#phx-p7 .r{margin-top:6px;font:700 20px/1 Arial,sans-serif;color:#FD4B03}#phx-p7 .r small{font-size:11px;font-weight:400;color:#bbb;margin-left:4px}' +
+    '#phx-p7 .m{margin-top:6px;font-size:11px;color:#bdbdbd}' +
+    '#phx-p7 .t7{position:absolute;top:10px;right:10px;padding:3px 7px;border-radius:6px;background:linear-gradient(180deg,#ff6a1a,#d93d00);font:700 10px/1 Arial,sans-serif;letter-spacing:.5px}' +
+    '#phx-p7 .wd{margin-top:7px;font-size:11px;color:#4ade80}' +
+    '#phx-p7 .ft{display:flex;gap:10px;margin-top:16px}' +
+    '#phx-p7 .go{flex:1;height:44px;border:0;border-radius:10px;background:linear-gradient(180deg,#ff6a1a,#d93d00);color:#fff;font:14px/44px "Nasalization Rg",Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 0 18px rgba(253,75,3,.45)}' +
+    '#phx-p7 .lt{height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:transparent;color:#bbb;font-size:13px;cursor:pointer}#phx-p7 .lt:hover{color:#fff;border-color:#fff}' +
+    '@media(max-width:480px){#phx-p7 .bx{padding:18px 14px 14px}#phx-p7 h3{font-size:18px}#phx-p7 .g{gap:8px}#phx-p7 .c{min-height:104px;padding:10px}#phx-p7 .r{font-size:17px}}';
+  var show = function () {
+    if (document.getElementById('phx-p7') || window.__phxBlocked) return;
+    try { localStorage.setItem(K, s); } catch (e) {}
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var w = document.createElement('div'); w.id = 'phx-p7';
+    w.innerHTML = '<div class="bx" role="dialog" aria-modal="true"><button type="button" class="x" aria-label="Close">×</button>' +
+      '<img class="lg" alt="PHOINEXES" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/6d72833f-a1bc-4f1e-9577-3b750dc45860.png">' +
+      '<div class="k">Day-to-day Pulse</div><h3>' + T.t + '</h3><div class="sb">' + T.s + '</div>' +
+      '<div class="bd"><span>7 / 7</span><span>' + T.w.toUpperCase() + '</span></div><div class="g">' +
+      P.map(function (p) {
+        return '<a class="c" href="/invest/" style="background-image:url(\'' + G + 'plan-' + p[4] + '.webp\')"><span class="t7">7/7</span>' +
+          '<div class="n">' + p[0] + '</div><div class="r">' + p[1] + '<small>' + T.d + '</small></div>' +
+          '<div class="m">' + p[2] + ' ' + T.term + ' · ' + T.min + ' ' + p[3] + ' USDT</div><div class="wd">✓ ' + T.w + '</div></a>';
+      }).join('') + '</div><div class="ft"><a class="go" href="/invest/">' + T.go + ' →</a><button type="button" class="lt">' + T.later + '</button></div></div>';
+    document.body.appendChild(w);
+    var close = function () { w.classList.remove('on'); setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 350); };
+    w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.x') || e.target.closest('.lt')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add('on'); }); });
+  };
+  var start = function () { setTimeout(show, 2500); };
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+} catch (e) {} })();
