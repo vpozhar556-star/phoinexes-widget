@@ -2972,8 +2972,12 @@ window.__phxTestFile = true;
   css.textContent = 'html:not(.phx-day) [data-phx-nb]{background-color:var(--phx-nb)!important}' +
     'html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}' +
     /* cabinet left column «Безопасность» card and the «Созвездие команды» invite card: light in day mode */
-    'html.phx-day body .phx-sec{background:radial-gradient(140px 90px at 100% 0,rgba(253,75,3,.10),transparent 70%),#fff!important;border-color:rgba(60,40,25,.12)!important;box-shadow:0 6px 20px rgba(60,40,25,.08)!important}' +
-    'html.phx-day body .phx-cshome .pp b{color:#1a1a1a!important}html.phx-day body .phx-cshome .pp span{color:#5a5a62!important}html.phx-day body .phx-cshome .pp em{color:#e8590c!important}';
+    'html.phx-day body .phx-sec{background:radial-gradient(140px 90px at 100% 0,rgba(253,75,3,.10),transparent 70%),#eeeff2!important;border-color:rgba(60,40,25,.12)!important;box-shadow:0 6px 20px rgba(60,40,25,.08)!important}' +
+    'html.phx-day body .phx-cshome .pp b{color:#1a1a1a!important}html.phx-day body .phx-cshome .pp span{color:#5a5a62!important}html.phx-day body .phx-cshome .pp em{color:#e8590c!important}' +
+    /* «Инвестировать»: New Year tabs — no dark plate behind the titles, the picture shows its top (title was cut), soft orange fill instead of grey */
+    'html.phx-day.phx-inv body .planTabs>.tabsList a.phx-gl .linkInner::before,html.phx-day.phx-inv body .planTabs>.tabsList a.phx-nyr .linkInner::before{display:none!important}' +
+    'html.phx-day.phx-inv body .planTabs>.tabsList a.phx-gl.phx-nyp{background-position:left top!important}' +
+    'html.phx-day.phx-inv body .planTabs>.tabsList a.phx-gl.phx-nyp .phx-liq{background:linear-gradient(180deg,rgba(253,75,3,0),rgba(253,75,3,.10))!important;box-shadow:none!important;border:0!important}';
   (document.head || document.documentElement).appendChild(css);
   var fix = function () { try {
     var all = document.body ? document.body.getElementsByTagName('*') : [], i, e, v;
@@ -2984,4 +2988,22 @@ window.__phxTestFile = true;
     }
   } catch (x) {} };
   fix(); setInterval(fix, 2000);
+} catch (e) {} })();
+
+/* PHX-DAYPLAN 17.12.2026 (test): plan slider — Nova…Elysium still showed the dark site pictures in day mode;
+   they get their light day/ versions (night restores the originals). */
+;(function () { try {
+  if (window.__phxDayPlan) return; window.__phxDayPlan = 1;
+  var G = 'https://vpozhar556-star.github.io/phoinexes-widget/day/plan-', OK = /^(nova|helix|quantum|titan|genesis|elysium)$/;
+  var run = function () { try {
+    var day = document.documentElement.classList.contains('phx-day');
+    [].forEach.call(document.querySelectorAll('.swiper-slide .planCard'), function (c) {
+      var n = c.querySelector('.planHead .name'), im = c.querySelector('.imageContainer img'); if (!n || !im) return;
+      var k = (n.textContent || '').trim().toLowerCase(); if (!OK.test(k)) return;
+      if (day) { if (!im.getAttribute('data-phx-nsrc')) im.setAttribute('data-phx-nsrc', im.getAttribute('src') || ''); var u = G + k + '.webp'; if (im.getAttribute('src') !== u) { im.removeAttribute('srcset'); im.setAttribute('src', u); } im.style.setProperty('object-fit', 'cover', 'important'); im.style.setProperty('object-position', '72% 50%', 'important'); }
+      else { var o = im.getAttribute('data-phx-nsrc'); if (o && im.getAttribute('src') !== o) { im.setAttribute('src', o); im.style.removeProperty('object-fit'); im.style.removeProperty('object-position'); } }
+    });
+  } catch (x) {} };
+  var go = function () { run(); setInterval(run, 2500); try { new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); } catch (x) {} };
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
