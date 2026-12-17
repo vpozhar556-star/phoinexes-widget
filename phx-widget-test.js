@@ -2309,7 +2309,14 @@ window.__phxTestFile = true;
 
     /* Social icons (footer / menu): hide the channels that are not active yet; YouTube stays */
     (function(){
-      var off = ['t.me/phoinexesofficial', 'x.com/', 'instagram.com/', 'facebook.com/', 'tiktok.com/'];
+      /* 17.12.2026: Facebook and X are active now (new addresses) — shown next to YouTube in the header and footer */
+      var off = ['t.me/phoinexesofficial', 'instagram.com/', 'tiktok.com/'];
+      var NEWS = { 'facebook.com/': 'https://www.facebook.com/phoinexesofficial/', 'x.com/': 'https://x.com/Phoinexes_PTYLT', 'twitter.com/': 'https://x.com/Phoinexes_PTYLT' };
+      [].forEach.call(document.querySelectorAll('.socialsList a'), function(a){
+        var h = a.getAttribute('href') || '';
+        Object.keys(NEWS).forEach(function(k){ if (h.indexOf(k) > -1) { a.setAttribute('href', NEWS[k]); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.classList.add('phx-soc-on'); } });
+      });
+      var sso = document.createElement('style'); sso.textContent = '.siteHeader .socialsList a.phx-soc-on{display:inline!important}'; document.head.appendChild(sso);
       [].forEach.call(document.querySelectorAll('.socialsList a'), function(a){
         if (a.closest('.fixedSocials2')) return;
         var h = a.getAttribute('href') || '';
