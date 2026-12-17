@@ -2895,11 +2895,17 @@ window.__phxTestFile = true;
     'html.phx-day body .uh .hero{background:linear-gradient(120deg,#fff 0%,#fff3ea 45%,#ffd9c0 100%)!important;border:1px solid rgba(253,75,3,.22)!important;box-shadow:0 10px 30px rgba(253,75,3,.10)!important}' +
     'html.phx-day body .uh .hero h1{color:#151515!important}html.phx-day body .uh .hero p{color:#4a4a4a!important}html.phx-day body .uh .hero b{color:#FD4B03!important}' +
     'html.phx-day body .uh .hero .btn.gh{color:#2a2a2a!important;border-color:rgba(60,40,25,.25)!important;background:#fff!important}' +
-    'html.phx-day body .uh .gc h3,html.phx-day body .uh .rc h3{color:#151515!important}';
+    'html.phx-day body .uh .gc h3,html.phx-day body .uh .rc h3{color:#151515!important}' +
+    /* step cards: «Шаг 1/2/3» readable on the light pictures */
+    'html.phx-day body .countCard .cardCount{color:#1a1a1a!important;text-shadow:0 1px 10px rgba(255,255,255,.85)!important}' +
+    /* inner pages: the date / New Year strip under the page banner */
+    'html.phx-day body section.hero .heroAdd > .layoutItem:not(.dark){background:#fff!important;background-color:#fff!important;border-top:1px solid rgba(60,40,25,.10)}' +
+    'html.phx-day body section.hero .datetimeContainer .time{color:#1a1a1a!important}html.phx-day body section.hero .datetimeContainer .date{color:#6b6b6b!important}';
   var st = document.createElement('style'); st.id = 'phxDayFix'; st.textContent = CSS; (document.head || H).appendChild(st);
   var NAMES = ['phx-s-back-management-1', 'phx-s-back-management-2', 'phx-s-back-management-3', 'phx-s-back-management-4', 'phx-s-back-about-c',
     'phx-s-back-investing', 'back-docs-1', 'phx-s-back-step-1', 'phx-s-back-step-2', 'phx-s-back-step-3', 'phx-s-back-bullet-1', 'phx-s-back-bullet-2',
-    'phx-s-back-bullet-3', 'phx-s-back-bullet-4', 'phx-s-back-footer', 'back-footer-add'];
+    'phx-s-back-bullet-3', 'phx-s-back-bullet-4', 'phx-s-back-footer', 'back-footer-add', 'back-dark-left', 'phx-s-image-about', 'phx-s-back-about-2',
+    'phx-s-image-advantage-1', 'phx-s-image-advantage-2', 'phx-s-back-program-1', 'phx-s-back-program-2'];
   var RX = new RegExp('/(' + NAMES.join('|') + ')\\.(?:webp|jpe?g|png)');
   var swap = function (full) {
     var on = H.classList.contains('phx-day');
