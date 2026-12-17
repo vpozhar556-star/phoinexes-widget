@@ -2737,6 +2737,8 @@
     mn: ['Долоо хоногийн 7 өдөр ажиллана', '/өдөр', 'өдөр', 'Хөрөнгө оруулах']
   };
   var T = TR[lang] || TR.en, RTL = lang === 'ar' || lang === 'fa';
+  var SUB = { en: 'Including all holidays', ru: 'Включая все праздничные дни', vi: 'Kể cả tất cả các ngày lễ', ms: 'Termasuk semua hari cuti umum', my: 'Termasuk semua hari cuti umum', th: 'รวมทุกวันหยุดนักขัตฤกษ์', pl: 'Łącznie ze wszystkimi świętami', de: 'Einschließlich aller Feiertage', es: 'Incluidos todos los días festivos', fr: 'Y compris tous les jours fériés', it: 'Inclusi tutti i giorni festivi', pt: 'Incluindo todos os feriados', ar: 'بما في ذلك جميع أيام العطل', fa: 'شامل همه روزهای تعطیل', hi: 'सभी छुट्टियों सहित', ja: '祝日もすべて含む', ko: '모든 공휴일 포함', fi: 'Kasama ang lahat ng holiday', fil: 'Kasama ang lahat ng holiday', ka: 'ყველა უქმე დღის ჩათვლით', am: 'ሁሉንም በዓላት ጨምሮ', mn: 'Бүх баярын өдрүүдийг оруулаад' };
+  var S2 = SUB[lang] || SUB.en;
   var P = [['VACUUM', '1.5%', 25], ['SKYLINE', '2%', 35], ['IMMORTAL', '2.5%', 45], ['RADIANCE', '3.5%', 55]];
   var F = '"Nasalization Rg",Arial,sans-serif', O = '#FD4B03';
   var CAL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="' + O + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>';
@@ -2756,6 +2758,7 @@
     '#phx-p7 .x{position:absolute;z-index:3;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font:22px/32px Arial,sans-serif;cursor:pointer}#phx-p7 .x:hover{background:' + O + ';color:#fff}' +
     '#phx-p7 .bd{padding:20px 22px 22px}' +
     '#phx-p7 h3{margin:0 0 18px;text-align:center;font:24px/1.25 ' + F + ';color:#fff;font-weight:normal}' +
+    '#phx-p7 h3{margin-bottom:6px}#phx-p7 .sb{margin:0 0 18px;text-align:center;font:15px/1.3 ' + F + ';color:' + O + ';letter-spacing:.5px}@media(max-width:520px){#phx-p7 .sb{font-size:12.5px;margin-bottom:14px}}' +
     '#phx-p7 .g{display:grid;grid-template-columns:1fr 1fr;gap:14px}' +
     '#phx-p7 .c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:86px;padding:14px 10px;border:1.5px solid ' + O + ';border-radius:12px;background:linear-gradient(180deg,#141414,#0a0a0a);box-shadow:0 0 14px rgba(253,75,3,.35),inset 0 0 18px rgba(253,75,3,.08);text-align:center;text-decoration:none;color:#fff;transition:transform .2s,box-shadow .2s}' +
     '#phx-p7 .c:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(253,75,3,.6),inset 0 0 18px rgba(253,75,3,.12)}' +
@@ -2775,7 +2778,7 @@
       '<div class="hd"><div class="ey l"><img alt="" src="' + G + 'plan-aurora.webp"></div><div class="ey r"><img alt="" src="' + G + 'plan-vacuum.webp"></div>' +
       '<div class="lg"><img alt="" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/6d72833f-a1bc-4f1e-9577-3b750dc45860.png"><span>PHOINEXES</span></div>' +
       '<button type="button" class="x" aria-label="Close">×</button></div>' +
-      '<div class="bd"><h3>' + T[0] + '</h3><div class="g">' +
+      '<div class="bd"><h3>' + T[0] + '</h3><div class="sb">' + S2 + '</div><div class="g">' +
       P.map(function (p) {
         return '<a class="c" href="/invest/"><span class="n">' + p[0] + '</span><span class="m">' + CAL + '<span dir="ltr">' + p[1] + T[1] + ' · ' + p[2] + ' ' + T[2] + '</span></span></a>';
       }).join('') + '</div><div class="ft"><a class="go" href="/invest/">' + T[3] + ' →</a></div></div></div>';
