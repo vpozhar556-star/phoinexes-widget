@@ -3007,3 +3007,15 @@ window.__phxTestFile = true;
   var go = function () { run(); setInterval(run, 2500); try { new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); } catch (x) {} };
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-CABLOAD 17.12.2026 (test): the test cabinet script (phx-cab2.js) is added only if the cabinet was already on the page
+   when this file ran — on a fast start it could be missed (no day/night switch). Add it once the page is ready, if it is missing. */
+;(function () { try {
+  if (window.__phxCabLoad) return; window.__phxCabLoad = 1;
+  var go = function () { try {
+    if (!document.querySelector('.cabWrapper')) return;
+    if ([].some.call(document.scripts, function (s) { return /\/phx-cab2\.js/.test(s.src || ''); })) return;
+    var s = document.createElement('script'); s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-cab2.js?v=' + Date.now(); s.async = true; document.head.appendChild(s);
+  } catch (x) {} };
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+} catch (e) {} })();
