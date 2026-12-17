@@ -2956,3 +2956,23 @@ window.__phxTestFile = true;
   var n = 0, tick = function () { if (run() || ++n > 30) return; setTimeout(tick, 400); };
   if (document.readyState !== 'loading') tick(); else document.addEventListener('DOMContentLoaded', tick);
 } catch (e) {} })();
+
+/* PHX-NBDAY 17.12.2026 (test): the "no blur" step gives glass panels a dense background colour. It was always dark,
+   so in day mode the cabinet panels stayed black with dark text. Now the colour follows the theme:
+   night keeps the dense dark colour, day gets dense white. Works whichever copy of the "no blur" step ran first. */
+;(function () { try {
+  if (window.__phxNbDay) return; window.__phxNbDay = 1;
+  var css = document.createElement('style'); css.id = 'phx-nbday';
+  css.textContent = 'html:not(.phx-day) [data-phx-nb]{background-color:var(--phx-nb)!important}' +
+    'html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}';
+  (document.head || document.documentElement).appendChild(css);
+  var fix = function () { try {
+    var all = document.body ? document.body.getElementsByTagName('*') : [], i, e, v;
+    for (i = 0; i < all.length; i++) {
+      e = all[i]; if (!e.__phxNb || e.hasAttribute('data-phx-nb')) continue;
+      v = e.style.getPropertyValue('background-color'); if (!v) continue;
+      e.style.removeProperty('background-color'); e.style.setProperty('--phx-nb', v); e.setAttribute('data-phx-nb', '');
+    }
+  } catch (x) {} };
+  fix(); setInterval(fix, 2000);
+} catch (e) {} })();
