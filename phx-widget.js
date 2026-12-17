@@ -2798,3 +2798,23 @@
   var start = function () { setTimeout(show, 2500); };
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 } catch (e) {} })();
+
+/* PHX-SKYHIDE 17.12.2026: SKYLINE VIP is a background plan — only its owners see it, in «Мои активы».
+   Hide it from the public plan slider and the calculator plan list. */
+;(function () { try {
+  if (window.__phxSkyHide) return; window.__phxSkyHide = 1;
+  var V = /^\s*SKYLINE\s+VIP\s*$/i;
+  var run = function () { try {
+    [].forEach.call(document.querySelectorAll('option'), function (o) { if (V.test(o.value || '') || V.test((o.textContent || '').replace(/^\s*\d+\s+/, '').replace(/\s*\(.*$/, ''))) o.parentNode.removeChild(o); });
+    [].forEach.call(document.querySelectorAll('.choices__item[data-value]'), function (o) { if (V.test(o.getAttribute('data-value'))) o.parentNode.removeChild(o); });
+    [].forEach.call(document.querySelectorAll('.swiper-slide .planHead .name'), function (n) {
+      if (!V.test(n.textContent || '')) return;
+      var sl = n.closest('.swiper-slide'), sw = sl && sl.closest('.swiper'), s = sw && sw.swiper;
+      if (!sl) return;
+      if (s && s.slides && typeof s.removeSlide === 'function') { var i = [].indexOf.call(s.slides, sl); if (i >= 0) { s.removeSlide(i); return; } }
+      sl.parentNode.removeChild(sl); if (s && s.update) s.update();
+    });
+  } catch (x) {} };
+  var go = function () { run(); setTimeout(run, 800); setTimeout(run, 2500); setTimeout(run, 6000); };
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+} catch (e) {} })();
