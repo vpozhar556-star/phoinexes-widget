@@ -1139,7 +1139,8 @@
   /* 09.12.2026: the order of «Partner of the day» is fixed once and for all — new winners are added to the end of the queue,
      so adding cards never changes today's partner (before, every new card reshuffled the whole order) */
   /* 14.12.2026: Elizabeth (card 28) moved to the end of the queue — Tom shows today, the order goes on without repeats */
-  var DAYORD = [4,23,38,14,46,24,55,34,19,59,9,3,22,48,6,54,30,56,43,17,29,49,50,16,37,53,40,39,36,10,21,13,20,18,26,11,51,41,44,57,33,12,25,32,58,35,8,52,45,47,7,28];
+  /* 17.12.2026: Angelica Marchenko (card 30) moved to the end of the queue at the operator's request — Keliks (card 56, not shown yet) shows today */
+  var DAYORD = [4,23,38,14,46,24,55,34,19,59,9,3,22,48,6,54,56,43,17,29,49,50,16,37,53,40,39,36,10,21,13,20,18,26,11,51,41,44,57,33,12,25,32,58,35,8,52,45,47,7,28,30];
   var DAY = (function () {
     var a = DAYORD.filter(function (i) { return W[i] && !W[i][8] && !HIDE[i]; });
     W.forEach(function (w, i) { if (!w[8] && !HIDE[i] && i !== 42 && i !== 2 && a.indexOf(i) < 0) a.push(i); });
