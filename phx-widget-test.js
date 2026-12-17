@@ -2923,3 +2923,35 @@ window.__phxTestFile = true;
   var go = function () { swap(true); setTimeout(function () { swap(true); }, 1500); setTimeout(function () { swap(true); }, 5000); setInterval(quick, 2500); window.addEventListener('scroll', quick, { passive: true }); try { new MutationObserver(later).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} window.addEventListener('hashchange', function () { setTimeout(function () { swap(true); }, 600); }); };
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-CABSOC 17.12.2026 (test): cabinet header gets the same icon row as the public header — PDF · X · YouTube · Facebook —
+   next to the day/night switch and the language button. PDF scrolls to the cabinet presentation block. */
+;(function () { try {
+  if (window.__phxCabSoc) return; window.__phxCabSoc = 1;
+  var css = 'header.cabHeader .socialsList.phx-cabsoc{display:flex!important;align-items:center;margin:0 4px 0 auto;padding:0;list-style:none}' +
+    'header.cabHeader .socialsList.phx-cabsoc li:has(a[href*="t.me/"]),header.cabHeader .socialsList.phx-cabsoc li:has(a[href*="instagram.com"]),header.cabHeader .socialsList.phx-cabsoc li:has(a[href*="tiktok.com"]){display:none!important}' +
+    'header.cabHeader .socialsList.phx-cabsoc .socIcon::after{display:block!important}' +
+    'header.cabHeader .socialsList.phx-cabsoc .socIcon{color:#fff}header.cabHeader .socialsList.phx-cabsoc a:hover .socIcon{color:#FD4B03}' +
+    'html.phx-day header.cabHeader .socialsList.phx-cabsoc .socIcon{color:#2a2a2a}html.phx-day header.cabHeader .socialsList.phx-cabsoc a:hover .socIcon{color:#FD4B03}' +
+    '.phx-pdfc.phx-flash{box-shadow:0 0 0 2px #FD4B03,0 0 26px rgba(253,75,3,.6)!important;transition:box-shadow .3s}' +
+    '@media(max-width:1199px){header.cabHeader .socialsList.phx-cabsoc{display:none!important}}';
+  var run = function () {
+    var h = document.querySelector('header.cabHeader'); if (!h) return true;
+    var ul = h.querySelector('.socialsList'), lc = h.querySelector('.cabHeadContent .langContainer');
+    if (!ul || !lc) return false;
+    if (ul.classList.contains('phx-cabsoc')) return true;
+    var st = document.createElement('style'); st.id = 'phxCabSoc'; st.textContent = css; document.head.appendChild(st);
+    ul.classList.add('phx-cabsoc');
+    var li = document.createElement('li'); li.className = 'phx-cabpdf';
+    li.innerHTML = '<a href="#" title="PHOINEXES PDF"><span class="socIcon icon-pdf"></span></a>';
+    li.firstChild.addEventListener('click', function (e) {
+      e.preventDefault(); var s = document.querySelector('section.phx-pdfc'); if (!s) return;
+      s.scrollIntoView({ behavior: 'smooth', block: 'center' }); s.classList.add('phx-flash'); setTimeout(function () { s.classList.remove('phx-flash'); }, 1800);
+    });
+    ul.insertBefore(li, ul.firstChild);
+    lc.parentNode.insertBefore(ul, lc);
+    return true;
+  };
+  var n = 0, tick = function () { if (run() || ++n > 30) return; setTimeout(tick, 400); };
+  if (document.readyState !== 'loading') tick(); else document.addEventListener('DOMContentLoaded', tick);
+} catch (e) {} })();
