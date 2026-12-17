@@ -1176,7 +1176,7 @@ window.__phxTestFile = true;
 
     /* 12.12.2026 (test): day (white) mode uses light versions of the plan pictures and plan tabs (day/<same name>.webp, the eye in the same place) */
     (function(){
-      var H = document.documentElement, RX = /(phoinexes-widget\/)(day\/)?((?:plan-[a-z]+|ny-(?:medium|pulseplus|pulsepro|alldays))\.webp)/;
+      var H = document.documentElement, RX = /(phoinexes-widget\/)(day\/)?((?:plan-[a-z]+(?:-vip)?|ny-(?:medium|pulseplus|pulsepro|alldays))\.webp)/;
       var swap = function () {
         var on = H.classList.contains('phx-day');
         var fix = function (u) { var m = RX.exec(u || ''); if (!m) return null; var want = m[1] + (on ? 'day/' : '') + m[3]; return m[0] === want ? null : u.replace(m[0], want); };
@@ -2869,4 +2869,54 @@ window.__phxTestFile = true;
   };
   var start = function () { setTimeout(show, 2500); };
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+} catch (e) {} })();
+
+/* PHX-DAYFIX 17.12.2026 (test): light (day) mode on the public pages — the dark blocks get light styles
+   (market panel, left column, hero text area, plan slider, exchanges strip, winners hero) and the dark section
+   pictures get their light day/ versions (made in Higgsfield). Night mode is not touched. */
+;(function () { try {
+  if (window.__phxDayFix) return; window.__phxDayFix = 1;
+  var H = document.documentElement, G = 'https://vpozhar556-star.github.io/phoinexes-widget/day/';
+  var CSS = 'html.phx-day .heroRate,html.phx-day .heroRate.phx-mk{background:#f6f3ef!important;border-right:1px solid rgba(60,40,25,.10)}' +
+    'html.phx-day .phx-mk-box{background:#fff!important;background-image:linear-gradient(rgba(253,75,3,.06),rgba(255,255,255,0) 40%)!important;border:1px solid rgba(60,40,25,.12)!important;box-shadow:0 4px 14px rgba(60,40,25,.08)!important}' +
+    'html.phx-day .phx-mk-box *{color:#2a2a2a}html.phx-day .phx-mk-box .phx-mk-v{color:#141414!important}' +
+    'html.phx-day .heroRate .rateCard .inner{background:#fff!important;border:1px solid rgba(60,40,25,.12);box-shadow:0 3px 10px rgba(60,40,25,.07)}' +
+    'html.phx-day .heroRate .rateCard .name{color:#6b6b6b!important}html.phx-day .heroRate .rateCard .value{color:#141414!important}' +
+    'html.phx-day .hero .layoutItem.contentItem{background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.66) 42%,rgba(255,255,255,.12) 100%)!important}' +
+    'html.phx-day .hero .contentItem .heroTitle{color:#161616!important;text-shadow:none!important}html.phx-day .hero .contentItem p{color:#4d4d4d!important}' +
+    'html.phx-day body .hero .contentItem::after{background:#f6f3ef url("' + G + 'back-dark-left.webp") center top/cover no-repeat!important;border-right:1px solid rgba(60,40,25,.10)}' +
+    'html.phx-day body .phx-pc-host{background:#fff!important}html.phx-day body .phx-pc-host i.bg{opacity:.5!important}' +
+    'html.phx-day .phx-pc-host i.sh{background:linear-gradient(315deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.80) 28%,rgba(255,255,255,.45) 55%,rgba(255,255,255,.05) 85%,rgba(255,255,255,0) 100%)!important}' +
+    'html.phx-day .phx-pc-host .nm{color:#161616!important;text-shadow:none!important}html.phx-day .phx-pc-host em{color:#5a5a5a!important}' +
+    'html.phx-day .phx-pc-host span:not(.go){color:#1e1e1e!important}html.phx-day .phx-pc-host .ix{color:#8a8a8a!important}' +
+    'html.phx-day body section.hero.phx-dz .layoutItem.dark.mainItem,html.phx-day body .layoutItem.dark{background:#fff!important;background-color:#fff!important;border-top:1px solid rgba(60,40,25,.10)}' +
+    'html.phx-day body .layoutItem.dark .heroPartnersList img{filter:invert(1) brightness(.45)!important}' +
+    'html.phx-day body .uh .hero{background:linear-gradient(120deg,#fff 0%,#fff3ea 45%,#ffd9c0 100%)!important;border:1px solid rgba(253,75,3,.22)!important;box-shadow:0 10px 30px rgba(253,75,3,.10)!important}' +
+    'html.phx-day body .uh .hero h1{color:#151515!important}html.phx-day body .uh .hero p{color:#4a4a4a!important}html.phx-day body .uh .hero b{color:#FD4B03!important}' +
+    'html.phx-day body .uh .hero .btn.gh{color:#2a2a2a!important;border-color:rgba(60,40,25,.25)!important;background:#fff!important}' +
+    'html.phx-day body .uh .gc h3,html.phx-day body .uh .rc h3{color:#151515!important}';
+  var st = document.createElement('style'); st.id = 'phxDayFix'; st.textContent = CSS; (document.head || H).appendChild(st);
+  var NAMES = ['phx-s-back-management-1', 'phx-s-back-management-2', 'phx-s-back-management-3', 'phx-s-back-management-4', 'phx-s-back-about-c',
+    'phx-s-back-investing', 'back-docs-1', 'phx-s-back-step-1', 'phx-s-back-step-2', 'phx-s-back-step-3', 'phx-s-back-bullet-1', 'phx-s-back-bullet-2',
+    'phx-s-back-bullet-3', 'phx-s-back-bullet-4', 'phx-s-back-footer', 'back-footer-add'];
+  var RX = new RegExp('/(' + NAMES.join('|') + ')\\.(?:webp|jpe?g|png)');
+  var swap = function () {
+    var on = H.classList.contains('phx-day');
+    if (!on) {
+      [].forEach.call(document.querySelectorAll('[data-phx-dimg]'), function (el) { var o = el.getAttribute('data-phx-dimg'); if (o) el.style.setProperty('background-image', o); else el.style.removeProperty('background-image'); el.removeAttribute('data-phx-dimg'); });
+      [].forEach.call(document.querySelectorAll('img[data-phx-dsrc]'), function (im) { im.src = im.getAttribute('data-phx-dsrc'); im.removeAttribute('data-phx-dsrc'); });
+      return;
+    }
+    [].forEach.call(document.querySelectorAll('body *'), function (el) {
+      if (el.hasAttribute('data-phx-dimg') || el.hasAttribute('data-phx-dsrc')) return;
+      if (el.tagName === 'IMG') { var s = el.getAttribute('src') || '', mi = RX.exec(s); if (mi && s.indexOf('/day/') < 0) { el.setAttribute('data-phx-dsrc', s); el.removeAttribute('srcset'); el.src = G + mi[1] + '.webp'; } return; }
+      var bi = getComputedStyle(el).backgroundImage; if (!bi || bi === 'none' || bi.indexOf('/day/') > -1) return;
+      var m = RX.exec(bi); if (!m) return;
+      el.setAttribute('data-phx-dimg', el.style.backgroundImage || '');
+      el.style.setProperty('background-image', 'url("' + G + m[1] + '.webp")', 'important');
+    });
+  };
+  var t = 0, later = function () { clearTimeout(t); t = setTimeout(swap, 120); };
+  var go = function () { swap(); setTimeout(swap, 1500); setTimeout(swap, 5000); try { new MutationObserver(later).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} window.addEventListener('hashchange', function () { setTimeout(swap, 600); }); };
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
