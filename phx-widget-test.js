@@ -2970,7 +2970,10 @@ window.__phxTestFile = true;
   if (window.__phxNbDay) return; window.__phxNbDay = 1;
   var css = document.createElement('style'); css.id = 'phx-nbday';
   css.textContent = 'html:not(.phx-day) [data-phx-nb]{background-color:var(--phx-nb)!important}' +
-    'html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}';
+    'html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}' +
+    /* cabinet left column «Безопасность» card and the «Созвездие команды» invite card: light in day mode */
+    'html.phx-day body .phx-sec{background:radial-gradient(140px 90px at 100% 0,rgba(253,75,3,.10),transparent 70%),#fff!important;border-color:rgba(60,40,25,.12)!important;box-shadow:0 6px 20px rgba(60,40,25,.08)!important}' +
+    'html.phx-day body .phx-cshome .pp b{color:#1a1a1a!important}html.phx-day body .phx-cshome .pp span{color:#5a5a62!important}html.phx-day body .phx-cshome .pp em{color:#e8590c!important}';
   (document.head || document.documentElement).appendChild(css);
   var fix = function () { try {
     var all = document.body ? document.body.getElementsByTagName('*') : [], i, e, v;
