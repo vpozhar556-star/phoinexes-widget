@@ -174,7 +174,8 @@ html.phx-docs .docSection .phx-dcap span{font-size:10px;letter-spacing:.14em;col
 .phx-ps .rw.ac i,.phx-ps .rw.ac span,.phx-ps .rw.ac b{color:#fd4b03;border-color:rgba(253,75,3,.6)}
 .phx-ps .res{display:flex;flex-direction:column;gap:16px}
 /* Instagram, Facebook, X hidden everywhere for now */
-.contactsList li:has(a[href*="instagram.com"]),.contactsList li:has(a[href*="facebook.com"]),.contactsList li:has(a[href*="//x.com"]),.contactsList li:has(a[href*="twitter.com"]),.socialsList li:has(a[href*="instagram.com"]),.socialsList li:has(a[href*="facebook.com"]),.socialsList li:has(a[href*="//x.com"]),.socialsList li:has(a[href*="twitter.com"]){display:none!important}
+/* 17.12.2026: Facebook and X are active now — only Instagram stays hidden */
+.contactsList li:has(a[href*="instagram.com"]),.socialsList li:has(a[href*="instagram.com"]){display:none!important}
 /* «Контакты» on wide screens: the map no longer runs under the address card — map on top, the address card as a wide strip under it */
 @media (min-width:1800px){.contactsMap{height:calc(50% - 1px)!important}.contactsLocation .addressCard{grid-column:1/span 2!important;grid-row-start:2!important;background-position:center 40%!important;box-shadow:inset 0 0 0 1px rgba(253,75,3,.25)}}
 .contactsLocation .addressCard{position:relative;isolation:isolate}
