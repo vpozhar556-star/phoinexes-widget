@@ -3483,6 +3483,8 @@
      The day palette is written colour by colour from the cabinet's own style rules (dark panel -> white panel, light text -> dark text,
      orange / green accents kept), cached on this device; pictures are untouched. The 3D constellation stays dark (space). ---------- */
   (function () {
+    /* 17.12: in test mode the test copy (phx-cab2.js) owns the day/night switch — this live block stays out (it used to reset the choice to night) */
+    try { if (localStorage.getItem('phxTest') === '1') return; } catch (e) {}
     var R = document.documentElement, K = 'phxTheme', V = 'phxDayCss11', day = false, b = null;
     /* light mode is closed for everyone for now (coming in the next updates): always night */
     var cl = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
