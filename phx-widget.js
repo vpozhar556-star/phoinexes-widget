@@ -2695,3 +2695,96 @@
   var go = function () { run(); try { new MutationObserver(run).observe(document.body, { subtree: true, childList: true, characterData: true }); } catch (e) {} document.addEventListener('input', run, true); document.addEventListener('click', run, true); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-PULSE7 17.12.2026: entry window — Day-to-day Pulse plans VACUUM, SKYLINE, IMMORTAL, RADIANCE work 7 days a week.
+   Black-orange design (approved Higgsfield mock), site font, all site languages. Shown at most twice a day
+   (once before and once after 12:00 London time), not on sign-in / sign-up pages. ?phxp7=1 shows it again. */
+;(function () { try {
+  if (window.__phxP7) return; window.__phxP7 = 1;
+  if (/login|signin|signup|register|registration|password|reset|verify/i.test(location.pathname)) return;
+  var G = 'https://vpozhar556-star.github.io/phoinexes-widget/';
+  var slot = function () {
+    var p = {}; try { new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); } catch (e) { var d = new Date(); p = { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours() }; }
+    return p.year + '-' + p.month + '-' + p.day + (+p.hour < 12 ? 'a' : 'b');
+  };
+  var K = 'phxP7seen', s = slot();
+  try { if (/[?&]phxp7=1/.test(location.search)) localStorage.removeItem(K); if (localStorage.getItem(K) === s) return; } catch (e) {}
+  /* site language: server language, or the Claude translation layer (phxLang) on top of English */
+  var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  try { var cl = localStorage.getItem('phxLang'); if (cl && lang === 'en') lang = cl.toLowerCase(); } catch (e) {}
+  var TR = {
+    en: ['Working 7 days a week', '/day', 'days', 'Invest'],
+    ru: ['Работают 7 дней в неделю', '/день', 'дней', 'Инвестировать'],
+    vi: ['Hoạt động 7 ngày mỗi tuần', '/ngày', 'ngày', 'Đầu tư'],
+    ms: ['Beroperasi 7 hari seminggu', '/hari', 'hari', 'Labur'],
+    my: ['Beroperasi 7 hari seminggu', '/hari', 'hari', 'Labur'],
+    th: ['ทำงาน 7 วันต่อสัปดาห์', '/วัน', 'วัน', 'ลงทุน'],
+    pl: ['Działają 7 dni w tygodniu', '/dzień', 'dni', 'Inwestuj'],
+    de: ['Aktiv 7 Tage die Woche', '/Tag', 'Tage', 'Investieren'],
+    es: ['Funcionan 7 días a la semana', '/día', 'días', 'Invertir'],
+    fr: ['Actifs 7 jours sur 7', '/jour', 'jours', 'Investir'],
+    it: ['Attivi 7 giorni su 7', '/giorno', 'giorni', 'Investi'],
+    pt: ['Funcionam 7 dias por semana', '/dia', 'dias', 'Investir'],
+    ar: ['تعمل 7 أيام في الأسبوع', '/يوم', 'يومًا', 'استثمر'],
+    fa: ['۷ روز در هفته فعال', '/روز', 'روز', 'سرمایه‌گذاری'],
+    hi: ['सप्ताह में 7 दिन काम करते हैं', '/दिन', 'दिन', 'निवेश करें'],
+    ja: ['週7日稼働', '/日', '日間', '投資する'],
+    ko: ['주 7일 운영', '/일', '일', '투자하기'],
+    fi: ['Gumagana 7 araw sa isang linggo', '/araw', 'araw', 'Mag-invest'],
+    fil: ['Gumagana 7 araw sa isang linggo', '/araw', 'araw', 'Mag-invest'],
+    ka: ['მუშაობს კვირაში 7 დღე', '/დღე', 'დღე', 'ინვესტირება'],
+    am: ['በሳምንት 7 ቀናት ይሰራሉ', '/ቀን', 'ቀናት', 'ኢንቨስት ያድርጉ'],
+    mn: ['Долоо хоногийн 7 өдөр ажиллана', '/өдөр', 'өдөр', 'Хөрөнгө оруулах']
+  };
+  var T = TR[lang] || TR.en, RTL = lang === 'ar' || lang === 'fa';
+  var P = [['VACUUM', '1.5%', 25], ['SKYLINE', '2%', 35], ['IMMORTAL', '2.5%', 45], ['RADIANCE', '3.5%', 55]];
+  var F = '"Nasalization Rg",Arial,sans-serif', O = '#FD4B03';
+  var CAL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="' + O + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>';
+  var css = '#phx-p7{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.75);backdrop-filter:blur(5px);opacity:0;transition:opacity .35s}' +
+    '#phx-p7.on{opacity:1}#phx-p7 *{box-sizing:border-box}' +
+    '#phx-p7 .bx{position:relative;width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#0b0b0b;border:1.5px solid ' + O + ';border-radius:16px;box-shadow:0 0 28px rgba(253,75,3,.55),0 0 80px rgba(253,75,3,.18),0 24px 60px rgba(0,0,0,.7);color:#fff;font-family:' + F + ';transform:translateY(16px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}' +
+    '#phx-p7.on .bx{transform:none}' +
+    '#phx-p7 .hd{position:relative;height:190px;overflow:hidden;border-bottom:1.5px solid ' + O + ';border-radius:14px 14px 0 0;background:#050505}' +
+    '#phx-p7 .ey{position:absolute;top:0;bottom:0;width:52%;overflow:hidden}' +
+    '#phx-p7 .ey.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}' +
+    '#phx-p7 .ey.r{right:0;-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent);mask-image:linear-gradient(270deg,#000 55%,transparent)}' +
+    '#phx-p7 .ey img{position:absolute;top:0;height:100%;width:auto;max-width:none;transform:translateX(-78%)}#phx-p7 .ey.l img{left:46%}#phx-p7 .ey.r img{left:60%}' +
+    '#phx-p7 .hd::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.75) 0,rgba(0,0,0,.35) 26%,transparent 50%)}' +
+    '#phx-p7 .lg{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}' +
+    '#phx-p7 .lg img{height:78px;filter:drop-shadow(0 0 16px rgba(253,75,3,.75))}' +
+    '#phx-p7 .lg span{font:15px/1 ' + F + ';letter-spacing:2px;color:' + O + ';text-shadow:0 0 12px rgba(253,75,3,.6)}' +
+    '#phx-p7 .x{position:absolute;z-index:3;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font:22px/32px Arial,sans-serif;cursor:pointer}#phx-p7 .x:hover{background:' + O + ';color:#fff}' +
+    '#phx-p7 .bd{padding:20px 22px 22px}' +
+    '#phx-p7 h3{margin:0 0 18px;text-align:center;font:24px/1.25 ' + F + ';color:#fff;font-weight:normal}' +
+    '#phx-p7 .g{display:grid;grid-template-columns:1fr 1fr;gap:14px}' +
+    '#phx-p7 .c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:86px;padding:14px 10px;border:1.5px solid ' + O + ';border-radius:12px;background:linear-gradient(180deg,#141414,#0a0a0a);box-shadow:0 0 14px rgba(253,75,3,.35),inset 0 0 18px rgba(253,75,3,.08);text-align:center;text-decoration:none;color:#fff;transition:transform .2s,box-shadow .2s}' +
+    '#phx-p7 .c:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(253,75,3,.6),inset 0 0 18px rgba(253,75,3,.12)}' +
+    '#phx-p7 .n{font:24px/1 ' + F + ';letter-spacing:1px;color:' + O + '}' +
+    '#phx-p7 .m{display:flex;align-items:center;justify-content:center;gap:6px;font:14px/1.2 ' + F + ';color:#e9e9e9}' +
+    '#phx-p7 .ft{display:flex;justify-content:center;margin-top:22px}' +
+    '#phx-p7 .go{display:inline-block;padding:0 30px;height:46px;border-radius:10px;background:linear-gradient(180deg,#ff7a2e,#e04300);color:#fff;font:15px/46px ' + F + ';letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;box-shadow:0 0 22px rgba(253,75,3,.6);transition:transform .2s,box-shadow .2s}' +
+    '#phx-p7 .go:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(253,75,3,.85)}' +
+    '#phx-p7 [dir=rtl] .m{direction:rtl}' +
+    '@media(max-width:520px){#phx-p7 .hd{height:130px}#phx-p7 .lg img{height:54px}#phx-p7 .lg span{font-size:12px}#phx-p7 .bd{padding:16px 12px 16px}#phx-p7 h3{font-size:18px;margin-bottom:14px}#phx-p7 .g{gap:10px}#phx-p7 .c{min-height:74px;padding:10px 6px}#phx-p7 .n{font-size:17px}#phx-p7 .m{font-size:11.5px;gap:4px}#phx-p7 .m svg{width:12px;height:12px}#phx-p7 .go{font-size:13px;height:42px;line-height:42px}}';
+  var show = function () {
+    if (document.getElementById('phx-p7') || window.__phxBlocked) return;
+    try { localStorage.setItem(K, s); } catch (e) {}
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var w = document.createElement('div'); w.id = 'phx-p7';
+    w.innerHTML = '<div class="bx" role="dialog" aria-modal="true"' + (RTL ? ' dir="rtl"' : '') + '>' +
+      '<div class="hd"><div class="ey l"><img alt="" src="' + G + 'plan-vacuum.webp"></div><div class="ey r"><img alt="" src="' + G + 'plan-skyline.webp"></div>' +
+      '<div class="lg"><img alt="" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/6d72833f-a1bc-4f1e-9577-3b750dc45860.png"><span>PHOINEXES</span></div>' +
+      '<button type="button" class="x" aria-label="Close">×</button></div>' +
+      '<div class="bd"><h3>' + T[0] + '</h3><div class="g">' +
+      P.map(function (p) {
+        return '<a class="c" href="/invest/"><span class="n">' + p[0] + '</span><span class="m">' + CAL + '<span dir="ltr">' + p[1] + T[1] + ' · ' + p[2] + ' ' + T[2] + '</span></span></a>';
+      }).join('') + '</div><div class="ft"><a class="go" href="/invest/">' + T[3] + ' →</a></div></div></div>';
+    document.body.appendChild(w);
+    var close = function () { w.classList.remove('on'); setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 350); };
+    w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.x')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add('on'); }); });
+  };
+  var start = function () { setTimeout(show, 2500); };
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+} catch (e) {} })();
