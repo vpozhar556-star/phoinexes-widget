@@ -2844,7 +2844,7 @@ window.__phxTestFile = true;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var w = document.createElement('div'); w.id = 'phx-p7';
     w.innerHTML = '<div class="bx" role="dialog" aria-modal="true"' + (RTL ? ' dir="rtl"' : '') + '>' +
-      '<div class="hd"><div class="ey l"><img alt="" src="' + G + 'plan-vacuum.webp"></div><div class="ey r"><img alt="" src="' + G + 'plan-aurora.webp"></div>' +
+      '<div class="hd"><div class="ey l"><img alt="" src="' + G + 'plan-aurora.webp"></div><div class="ey r"><img alt="" src="' + G + 'plan-vacuum.webp"></div>' +
       '<div class="lg"><img alt="" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ix2XMxLLPn4NjIcpR41SIqQtWk/6d72833f-a1bc-4f1e-9577-3b750dc45860.png"><span>PHOINEXES</span></div>' +
       '<button type="button" class="x" aria-label="Close">×</button></div>' +
       '<div class="bd"><h3>' + T[0] + '</h3><div class="g">' +
