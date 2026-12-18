@@ -3265,3 +3265,65 @@ window.__phxTestFile = true;
   };
   setInterval(run, 800); run();
 })();
+
+/* PHX-MKMORE (test): LIVE MARKET panel shows 5 more coins — SOL, XRP, TON, ADA, LINK — live prices, 24h change and a 24h sparkline from the public Binance API (every 15 s). The panel grows downwards; the rows hide if the price service is unreachable. */
+(function(){
+  if (window.__phxMkMore) return; window.__phxMkMore = 1;
+  var PS = '/assets/5cc3f13a/_ps/';
+  var ic = function(c, t){ return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="' + c + '"/><text x="16" y="21.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">' + t + '</text></svg>'); };
+  var C = [
+    ['SOL', 'SOLUSDT', PS + 'SOL_SOL.svg', '#9945FF'],
+    ['XRP', 'XRPUSDT', PS + 'XRP_XRP.svg', '#23292F'],
+    ['TON', 'TONUSDT', PS + 'TON_TON.svg', '#0098EA'],
+    ['ADA', 'ADAUSDT', ic('#0033AD', 'A')],
+    ['LINK', 'LINKUSDT', ic('#2A5ADA', 'L')]
+  ];
+  var st = document.createElement('style'); st.id = 'phx-mkmore';
+  st.textContent = '.heroRate.phx-mk .phx-mk-box:not(#phx-zz){bottom:auto!important;z-index:5}';
+  (document.head || document.documentElement).appendChild(st);
+  var fmt = function(p){ p = +p; if (!(p > 0)) return ''; var s = p >= 100 ? p.toFixed(2) : p >= 1 ? p.toFixed(3) : p.toFixed(5); return '$' + String(+s); };
+  var rows = {}, built = false;
+  var build = function(){
+    var list = document.querySelector('.phx-mk-list'); if (!list) return false;
+    C.forEach(function(c){
+      var row = document.createElement('div'); row.className = 'phx-mk-row phx-mk-x'; row.style.display = 'none';
+      row.innerHTML = '<img alt=""><span class="phx-mk-n"></span><span class="phx-mk-c"></span><span class="phx-mk-v"></span><svg class="phx-mk-s" viewBox="0 0 54 16" preserveAspectRatio="none"></svg>';
+      var im = row.querySelector('img'); im.src = c[2];
+      im.style.setProperty('filter', 'none', 'important'); im.style.setProperty('opacity', '1', 'important');
+      if (c[3]) { im.style.objectPosition = '-9999px 0'; im.style.background = c[3]; im.style.webkitMask = 'url("' + c[2] + '") center/contain no-repeat'; im.style.mask = 'url("' + c[2] + '") center/contain no-repeat'; }
+      row.querySelector('.phx-mk-n').textContent = c[0];
+      list.appendChild(row); rows[c[1]] = row;
+    });
+    return true;
+  };
+  var spark = function(sym){
+    fetch('https://api.binance.com/api/v3/klines?symbol=' + sym + '&interval=1h&limit=24').then(function(r){ return r.json(); }).then(function(k){
+      var v = k.map(function(x){ return +x[4]; }), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), rg = (mx - mn) || 1;
+      var pts = v.map(function(y, i){ return (i * 54 / (v.length - 1)).toFixed(1) + ',' + (15 - (y - mn) / rg * 14).toFixed(1); }).join(' ');
+      var up = v[v.length - 1] >= v[0];
+      rows[sym].querySelector('svg').innerHTML = '<polyline fill="none" stroke="' + (up ? '#3dff9a' : '#ff5a5a') + '" stroke-width="1.2" points="' + pts + '"></polyline>';
+    }).catch(function(){});
+  };
+  var tick = function(first){
+    var syms = C.map(function(c){ return '"' + c[1] + '"'; }).join(',');
+    fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent('[' + syms + ']')).then(function(r){ return r.json(); }).then(function(a){
+      (a || []).forEach(function(x){
+        var row = rows[x.symbol]; if (!row) return;
+        var v = fmt(x.lastPrice), ch = +x.priceChangePercent, vv = row.querySelector('.phx-mk-v'), c = row.querySelector('.phx-mk-c');
+        if (!v) return;
+        if (vv.textContent && vv.textContent !== v) { row.classList.add('fl'); setTimeout(function(){ row.classList.remove('fl'); }, 900); }
+        vv.textContent = v;
+        c.className = 'phx-mk-c ' + (ch >= 0 ? 'up' : 'down');
+        c.textContent = (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(2) + '%';
+        row.style.display = '';
+        if (first) spark(x.symbol);
+      });
+      if (first) try { window.dispatchEvent(new Event('scroll')); } catch (e) {}
+    }).catch(function(){});
+  };
+  var t0 = setInterval(function(){
+    if (!built) built = build();
+    if (built) { clearInterval(t0); tick(true); setInterval(function(){ tick(false); }, 15000); setInterval(function(){ Object.keys(rows).forEach(spark); }, 600000); }
+  }, 500);
+  setTimeout(function(){ clearInterval(t0); }, 20000);
+})();
