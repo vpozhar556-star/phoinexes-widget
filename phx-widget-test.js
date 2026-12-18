@@ -3182,3 +3182,11 @@ window.__phxTestFile = true;
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
   setInterval(tick, 1500); setTimeout(tick, 400);
 })();
+
+/* PHX-HSOLID (test): one solid header panel without the separate boxes and corner marks (desktop and mobile); orange Dashboard button in day */
+(function(){
+  if (document.getElementById('phx-hsolid')) return;
+  var s = document.createElement('style'); s.id = 'phx-hsolid';
+  s.textContent = "html body header.siteHeader:not(#phx-zz){background:linear-gradient(180deg,rgba(250,250,251,.98),rgba(241,242,245,.98))!important}html:not(.phx-day) body header.siteHeader:not(#phx-zz){background:linear-gradient(180deg,rgba(22,22,27,.96),rgba(14,14,18,.96))!important}html body header.siteHeader:not(#phx-zz) .headerInner,html body header.siteHeader:not(#phx-zz) .layoutItem,html body header.siteHeader:not(#phx-zz) .logoContainer{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important}html body header.siteHeader:not(#phx-zz) .layoutItem::before,html body header.siteHeader:not(#phx-zz) .layoutItem::after,html body header.siteHeader:not(#phx-zz) .logoContainer::before,html body header.siteHeader:not(#phx-zz) .logoContainer::after,html body header.siteHeader:not(#phx-zz) .headerInner::before,html body header.siteHeader:not(#phx-zz) .headerInner::after{display:none!important}html body header.siteHeader:not(#phx-zz) .burger{background:transparent!important;box-shadow:none!important}html.phx-day body header.siteHeader:not(#phx-zz) a.themeBtn{background:#FD4B03!important;background-image:none!important;color:#fff!important;border-color:#FD4B03!important;box-shadow:0 4px 14px rgba(253,75,3,.3)!important}";
+  (document.head || document.documentElement).appendChild(s);
+})();
