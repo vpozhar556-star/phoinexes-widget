@@ -2936,3 +2936,11 @@
   var go = function () { run(); setTimeout(run, 1500); setInterval(run, 3000); };
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-LANGTOP: the language dropdown opens above the New Year garland */
+(function(){
+  if (document.getElementById('phx-langtop')) return;
+  var s = document.createElement('style'); s.id = 'phx-langtop';
+  s.textContent = '.siteHeader .langContainer,.cabHeader .langContainer{z-index:70!important}';
+  (document.head || document.documentElement).appendChild(s);
+})();
