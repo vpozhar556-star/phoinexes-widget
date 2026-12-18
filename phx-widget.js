@@ -2944,3 +2944,11 @@
   s.textContent = '.siteHeader .langContainer,.cabHeader .langContainer{z-index:70!important}';
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* PHX-EYEFIX: Day-to-day Pulse window — the two eyes in the header are the same size, at the same height and mirror-placed around the logo */
+(function(){
+  if (document.getElementById('phx-eyefix')) return;
+  var s = document.createElement('style'); s.id = 'phx-eyefix';
+  s.textContent = '#phx-p7 .ey.l img{transform:translateX(-78%) translate(-5%,11.1%) scale(1.22)!important}#phx-p7 .ey.r img{transform:translateX(-22%) scaleX(-1) translate(-5.6%,2.8%) scale(1.265)!important}';
+  (document.head || document.documentElement).appendChild(s);
+})();
