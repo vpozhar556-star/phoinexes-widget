@@ -2818,3 +2818,6 @@
   var go = function () { run(); setTimeout(run, 800); setTimeout(run, 2500); setTimeout(run, 6000); };
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-NOHNY 18.12.2026: the «Happy New Year 2027!» badge on the home banner removed (user request) */
+;(function () { try { if (window.__phxNoHny) return; window.__phxNoHny = 1; var s = document.createElement('style'); s.textContent = '.phx-ny-hi{display:none!important}'; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
