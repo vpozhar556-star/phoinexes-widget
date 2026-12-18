@@ -1,3 +1,17 @@
+/* PHX-LITE 18.12.2026: lighter pages — the big background pictures written into the page (back-*.jpg/png, 50–480 KB each)
+   are swapped for the same pictures as compressed WebP copies (lite-*.webp, ~8x smaller) before the page draws, so the
+   heavy originals are never downloaded. Runs first, in the page head. Test mode only until released. */
+;(function () { try {
+  if (window.__phxLite) return; window.__phxLite = 1;
+  try { if (localStorage.getItem('phxTest') !== '1') return; } catch (e) { return; }
+  var G = 'https://vpozhar556-star.github.io/phoinexes-widget/lite-';
+  var N = ['back-management-1.jpg', 'back-management-2.jpg', 'back-management-3.jpg', 'back-management-4.jpg', 'back-about.jpg', 'back-about-mob.jpg',
+    'back-about-2.jpg', 'back-investing.png', 'back-step-1.jpg', 'back-step-2.jpg', 'back-step-3.jpg', 'back-bullet-1.jpg', 'back-bullet-2.jpg',
+    'back-bullet-3.jpg', 'back-bullet-4.jpg', 'back-footer.jpg', 'back-footer-add.jpg', 'back-program-1.jpg', 'back-program-2.jpg'];
+  var css = N.map(function (n) { return '[style*="img/' + n + '"]{background-image:url(' + G + n.replace(/\.(jpg|png)$/, '.webp') + ')!important}'; }).join('');
+  var s = document.createElement('style'); s.id = 'phx-lite'; s.textContent = css;
+  (document.head || document.documentElement).appendChild(s);
+} catch (e) {} })();
 /* LIVE build 2026-12-03 (promoted from the test build). Its parts load from the frozen live-*.js / live-*.css copies (fixed version, browser-cached), so edits to the test files never reach visitors. */
 /* Blocked visitors: the site's own Cloudflare trace (same domain, no third party) gives the visitor IP; a listed IP gets a blank page, remembered in this browser. Checked once per browser session. */
 (function () {
@@ -2830,7 +2844,12 @@
     var a = document.querySelector('img[src*="/assets/"]'), m = a && /^(.*\/assets\/[^/]+\/)/.exec(a.getAttribute('src') || '');
     [].forEach.call(document.querySelectorAll('img[src="img/star.svg"]'), function (i) { if (m) i.setAttribute('src', m[1] + 'img/star.svg'); });
     [].forEach.call(document.querySelectorAll('img[src$="/img/plan-33.jpg"]'), function (i) { i.setAttribute('src', 'https://vpozhar556-star.github.io/phoinexes-widget/plan-skyline-vip.webp'); });
+    /* Elysium Leader has no picture on the server (plan-14.jpg, 404) — use the Elysium one */
+    [].forEach.call(document.querySelectorAll('img[src$="/img/plan-14.jpg"]'), function (i) { if (m) i.setAttribute('src', m[1] + 'img/plan-12.jpg'); });
   } catch (x) {} };
   if (document.readyState !== 'loading') run(); else document.addEventListener('DOMContentLoaded', run);
   setTimeout(run, 2000);
 } catch (e) {} })();
+
+/* PHX-DOTS 18.12.2026 (audit): slider dots on phones were 9x9 px — too small to hit; bigger invisible tap area, same look */
+;(function () { try { if (window.__phxDots) return; window.__phxDots = 1; var s = document.createElement('style'); s.textContent = '@media (max-width:767px){.dots>button{position:relative}.dots>button::after{content:"";position:absolute;left:-4px;right:-4px;top:-14px;bottom:-14px}}'; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
