@@ -2910,3 +2910,20 @@
 /* PHX-NOCAP 18.12.2026 (user request): no lying snow — the snow caps on top of the blocks (they covered the date text) and the
    snow drift along the bottom of the screen are removed; falling snow stays */
 ;(function () { try { if (window.__phxNoCap) return; window.__phxNoCap = 1; var s = document.createElement('style'); s.textContent = '.phx-ny-cap,.phx-nydrift{display:none!important}'; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+
+/* PHX-COINCLR 18.12.2026 (user request): «Live Market» — coin emblems in their own colours instead of grey (the grey icon is used
+   as a shape mask over the coin colour) */
+;(function () { try {
+  if (window.__phxCoinClr) return; window.__phxCoinClr = 1;
+  var C = { btc: '#F7931A', eth: '#627EEA', ltc: '#345D9D', trx: '#EB0029', dash: '#008CE7', bnb: '#F3BA2F', doge: '#C2A633', ton: '#0098EA', sol: '#9945FF', xrp: '#23292F', usdt: '#26A17B', usdc: '#2775CA' };
+  var run = function () { try {
+    [].forEach.call(document.querySelectorAll('.heroRate img'), function (i) {
+      var m = /paym-([a-z]+)\.svg/.exec(i.src || ''); if (!m || !C[m[1]] || i.getAttribute('data-phx-clr') === i.src) return;
+      var u = 'url("' + i.src + '")', s = i.style; i.setAttribute('data-phx-clr', i.src);
+      s.setProperty('filter', 'none', 'important'); s.setProperty('opacity', '1', 'important'); s.setProperty('object-position', '-9999px 0', 'important');
+      s.setProperty('background', C[m[1]], 'important'); s.setProperty('-webkit-mask', u + ' center/contain no-repeat', 'important'); s.setProperty('mask', u + ' center/contain no-repeat', 'important');
+    });
+  } catch (x) {} };
+  var go = function () { run(); setTimeout(run, 1500); setInterval(run, 3000); };
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+} catch (e) {} })();
