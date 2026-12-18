@@ -166,10 +166,12 @@
           e = all[i]; if (e.__phxNb) continue; c = getComputedStyle(e);
           if (!c.backdropFilter || c.backdropFilter === 'none') continue; e.__phxNb = 1;
           m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(c.backgroundColor || ''); a = m ? (m[4] == null ? 1 : +m[4]) : 0;
-          if (a < .8) e.style.setProperty('background-color', m && a > 0 && (+m[1] + +m[2] + +m[3]) < 300 ? 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + Math.min(.92, Math.max(.84, a + .5)).toFixed(2) + ')' : 'rgba(16,16,20,.88)', 'important');
+          /* 18.12: the dense colour goes into a variable that follows the theme (night = this dark colour, day = white), so day pages
+             no longer flash dark panels while loading */
+          if (a < .8) { e.setAttribute('data-phx-nb', ''); e.style.setProperty('--phx-nb', m && a > 0 && (+m[1] + +m[2] + +m[3]) < 300 && !document.documentElement.classList.contains('phx-day') ? 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + Math.min(.92, Math.max(.84, a + .5)).toFixed(2) + ')' : 'rgba(16,16,20,.88)'); }
         }
       } catch (x) {}
-      if (!document.getElementById('phx-noblur')) { var s = document.createElement('style'); s.id = 'phx-noblur'; s.textContent = '*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'; document.head.appendChild(s); }
+      if (!document.getElementById('phx-noblur')) { var s = document.createElement('style'); s.id = 'phx-noblur'; s.textContent = '*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html:not(.phx-day) body [data-phx-nb][data-phx-nb]{background-color:var(--phx-nb)!important}html.phx-day body [data-phx-nb][data-phx-nb]{background-color:#fff!important}'; document.head.appendChild(s); }
     };
     var go = function(){ setTimeout(noBlur, 900); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
