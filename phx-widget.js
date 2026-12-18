@@ -1,14 +1,53 @@
+/* PHX-DAYEARLY 18.12.2026 (test): day mode from the first frame — the light colours were added only once the theme scripts
+   had loaded, so for 1–2 s after a reload the panels showed grey/see-through. The light palette saved on this device from the
+   last visit is applied right away, in the page head; the theme scripts then take over and this early copy is removed. */
+;(function () { try {
+  if (window.__phxDayEarly) return; window.__phxDayEarly = 1;
+  var ls = window.localStorage; if (ls.getItem('phxTest') !== '1' || ls.getItem('phxTheme') !== 'day') return;
+  var H = document.documentElement;
+  var cab = /^\/(account|wallets|withdraw|invest|deposits|partner-info|partner|transactions|payments)(\/|$)/.test(location.pathname);
+  var c = null; try { c = JSON.parse(ls.getItem(cab ? 'phxDayCss11' : 'phxDayPub2') || 'null'); } catch (e) {}
+  H.classList.add('phx-day');
+  var s = document.createElement('style'); s.id = 'phx-day-early';
+  s.textContent = (c && c.css ? c.css : '') +
+    'html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}';
+  (document.head || H).appendChild(s);
+  var drop = function () { if (s.parentNode) s.parentNode.removeChild(s); };
+  try { new MutationObserver(function () { if (!H.classList.contains('phx-day')) drop(); }).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  window.addEventListener('load', function () { setTimeout(drop, 4000); });
+} catch (e) {} })();
 /* PHX-LITE 18.12.2026: lighter pages — the big background pictures written into the page (back-*.jpg/png, 50–480 KB each)
    are swapped for the same pictures as compressed WebP copies (lite-*.webp, ~8x smaller) before the page draws, so the
-   heavy originals are never downloaded. Runs first, in the page head. Test mode only until released. */
+   heavy originals are never downloaded. In day mode the light day/ versions are used straight away (no dark original first),
+   and the dark pictures that come from the site's style file (left texture, address cards) get their light versions too.
+   Runs first, in the page head. Test mode only until released. */
 ;(function () { try {
   if (window.__phxLite) return; window.__phxLite = 1;
   try { if (localStorage.getItem('phxTest') !== '1') return; } catch (e) { return; }
-  var G = 'https://vpozhar556-star.github.io/phoinexes-widget/lite-';
-  var N = ['back-management-1.jpg', 'back-management-2.jpg', 'back-management-3.jpg', 'back-management-4.jpg', 'back-about.jpg', 'back-about-mob.jpg',
-    'back-about-2.jpg', 'back-investing.png', 'back-step-1.jpg', 'back-step-2.jpg', 'back-step-3.jpg', 'back-bullet-1.jpg', 'back-bullet-2.jpg',
-    'back-bullet-3.jpg', 'back-bullet-4.jpg', 'back-footer.jpg', 'back-footer-add.jpg', 'back-program-1.jpg', 'back-program-2.jpg'];
-  var css = N.map(function (n) { return '[style*="img/' + n + '"]{background-image:url(' + G + n.replace(/\.(jpg|png)$/, '.webp') + ')!important}'; }).join('');
+  var B = 'https://vpozhar556-star.github.io/phoinexes-widget/', L = B + 'lite-', DY = B + 'day/';
+  /* original -> [night lite copy, day version] */
+  var N = {
+    'back-management-1.jpg': 'phx-s-back-management-1', 'back-management-2.jpg': 'phx-s-back-management-2', 'back-management-3.jpg': 'phx-s-back-management-3',
+    'back-management-4.jpg': 'phx-s-back-management-4', 'back-about.jpg': 'phx-s-back-about-c', 'back-about-mob.jpg': 'phx-s-back-about-c',
+    'back-about-2.jpg': 'phx-s-back-about-2', 'back-investing.png': 'phx-s-back-investing', 'back-step-1.jpg': 'phx-s-back-step-1',
+    'back-step-2.jpg': 'phx-s-back-step-2', 'back-step-3.jpg': 'phx-s-back-step-3', 'back-bullet-1.jpg': 'phx-s-back-bullet-1',
+    'back-bullet-2.jpg': 'phx-s-back-bullet-2', 'back-bullet-3.jpg': 'phx-s-back-bullet-3', 'back-bullet-4.jpg': 'phx-s-back-bullet-4',
+    'back-footer.jpg': 'phx-s-back-footer', 'back-footer-add.jpg': 'back-footer-add', 'back-program-1.jpg': 'phx-s-back-program-1',
+    'back-program-2.jpg': 'phx-s-back-program-2' };
+  var css = '';
+  Object.keys(N).forEach(function (n) {
+    var a = '[style*="img/' + n + '"]';
+    css += 'html:not(.phx-day) ' + a + '{background-image:url(' + L + n.replace(/\.(jpg|png)$/, '.webp') + ')!important}';
+    css += 'html.phx-day ' + a + '{background-image:url(' + DY + N[n] + '.webp)!important}';
+  });
+  /* page banners (right picture) in day mode: the New Year light versions */
+  ['about', 'industry', 'investors', 'partners', 'faq', 'contacts', 'agreements'].forEach(function (k) {
+    css += 'html.phx-day [style*="img/hero-' + k + '.jpg"]{background-image:url(' + B + 'nyd-' + k + '.webp)!important}';
+  });
+  /* dark textures from the site's style file */
+  css += 'html.phx-day .agreements .logoItem::after,html.phx-day .aboutSection .leftVisual,html.phx-day .contacts::before,html.phx-day .signTitle::before,' +
+    'html.phx-day .siteFooter .copyrightItem{background-image:url(' + DY + 'back-dark-left.webp)!important}' +
+    'html.phx-day .contactsLocation .addressCard,html.phx-day .signTitle .layoutItem:first-child{background-image:url(' + DY + 'phx-s-back-management-4.webp)!important}';
   var s = document.createElement('style'); s.id = 'phx-lite'; s.textContent = css;
   (document.head || document.documentElement).appendChild(s);
 } catch (e) {} })();
