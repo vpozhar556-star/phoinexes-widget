@@ -3019,3 +3019,30 @@ window.__phxTestFile = true;
   } catch (x) {} };
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-SNOWBG 18.12.2026 (test): day mode — snow stays on the page background only. The falling snow is drawn behind the
+   panels (not over them), the page's own background (with the snowflake pattern) is moved one level down so the snow can sit
+   between it and the panels, and the glass panels are solid white so no snowflakes show through them. Night is not touched. */
+;(function () { try {
+  if (window.__phxSnowBg) return; window.__phxSnowBg = 1;
+  var H = document.documentElement, P = ['background-image', 'background-color', 'background-size', 'background-repeat', 'background-position', 'background-attachment'];
+  var st = document.createElement('style'); st.id = 'phx-snowbg';
+  st.textContent = 'html.phx-day #phx-ny-snow,html.phx-day canvas.phx-nysnow{z-index:-1!important}' +
+    'html.phx-day.phx-sbg body{background:transparent!important}' +
+    'html.phx-day [data-phx-nb]{background-color:#fff!important}';
+  (document.head || H).appendChild(st);
+  var last = null;
+  var sync = function (force) { try {
+    var day = H.classList.contains('phx-day'); if (!force && day === last) return; last = day;
+    H.classList.remove('phx-sbg'); P.forEach(function (p) { H.style.removeProperty(p); });
+    if (!day || !document.body) return;
+    var cs = getComputedStyle(document.body);
+    P.forEach(function (p) { H.style.setProperty(p, cs.getPropertyValue(p), 'important'); });
+    H.classList.add('phx-sbg');
+  } catch (x) {} };
+  var go = function () {
+    sync(true); setTimeout(function () { sync(true); }, 1500); setTimeout(function () { sync(true); }, 5000);
+    try { new MutationObserver(function () { sync(false); }).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (x) {}
+  };
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+} catch (e) {} })();
