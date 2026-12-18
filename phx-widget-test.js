@@ -3060,7 +3060,8 @@ window.__phxTestFile = true;
     '@keyframes phxCg{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.7)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}' +
     '@media (prefers-reduced-motion:reduce){.phx-cg i{animation:none;opacity:.7}}' +
     /* day: the plan panel on the right of the banner — light frosted instead of black-grey */
-    'html.phx-day body .heroBonus.phx-pc::before{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.7) 28%,rgba(255,255,255,.88) 100%)!important}' +
+    'html.phx-day body .heroBonus.phx-pc::before{background:rgba(255,255,255,.25)!important;border-radius:28px!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 20%,#000 100%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 20%,#000 100%)!important;mask-composite:intersect!important}' +
+    'html.phx-day body .heroBonus.phx-pc i.sh{background:none!important;opacity:0!important}' +
     'html.phx-day body .heroBonus.phx-pc *{text-shadow:none!important}';
   (document.head || document.documentElement).appendChild(st);
   var box = null, im = null, dots = [];
