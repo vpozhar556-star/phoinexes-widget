@@ -119,7 +119,8 @@ window.__phxTestFile = true;
           if (!c.backdropFilter || c.backdropFilter === 'none') continue; e.__phxNb = 1;
           m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(c.backgroundColor || ''); a = m ? (m[4] == null ? 1 : +m[4]) : 0;
           /* 17.12: theme-aware — night keeps the dense dark colour, day (html.phx-day) gets dense white (was dark in day mode) */
-          if (a < .8) { e.setAttribute('data-phx-nb', ''); e.style.setProperty('--phx-nb', m && a > 0 && (+m[1] + +m[2] + +m[3]) < 300 && !R.classList.contains('phx-day') ? 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + Math.min(.92, Math.max(.84, a + .5)).toFixed(2) + ')' : 'rgba(16,16,20,.88)'); }
+          if (a < .8) { e.setAttribute('data-phx-nb', ''); var nc = m && a > 0 && (+m[1] + +m[2] + +m[3]) < 300 ? 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + Math.min(.92, Math.max(.84, a + .5)).toFixed(2) + ')' : 'rgba(16,16,20,.88)';
+            if (R.classList.contains('phx-day')) e.style.setProperty('--phx-nb', 'rgba(16,16,20,.88)'); else e.style.setProperty('background-color', nc, 'important'); }
         }
       } catch (x) {}
       if (!document.getElementById('phx-noblur')) { var s = document.createElement('style'); s.id = 'phx-noblur'; s.textContent = '*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html:not(.phx-day) [data-phx-nb]{background-color:var(--phx-nb)!important}html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}'; document.head.appendChild(s); }
@@ -2980,9 +2981,10 @@ window.__phxTestFile = true;
     'html.phx-day.phx-inv body .planTabs>.tabsList a.phx-gl.phx-nyp .phx-liq{background:linear-gradient(180deg,rgba(253,75,3,0),rgba(253,75,3,.10))!important;box-shadow:none!important;border:0!important}';
   (document.head || document.documentElement).appendChild(css);
   var fix = function () { try {
+    if (!document.documentElement.classList.contains('phx-day')) return; /* night: keep the panels exactly as before */
     var all = document.body ? document.body.getElementsByTagName('*') : [], i, e, v;
     for (i = 0; i < all.length; i++) {
-      e = all[i]; if (!e.__phxNb || e.hasAttribute('data-phx-nb')) continue;
+      e = all[i]; if (!e.__phxNb || (e.hasAttribute('data-phx-nb') && !e.style.getPropertyValue('background-color'))) continue;
       v = e.style.getPropertyValue('background-color'); if (!v) continue;
       e.style.removeProperty('background-color'); e.style.setProperty('--phx-nb', v); e.setAttribute('data-phx-nb', '');
     }
