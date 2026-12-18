@@ -3240,3 +3240,28 @@ window.__phxTestFile = true;
   };
   setInterval(run, 700); run();
 })();
+
+/* PHX-DAYPLAN3 (test): cabinet Invest page, Medium tab (Nova…Elysium) gets the light day/plan-*.webp pictures in day mode, without the dark veil; night restores the originals */
+(function(){
+  if (window.__phxDayPlan3) return; window.__phxDayPlan3 = 1;
+  var G = 'https://vpozhar556-star.github.io/phoinexes-widget/day/plan-', OK = /^(nova|helix|quantum|titan|genesis|elysium)$/i;
+  var st = document.createElement('style'); st.id = 'phx-dayplan3';
+  st.textContent = 'html.phx-day body .planListCard .imageContainer.phx-dayimg:not(#phx-zz){background:#f3efe9!important}html.phx-day body .planListCard .imageContainer.phx-dayimg:not(#phx-zz)::after{background:linear-gradient(90deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.2) 40%,rgba(255,255,255,0) 65%)!important}html.phx-day body .planListCard .imageContainer.phx-dayimg:not(#phx-zz) img{opacity:1!important;object-position:72% 50%!important}';
+  (document.head || document.documentElement).appendChild(st);
+  var run = function(){
+    var day = document.documentElement.classList.contains('phx-day');
+    [].forEach.call(document.querySelectorAll('.planListCard'), function(c){
+      var n = c.querySelector('.planHead .name'), im = c.querySelector('.imageContainer img'); if (!n || !im) return;
+      var k = (n.textContent || '').trim().toLowerCase(); if (!OK.test(k)) return;
+      var box = im.parentNode, src = im.getAttribute('src') || '', u = G + k + '.webp';
+      if (day) {
+        if (src !== u) { if (src.indexOf(G) !== 0) im.setAttribute('data-phx-nsrc', src); im.removeAttribute('srcset'); im.setAttribute('src', u); }
+        box.classList.add('phx-dayimg'); box.classList.remove('phx-pimgc');
+      } else if (src.indexOf(G) === 0) {
+        var o = im.getAttribute('data-phx-nsrc'); if (o) im.setAttribute('src', o);
+        box.classList.remove('phx-dayimg');
+      }
+    });
+  };
+  setInterval(run, 800); run();
+})();
