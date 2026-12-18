@@ -3175,7 +3175,11 @@ window.__phxTestFile = true;
       var y = c.n.getBoundingClientRect().top + 4 - 12; if (y < prev + 27) y = prev + 27; prev = y;
       c.a.style.top = Math.round(y) + 'px'; c.a.style.width = W + 'px';
       c.a.style.display = y + 24 > innerHeight - 8 ? 'none' : 'flex';
-      c.a.classList.toggle('on', c.n.classList.contains('on'));
+      var on = c.n.classList.contains('on'), dy = document.documentElement.classList.contains('phx-day'); c.a.classList.toggle('on', on);
+      /* inline !important so the day colour engine cannot repaint the cards */
+      c.a.style.setProperty('color', on ? '#FD4B03' : (dy ? '#2a2a2a' : '#e9e9ee'), 'important');
+      c.a.style.setProperty('background-color', dy ? 'rgba(255,255,255,.9)' : 'rgba(22,22,28,.88)', 'important');
+      c.a.style.setProperty('border-color', on ? '#FD4B03' : (dy ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.14)'), 'important');
     });
   };
   var q = false, req = function(){ if (q) return; q = true; requestAnimationFrame(function(){ q = false; tick(); }); };
