@@ -3214,3 +3214,29 @@ window.__phxTestFile = true;
   s.textContent = "html.phx-day body .c.hero:not(#phx-zz)::before{background-size:auto 150%!important;background-position:100% 26%!important;background-repeat:no-repeat!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 52%)!important;mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 52%)!important}";
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* PHX-DAYPLAN2 (test): investors/partners plan calculator (.phx-ps) gets the light day/plan-*.webp pictures in day mode; grey left columns of plan sections become transparent */
+(function(){
+  if (window.__phxDayPlan2) return; window.__phxDayPlan2 = 1;
+  var G = 'https://vpozhar556-star.github.io/phoinexes-widget/day/plan-', OK = /^(nova|helix|quantum|titan|genesis|elysium)$/i;
+  var st = document.createElement('style'); st.id = 'phx-dayplan2';
+  st.textContent = 'html.phx-day body .bulletSection .leftVisual:not(#phx-zz),html.phx-day body .plansTabsSection .leftVisual:not(#phx-zz){background-color:transparent!important;background-image:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+  var run = function(){
+    var day = document.documentElement.classList.contains('phx-day');
+    [].forEach.call(document.querySelectorAll('.phx-ps .sl'), function(s){
+      var im = s.querySelector('.im img'); if (!im) return;
+      var b = [].filter.call(s.querySelectorAll('b'), function(x){ return OK.test((x.textContent || '').trim()); })[0];
+      var src = im.getAttribute('src') || '', isDay = src.indexOf(G) === 0;
+      if (day && b) {
+        var u = G + b.textContent.trim().toLowerCase() + '.webp';
+        if (src !== u) { if (!isDay) im.setAttribute('data-phx-nsrc', src); im.removeAttribute('srcset'); im.setAttribute('src', u); }
+        im.style.setProperty('object-fit', 'cover'); im.style.setProperty('object-position', '72% 50%');
+      } else if (isDay) {
+        var o = im.getAttribute('data-phx-nsrc'); if (o) im.setAttribute('src', o);
+        im.style.removeProperty('object-position');
+      }
+    });
+  };
+  setInterval(run, 700); run();
+})();
