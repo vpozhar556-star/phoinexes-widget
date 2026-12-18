@@ -611,9 +611,9 @@ window.__phxTestFile = true;
       var place = function(){
         var cn = document.querySelector('.pageWrapper .container'), gut = cn ? parseFloat(getComputedStyle(cn).paddingLeft) || 0 : 0;
         if (gut < 120 || !secs.length) { rail.classList.add('off'); return; }
-        var mkb = document.querySelector('.phx-mk-box'), mkB = mkb && mkb.offsetParent ? mkb.getBoundingClientRect().bottom : 0; var top = hero ? Math.max(100, mkB > 0 ? mkB + 24 : hero.getBoundingClientRect().bottom + 24) : 100, H = innerHeight - top - 36;
+        var mkb = document.querySelector('.phx-mk-box'), mkB = mkb && mkb.offsetParent ? mkb.getBoundingClientRect().bottom : null; var top = hero ? Math.max(100, mkB !== null ? mkB + 24 : hero.getBoundingClientRect().bottom + 24) : 100, H = innerHeight - top - 36;
         if (H < 120) { rail.classList.add('off'); return; }
-        rail.style.left = Math.round(gut / 2 - 7) + 'px'; rail.style.top = top + 'px'; rail.classList.remove('off');
+        rail.style.left = Math.max(14, Math.round(gut / 4 - 7)) + 'px'; rail.style.top = top + 'px'; rail.classList.remove('off');
         var D = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, Math.max(0, scrollY / D)), cur = 0;
         fl.style.height = (p * H) + 'px'; hd.style.top = (p * H) + 'px';
         secs.forEach(function(s, i){
