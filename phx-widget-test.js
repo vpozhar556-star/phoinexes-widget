@@ -3115,7 +3115,8 @@ window.__phxTestFile = true;
     '#phx-qnav a:hover{transform:translateX(3px);border-color:rgba(253,75,3,.55)}' +
     '#phx-qnav a.on{border-color:#FD4B03;box-shadow:0 0 0 2px rgba(253,75,3,.18),0 2px 10px rgba(253,75,3,.25)}' +
     'html:not(.phx-day) #phx-qnav a{background:rgba(22,22,28,.86);color:#e9e9ee;border-color:rgba(255,255,255,.12);box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
-    'html:not(.phx-day) #phx-qnav a::before{opacity:.75}';
+    'html:not(.phx-day) #phx-qnav a::before{opacity:.75}' +
+    'html body #phx-qnav a{background:rgba(255,255,255,.9)!important;color:#2a2a2a!important;border:1px solid rgba(255,255,255,.95)!important;letter-spacing:.01em!important}html body #phx-qnav a b{color:inherit!important}html body #phx-qnav a:hover{border-color:rgba(253,75,3,.6)!important}html body #phx-qnav a.on{border-color:#FD4B03!important;color:#FD4B03!important}html:not(.phx-day) body #phx-qnav a{background:rgba(22,22,28,.88)!important;color:#e9e9ee!important;border-color:rgba(255,255,255,.14)!important}html:not(.phx-day) body #phx-qnav a.on{border-color:#FD4B03!important;color:#FD4B03!important}';
   document.head.appendChild(st);
   var P = {
     home:'<path d="M2 7l6-5 6 5v7H10V10H6v4H2z" fill="currentColor"/>',
