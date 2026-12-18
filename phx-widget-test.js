@@ -3116,6 +3116,8 @@ window.__phxTestFile = true;
     '#phx-qnav a.on{border-color:#FD4B03;box-shadow:0 0 0 2px rgba(253,75,3,.18),0 2px 10px rgba(253,75,3,.25)}' +
     'html:not(.phx-day) #phx-qnav a{background:rgba(22,22,28,.86);color:#e9e9ee;border-color:rgba(255,255,255,.12);box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
     'html:not(.phx-day) #phx-qnav a::before{opacity:.75}' +
+    /* smaller, quiet chips */
+    'html body #phx-qnav a:not(#phx-zz){height:18px!important;padding:0 7px 0 5px!important;gap:5px!important;font-size:8.5px!important;letter-spacing:.03em!important;border-radius:6px!important;box-shadow:none!important;width:auto!important;opacity:.85}html body #phx-qnav a:not(#phx-zz):hover,html body #phx-qnav a.on:not(#phx-zz){opacity:1}html body #phx-qnav a:not(#phx-zz)::before{display:none!important}html body #phx-qnav a:not(#phx-zz) svg{flex-basis:9px!important;width:9px!important;height:9px!important}' +
     'html body #phx-qnav a:not(#phx-zz){background:rgba(255,255,255,.9)!important;color:#2a2a2a!important;border:1px solid rgba(255,255,255,.95)!important;letter-spacing:.01em!important}html body #phx-qnav a:not(#phx-zz) b{color:inherit!important}html body #phx-qnav a:not(#phx-zz):hover{border-color:rgba(253,75,3,.6)!important}html body #phx-qnav a:not(#phx-zz).on{border-color:#FD4B03!important;color:#FD4B03!important}html:not(.phx-day) body #phx-qnav a:not(#phx-zz){background:rgba(22,22,28,.88)!important;color:#e9e9ee!important;border-color:rgba(255,255,255,.14)!important}html:not(.phx-day) body #phx-qnav a:not(#phx-zz).on{border-color:#FD4B03!important;color:#FD4B03!important}';
   document.head.appendChild(st);
   var P = {
@@ -3134,7 +3136,7 @@ window.__phxTestFile = true;
   var ru = /^ru/i.test(document.documentElement.lang || '');
   var MAP = [
     [/СИСТЕМ|SYSTEM/i,'sys','Система','System'],
-    [/ТЕХНОЛОГ|TECHNOLOG/i,'tech','Технологии','Technology'],
+    [/ТЕХНОЛОГ|TECHNOLOG|NEXT-GEN/i,'tech','Технологии','Technology'],
     [/ПРЕДЛОЖ|OFFER|ПЛАН|PLAN/i,'plan','Планы','Plans'],
     [/ПРЕВРАТ|TURN|ДОХОД|INCOME/i,'grow','Доход','Income'],
     [/НАЧАТЬ|START/i,'start','Как начать','Start'],
@@ -3172,14 +3174,14 @@ window.__phxTestFile = true;
     box.style.left = L + 'px'; box.style.top = '0px'; box.classList.remove('off');
     var prev = -1e9;
     cards.forEach(function(c){
-      var y = c.n.getBoundingClientRect().top + 4 - 12; if (y < prev + 27) y = prev + 27; prev = y;
-      c.a.style.top = Math.round(y) + 'px'; c.a.style.width = W + 'px';
-      c.a.style.display = y + 24 > innerHeight - 8 ? 'none' : 'flex';
+      var y = c.n.getBoundingClientRect().top + 4 - 9; if (y < prev + 21) y = prev + 21; prev = y;
+      c.a.style.top = Math.round(y) + 'px'; c.a.style.maxWidth = W + 'px';
+      c.a.style.display = y + 18 > innerHeight - 8 ? 'none' : 'flex';
       var on = c.n.classList.contains('on'), dy = document.documentElement.classList.contains('phx-day'); c.a.classList.toggle('on', on);
       /* inline !important so the day colour engine cannot repaint the cards */
-      c.a.style.setProperty('color', on ? '#FD4B03' : (dy ? '#2a2a2a' : '#e9e9ee'), 'important');
-      c.a.style.setProperty('background-color', dy ? 'rgba(255,255,255,.9)' : 'rgba(22,22,28,.88)', 'important');
-      c.a.style.setProperty('border-color', on ? '#FD4B03' : (dy ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.14)'), 'important');
+      c.a.style.setProperty('color', on ? '#FD4B03' : (dy ? '#4a4d55' : '#c9cad2'), 'important');
+      c.a.style.setProperty('background-color', on ? (dy ? 'rgba(253,75,3,.08)' : 'rgba(253,75,3,.14)') : (dy ? 'rgba(255,255,255,.5)' : 'rgba(22,22,28,.5)'), 'important');
+      c.a.style.setProperty('border-color', on ? 'rgba(253,75,3,.35)' : 'transparent', 'important');
     });
   };
   var q = false, req = function(){ if (q) return; q = true; requestAnimationFrame(function(){ q = false; tick(); }); };
