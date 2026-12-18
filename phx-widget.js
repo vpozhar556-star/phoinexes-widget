@@ -11,6 +11,8 @@
   var s = document.createElement('style'); s.id = 'phx-day-early';
   s.textContent = (c && c.css ? c.css : '') +
     'html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}' +
+    /* the very first frame: light page instead of the black one */
+    'html.phx-day{background-color:#eef2f7!important}html.phx-day body{background-color:#eef2f7}' +
     /* home banner while its picture loads: a light winter placeholder instead of the dark blurred night one */
     'html.phx-day picture.phx-hero-pic::before{background-image:radial-gradient(ellipse 26% 40% at 55% 32%,rgba(255,180,100,.55),rgba(255,180,100,0) 70%),linear-gradient(180deg,#dbe6f2 0%,#e9eff6 55%,#f2f1ef 100%)!important;filter:none!important}';
   /* the light banner picture starts downloading right away */
