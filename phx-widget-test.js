@@ -611,7 +611,7 @@ window.__phxTestFile = true;
       var place = function(){
         var cn = document.querySelector('.pageWrapper .container'), gut = cn ? parseFloat(getComputedStyle(cn).paddingLeft) || 0 : 0;
         if (gut < 120 || !secs.length) { rail.classList.add('off'); return; }
-        var top = hero ? Math.max(100, hero.getBoundingClientRect().bottom + 24) : 100, H = innerHeight - top - 36;
+        var mkb = document.querySelector('.phx-mk-box'), mkB = mkb && mkb.offsetParent ? mkb.getBoundingClientRect().bottom : 0; var top = hero ? Math.max(100, mkB > 0 ? mkB + 24 : hero.getBoundingClientRect().bottom + 24) : 100, H = innerHeight - top - 36;
         if (H < 120) { rail.classList.add('off'); return; }
         rail.style.left = Math.round(gut / 2 - 7) + 'px'; rail.style.top = top + 'px'; rail.classList.remove('off');
         var D = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, Math.max(0, scrollY / D)), cur = 0;
@@ -3063,7 +3063,7 @@ window.__phxTestFile = true;
     '@media (prefers-reduced-motion:reduce){.phx-cg i{animation:none;opacity:.7}}' +
     /* day: the plan panel on the right of the banner — light frosted instead of black-grey */
     /* both text areas of the banner: a soft light glow from the bottom corner, no edges or corners (left text and right plan alike) */
-    'html.phx-day body section.hero .layoutItem.contentItem.mainItem{background:radial-gradient(115% 100% at 0% 100%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.32) 45%,rgba(255,255,255,0) 78%)!important}' +
+    'html.phx-day body section.hero .layoutItem.contentItem.mainItem{background:radial-gradient(115% 100% at 0% 100%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.32) 45%,rgba(255,255,255,0) 78%)!important}body section.hero .layoutItem.contentItem.mainItem::after{display:none!important}' +
     'html.phx-day body .heroBonus.phx-pc::before{background:radial-gradient(120% 100% at 100% 100%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.32) 45%,rgba(255,255,255,0) 78%)!important;-webkit-mask-image:none!important;mask-image:none!important;border-radius:0!important}' +
     'html.phx-day body .heroBonus.phx-pc i.sh{background:none!important;opacity:0!important}' +
     'html.phx-day body .heroBonus.phx-pc *{text-shadow:none!important}';
