@@ -2906,3 +2906,7 @@
   var go = function () { fit(); setTimeout(fit, 1000); setTimeout(fit, 3000); setTimeout(fit, 7000); window.addEventListener('resize', fit); };
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-NOCAP 18.12.2026 (user request): no lying snow — the snow caps on top of the blocks (they covered the date text) and the
+   snow drift along the bottom of the screen are removed; falling snow stays */
+;(function () { try { if (window.__phxNoCap) return; window.__phxNoCap = 1; var s = document.createElement('style'); s.textContent = '.phx-ny-cap,.phx-nydrift{display:none!important}'; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
