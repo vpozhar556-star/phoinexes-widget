@@ -3082,3 +3082,11 @@ window.__phxTestFile = true;
   var go = function () { place(); setTimeout(place, 1000); setTimeout(place, 3000); window.addEventListener('resize', place); };
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-CONTACTDAY 18.12.2026 (test): «Контакты» in day mode — the address card had a dark shade with white text and the map
+   block a grey frame; now a light shade with dark text and a white frame */
+;(function () { try { if (window.__phxContactDay) return; window.__phxContactDay = 1; var s = document.createElement('style');
+  s.textContent = 'html.phx-day body .contactsLocation .addressCard::before{background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.45) 55%,rgba(255,255,255,0) 100%)!important}' +
+    'html.phx-day body .contactsLocation .addressCard,html.phx-day body .contactsLocation .addressCard p{color:#1a1a1a!important}html.phx-day body .contactsLocation .addressCard .itemLabel{color:#6b6b6b!important}' +
+    'html.phx-day body .contactsMap{background:#fff!important}';
+  (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
