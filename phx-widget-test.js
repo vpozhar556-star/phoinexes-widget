@@ -3206,3 +3206,11 @@ window.__phxTestFile = true;
   s.textContent = ".cabHeader .cabHeadContent ul.socialsList.phx-cabsoc{flex:0 0 auto!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:2px!important}.cabHeader .cabHeadContent ul.socialsList.phx-cabsoc>li{flex:0 0 auto!important;width:auto!important;min-width:28px!important;margin:0!important}.cabHeader .langContainer .langHead.langBtn{background:transparent!important;box-shadow:none!important}@media (max-width:1900px){.cabHeader .cabHeadMenu a{padding:6px 6px!important;font-size:12px!important;letter-spacing:0!important}.cabHeader .cabHeadMenu a>i.phx-ni{display:none!important}}@media (max-width:1550px){.cabHeader .cabHeadMenu a{padding:6px 4px!important;font-size:11px!important}}";
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* PHX-HEROLOGO (test): cabinet balance banner in day mode shows the whole chip logo (was cut at the top), soft left edge */
+(function(){
+  if (document.getElementById('phx-herologo')) return;
+  var s = document.createElement('style'); s.id = 'phx-herologo';
+  s.textContent = "html.phx-day body .c.hero:not(#phx-zz)::before{background-size:auto 150%!important;background-position:100% 26%!important;background-repeat:no-repeat!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 52%)!important;mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 52%)!important}";
+  (document.head || document.documentElement).appendChild(s);
+})();
