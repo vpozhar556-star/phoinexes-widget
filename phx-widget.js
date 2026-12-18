@@ -2607,7 +2607,7 @@
 /* PHX-MAILBLOCK 14.12.2026: registration form — e-mails on blocked domains (euploading.com) are refused before sending, with a message under the field */
 ;(function () { try {
   if (window.__phxMailBlock) return; window.__phxMailBlock = 1;
-  var BAD = ['euploading.com', 'mailvh.com', 'nip.io']; /* 15.12.2026: + mailvh.com, *.nip.io */
+  var BAD = ['euploading.com', 'mailvh.com', 'nip.io', 'guerrillamailblock.com', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz', 'guerrillamail.de', 'guerrillamail.info', 'sharklasers.com', 'grr.la', 'pokemail.net', 'spam4.me']; /* 15.12.2026: + mailvh.com, *.nip.io; 18.12.2026: + Guerrilla Mail family */
   var RU = /^ru/i.test(document.documentElement.lang || '');
   var MSG = RU ? 'Эта почта не принимается, используйте другую' : 'This e-mail is not accepted, please use another one';
   var bad = function (v) {
