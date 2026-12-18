@@ -10,7 +10,11 @@
   H.classList.add('phx-day');
   var s = document.createElement('style'); s.id = 'phx-day-early';
   s.textContent = (c && c.css ? c.css : '') +
-    'html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}';
+    'html.phx-day [data-phx-nb]{background-color:rgba(255,255,255,.92)!important}' +
+    /* home banner while its picture loads: a light winter placeholder instead of the dark blurred night one */
+    'html.phx-day picture.phx-hero-pic::before{background-image:radial-gradient(ellipse 26% 40% at 55% 32%,rgba(255,180,100,.55),rgba(255,180,100,0) 70%),linear-gradient(180deg,#dbe6f2 0%,#e9eff6 55%,#f2f1ef 100%)!important;filter:none!important}';
+  /* the light banner picture starts downloading right away */
+  if (location.pathname === '/' || location.pathname === '') { try { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.href = 'https://vpozhar556-star.github.io/phoinexes-widget/hero-nyd-1920.webp'; (document.head || H).appendChild(pl); } catch (e) {} }
   (document.head || H).appendChild(s);
   var drop = function () { if (s.parentNode) s.parentNode.removeChild(s); };
   try { new MutationObserver(function () { if (!H.classList.contains('phx-day')) drop(); }).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
