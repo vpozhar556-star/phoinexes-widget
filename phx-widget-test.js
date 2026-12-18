@@ -3046,3 +3046,38 @@ window.__phxTestFile = true;
   };
   if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
 } catch (e) {} })();
+
+/* PHX-CHIPGLOW 18.12.2026 (test): home banner — the four bright points on the sides of the logo chip softly pulse (shine).
+   Only opacity/scale are animated (the video card does it, the processor stays idle); positions follow the picture on resize. */
+;(function () { try {
+  if (window.__phxChipGlow) return; window.__phxChipGlow = 1;
+  var P = [[0.550, 0.220, 0], [0.491, 0.372, 0.6], [0.606, 0.372, 1.2], [0.550, 0.503, 1.8]]; /* x, y as part of the picture; delay s */
+  var st = document.createElement('style'); st.id = 'phx-chipglow';
+  st.textContent = '.phx-cg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}' +
+    '.phx-cg i{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(.7);opacity:.25;mix-blend-mode:screen;will-change:opacity,transform;' +
+    'background:radial-gradient(circle,rgba(255,255,240,.95) 0%,rgba(255,196,110,.75) 18%,rgba(255,120,30,.35) 42%,rgba(255,90,0,0) 70%);' +
+    'animation:phxCg 3.2s ease-in-out infinite}' +
+    '@keyframes phxCg{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.7)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}' +
+    '@media (prefers-reduced-motion:reduce){.phx-cg i{animation:none;opacity:.7}}' +
+    /* day: the plan panel on the right of the banner — light frosted instead of black-grey */
+    'html.phx-day body .heroBonus.phx-pc::before{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.7) 28%,rgba(255,255,255,.88) 100%)!important}' +
+    'html.phx-day body .heroBonus.phx-pc *{text-shadow:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+  var box = null, im = null, dots = [];
+  var place = function () { try {
+    im = document.querySelector('picture.phx-hero-pic img'); if (!im || !im.naturalWidth) return;
+    var host = im.closest('.heroVisual') || im.parentElement.parentElement;
+    if (!box || !box.isConnected) {
+      box = document.createElement('div'); box.className = 'phx-cg';
+      dots = P.map(function (p, k) { var d = document.createElement('i'); d.className = ['t', 'l', 'r', 'b'][k]; d.style.animationDelay = p[2] + 's'; box.appendChild(d); return d; });
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.appendChild(box);
+    }
+    var hr = host.getBoundingClientRect(), r = im.getBoundingClientRect();
+    var sc = Math.max(r.width / im.naturalWidth, r.height / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+    var ox = r.left - hr.left + (r.width - dw) / 2, oy = r.top - hr.top + (r.height - dh) / 2, size = dw * 0.075;
+    dots.forEach(function (d, k) { d.style.left = (ox + P[k][0] * dw) + 'px'; d.style.top = (oy + P[k][1] * dh) + 'px'; d.style.width = d.style.height = size + 'px'; });
+  } catch (x) {} };
+  var go = function () { place(); setTimeout(place, 1000); setTimeout(place, 3000); window.addEventListener('resize', place); };
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+} catch (e) {} })();
