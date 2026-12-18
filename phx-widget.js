@@ -2892,3 +2892,17 @@
 
 /* PHX-DOTS 18.12.2026 (audit): slider dots on phones were 9x9 px — too small to hit; bigger invisible tap area, same look */
 ;(function () { try { if (window.__phxDots) return; window.__phxDots = 1; var s = document.createElement('style'); s.textContent = '@media (max-width:767px){.dots>button{position:relative}.dots>button::after{content:"";position:absolute;left:-4px;right:-4px;top:-14px;bottom:-14px}}'; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+
+/* PHX-GARL 18.12.2026 (user request): site pages — no garland along the very top edge, and the garland under the menu no longer
+   runs over the left column (logo / Live Market); it starts where the menu starts */
+;(function () { try {
+  if (window.__phxGarl) return; window.__phxGarl = 1;
+  var s = document.createElement('style'); s.textContent = '.siteHeader .phx-garl{display:none!important}'; (document.head || document.documentElement).appendChild(s);
+  var fit = function () { try {
+    var lc = document.querySelector('.siteHeader .logoContainer'), g = document.querySelector('.siteHeader .phx-ny-gar'); if (!lc || !g) return;
+    var w = Math.max(0, Math.round(lc.getBoundingClientRect().right - g.getBoundingClientRect().left + 4));
+    g.style.setProperty('clip-path', 'inset(0 0 0 ' + w + 'px)', 'important');
+  } catch (x) {} };
+  var go = function () { fit(); setTimeout(fit, 1000); setTimeout(fit, 3000); setTimeout(fit, 7000); window.addEventListener('resize', fit); };
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+} catch (e) {} })();
