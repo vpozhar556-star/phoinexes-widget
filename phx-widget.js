@@ -2821,3 +2821,16 @@
 
 /* PHX-NOHNY 18.12.2026: the «Happy New Year 2027!» badge on the home banner removed (user request) */
 ;(function () { try { if (window.__phxNoHny) return; window.__phxNoHny = 1; var s = document.createElement('style'); s.textContent = '.phx-ny-hi{display:none!important}'; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+
+/* PHX-FIXIMG 18.12.2026 (audit): broken pictures — «Инвесторам» star icon used a wrong relative path (404),
+   «Мои активы» SKYLINE VIP picture plan-33.jpg does not exist on the server (404) — use our copy. */
+;(function () { try {
+  if (window.__phxFixImg) return; window.__phxFixImg = 1;
+  var run = function () { try {
+    var a = document.querySelector('img[src*="/assets/"]'), m = a && /^(.*\/assets\/[^/]+\/)/.exec(a.getAttribute('src') || '');
+    [].forEach.call(document.querySelectorAll('img[src="img/star.svg"]'), function (i) { if (m) i.setAttribute('src', m[1] + 'img/star.svg'); });
+    [].forEach.call(document.querySelectorAll('img[src$="/img/plan-33.jpg"]'), function (i) { i.setAttribute('src', 'https://vpozhar556-star.github.io/phoinexes-widget/plan-skyline-vip.webp'); });
+  } catch (x) {} };
+  if (document.readyState !== 'loading') run(); else document.addEventListener('DOMContentLoaded', run);
+  setTimeout(run, 2000);
+} catch (e) {} })();
