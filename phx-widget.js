@@ -2991,7 +2991,7 @@ try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(functio
   catch (e) { var s2 = document.createElement('style'); s2.id = 'phx-zoomdock'; s2.textContent = DCSS; (document.head || document.documentElement).appendChild(s2); }
   function dock(){
     var z = document.getElementById('phx-zoom'); if (!z) return;
-    var w = document.querySelector('.cabRightContent .phx-wnd') || document.querySelector('.cabRightContent .phx-pdfc');
+    var w = document.querySelector('.cabRightContent .phx-wnd') || (Date.now() - t0 > 3000 ? document.querySelector('.cabRightContent .phx-pdfc') : null);
     var ok = w && w.offsetParent && innerWidth > 1000;
     if (ok) { if (z.previousElementSibling !== w) w.after(z); z.classList.add('phx-zin'); }
     else if (z.classList.contains('phx-zin')) { z.classList.remove('phx-zin'); document.body.appendChild(z); }
