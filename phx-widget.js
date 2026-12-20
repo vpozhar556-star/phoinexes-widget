@@ -2993,6 +2993,11 @@
     if (ok) { if (z.previousElementSibling !== w) w.after(z); z.classList.add('phx-zin'); }
     else if (z.classList.contains('phx-zin')) { z.classList.remove('phx-zin'); document.body.appendChild(z); }
   }
+  /* desktop: no close / collapse buttons, card always shown in compact form; mobile: unchanged (can be closed) */
+  var KCSS = '@media (min-width:601px){html body #phx-zoom:not(#phx-zz) #phx-zoom-x,html body #phx-zoom:not(#phx-zz) #phx-zoom-t{display:none!important}}';
+  try { var sh3 = new CSSStyleSheet(); sh3.replaceSync(KCSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh3]); }
+  catch (e) { var s3 = document.createElement('style'); s3.id = 'phx-zoomkeep'; s3.textContent = KCSS; (document.head || document.documentElement).appendChild(s3); }
+  setInterval(function(){ var z = document.getElementById('phx-zoom'); if (z && innerWidth > 600 && !z.classList.contains('half')) z.classList.add('half'); }, 1000);
   setInterval(dock, 1000); dock();
   setInterval(fix, 1000); fix();
 })();
