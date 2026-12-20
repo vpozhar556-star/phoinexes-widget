@@ -207,15 +207,15 @@
   var CONFIG = {
     jivoWidgetId: "WLWwgYq30l",
     zoom: {
-      enabled: false,                          // true = show countdown, false = hide
-      start: "2026-12-15T12:00:00+00:00",     // 15.12.2026: Zoom Meeting — Winter Holidays at PHOINEXES, 12:00 London
-      link:  "https://us06web.zoom.us/j/87917700035?pwd=VO3IlCdJ6PIwh6qmCRZjkl7WRG73o1.1",
-      title: "Zoom Meeting: Winter Holidays at PHOINEXES",
+      enabled: true,                           // true = show countdown, false = hide
+      start: "2026-12-22T14:00:00+00:00",     // 22.12.2026: Before Christmas Zoom — 15:00 Monaco = 14:00 London
+      link:  "https://us06web.zoom.us/j/89656759134?pwd=sqzlk3zPZN66wT0q0ZcVoIxJSk1NHv.1",
+      title: "Before Christmas Zoom at PHOINEXES",
       liveMinutes: 120,                       // how long "LIVE NOW" stays after start
       theme: "green",                         // "green" or "" (orange)
       kicker: "ZOOM MEETING",                  // pulsing label on top
-      headline: "WINTER HOLIDAYS",            // big glowing word ("" = no headline)
-      sub: "TUESDAY \u00B7 DEC 15 \u00B7 12:00 LONDON",
+      headline: "BEFORE CHRISTMAS",           // big glowing word ("" = no headline)
+      sub: "TUESDAY \u00B7 DEC 22 \u00B7 15:00 MONACO",
       button: "JOIN ZOOM"
     },
     heroImage: true,                          // true = sharp still image instead of the hero video
@@ -469,14 +469,14 @@
       var q = location.search;
       /* 02.12.2026: the Challenge poster is replaced by the Zoom poster (CEO Sergey Bogdanov · Thu Dec 3) — phx-zoomad.js;
          ?phxzm=1 show again, ?phxzm=0 hide in this browser; auto-off after Dec 3 2026 23:59 London; once per visit */
-      /* 15.12.2026: new poster — ZOOM MEETING · WINTER HOLIDAYS AT PHOINEXES, Tue Dec 15, 12:00 London; auto-off at 14:30 London; once per browser (phxZm15Seen) */
+      /* 20.12.2026: new poster — BEFORE CHRISTMAS ZOOM, Tue Dec 22, 15:00 Monaco (14:00 London); auto-off at 16:30 London; once per visit (phxZm15Seen) — phx-zoomad22.js */
       if (/[?&]phxzm=1/.test(q)) { localStorage.removeItem('phxZm15Off'); sessionStorage.removeItem('phxZm15Seen'); }
       if (/[?&]phxzm=0/.test(q)) localStorage.setItem('phxZm15Off', '1');
       if (localStorage.getItem('phxZm15Off') === '1') return;
-      if (Date.now() > Date.UTC(2026, 11, 15, 12, 50, 0)) return;
+      if (Date.now() > Date.UTC(2026, 11, 22, 16, 30, 0)) return;
       if (sessionStorage.getItem('phxZm15Seen')) return;
       var s = document.createElement('script');
-      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomad.js?v=15';
+      s.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-zoomad22.js?v=1';
       s.async = true; document.head.appendChild(s);
     } catch (e) {}
   })();
