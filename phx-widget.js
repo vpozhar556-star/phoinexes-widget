@@ -2952,3 +2952,11 @@
   s.textContent = '#phx-p7 .ey.l img{transform:translateX(-78%) translate(-5%,11.1%) scale(1.22)!important}#phx-p7 .ey.r img{transform:translateX(-22%) scaleX(-1) translate(-5.6%,2.8%) scale(1.265)!important}';
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* PHX-ZOOMRIGHT 20.12.2026: the Zoom countdown card sits on the right, above the SUPPORT button (desktop); mobile keeps the compact bottom bar */
+(function(){
+  if (document.getElementById('phx-zoomright')) return;
+  var s = document.createElement('style'); s.id = 'phx-zoomright';
+  s.textContent = '@media (min-width:601px){html body #phx-zoom{left:auto!important;right:20px!important;bottom:96px!important}}';
+  (document.head || document.documentElement).appendChild(s);
+})();
