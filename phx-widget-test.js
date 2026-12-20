@@ -3374,7 +3374,7 @@ window.__phxTestFile = true;
   + '#phx-tree-btn img{height:24px;width:auto;filter:drop-shadow(0 0 4px rgba(253,75,3,.6))}#phx-tree-btn b{font-weight:400}'
   + '#phx-tree-btn i{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;display:none}#phx-tree-btn.new i{display:block}'
   + '#phx-tree-btn.fx{position:fixed;left:12px;bottom:70px;z-index:9990;background:#141418}'
-  + '#phx-tree-cab{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border-radius:16px;border:1.5px solid #FD4B03;background:radial-gradient(120% 90% at 50% 0%,#24160f,#141418 60%,#0d0d10);box-shadow:0 0 22px rgba(253,75,3,.35);color:#fff;cursor:pointer;font-family:' + F + ';position:relative}'
+  + '#phx-tree-cab{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:16px;border:1.5px solid #FD4B03;background:radial-gradient(120% 90% at 50% 0%,#24160f,#141418 60%,#0d0d10);box-shadow:0 0 22px rgba(253,75,3,.35);color:#fff;cursor:pointer;font-family:' + F + ';position:relative}'
   + '#phx-tree-cab img{height:46px;filter:drop-shadow(0 0 6px rgba(253,75,3,.6))}#phx-tree-cab .t{font-size:9.5px;letter-spacing:2px;color:#FD4B03}#phx-tree-cab .n{font-size:18px;margin-top:3px}#phx-tree-cab .n small{font-size:11px;color:#b9b9c2}#phx-tree-cab .g{margin-left:auto;font-size:18px;color:#FD4B03}'
   + '#phx-tree-m{position:fixed;inset:0;z-index:2147483600;background:rgba(5,5,8,.82);display:none;align-items:center;justify-content:center;font-family:' + F + '}#phx-tree-m.on{display:flex}'
   + '#phx-tree-m .bx{position:relative;width:min(1180px,94vw,155vh);aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1.5px solid #FD4B03;box-shadow:0 0 40px rgba(253,75,3,.45);background:#0d0d10}'
@@ -3425,8 +3425,7 @@ window.__phxTestFile = true;
     var rc = document.querySelector('.cabRightContent'); var c = document.getElementById('phx-tree-cab');
     if (!rc || !rc.offsetParent || innerWidth <= 1000) { if (c) c.remove(); return; }
     if (!c) { c = document.createElement('div'); c.id = 'phx-tree-cab'; c.onclick = openM; c.innerHTML = '<img src="' + img(12) + '" alt=""><div><div class="t">' + T('МОЯ ЁЛКА', 'MY TREE') + '</div><div class="n"></div></div><span class="g">→</span>'; }
-    var after = document.getElementById('phx-zoom'); if (!after || after.parentNode !== rc) after = rc.querySelector('.phx-wnd');
-    if (after && c.previousElementSibling !== after) after.after(c); else if (!after && c.parentNode !== rc) rc.appendChild(c);
+    var bef = rc.querySelector('.phx-pdfc') || rc.firstElementChild; if (bef && c.nextElementSibling !== bef) rc.insertBefore(c, bef); else if (!bef && c.parentNode !== rc) rc.appendChild(c);
     c.querySelector('.n').innerHTML = count() + '<small> / ' + N + ' ' + T('собрано', 'collected') + '</small>';
   }
   /* big window */
