@@ -122,6 +122,9 @@
   (document.head || document.documentElement).appendChild(n); } catch (e) {} })();
 /* PHOINEXES site widget — Jivo chat (Cyber Frame) + SUPPORT button + Zoom countdown.
    Edit ONLY the CONFIG block below; the site loads this file automatically. */
+/* PHX-ZOOMKEEP 20.12.2026: on desktop the Zoom countdown card cannot be closed: clear a saved "closed" flag before the card is built (mobile keeps the close button) */
+try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('phxZoomClosed_') === 0) sessionStorage.removeItem(k); }); } } catch (e) {}
+
 (function(){
   /* TEST MODE: ?phxtest=1 makes THIS browser load phx-widget-test.js instead of this file; ?phxtest=0 turns it off. Other visitors are not affected. */
   /* 10.12.2026: test mode loads its file once (the site includes this loader twice) and the browser may keep it for 10 min — faster page start */
