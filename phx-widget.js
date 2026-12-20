@@ -3005,7 +3005,7 @@ try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(functio
   var HCSS = '@media (min-width:1001px){html.phx-zacc body #phx-zoom:not(.phx-zin):not(.phx-zfree){visibility:hidden!important;opacity:0!important}}';
   try { var sh4 = new CSSStyleSheet(); sh4.replaceSync(HCSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh4]); }
   catch (e) { var s4 = document.createElement('style'); s4.id = 'phx-zoomhold'; s4.textContent = HCSS; (document.head || document.documentElement).appendChild(s4); }
-  if (/^\/account/.test(location.pathname)) document.documentElement.classList.add('phx-zacc');
+  if (/^\/(account|settings|wallets|withdraw|invest|deposits|partner-info|partner|transactions|payments)\//.test(location.pathname) || document.querySelector('.cabWrapper')) document.documentElement.classList.add('phx-zacc');
   var t0 = Date.now();
   setInterval(function(){ dock(); var z = document.getElementById('phx-zoom'); if (z && !z.classList.contains('phx-zin') && Date.now() - t0 > 15000) z.classList.add('phx-zfree'); }, 200); dock();
   setInterval(fix, 1000); fix();
