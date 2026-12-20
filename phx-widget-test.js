@@ -3335,21 +3335,21 @@ window.__phxTestFile = true;
   var START = Date.UTC(2026, 11, 21), N = 18;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   function T(ru, en){ return RU ? ru : en; }
-  var NAMES = [['Оранжевый шар','Orange bauble'],['Золотой колокольчик','Golden bell'],['Подарок','Gift box'],['Золотая звезда','Golden star'],['Снежинка','Snowflake'],['Леденец','Candy cane'],['Стеклянное сердце','Glass heart'],['Корона','Golden crown'],['Бриллиант','Diamond'],['Золотая монета','Gold coin'],['Носок','Stocking'],['Месяц','Crescent moon'],['Ёлочка','Little tree'],['Снеговик','Snowman'],['Варежка','Mitten'],['Фонарик','Lantern'],['Кубок','Trophy'],['Шар феникса','Phoenix bauble']];
+  var NAMES = [['Оранжевый шар','Orange bauble'],['Золотой колокольчик','Golden bell'],['Месяц','Crescent moon'],['Золотая звезда','Golden star'],['Снежинка','Snowflake'],['Леденец','Candy cane'],['Стеклянное сердце','Glass heart'],['Корона','Golden crown'],['Бриллиант','Diamond'],['Золотая монета','Gold coin'],['Носок','Stocking'],['Подарок','Gift box'],['Ёлочка','Little tree'],['Снеговик','Snowman'],['Варежка','Mitten'],['Фонарик','Lantern'],['Кубок','Trophy'],['Шар феникса','Phoenix bauble']];
   var DAYS = [
    ['^/$','H',88,30,'Начни с главной страницы — с самого начала','Start at the very beginning: the home page'],
-   ['^/faq/','S1',92,12,'Там, где на все вопросы есть ответы','Where every question has an answer'],
+   ['^/faq/','.phx-ny-gar',63,60,'Среди огоньков гирлянды там, где на все вопросы есть ответы','Among the garland lights where every question has an answer'],
    ['^/about/','S1',6,20,'Там, где рассказывают, кто мы','Where we tell who we are'],
    ['^/investors/','S1',94,15,'Там, где ждут инвесторов','Where investors are welcome'],
    ['^/partners/','S1',5,25,'Там, где ждут партнёров','Where partners are welcome'],
-   ['^/industry/','S1',93,18,'Там, где объясняют методологию','Where the methodology is explained'],
+   ['^/industry/','.phx-ny-gar',22,60,'Среди огоньков гирлянды там, где объясняют методологию','Among the garland lights where the methodology is explained'],
    ['^/$','.calcSection',95,8,'Там, где собраны наши предложения','Where our offers are'],
    ['^/account/?$','.cabContainer',50,1,'В твоём личном кабинете','In your own office'],
    ['^/$','.stepsSection',4,6,'Там, где рассказывают, как начать','Where we explain how to start'],
    ['^/faq/','F',90,10,'В самом низу страницы с вопросами','At the very bottom of the FAQ page'],
    ['^/about/','F',8,10,'В подвале страницы «О нас»','In the footer of the About page'],
-   ['^/account/?$','.cabRightContent',85,99,'Под «Партнёром дня»','Under the Partner of the day'],
-   ['^/investors/','F',92,12,'В самом низу страницы для инвесторов','At the very bottom of the Investors page'],
+   ['TREE','TREE',0,0,'Новогодний подарок прячется под самой ёлкой','The New Year gift is hiding right under the tree'],
+   ['^/investors/','.phx-ny-gar',80,60,'Среди огоньков гирлянды на странице для инвесторов','Among the garland lights on the Investors page'],
    ['^/partners/','F',6,12,'В самом низу страницы для партнёров','At the very bottom of the Partners page'],
    ['^/$','.bulletSection',94,8,'Там, где строят основу для осознанных решений','Where the base for smart decisions is built'],
    ['^/industry/','F',92,12,'В самом низу страницы методологии','At the very bottom of the Methodology page'],
@@ -3358,7 +3358,7 @@ window.__phxTestFile = true;
   ];
   var SD=[[70.6,23.6],[68.6,31.8],[72.6,31.8],[65.9,40.1],[70.6,40.1],[75.2,40.1],[63.9,48.3],[70.6,48.3],[77.2,48.3],[61.9,56.6],[67.2,56.6],[73.2,56.6],[79.2,56.6],[60.0,64.9],[65.3,64.9],[70.6,64.9],[75.9,64.9],[81.2,64.9]];
   var SM=[[49.6,33.0],[44.5,40.1],[54.6,40.1],[38.2,47.2],[49.6,47.2],[60.9,47.2],[34.0,53.1],[49.6,53.1],[65.1,53.1],[28.6,59.0],[42.4,59.0],[56.7,59.0],[70.6,59.0],[23.5,64.9],[36.6,64.9],[49.6,64.9],[62.6,64.9],[75.6,64.9]];
-  function img(i){ return B + 'o' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; }
+  function img(i){ var k = i === 2 ? 11 : (i === 11 ? 2 : i); return B + 'o' + (k < 9 ? '0' : '') + (k + 1) + '.webp'; }
   function lday(){ var o = {}; new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date()).forEach(function(x){ o[x.type] = x.value; }); return Date.UTC(+o.year, +o.month - 1, +o.day); }
   function today(){
     try { var q = location.search.match(/phxtreeday=(\d+)/); if (q) localStorage.setItem('phxTreeDay', q[1]); var o = localStorage.getItem('phxTreeDay'); if (o) return Math.max(1, Math.min(N, +o)); } catch (e) {}
@@ -3396,9 +3396,9 @@ window.__phxTestFile = true;
   + '#phx-tree-m .cd{margin-top:8px;padding:10px;border-radius:10px;border:1px dashed #FD4B03;text-align:center;font-size:clamp(14px,1.4vw,20px);letter-spacing:3px;color:#fff;background:rgba(0,0,0,.4)}'
   + '#phx-tree-m .x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font:20px/32px Arial;cursor:pointer;z-index:3}'
   + '@media (max-width:700px){#phx-tree-m .bx{width:min(100vw,56.25vh);aspect-ratio:9/16;border-radius:0;border:0}#phx-tree-m .s{width:7.4%}#phx-tree-m .star{width:16%}#phx-tree-m .pn{inset:0;width:auto;padding:14px 16px;background:linear-gradient(180deg,rgba(8,8,11,.9) 0,rgba(8,8,11,0) 26%,rgba(8,8,11,0) 66%,rgba(8,8,11,.95) 80%)}#phx-tree-m .h1{font-size:20px}#phx-tree-m .cn{font-size:34px}#phx-tree-m .rw{display:none}#phx-tree-m .lb{font-size:11px}#phx-tree-m .dy{margin-top:6px}#phx-tree-m .br{margin-top:8px}#phx-tree-btn{width:32px;height:32px;padding:0;margin:0 8px 0 0;gap:0;justify-content:center;border-radius:50%;flex:none}#phx-tree-btn img{height:22px}#phx-tree-btn b{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-size:8px;line-height:1.3;padding:0 4px;border-radius:6px;background:#FD4B03;color:#fff;white-space:nowrap;letter-spacing:0}#phx-tree-btn i{top:-1px;right:-1px;width:8px;height:8px}.siteHeader .mainItem:has(#phx-tree-btn){display:flex!important;align-items:center;width:auto!important;max-width:none!important}#phx-tree-m .hn{padding:8px 10px}#phx-tree-m .hn p{font-size:12px}#phx-tree-m .go{padding:11px}#phx-tree-m .s em{font-size:9px}}'
-  + '.phx-gift{position:absolute;z-index:40;width:46px;height:46px;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;animation:phxGb 2.2s ease-in-out infinite}.phx-gift img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(253,75,3,.9)) drop-shadow(0 0 3px #fff)}.phx-gift:hover{transform:translate(-50%,-50%) scale(1.2)}@keyframes phxGb{50%{margin-top:-6px}}@media (max-width:700px){.phx-gift{width:38px;height:38px}}'
+  + '.phx-gift{position:absolute;z-index:40;width:30px;height:30px;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;transform-origin:50% 0;animation:phxGs 4s ease-in-out infinite}.phx-gift img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:filter .3s}.phx-gift:hover img{filter:drop-shadow(0 0 8px rgba(253,75,3,.9))}@keyframes phxGs{0%,100%{rotate:-3deg}50%{rotate:3deg}}.phx-gift.hg{transform:translate(-50%,0);width:24px;height:24px}.phx-gift.hg:before{content:"";position:absolute;left:50%;top:-10px;width:1px;height:12px;background:rgba(120,90,60,.7)}.phx-gift.ut{width:3.6%;height:auto;aspect-ratio:1;transform:translate(-50%,-48%);animation:none;z-index:2}.phx-gift.ut img{clip-path:inset(0 0 52% 0)}@media (max-width:700px){.phx-gift{width:26px;height:26px}.phx-gift.ut{width:8%}}'
   + '.phx-gfly{position:fixed;z-index:99999;width:46px;height:46px;pointer-events:none;transition:all .9s cubic-bezier(.5,-.3,.3,1)}.phx-gfly img{width:100%;height:100%;object-fit:contain}'
-  + 'html.phx-treeon #phx-zoom,html.phx-treeon #phx-support-btn,html.phx-treeon .phx-gift{visibility:hidden!important}#phx-tree-t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:2147483601;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid #FD4B03;background:#141418;color:#fff;font:12px/1.3 ' + F + ';letter-spacing:1px;box-shadow:0 0 24px rgba(253,75,3,.5);transition:transform .4s;cursor:pointer}#phx-tree-t.on{transform:translate(-50%,0)}#phx-tree-t img{height:36px}#phx-tree-t b{color:#FD4B03;font-weight:400}';
+  + 'html.phx-treeon #phx-zoom,html.phx-treeon #phx-support-btn,html.phx-treeon .phx-gift:not(.ut){visibility:hidden!important}#phx-tree-t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:2147483601;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid #FD4B03;background:#141418;color:#fff;font:12px/1.3 ' + F + ';letter-spacing:1px;box-shadow:0 0 24px rgba(253,75,3,.5);transition:transform .4s;cursor:pointer}#phx-tree-t.on{transform:translate(-50%,0)}#phx-tree-t img{height:36px}#phx-tree-t b{color:#FD4B03;font-weight:400}';
   try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); }
   catch (e) { var st = document.createElement('style'); st.id = 'phx-tree-css'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
 
@@ -3441,6 +3441,7 @@ window.__phxTestFile = true;
     h += '<div class="star" style="left:' + star[0] + '%;top:' + star[1] + '%"></div>';
     for (var i = 0; i < N; i++) { var d = i + 1, on = g.indexOf(d) >= 0;
       h += '<span class="s' + (!on && d === TD ? ' td' : '') + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%">' + (on ? '<img src="' + img(i) + '" alt="' + T(NAMES[i][0], NAMES[i][1]) + '">' : '<em>' + d + '</em>') + '</span>'; }
+    if (!ENDED && TD >= 12 && g.indexOf(12) < 0) { var U = mob ? [43.3, 71.0] : [62.3, 74.0]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
     h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
     h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 07.01 и открой Secret Plan', 'ornaments on the tree · collect all 18 by 07.01 to unlock the Secret Plan') + '</div>';
     h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span class="' + (g.indexOf(j + 1) >= 0 ? 'on' : '') + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : (j + 1)) + '</span>'; h += '</div>';
@@ -3456,7 +3457,7 @@ window.__phxTestFile = true;
     }
     h += '</div><button class="x" type="button" aria-label="Close">×</button></div>';
     M.innerHTML = h; M.classList.toggle('all', all);
-    M.querySelector('.x').onclick = closeM; var go = M.querySelector('.go'); if (go) go.onclick = closeM;
+    M.querySelector('.x').onclick = closeM; var ug = M.querySelector('.phx-gift.ut'); if (ug) ug.onclick = function(e){ take(e); setTimeout(build, 1000); }; var go = M.querySelector('.go'); if (go) go.onclick = closeM;
   }
   /* hidden gifts on the pages */
   function place(sel){
@@ -3471,9 +3472,9 @@ window.__phxTestFile = true;
       var D = DAYS[d - 1], ex = document.querySelector('.phx-gift[data-d="' + d + '"]');
       if (g.indexOf(d) >= 0 || !new RegExp(D[0]).test(path)) { if (ex) ex.remove(); continue; }
       if (ex) continue;
-      var c = place(D[1]); if (!c || !c.offsetParent) continue;
+      var c = place(D[1]); if (!c || !c.getClientRects().length) continue;
       if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'phx-gift'; b.setAttribute('data-d', d); b.setAttribute('aria-label', 'Gift');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'phx-gift' + (D[1] === '.phx-ny-gar' ? ' hg' : ''); b.setAttribute('data-d', d); b.setAttribute('aria-label', 'Gift');
       b.style.left = (D[1].indexOf('.cab') === 0 ? D[2] : Math.max(D[2], 10)) + '%'; b.style.top = D[3] + '%'; b.innerHTML = '<img src="' + img(d - 1) + '" alt="">';
       b.onclick = take; c.appendChild(b);
     }
