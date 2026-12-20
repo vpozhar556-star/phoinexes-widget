@@ -2982,5 +2982,17 @@
     var jn = z.querySelector('a.jn');
     if (jn && !z.querySelector('.phx-zdate')) { var t = lon(); if (t) { var dv = document.createElement('div'); dv.className = 'phx-zdate'; dv.textContent = t; jn.parentNode.insertBefore(dv, jn); } }
   }
+  /* cabinet: dock the card under the «Partner of the day» card in the right column, same width */
+  var DCSS = 'html body #phx-zoom.phx-zin:not(#phx-zz){position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;width:100%!important;max-width:none!important;min-width:0!important;margin:12px 0 0!important;box-sizing:border-box!important;transform:none!important;z-index:1!important}html body #phx-zoom.phx-zin:not(#phx-zz) .clk{zoom:.8}';
+  try { var sh2 = new CSSStyleSheet(); sh2.replaceSync(DCSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh2]); }
+  catch (e) { var s2 = document.createElement('style'); s2.id = 'phx-zoomdock'; s2.textContent = DCSS; (document.head || document.documentElement).appendChild(s2); }
+  function dock(){
+    var z = document.getElementById('phx-zoom'); if (!z) return;
+    var w = document.querySelector('.cabRightContent .phx-wnd');
+    var ok = w && w.offsetParent && innerWidth > 1000;
+    if (ok) { if (z.previousElementSibling !== w) w.after(z); z.classList.add('phx-zin'); }
+    else if (z.classList.contains('phx-zin')) { z.classList.remove('phx-zin'); document.body.appendChild(z); }
+  }
+  setInterval(dock, 1000); dock();
   setInterval(fix, 1000); fix();
 })();
