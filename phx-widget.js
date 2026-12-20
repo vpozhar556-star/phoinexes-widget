@@ -3001,6 +3001,11 @@ try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(functio
   try { var sh3 = new CSSStyleSheet(); sh3.replaceSync(KCSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh3]); }
   catch (e) { var s3 = document.createElement('style'); s3.id = 'phx-zoomkeep'; s3.textContent = KCSS; (document.head || document.documentElement).appendChild(s3); }
   setInterval(function(){ var z = document.getElementById('phx-zoom'); if (z && innerWidth > 600 && !z.classList.contains('half')) z.classList.add('half'); }, 1000);
-  setInterval(dock, 1000); dock();
+  /* no jump: in the cabinet the card stays hidden until it is docked; if «Partner of the day» never shows, it appears in its usual corner after 6 s */
+  var HCSS = '@media (min-width:1001px){html:has(.cabRightContent) body #phx-zoom:not(.phx-zin):not(.phx-zfree){visibility:hidden!important;opacity:0!important}}';
+  try { var sh4 = new CSSStyleSheet(); sh4.replaceSync(HCSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh4]); }
+  catch (e) { var s4 = document.createElement('style'); s4.id = 'phx-zoomhold'; s4.textContent = HCSS; (document.head || document.documentElement).appendChild(s4); }
+  var t0 = Date.now();
+  setInterval(function(){ dock(); var z = document.getElementById('phx-zoom'); if (z && !z.classList.contains('phx-zin') && Date.now() - t0 > 6000) z.classList.add('phx-zfree'); }, 200); dock();
   setInterval(fix, 1000); fix();
 })();
