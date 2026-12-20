@@ -3469,7 +3469,7 @@ window.__phxTestFile = true;
   function gifts(){
     if (ENDED) return; var path = location.pathname, g = got();
     for (var d = 1; d <= Math.min(TD, N); d++) {
-      var D = DAYS[d - 1], ex = document.querySelector('.phx-gift[data-d="' + d + '"]');
+      var D = DAYS[d - 1], ex = document.querySelector('.phx-gift:not(.ut)[data-d="' + d + '"]');
       if (g.indexOf(d) >= 0 || !new RegExp(D[0]).test(path)) { if (ex) ex.remove(); continue; }
       if (ex) continue;
       var c = place(D[1]); if (!c || !c.getClientRects().length) continue;
