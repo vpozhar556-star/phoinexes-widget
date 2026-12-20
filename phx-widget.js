@@ -2991,7 +2991,7 @@ try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(functio
   catch (e) { var s2 = document.createElement('style'); s2.id = 'phx-zoomdock'; s2.textContent = DCSS; (document.head || document.documentElement).appendChild(s2); }
   function dock(){
     var z = document.getElementById('phx-zoom'); if (!z) return;
-    var w = document.querySelector('.cabRightContent .phx-wnd');
+    var w = document.querySelector('.cabRightContent .phx-wnd') || document.querySelector('.cabRightContent .phx-pdfc');
     var ok = w && w.offsetParent && innerWidth > 1000;
     if (ok) { if (z.previousElementSibling !== w) w.after(z); z.classList.add('phx-zin'); }
     else if (z.classList.contains('phx-zin')) { z.classList.remove('phx-zin'); document.body.appendChild(z); }
@@ -3007,7 +3007,7 @@ try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(functio
   catch (e) { var s4 = document.createElement('style'); s4.id = 'phx-zoomhold'; s4.textContent = HCSS; (document.head || document.documentElement).appendChild(s4); }
   if (/^\/account/.test(location.pathname)) document.documentElement.classList.add('phx-zacc');
   var t0 = Date.now();
-  setInterval(function(){ dock(); var z = document.getElementById('phx-zoom'); if (z && !z.classList.contains('phx-zin') && Date.now() - t0 > 6000) z.classList.add('phx-zfree'); }, 200); dock();
+  setInterval(function(){ dock(); var z = document.getElementById('phx-zoom'); if (z && !z.classList.contains('phx-zin') && Date.now() - t0 > 15000) z.classList.add('phx-zfree'); }, 200); dock();
   setInterval(fix, 1000); fix();
 })();
 
