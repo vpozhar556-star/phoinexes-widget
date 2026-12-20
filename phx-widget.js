@@ -3010,3 +3010,11 @@ try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(functio
   setInterval(function(){ dock(); var z = document.getElementById('phx-zoom'); if (z && !z.classList.contains('phx-zin') && Date.now() - t0 > 6000) z.classList.add('phx-zfree'); }, 200); dock();
   setInterval(fix, 1000); fix();
 })();
+
+/* PHX-CURFIX 20.12.2026: withdraw / top-up amount field: the USDT label had zero width and sat under the ALL button */
+(function(){
+  if (document.getElementById('phx-curfix')) return;
+  var s = document.createElement('style'); s.id = 'phx-curfix';
+  s.textContent = 'html body .inputContainer .phx-cur:not(#phx-zz){width:auto!important;min-width:46px!important;flex:none!important;white-space:nowrap!important;text-align:right!important;margin-right:6px!important}';
+  (document.head || document.documentElement).appendChild(s);
+})();
