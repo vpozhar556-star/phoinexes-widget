@@ -3589,6 +3589,9 @@ window.__phxTestFile = true;
   + '#phx-case-m .it{flex:none;width:120px;height:126px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-bottom:3px solid var(--r);box-shadow:inset 0 -24px 30px -20px var(--r)}'
   + 'html.phx-day #phx-case-m .it{background:#fff}'
   + '#phx-case-m .it img{display:block;width:72px;height:72px;object-fit:contain}#phx-case-m .it span{font-size:10.5px;line-height:1.15;text-align:center;padding:0 6px;opacity:.85;max-height:25px;overflow:hidden}'
+  + '#phx-case-m .it{transition:transform .15s,box-shadow .15s}#phx-case-m .it.on{transform:translateY(-3px);box-shadow:inset 0 -24px 30px -20px var(--r),0 0 0 1px var(--r)}'
+  + '#phx-case-m .it.wn{animation:phxcW .9s ease-in-out}@keyframes phxcW{0%,100%{transform:translateY(-3px)}50%{transform:translateY(-3px) scale(1.08);box-shadow:0 0 24px var(--r),0 0 0 2px var(--r)}}'
+  + '#phx-case-m .mk.tk{animation:phxcT .12s}@keyframes phxcT{50%{transform:scaleX(1.8);box-shadow:0 0 20px #FD4B03}}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
   + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
   + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
@@ -3648,9 +3651,10 @@ window.__phxTestFile = true;
     var sb = M.querySelector('.tp .sb'); sb.className = 'sb' + (cur === 0 && fr ? ' ok' : ''); sb.textContent = cur === 0 ? freeTxt() : T(ODDS[cur].length + ' призов', ODDS[cur].length + ' prizes');
   }
   function cell(r){ return '<div class="it" style="--r:' + RAR[rar(r[3])][2] + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span></div>'; }
+  var WIN = 84;
   function strip(win){
     var rows = ODDS[cur], h = '';
-    for (var i = 0; i < 60; i++) h += cell(i === 48 && win ? win : tease(rows));
+    for (var i = 0; i < 96; i++) h += cell(i === WIN && win ? win : tease(rows));
     var tr = M.querySelector('.tr'); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)'; tr.innerHTML = h;
   }
   function view(i){
@@ -3668,13 +3672,34 @@ window.__phxTestFile = true;
     if (busy) return; busy = true;
     if (cur === 0 && freeLeft()) useFree();
     var win = pick(ODDS[cur]); strip(win);
-    var tr = M.querySelector('.tr'), rl = M.querySelector('.rl'), w = tr.firstChild.offsetWidth + 8, ch = M.querySelector('.ch');
+    var tr = M.querySelector('.tr'), rl = M.querySelector('.rl'), mk = M.querySelector('.mk'), cells = tr.children, w = cells[0].offsetWidth + 8, cw = w - 8, ch = M.querySelector('.ch');
     M.querySelector('.go').disabled = true; M.querySelector('.bk').disabled = true;
     ch.classList.remove('sh'); void ch.offsetWidth; ch.classList.add('sh');
-    var off = Math.round(rl.offsetWidth / 2 - 48 * w - (w - 8) / 2 - (Math.random() - .5) * (w - 8) * .7);
+    var mid = rl.offsetWidth / 2, start = mid - 6 * w - cw / 2;
+    /* stop near the right edge of the prize cell: the next one "almost" comes */
+    var frac = 0.8 + Math.random() * 0.14;
+    var end = mid - (WIN * w + cw * frac);
+    var D = 9000, t0 = 0, last = -1;
+    function ease(x){ return 1 - Math.pow(1 - x, 4.2); }
+    tr.style.transition = 'none'; tr.style.transform = 'translateX(' + start + 'px)';
     setTimeout(function(){
-      void tr.offsetWidth; tr.style.transition = 'transform 5.6s cubic-bezier(.1,.75,.15,1)'; tr.style.transform = 'translateX(' + off + 'px)';
-      setTimeout(function(){ busy = false; M.querySelector('.go').disabled = false; M.querySelector('.bk').disabled = false; goTxt(); result(win); }, 5800);
+      function step(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / D), x = start + (end - start) * ease(p);
+        tr.style.transform = 'translateX(' + x + 'px)';
+        var idx = Math.floor((mid - x) / w);
+        if (idx !== last && idx >= 0 && idx < cells.length) {
+          if (last >= 0 && cells[last]) cells[last].classList.remove('on');
+          cells[idx].classList.add('on'); last = idx;
+          mk.classList.remove('tk'); void mk.offsetWidth; mk.classList.add('tk');
+        }
+        if (p < 1) requestAnimationFrame(step);
+        else setTimeout(function(){
+          cells[WIN].classList.add('wn');
+          setTimeout(function(){ busy = false; M.querySelector('.go').disabled = false; M.querySelector('.bk').disabled = false; goTxt(); result(win); }, 900);
+        }, 250);
+      }
+      requestAnimationFrame(step);
     }, 650);
   }
   function result(r){
