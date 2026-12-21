@@ -3328,11 +3328,11 @@ window.__phxTestFile = true;
   setTimeout(function(){ clearInterval(t0); }, 20000);
 })();
 
-/* PHX-TREE (test) 20.12.2026: advent tree «PHOINEXES Tree» — 18 ornaments, one hidden gift a day on the site pages (21.12–07.01, London time), big window from the header icon / cabinet card. Images in tree/. Progress is kept in localStorage until the server part (promo code) is ready. Test override: ?phxtreeday=N */
+/* PHX-TREE (test) 20.12.2026: advent tree «PHOINEXES Tree» — 18 ornaments, one hidden gift a day on the site pages (22.12–08.01, London time), big window from the header icon / cabinet card. Images in tree/. Progress is kept in localStorage until the server part (promo code) is ready. Test override: ?phxtreeday=N */
 (function(){
   if (window.__phxTree) return; window.__phxTree = 1;
   var B = 'https://vpozhar556-star.github.io/phoinexes-widget/tree/';
-  var START = Date.UTC(2026, 11, 21), N = 18;
+  var START = Date.UTC(2026, 11, 22), N = 18;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   function T(ru, en){ return RU ? ru : en; }
   var NAMES = [['Оранжевый шар','Orange bauble'],['Золотой колокольчик','Golden bell'],['Месяц','Crescent moon'],['Золотая звезда','Golden star'],['Снежинка','Snowflake'],['Леденец','Candy cane'],['Стеклянное сердце','Glass heart'],['Корона','Golden crown'],['Бриллиант','Diamond'],['Золотая монета','Gold coin'],['Носок','Stocking'],['Подарок','Gift box'],['Ёлочка','Little tree'],['Снеговик','Snowman'],['Варежка','Mitten'],['Фонарик','Lantern'],['Кубок','Trophy'],['Шар феникса','Phoenix bauble']];
@@ -3365,8 +3365,8 @@ window.__phxTestFile = true;
     var d = Math.floor((lday() - START) / 864e5) + 1;
     return d < 1 ? 1 : d; /* TEST: before the start the test shows day 1 */
   }
-  function got(){ try { return JSON.parse(localStorage.getItem('phxTree') || '[]'); } catch (e) { return []; } }
-  function save(a){ try { localStorage.setItem('phxTree', JSON.stringify(a)); } catch (e) {} }
+  function got(){ try { return JSON.parse(localStorage.getItem('phxTree22') || '[]'); } catch (e) { return []; } }
+  function save(a){ try { localStorage.setItem('phxTree22', JSON.stringify(a)); } catch (e) {} }
   var TD = today(), ENDED = TD > N;
   var F = '"Nasalization Rg",Arial,sans-serif';
   var CSS = ''
@@ -3444,9 +3444,9 @@ window.__phxTestFile = true;
       h += '<span class="s' + (!on && d === TD ? ' td' : '') + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%">' + (on ? '<img src="' + img(i) + '" alt="' + T(NAMES[i][0], NAMES[i][1]) + '">' : '<em>' + d + '</em>') + '</span>'; }
     if (!ENDED && TD >= 12 && g.indexOf(12) < 0) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
     h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
-    h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 07.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 07.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
+    h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 08.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 08.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
     h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span class="' + (g.indexOf(j + 1) >= 0 ? 'on' : '') + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : (j + 1)) + '</span>'; h += '</div>';
-    h += '<div class="br"><i style="width:' + Math.round(n / N * 100) + '%"></i></div><div class="dy"><span>' + (ENDED ? T('АКЦИЯ ЗАВЕРШЕНА', 'PROMO ENDED') : T('ДЕНЬ ', 'DAY ') + TD + T(' ИЗ ', ' OF ') + N) + '</span><span>' + T('ДО 07.01', 'UNTIL 07.01') + '</span></div>';
+    h += '<div class="br"><i style="width:' + Math.round(n / N * 100) + '%"></i></div><div class="dy"><span>' + (ENDED ? T('АКЦИЯ ЗАВЕРШЕНА', 'PROMO ENDED') : T('ДЕНЬ ', 'DAY ') + TD + T(' ИЗ ', ' OF ') + N) + '</span><span>' + T('ДО 08.01', 'UNTIL 08.01') + '</span></div>';
     if (all) {
       h += '<div class="hn"><em>SECRET PLAN</em><p>' + T('Все 18 подарков собраны! Ваш промокод на Secret Plan:', 'All 18 gifts collected! Your Secret Plan promo code:') + '</p><div class="cd">PHX-TEST-CODE</div><p>' + T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK уже ждут в Сокровищнице! (В тесте код ненастоящий.)', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys are waiting in the Treasury! (Test code, not real.)') + '</p></div>';
     } else if (!ENDED) {
@@ -3791,7 +3791,7 @@ window.__phxTestFile = true;
   var lastSpin = false;
   var FAST = !!getJ('phxCaseFast', false);
   /* completed tree (18/18) -> 10 SPARK keys, once */
-  function treeKey(){ try { if (getJ('phxTree', []).length >= 18 && !localStorage.getItem('phxTreeKey')) { localStorage.setItem('phxTreeKey', '1'); addKeys(0, 10); return true; } } catch (e) {} return false; }
+  function treeKey(){ try { if (getJ('phxTree22', []).length >= 18 && !localStorage.getItem('phxTreeKey22')) { localStorage.setItem('phxTreeKey22', '1'); addKeys(0, 10); return true; } } catch (e) {} return false; }
   /* prizes that are keys / free opens turn into keys */
   function effect(r, ci){
     var n = r[0], m = n.match(/^Ключ (SPARK|FLAME|BLAZE|PHOENIX)$/), ki = -1;
@@ -3967,15 +3967,17 @@ window.__phxTestFile = true;
   function feather(cs, id){ return '<svg viewBox="0 0 24 64" width="100%" height="100%"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + cs[0] + '"/><stop offset="1" stop-color="' + cs[1] + '"/></linearGradient></defs><path d="M12 1C20 12 23 26 19 41c-2 8-5 13-7 21-2-8-5-13-7-21C1 26 4 12 12 1z" fill="url(#' + id + ')" opacity=".95"/><path d="M12 6v56" stroke="' + cs[1] + '" stroke-width="1.2" opacity=".8"/><path d="M12 18l-5-4M12 26l-6-4M12 34l-6-4M12 42l-5-3M12 18l5-4M12 26l6-4M12 34l6-4M12 42l5-3" stroke="rgba(255,255,255,.55)" stroke-width=".8"/></svg>'; }
   function feathers(){
     var st = M.querySelector('.stage'), ch = M.querySelector('.stage .ch'); if (!st || !ch || !HOV.on) return;
-    var sr = st.getBoundingClientRect(), r = ch.getBoundingClientRect(), cs = FC[cur] || FC[0], n = 1 + Math.floor(Math.random() * 2);
+    var sr = st.getBoundingClientRect(), r = ch.getBoundingClientRect(), cs = FC[cur] || FC[0], n = Math.random() < .3 ? 2 : 1;
     for (var k = 0; k < n; k++) {
       var f = document.createElement('div'), sz = 14 + Math.random() * 12; f.className = 'fth';
       f.innerHTML = feather(cs, 'phxfg' + Date.now() + k);
       var x = r.left - sr.left + r.width * (.3 + Math.random() * .4), y = r.top - sr.top + r.height * .38;
       f.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + sz + 'px;height:' + (sz * 2.6) + 'px';
       st.appendChild(f);
-      var dx = (Math.random() - .5) * 220, dy = -(90 + Math.random() * 110), rot = (Math.random() - .5) * 540, D = 1700 + Math.random() * 900;
-      var an = f.animate([{ transform: 'translate(-50%,0) rotate(0deg) scale(.4)', opacity: 0 }, { transform: 'translate(calc(-50% + ' + dx * .35 + 'px),' + dy * .45 + 'px) rotate(' + rot * .4 + 'deg) scale(1)', opacity: 1, offset: .3 }, { transform: 'translate(calc(-50% + ' + dx + 'px),' + (dy + 40) + 'px) rotate(' + rot + 'deg) scale(.85)', opacity: 0 }], { duration: D, easing: 'cubic-bezier(.2,.7,.4,1)' });
+      var dx = (Math.random() - .5) * 200, dy = -(110 + Math.random() * 120), D = 3400 + Math.random() * 1600, sw = 18 + Math.random() * 26, sg = Math.random() < .5 ? 1 : -1, r0 = (Math.random() - .5) * 40, kf = [];
+      for (var q = 0; q <= 6; q++) { var p = q / 6, up = Math.sin(p * Math.PI * .5), xs = dx * p + sg * sw * Math.sin(p * Math.PI * 3), ys = dy * up + (p > .55 ? (p - .55) * 70 : 0), rt = r0 + sg * 28 * Math.sin(p * Math.PI * 3 + .6) + p * sg * 40;
+        kf.push({ transform: 'translate(calc(-50% + ' + xs.toFixed(1) + 'px),' + ys.toFixed(1) + 'px) rotate(' + rt.toFixed(1) + 'deg) scale(' + (q === 0 ? .5 : 1 - p * .12).toFixed(2) + ')', opacity: q === 0 ? 0 : q === 6 ? 0 : q === 1 ? .9 : 1 - Math.max(0, p - .6) * 1.6 }); }
+      var an = f.animate(kf, { duration: D, easing: 'ease-in-out' });
       (function(el){ an.onfinish = function(){ el.remove(); }; })(f);
     }
   }
@@ -3987,7 +3989,7 @@ window.__phxTestFile = true;
     o.className = 'cho'; o.alt = ''; o.src = openImg(CASES[cur]);
     o.style.cssText = 'left:' + (r.left - sr.left) + 'px;top:' + (r.top - sr.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
     st.appendChild(o); HOV.el = o; requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('on'); }); });
-    feathers(); clearInterval(HOV.t); HOV.t = setInterval(feathers, 650);
+    feathers(); clearInterval(HOV.t); HOV.t = setInterval(function(){ if (Math.random() < .8) feathers(); }, 900);
   }
   function hovOff(){
     if (!HOV.on) return; HOV.on = false; clearInterval(HOV.t);
