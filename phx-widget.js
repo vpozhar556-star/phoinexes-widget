@@ -123,7 +123,7 @@
 /* PHOINEXES site widget — Jivo chat (Cyber Frame) + SUPPORT button + Zoom countdown.
    Edit ONLY the CONFIG block below; the site loads this file automatically. */
 /* PHX-ZOOMKEEP 20.12.2026: on desktop the Zoom countdown card cannot be closed: clear a saved "closed" flag before the card is built (mobile keeps the close button) */
-try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('phxZoomClosed_') === 0) sessionStorage.removeItem(k); }); } } catch (e) {}
+try { if (window.innerWidth > 600 && /^\/(account|settings|wallets|withdraw|invest|deposits|partner-info|partner|transactions|payments)\//.test(location.pathname)) { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('phxZoomClosed_') === 0) sessionStorage.removeItem(k); }); } } catch (e) {}
 
 (function(){
   /* TEST MODE: ?phxtest=1 makes THIS browser load phx-widget-test.js instead of this file; ?phxtest=0 turns it off. Other visitors are not affected. */
@@ -2997,10 +2997,10 @@ try { if (window.innerWidth > 600) { Object.keys(sessionStorage).forEach(functio
     else if (z.classList.contains('phx-zin')) { z.classList.remove('phx-zin'); document.body.appendChild(z); }
   }
   /* desktop: no close / collapse buttons, card always shown in compact form; mobile: unchanged (can be closed) */
-  var KCSS = '@media (min-width:601px){html body #phx-zoom:not(#phx-zz) #phx-zoom-x,html body #phx-zoom:not(#phx-zz) #phx-zoom-t{display:none!important}}';
+  var KCSS = '@media (min-width:601px){html.phx-zacc body #phx-zoom:not(#phx-zz) #phx-zoom-x,html.phx-zacc body #phx-zoom:not(#phx-zz) #phx-zoom-t{display:none!important}html:not(.phx-zacc) body #phx-zoom:not(#phx-zz){left:20px!important;right:auto!important;bottom:20px!important}}';
   try { var sh3 = new CSSStyleSheet(); sh3.replaceSync(KCSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh3]); }
   catch (e) { var s3 = document.createElement('style'); s3.id = 'phx-zoomkeep'; s3.textContent = KCSS; (document.head || document.documentElement).appendChild(s3); }
-  setInterval(function(){ var z = document.getElementById('phx-zoom'); if (z && innerWidth > 600 && !z.classList.contains('half')) z.classList.add('half'); }, 1000);
+  setInterval(function(){ var z = document.getElementById('phx-zoom'); if (z && innerWidth > 600 && document.documentElement.classList.contains('phx-zacc') && !z.classList.contains('half')) z.classList.add('half'); }, 1000);
   /* no jump: in the cabinet the card stays hidden until it is docked; if «Partner of the day» never shows, it appears in its usual corner after 6 s */
   var HCSS = '@media (min-width:1001px){html.phx-zacc body #phx-zoom:not(.phx-zin):not(.phx-zfree){visibility:hidden!important;opacity:0!important}}';
   try { var sh4 = new CSSStyleSheet(); sh4.replaceSync(HCSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh4]); }
