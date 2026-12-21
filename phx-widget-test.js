@@ -3500,3 +3500,217 @@ window.__phxTestFile = true;
   function tick(){ try { btn(); cab(); gifts(); } catch (e) {} }
   setInterval(tick, 1500); tick();
 })();
+
+/* PHX-CASES (test) 21.12.2026: «PHOINEXES Cases» page — 4 chests (VACUUM $1 + free once a day by London date, SILVER $100, GOLD $1 000, DIAMOND $10 000), roulette opening, result card, odds table. DEMO ONLY: the random pick runs in the browser, nothing is charged or credited. Real opening needs the server part (balance + server RNG). Images in cases/. */
+(function(){
+  if (window.__phxCases) return; window.__phxCases = 1;
+  var B = 'https://vpozhar556-star.github.io/phoinexes-widget/cases/';
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  function T(ru, en){ return RU ? ru : en; }
+  var F = '"Nasalization Rg",Arial,sans-serif';
+  var ODDS=[[["Cashback $0.10", "Cashback $0.10", "f02", 32.075], ["Cashback $0.20", "Cashback $0.20", "f02", 22], ["Cashback $0.30", "Cashback $0.30", "f02", 12], ["Cashback $0.50", "Cashback $0.50", "f02", 7], ["Подписка Plus на игру", "Game Plus subscription", "f11", 6.94], ["Restart (бесплатное открытие)", "Restart (free open)", "f04", 6], ["Deposit Bonus +5%", "Deposit Bonus +5%", "f01", 6], ["Full Cashback $1", "Full Cashback $1", "f03", 4], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 3], ["Депозит $10", "Deposit $10", "f10", 0.6], ["Депозит $20", "Deposit $20", "f10", 0.2], ["Ключ от кейса 2", "Key to case 2", "f07", 0.1], ["Депозит $50", "Deposit $50", "f10", 0.05], ["План VACUUM $100", "Plan VACUUM $100", "f09", 0.03], ["Ключ от кейса 3", "Key to case 3", "f07", 0.005]], [["Cashback $20", "Cashback $20", "f02", 25.0], ["Cashback $30", "Cashback $30", "f02", 19], ["Cashback $50", "Cashback $50", "f02", 14], ["Full Cashback $100", "Full Cashback $100", "f03", 7], ["Бесплатное открытие", "Free open", "f04", 7], ["Deposit Bonus +5%", "Deposit Bonus +5%", "f01", 7], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 5], ["500 000 гепов", "500 000 gems", "f12", 4.15], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 3], ["Double Case (2 открытия)", "Double Case (2 opens)", "f05", 2.5], ["Футболка Феникс", "PHOINEXES T-shirt", "p01", 2.5], ["План VACUUM $100", "Plan VACUUM $100", "f09", 2.5], ["Смартфон Samsung", "Samsung smartphone", "p02", 0.4], ["План SKYLINE $1 000", "Plan SKYLINE $1 000", "f09", 0.3], ["Ключ от кейса 3", "Key to case 3", "f07", 0.3], ["Планшет Samsung", "Samsung tablet", "f09", 0.2], ["Ноутбук Lenovo", "Lenovo laptop", "p04", 0.13], ["Ключ от кейса 4", "Key to case 4", "f08", 0.02]], [["Cashback $200", "Cashback $200", "f02", 22.0], ["Cashback $300", "Cashback $300", "f02", 18], ["Cashback $500", "Cashback $500", "f02", 13], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 9], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 7], ["Full Cashback $1 000", "Full Cashback $1 000", "f03", 6], ["Бесплатное открытие", "Free open", "f04", 6], ["Подписка Plus 15 дней", "Plus subscription 15 days", "f11", 4.07], ["Deposit Bonus +20%", "Deposit Bonus +20%", "f01", 4], ["1 500 000 гепов", "1 500 000 gems", "f12", 4], ["План VACUUM", "Plan VACUUM", "f09", 2], ["2 бесплатных открытия", "2 free opens", "f05", 1.8], ["План SKYLINE $1 000", "Plan SKYLINE $1 000", "f09", 1], ["Apple Watch Ultra", "Apple Watch Ultra", "p05", 0.35], ["PlayStation 5 Pro", "PlayStation 5 Pro", "p06", 0.35], ["4 бесплатных открытия", "4 free opens", "f06", 0.3], ["Apple iPhone Pro Max", "Apple iPhone Pro Max", "p02", 0.3], ["Apple iPad Pro", "Apple iPad Pro", "p03", 0.25], ["AURORA $3 000", "AURORA $3 000", "f09", 0.2], ["Apple MacBook Air", "Apple MacBook Air", "p04", 0.2], ["План IMMORTAL", "Plan IMMORTAL", "f09", 0.08], ["AURORA $5 000", "AURORA $5 000", "f09", 0.08], ["AURORA $10 000", "AURORA $10 000", "f09", 0.02]], [["Cashback $1 000", "Cashback $1 000", "f02", 20.11], ["Cashback $2 500", "Cashback $2 500", "f02", 17], ["Cashback $5 000", "Cashback $5 000", "f02", 12], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 9], ["Deposit Bonus +20%", "Deposit Bonus +20%", "f01", 7], ["Full Cashback $10 000", "Full Cashback $10 000", "f03", 6], ["Подписка Pulse Pro на неделю", "Pulse Pro subscription, 1 week", "f11", 5.13], ["Restart", "Restart", "f04", 5], ["Deposit Bonus +25%", "Deposit Bonus +25%", "f01", 4], ["5 000 000 гепов", "5 000 000 gems", "f12", 4], ["План SKYLINE", "Plan SKYLINE", "f09", 3], ["Deposit Bonus +30%", "Deposit Bonus +30%", "f01", 2], ["2 бесплатных открытия", "2 free opens", "f05", 1.2], ["План IMMORTAL", "Plan IMMORTAL", "f09", 1], ["iPhone Pro Max", "iPhone Pro Max", "p02", 0.9], ["iPad Pro", "iPad Pro", "p03", 0.6], ["MacBook Pro", "MacBook Pro", "p04", 0.4], ["iPhone + Watch", "iPhone + Watch", "p02", 0.4], ["План RADIANCE", "Plan RADIANCE", "f09", 0.3], ["MacBook + AirPods", "MacBook + AirPods", "p04", 0.3], ["MacBook + iPhone", "MacBook + iPhone", "p04", 0.15], ["Vision Pro + iPad", "Vision Pro + iPad", "p08", 0.12], ["5 бесплатных открытий", "5 free opens", "f06", 0.1], ["ETERNITY $20 000", "ETERNITY $20 000", "f09", 0.1], ["Семейный отпуск", "Family vacation", "p11", 0.07], ["ETERNITY $30 000", "ETERNITY $30 000", "f09", 0.05], ["BYD", "BYD", "p10", 0.03], ["ETERNITY $50 000", "ETERNITY $50 000", "f09", 0.02], ["Toyota", "Toyota", "p09", 0.02]]];
+  var CASES = [
+    { n: 'VACUUM', p: 1, img: 'c1-vacuum.webp', c: '#ff7a2f' },
+    { n: 'SILVER', p: 100, img: 'c2-silver.webp', c: '#dfe5ee' },
+    { n: 'GOLD', p: 1000, img: 'c3-gold.webp', c: '#ffbf3a' },
+    { n: 'DIAMOND', p: 10000, img: 'c4-diamond.webp', c: '#8fe9ff' }
+  ];
+  var RAR = [['Обычный','Common','#9aa3ad'],['Редкий','Rare','#4da3ff'],['Эпический','Epic','#b46bff'],['Легендарный','Legendary','#FD4B03']];
+  function rar(p){ return p >= 5 ? 0 : p >= 1 ? 1 : p >= 0.1 ? 2 : 3; }
+  function money(v){ return '$' + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function pct(p){ return (p >= 1 ? +p.toFixed(2) : +p.toFixed(3)) + '%'; }
+  function ic(f){ return B + f + '.webp'; }
+  function lday(){ try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function freeLeft(){ try { return localStorage.getItem('phxCaseFree') !== lday(); } catch (e) { return true; } }
+  function useFree(){ try { localStorage.setItem('phxCaseFree', lday()); } catch (e) {} }
+  function untilMid(){
+    var s = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date()).split(':');
+    var left = 86400 - ((+s[0] % 24) * 3600 + (+s[1]) * 60 + (+s[2]));
+    function z(x){ return (x < 10 ? '0' : '') + x; }
+    return z(Math.floor(left / 3600)) + ':' + z(Math.floor(left % 3600 / 60)) + ':' + z(left % 60);
+  }
+  function pick(rows){ var r = Math.random() * 100, a = 0; for (var i = 0; i < rows.length; i++) { a += rows[i][3]; if (r < a) return rows[i]; } return rows[0]; }
+  function tease(rows){ var w = rows.map(function(r){ return Math.sqrt(r[3]); }), s = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * s; for (var i = 0; i < rows.length; i++) { r -= w[i]; if (r < 0) return rows[i]; } return rows[0]; }
+
+  var CSS = ''
+  + '#phx-case-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 4px;margin:0 8px 0 0;border-radius:16px;border:1px solid rgba(253,75,3,.55);background:linear-gradient(180deg,rgba(253,75,3,.16),rgba(253,75,3,.05));color:#fff;font:600 12px/1 ' + F + ';cursor:pointer;white-space:nowrap;transition:.2s}'
+  + '#phx-case-btn:hover{border-color:#FD4B03;box-shadow:0 0 14px rgba(253,75,3,.45)}#phx-case-btn img{height:30px;margin-top:-4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}'
+  + 'html.phx-day #phx-case-btn{color:#1b1b1f;background:linear-gradient(180deg,#fff,#fff3ea)}'
+  + '#phx-case-btn.fx{position:fixed;top:12px;right:150px;z-index:2147483000}'
+  + '@media (max-width:600px){#phx-case-btn{width:32px;padding:0;justify-content:center;margin:0 6px 0 0}#phx-case-btn span{display:none}#phx-case-btn img{height:28px;margin:0}}'
+  + '#phx-case-cab{position:relative;margin:0 0 12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(253,75,3,.55);background:radial-gradient(120% 140% at 100% 0,#2a1a10 0,#17171b 55%,#111114 100%);color:#fff;cursor:pointer;overflow:hidden;transition:.2s}'
+  + '#phx-case-cab:hover{box-shadow:0 0 22px rgba(253,75,3,.35)}'
+  + 'html.phx-day #phx-case-cab{background:linear-gradient(180deg,#fcfbfb,#f2f0ee);border:.8px solid #ff9d1a;color:#1b1b1f}'
+  + '#phx-case-cab .t{font:700 14px/1.2 ' + F + ';letter-spacing:.5px}#phx-case-cab .t b{color:#FD4B03;font-weight:700}'
+  + '#phx-case-cab .s{font:12px/1.35 Arial,sans-serif;opacity:.75;margin-top:4px}'
+  + '#phx-case-cab .r{display:flex;align-items:flex-end;gap:2px;margin-top:8px}#phx-case-cab .r img{width:25%;max-width:64px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));transition:.25s}#phx-case-cab:hover .r img{transform:translateY(-3px)}'
+  + '#phx-case-cab .g{position:absolute;right:14px;top:14px;font:700 11px/1 ' + F + ';padding:7px 12px;border-radius:14px;background:linear-gradient(90deg,#FD4B03,#ff8a1f);color:#fff}'
+  + '#phx-case-cab .f{display:inline-block;margin-top:6px;font:700 11px/1 Arial,sans-serif;color:#3ddc84}'
+  + 'html.phx-caseon #phx-zoom,html.phx-caseon #phx-support-btn,html.phx-caseon .phx-gift{display:none!important}html.phx-caseon{overflow:hidden!important}'
+  + '#phx-case-m{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,5,8,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:phxcF .25s}'
+  + '@keyframes phxcF{from{opacity:0}to{opacity:1}}'
+  + '#phx-case-m .bx{position:relative;width:min(1100px,100%);max-height:94vh;overflow:auto;border-radius:22px;border:1px solid rgba(253,75,3,.4);background:radial-gradient(90% 70% at 50% 0,#2a1810 0,#141418 55%,#0d0d10 100%);color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(253,75,3,.15);padding:22px 26px 26px;font-family:Arial,sans-serif}'
+  + 'html.phx-day #phx-case-m{background:rgba(40,30,25,.45)}html.phx-day #phx-case-m .bx{background:radial-gradient(90% 70% at 50% 0,#fff1e6 0,#faf8f6 55%,#f1eeeb 100%);color:#1b1b1f;border-color:rgba(253,75,3,.45)}'
+  + '#phx-case-m .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}'
+  + '#phx-case-m .tt{font:700 22px/1 ' + F + ';letter-spacing:1px}#phx-case-m .tt b{color:#FD4B03}'
+  + '#phx-case-m .dm{display:inline-block;vertical-align:middle;margin-left:10px;font:700 10px/1 Arial,sans-serif;letter-spacing:1px;padding:5px 8px;border-radius:8px;border:1px solid #ff9d1a;color:#ff9d1a}'
+  + '#phx-case-m .x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}#phx-case-m .x:hover{border-color:#FD4B03;color:#FD4B03}'
+  + '#phx-case-m .ls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}'
+  + '#phx-case-m .cc{position:relative;border-radius:18px;padding:14px 14px 16px;text-align:center;cursor:pointer;border:1px solid rgba(128,128,128,.2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:.25s;overflow:hidden}'
+  + 'html.phx-day #phx-case-m .cc{background:linear-gradient(180deg,#fff,#f7f3ef)}'
+  + '#phx-case-m .cc:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 24px color-mix(in srgb,var(--c) 35%,transparent)}'
+  + '#phx-case-m .cc .im{position:relative;aspect-ratio:1/1}#phx-case-m .cc .im:before{content:"";position:absolute;left:12%;right:12%;bottom:6%;height:22%;border-radius:50%;background:var(--c);filter:blur(22px);opacity:.35}'
+  + '#phx-case-m .cc img{position:relative;width:100%;height:100%;object-fit:contain;transition:.3s}#phx-case-m .cc:hover img{transform:scale(1.05) rotate(-2deg)}'
+  + '#phx-case-m .nm{font:700 17px/1 ' + F + ';letter-spacing:1px;margin-top:6px}#phx-case-m .pr{font:700 15px/1 Arial,sans-serif;color:#FD4B03;margin-top:8px}'
+  + '#phx-case-m .sb{font-size:12px;opacity:.7;margin-top:6px;min-height:15px}#phx-case-m .sb.ok{color:#3ddc84;opacity:1;font-weight:700}'
+  + '#phx-case-m .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 22px;border:0;border-radius:12px;background:linear-gradient(90deg,#FD4B03,#ff8a1f);color:#fff;font:700 13px/1 ' + F + ';letter-spacing:.5px;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(253,75,3,.35)}'
+  + '#phx-case-m .bt:hover{filter:brightness(1.1)}#phx-case-m .bt:disabled{opacity:.5;cursor:default}'
+  + '#phx-case-m .bt.gh{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.4);box-shadow:none}#phx-case-m .bt.gr{background:linear-gradient(90deg,#20b86a,#3ddc84);box-shadow:0 6px 18px rgba(61,220,132,.3)}'
+  + '#phx-case-m .cc .bt{margin-top:12px;width:100%}'
+  + '#phx-case-m .ft{margin-top:16px;font-size:11px;opacity:.55;text-align:center}'
+  + '#phx-case-m .op{display:none}#phx-case-m.o .ls{display:none}#phx-case-m.o .op{display:block}'
+  + '#phx-case-m .tp{display:flex;align-items:center;gap:20px;margin-bottom:16px}#phx-case-m .tp .ch{width:170px;height:170px;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}'
+  + '#phx-case-m .tp .ch.sh{animation:phxcS .7s}@keyframes phxcS{0%,100%{transform:none}15%{transform:rotate(-7deg) scale(1.04)}30%{transform:rotate(6deg) scale(1.06)}45%{transform:rotate(-5deg) scale(1.06)}60%{transform:rotate(4deg) scale(1.08)}80%{transform:scale(1.12);filter:drop-shadow(0 0 30px #FD4B03) brightness(1.3)}}'
+  + '#phx-case-m .tp .nm{font-size:26px;margin:0}#phx-case-m .tp .pr{font-size:18px}#phx-case-m .tp .sb{text-align:left}'
+  + '#phx-case-m .rl{position:relative;height:150px;border-radius:16px;overflow:hidden;border:1px solid rgba(128,128,128,.25);background:rgba(0,0,0,.25)}html.phx-day #phx-case-m .rl{background:rgba(0,0,0,.04)}'
+  + '#phx-case-m .rl:before,#phx-case-m .rl:after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}#phx-case-m .rl:before{left:0;background:linear-gradient(90deg,#141418,transparent)}#phx-case-m .rl:after{right:0;background:linear-gradient(-90deg,#141418,transparent)}'
+  + 'html.phx-day #phx-case-m .rl:before{background:linear-gradient(90deg,#faf8f6,transparent)}html.phx-day #phx-case-m .rl:after{background:linear-gradient(-90deg,#faf8f6,transparent)}'
+  + '#phx-case-m .mk{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#FD4B03;z-index:3;box-shadow:0 0 12px #FD4B03}#phx-case-m .mk:before,#phx-case-m .mk:after{content:"";position:absolute;left:50%;margin-left:-8px;border:8px solid transparent}#phx-case-m .mk:before{top:0;border-top-color:#FD4B03}#phx-case-m .mk:after{bottom:0;border-bottom-color:#FD4B03}'
+  + '#phx-case-m .tr{position:absolute;left:0;top:11px;display:flex;gap:8px;will-change:transform}'
+  + '#phx-case-m .it{flex:none;width:120px;height:126px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-bottom:3px solid var(--r);box-shadow:inset 0 -24px 30px -20px var(--r)}'
+  + 'html.phx-day #phx-case-m .it{background:#fff}'
+  + '#phx-case-m .it img{width:72px;height:72px;object-fit:contain}#phx-case-m .it span{font-size:10.5px;line-height:1.15;text-align:center;padding:0 6px;opacity:.85;max-height:25px;overflow:hidden}'
+  + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
+  + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
+  + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
+  + '#phx-case-m .tb h4{font:700 14px/1 ' + F + ';margin:0 0 10px;letter-spacing:.5px}#phx-case-m .tb .gr2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px}'
+  + '#phx-case-m .tb .rw{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(128,128,128,.08);border-left:3px solid var(--r);font-size:13px}#phx-case-m .tb .rw img{width:30px;height:30px;object-fit:contain}#phx-case-m .tb .rw span{flex:1}#phx-case-m .tb .rw b{font-variant-numeric:tabular-nums}'
+  + '#phx-case-m .tb .nt{margin-top:10px;font-size:11px;opacity:.6}'
+  + '#phx-case-m .rs{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(5,5,8,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:22px}#phx-case-m .rs.on{display:flex;animation:phxcF .3s}'
+  + 'html.phx-day #phx-case-m .rs{background:rgba(250,248,246,.8)}'
+  + '#phx-case-m .rc{width:min(360px,90%);text-align:center;padding:26px 22px;border-radius:20px;border:1px solid var(--r);background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--r) 30%,transparent),transparent),#141418;box-shadow:0 0 50px color-mix(in srgb,var(--r) 45%,transparent);animation:phxcP .45s cubic-bezier(.2,1.4,.4,1)}'
+  + 'html.phx-day #phx-case-m .rc{background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--r) 25%,transparent),transparent),#fff}'
+  + '@keyframes phxcP{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}'
+  + '#phx-case-m .rc img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 24px var(--r))}#phx-case-m .rc .rr{font:700 11px/1 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--r);margin-top:8px}'
+  + '#phx-case-m .rc .rn{font:700 20px/1.2 ' + F + ';margin:8px 0 6px}#phx-case-m .rc .rd{font-size:12px;opacity:.6;margin-bottom:16px}'
+  + '@media (max-width:860px){#phx-case-m .ls{grid-template-columns:repeat(2,1fr);gap:10px}#phx-case-m .tb .gr2{grid-template-columns:1fr}}'
+  + '@media (max-width:600px){#phx-case-m{padding:0}#phx-case-m .bx{max-height:100vh;height:100%;border-radius:0;padding:14px 12px 20px}#phx-case-m .tt{font-size:16px}#phx-case-m .nm{font-size:14px}#phx-case-m .pr{font-size:13px}#phx-case-m .cc{padding:10px 8px 12px}#phx-case-m .cc .bt{height:34px;font-size:11px;padding:0 8px}'
+  + '#phx-case-m .tp{gap:12px}#phx-case-m .tp .ch{width:110px;height:110px}#phx-case-m .tp .nm{font-size:19px}#phx-case-m .rl{height:118px}#phx-case-m .it{width:90px;height:96px}#phx-case-m .it img{width:54px;height:54px}#phx-case-m .tr{top:11px}#phx-case-m .rl:before,#phx-case-m .rl:after{width:40px}#phx-case-m .rs{border-radius:0}}';
+  try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); }
+  catch (e) { var st = document.createElement('style'); st.id = 'phx-case-css'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
+
+  var M, cur = 0, busy = false, tick;
+  function freeTxt(){ return freeLeft() ? T('Бесплатно сегодня', 'Free today') : T('Бесплатно через ', 'Free in ') + untilMid(); }
+  function list(){
+    return CASES.map(function(c, i){
+      return '<div class="cc" data-i="' + i + '" style="--c:' + c.c + '"><div class="im"><img src="' + B + c.img + '" alt=""></div><div class="nm">' + c.n + '</div><div class="pr">' + money(c.p) + '</div>'
+        + '<div class="sb' + (i === 0 && freeLeft() ? ' ok' : '') + '">' + (i === 0 ? freeTxt() : T(ODDS[i].length + ' призов', ODDS[i].length + ' prizes')) + '</div>'
+        + '<button class="bt" type="button">' + T('Открыть', 'Open') + '</button></div>';
+    }).join('');
+  }
+  function build(){
+    M = document.createElement('div'); M.id = 'phx-case-m';
+    M.innerHTML = '<div class="bx"><div class="hd"><div class="tt">PHOINEXES <b>CASES</b><span class="dm">' + T('ДЕМО', 'DEMO') + '</span></div><button class="x" type="button" aria-label="close">×</button></div>'
+      + '<div class="ls"></div>'
+      + '<div class="op"><div class="tp"><img class="ch" alt=""><div><div class="nm"></div><div class="pr"></div><div class="sb"></div></div><button class="bt gh bk" type="button" style="margin-left:auto">← ' + T('Все кейсы', 'All cases') + '</button></div>'
+      + '<div class="rl"><div class="tr"></div><i class="mk"></i></div>'
+      + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div></div>'
+      + '<div class="tb"></div></div>'
+      + '<div class="ft">' + T('Демо-режим: открытие для примера, средства не списываются и призы не начисляются. Шансы предварительные.', 'Demo mode: nothing is charged or credited. Odds are preliminary.') + '</div>'
+      + '<div class="rs"></div></div>';
+    document.body.appendChild(M);
+    M.addEventListener('click', function(e){
+      var t = e.target;
+      if (t === M || t.closest('.x')) return closeM();
+      var cc = t.closest('.cc'); if (cc) return view(+cc.getAttribute('data-i'));
+      if (t.closest('.bk')) { if (!busy) M.classList.remove('o'); M.querySelector('.ls').innerHTML = list(); return; }
+      if (t.closest('.od')) { M.querySelector('.tb').classList.toggle('on'); return; }
+      if (t.closest('.go')) return spin();
+      if (t.closest('.ag')) { M.querySelector('.rs').classList.remove('on'); return spin(); }
+      if (t.closest('.cl')) { M.querySelector('.rs').classList.remove('on'); return; }
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.documentElement.classList.contains('phx-caseon')) closeM(); });
+  }
+  function goTxt(){
+    var g = M.querySelector('.go'), tm = M.querySelector('.tm'), fr = cur === 0 && freeLeft();
+    g.classList.toggle('gr', fr);
+    g.textContent = fr ? T('Открыть бесплатно', 'Open for free') : T('Открыть · ', 'Open · ') + money(CASES[cur].p);
+    tm.textContent = cur === 0 && !fr ? T('Бесплатное открытие через ', 'Next free open in ') + untilMid() + T(' (по Лондону)', ' (London time)') : '';
+    var sb = M.querySelector('.tp .sb'); sb.className = 'sb' + (cur === 0 && fr ? ' ok' : ''); sb.textContent = cur === 0 ? freeTxt() : T(ODDS[cur].length + ' призов', ODDS[cur].length + ' prizes');
+  }
+  function cell(r){ return '<div class="it" style="--r:' + RAR[rar(r[3])][2] + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span></div>'; }
+  function strip(win){
+    var rows = ODDS[cur], h = '';
+    for (var i = 0; i < 60; i++) h += cell(i === 48 && win ? win : tease(rows));
+    var tr = M.querySelector('.tr'); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)'; tr.innerHTML = h;
+  }
+  function view(i){
+    cur = i; var c = CASES[i];
+    M.classList.add('o'); M.querySelector('.ch').src = B + c.img;
+    M.querySelector('.tp .nm').textContent = c.n; M.querySelector('.tp .pr').textContent = money(c.p);
+    M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="gr2">' + ODDS[i].map(function(r){
+      var k = rar(r[3]); return '<div class="rw" style="--r:' + RAR[k][2] + '" title="' + T(RAR[k][0], RAR[k][1]) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span><b>' + pct(r[3]) + '</b></div>';
+    }).join('') + '</div><div class="nt">' + T('Предварительные шансы (демо). Финальные шансы утверждает компания.', 'Preliminary odds (demo). Final odds are set by the company.') + '</div>';
+    strip(null); goTxt();
+    var tr = M.querySelector('.tr'), rl = M.querySelector('.rl'), it = tr.firstChild, w = it.offsetWidth + 8;
+    tr.style.transform = 'translateX(' + Math.round(rl.offsetWidth / 2 - 6 * w - w / 2) + 'px)';
+  }
+  function spin(){
+    if (busy) return; busy = true;
+    if (cur === 0 && freeLeft()) useFree();
+    var win = pick(ODDS[cur]); strip(win);
+    var tr = M.querySelector('.tr'), rl = M.querySelector('.rl'), w = tr.firstChild.offsetWidth + 8, ch = M.querySelector('.ch');
+    M.querySelector('.go').disabled = true; M.querySelector('.bk').disabled = true;
+    ch.classList.remove('sh'); void ch.offsetWidth; ch.classList.add('sh');
+    var off = Math.round(rl.offsetWidth / 2 - 48 * w - (w - 8) / 2 - (Math.random() - .5) * (w - 8) * .7);
+    setTimeout(function(){
+      void tr.offsetWidth; tr.style.transition = 'transform 5.6s cubic-bezier(.1,.75,.15,1)'; tr.style.transform = 'translateX(' + off + 'px)';
+      setTimeout(function(){ busy = false; M.querySelector('.go').disabled = false; M.querySelector('.bk').disabled = false; goTxt(); result(win); }, 5800);
+    }, 650);
+  }
+  function result(r){
+    var k = rar(r[3]), rs = M.querySelector('.rs');
+    rs.innerHTML = '<div class="rc" style="--r:' + RAR[k][2] + '"><img src="' + ic(r[2]) + '" alt=""><div class="rr">' + T(RAR[k][0], RAR[k][1]) + ' · ' + pct(r[3]) + '</div><div class="rn">' + T(r[0], r[1]) + '</div><div class="rd">' + T('Демо — приз не начисляется', 'Demo — prize is not credited') + '</div>'
+      + '<div class="ac" style="margin:0"><button class="bt ag" type="button">' + T('Ещё раз', 'Again') + '</button><button class="bt gh cl" type="button">' + T('Закрыть', 'Close') + '</button></div></div>';
+    rs.classList.add('on');
+  }
+  function openM(i){
+    if (!M) build();
+    M.style.display = ''; document.documentElement.classList.add('phx-caseon');
+    M.querySelector('.ls').innerHTML = list(); M.classList.remove('o'); M.querySelector('.rs').classList.remove('on');
+    if (typeof i === 'number') view(i);
+    clearInterval(tick); tick = setInterval(function(){ if (!M || M.style.display === 'none') return; if (M.classList.contains('o')) { if (!busy) goTxt(); } else { var s = M.querySelector('.cc .sb'); if (s) { s.textContent = freeTxt(); s.className = 'sb' + (freeLeft() ? ' ok' : ''); } } }, 1000);
+  }
+  function closeM(){ if (busy) return; if (M) M.style.display = 'none'; document.documentElement.classList.remove('phx-caseon'); clearInterval(tick); }
+  window.phxCasesOpen = openM;
+
+  function btn(){
+    var b = document.getElementById('phx-case-btn');
+    if (!b) {
+      b = document.createElement('button'); b.id = 'phx-case-btn'; b.type = 'button'; b.setAttribute('aria-label', 'PHOINEXES Cases');
+      b.innerHTML = '<img src="' + B + 'c3-gold.webp" alt=""><span>' + T('Кейсы', 'Cases') + '</span>';
+      b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openM(); };
+    }
+    var tb = document.getElementById('phx-tree-btn');
+    var l = tb && tb.parentNode && !tb.classList.contains('fx') ? tb : [].slice.call(document.querySelectorAll('.siteHeader .langContainer, .cabHeader .langContainer, .siteHeader .mainItem .fileLink, .cabHeader .fileLink')).filter(function(x){ return x.offsetParent; })[0];
+    if (l && b.nextElementSibling !== l) { l.parentNode.insertBefore(b, l); b.classList.remove('fx'); }
+    if (!b.parentNode || (!l && !b.classList.contains('fx'))) { document.body.appendChild(b); b.classList.add('fx'); }
+  }
+  function cab(){
+    var rc = document.querySelector('.cabRightContent'); var c = document.getElementById('phx-case-cab');
+    if (!rc) return;
+    if (!c) {
+      c = document.createElement('div'); c.id = 'phx-case-cab';
+      c.innerHTML = '<div class="t">PHOINEXES <b>CASES</b></div><div class="s">' + T('4 кейса · VACUUM бесплатно раз в день', '4 cases · VACUUM free once a day') + '</div><span class="f"></span><span class="g">' + T('Открыть', 'Open') + '</span><div class="r">' + CASES.map(function(x){ return '<img src="' + B + x.img + '" alt="">'; }).join('') + '</div>';
+      c.onclick = function(){ openM(); };
+    }
+    var tc = document.getElementById('phx-tree-cab'), pd = rc.querySelector('.phx-pdfc');
+    if (tc && tc.parentNode === rc) { if (tc.nextElementSibling !== c) tc.after(c); }
+    else if (pd) { if (pd.previousElementSibling !== c) rc.insertBefore(c, pd); }
+    else if (!c.parentNode) rc.appendChild(c);
+    var f = c.querySelector('.f'); f.textContent = freeLeft() ? T('● Бесплатное открытие доступно', '● Free open available') : '';
+  }
+  function mount(){ try { btn(); cab(); } catch (e) {} }
+  mount(); setInterval(mount, 1000);
+  try { if (/[?&]phxcases=1/.test(location.search)) setTimeout(function(){ openM(); }, 800); } catch (e) {}
+})();
