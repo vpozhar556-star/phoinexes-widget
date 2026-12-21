@@ -3997,6 +3997,7 @@ window.__phxTestFile = true;
       }
       one();
     }
+    try { var bx0 = M.querySelector('.bx'), rl0 = M.querySelector('.mn > .rl'), dy = rl0.getBoundingClientRect().top - bx0.getBoundingClientRect().top; if (dy < 0 || dy > bx0.clientHeight - 200) bx0.scrollTop += dy - Math.max(60, bx0.clientHeight * .4); } catch (e) {}
     if (FAST) { SND.open(); go(); } else intro(go);
   }
   function roll(rl, win, D, snd, cb){
