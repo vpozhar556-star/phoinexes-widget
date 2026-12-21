@@ -3514,6 +3514,24 @@ window.__phxTestFile = true;
   catch (e) { var st = document.createElement('style'); st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
 })();
 
+/* PHX-ZOOMDAY 21.12.2026: light (day) version of the Zoom countdown card */
+(function(){
+  if (window.__phxZoomDay) return; window.__phxZoomDay = 1;
+  var css = 'html.phx-day #phx-zoom{background:rgba(255,255,255,.94)!important;border-color:rgba(253,75,3,.35)!important;color:#1c1c22!important;box-shadow:0 10px 30px rgba(120,60,20,.18),0 0 0 1px rgba(253,75,3,.06)!important}'
+  + 'html.phx-day #phx-zoom .hd,html.phx-day #phx-zoom .g em{color:#8a7f78!important}'
+  + 'html.phx-day #phx-zoom .tt,html.phx-day #phx-zoom .lv{color:#1c1c22!important}'
+  + 'html.phx-day #phx-zoom .fd{box-shadow:0 3px 0 #ead9cb,0 4px 10px rgba(120,60,20,.14)!important}'
+  + 'html.phx-day #phx-zoom .fd .up,html.phx-day #phx-zoom .fd .fu{background:#fff5ee!important}'
+  + 'html.phx-day #phx-zoom .fd .dn,html.phx-day #phx-zoom .fd .fb{background:#ffeadc!important}'
+  + 'html.phx-day #phx-zoom .fd::after{background:#efd6c4!important}'
+  + 'html.phx-day #phx-zoom .fd i{text-shadow:none!important}'
+  + 'html.phx-day #phx-zoom .jn{color:#1c1c22!important}html.phx-day #phx-zoom .jn:hover,html.phx-day #phx-zoom.live .jn{color:#fff!important}'
+  + 'html.phx-day #phx-zoom-x{color:#9a8f88!important}'
+  + '@media (max-width:600px){html.phx-day #phx-zoom .jn{color:#fff!important}html.phx-day #phx-zoom-x{background:#fff!important;border-color:#ead9cb!important}}';
+  var s = document.createElement('style'); s.id = 'phx-zoomday'; s.textContent = css;
+  (document.head || document.documentElement).appendChild(s);
+})();
+
 /* PHX-CASES (test) 21.12.2026: «PHOINEXES Treasury» (cases) page — 4 chests (SPARK $1 + free key once a day by London date, FLAME $100, BLAZE $1 000, PHOENIX $10 000), bought with keys, roulette opening, result card, odds table. DEMO ONLY: the random pick runs in the browser, nothing is charged or credited. Real opening needs the server part (balance + server RNG). Images in cases/. */
 (function(){
   if (window.__phxCases) return; window.__phxCases = 1;
@@ -3743,7 +3761,7 @@ window.__phxTestFile = true;
   + 'html.phx-day #phx-case-m .tb .rw{background:linear-gradient(90deg,color-mix(in srgb,var(--r) 26%,#fff) 0,color-mix(in srgb,var(--r) 9%,#fff) 50%,#fff 100%)!important;box-shadow:0 1px 3px rgba(0,0,0,.06)}'
   + 'html.phx-day #phx-case-m .tb .rw b{background:color-mix(in srgb,var(--r) 18%,#fff);color:#1c1c22}'
   + '#phx-case-m .bx:has(.stg[class*=" "]),#phx-case-m .bx:has(.rs.on){overflow:hidden!important}'
-  + '#phx-case-m .stage .ch.hv{animation-play-state:paused!important;filter:drop-shadow(0 0 26px rgba(253,75,3,.55)) brightness(1.06)}'
+  + '#phx-case-m .stage .ch{transition:opacity .3s ease}#phx-case-m .stage .ch.hv{animation-play-state:paused!important;opacity:0}'
   + '#phx-case-m .stage .cho{position:absolute;z-index:3;object-fit:contain;pointer-events:none;opacity:0;transform:translateY(0) scale(1);transition:opacity .35s ease,transform .35s ease;filter:drop-shadow(0 0 30px rgba(255,190,90,.55))}#phx-case-m .stage .cho.on{opacity:1;transform:translateY(-4px) scale(1.03)}'
   + '#phx-case-m .stage .fth{position:absolute;z-index:4;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,170,80,.6))}#phx-case-m .stage .ash{position:absolute;z-index:3;border-radius:50%;pointer-events:none}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
@@ -3976,7 +3994,7 @@ window.__phxTestFile = true;
     var st = M.querySelector('.stage'), ch = M.querySelector('.stage .ch'); if (!st || !ch || !HOV.on) return;
     var sr = st.getBoundingClientRect(), r = ch.getBoundingClientRect(), ci = cur, cs = FC[ci] || FC[0], n = Math.random() < .3 ? 2 : 1;
     for (var k = 0; k < n; k++) (function(){
-      var f = document.createElement('img'), sz = 24 + Math.random() * 16; f.className = 'fth'; f.alt = ''; f.src = B + 'fe' + (ci + 1) + '.webp';
+      var f = document.createElement('img'), sz = 13 + Math.random() * 9; f.className = 'fth'; f.alt = ''; f.src = B + 'fe' + (ci + 1) + '.webp';
       var x = r.left - sr.left + r.width * (.3 + Math.random() * .4), y = r.top - sr.top + r.height * .38;
       f.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + sz + 'px;height:auto';
       st.appendChild(f);
