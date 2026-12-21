@@ -3542,7 +3542,7 @@ window.__phxTestFile = true;
   + '#phx-case-btn.fx{position:fixed;left:12px;bottom:112px;z-index:9990;background:#141418}'
   + '@media (max-width:700px){#phx-case-btn{width:32px;height:32px;padding:0;margin:0 8px 0 0;gap:0;justify-content:center;border-radius:50%;flex:none}#phx-case-btn img{height:22px}#phx-case-btn b{display:none}}'
   + '#phx-case-cab{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:16px;border:1.5px solid #FD4B03;background:radial-gradient(120% 90% at 50% 0%,#24160f,#141418 60%,#0d0d10);box-shadow:0 0 22px rgba(253,75,3,.35);color:#fff;cursor:pointer;font-family:' + F + '}'
-  + '#phx-case-cab img{height:46px;width:46px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(253,75,3,.6))}#phx-case-cab .t{font-size:11px;letter-spacing:2px;color:#FD4B03}#phx-case-cab .n{font-size:18px;margin-top:3px}#phx-case-cab .n small{font-size:11px;color:#b9b9c2}#phx-case-cab .n small.ok{color:#3ddc84}#phx-case-cab .g{margin-left:auto;font-size:18px;color:#FD4B03}'
+  + '#phx-case-cab img{height:46px;width:46px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(253,75,3,.6))}#phx-case-cab .t{font-size:11px;letter-spacing:2px;color:#FD4B03}#phx-case-cab .n{font-size:18px;margin-top:3px;white-space:nowrap}#phx-case-cab .n small{font-size:11px;color:#b9b9c2}#phx-case-cab .n small.ok{color:#3ddc84}#phx-case-cab .g{margin-left:auto;font-size:18px;color:#FD4B03}'
   + 'html.phx-day #phx-case-cab{background:linear-gradient(160deg,#fcfbfb,#f2f0ee);border:.8px solid #ff9d1a;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px -22px #ff9d1a;color:#1c1c22}html.phx-day #phx-case-cab .t{color:#db5800}html.phx-day #phx-case-cab .n small{color:#6b6b75}html.phx-day #phx-case-cab .n small.ok{color:#1fa45c}html.phx-day #phx-case-cab img{filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}'
   + '#phx-hub{display:inline-flex;align-items:center;height:32px;margin:0 8px;border-radius:16px;border:1px solid rgba(253,75,3,.55);background:rgba(253,75,3,.12);flex:none;vertical-align:middle}'
   + 'html.phx-day #phx-hub{background:#fff;border-color:rgba(253,75,3,.45);box-shadow:0 2px 8px rgba(253,75,3,.15)}'
@@ -3550,7 +3550,7 @@ window.__phxTestFile = true;
   + '#phx-hub #phx-tree-btn{border-radius:15px 0 0 15px!important}#phx-hub #phx-case-btn{border-radius:0 15px 15px 0!important;border-left:1px solid rgba(253,75,3,.35)!important}'
   + '#phx-hub #phx-tree-btn:hover,#phx-hub #phx-case-btn:hover{background:rgba(253,75,3,.16)!important}'
   + '#phx-hub.fx{position:fixed;left:12px;bottom:70px;z-index:9990;background:#141418}'
-  + '@media (max-width:700px){#phx-hub{margin:0 8px 0 0}#phx-hub #phx-tree-btn,#phx-hub #phx-case-btn{width:34px!important;padding:0!important;justify-content:center}}'
+  + '@media (max-width:700px){#phx-hub{margin:0 16px 0 0}#phx-hub #phx-tree-btn,#phx-hub #phx-case-btn{width:34px!important;padding:0!important;justify-content:center}}'
   + '#phx-hubc{margin:0 0 12px;border-radius:16px;border:1.5px solid #FD4B03;background:radial-gradient(120% 90% at 50% 0%,#24160f,#141418 60%,#0d0d10);box-shadow:0 0 22px rgba(253,75,3,.35);overflow:hidden}'
   + 'html.phx-day #phx-hubc{background:linear-gradient(160deg,#fcfbfb,#f2f0ee);border:.8px solid #ff9d1a;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px -22px #ff9d1a}'
   + '#phx-hubc #phx-tree-cab,#phx-hubc #phx-case-cab{margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transition:background .2s}'
@@ -3722,7 +3722,7 @@ window.__phxTestFile = true;
     if (bef && bef !== hc && hc.nextElementSibling !== bef) rc.insertBefore(hc, bef); else if (!bef && hc.parentNode !== rc) rc.appendChild(hc);
     if (hc.lastElementChild !== c) hc.appendChild(c);
     var fr = freeLeft();
-    c.querySelector('.n').innerHTML = '4<small' + (fr ? ' class="ok"' : '') + '> ' + (fr ? T('сундука · VACUUM бесплатно', 'chests · VACUUM free') : T('сундука · бесплатно через ', 'chests · free in ') + untilMid().slice(0, 5)) + '</small>';
+    c.querySelector('.n').innerHTML = '4<small> ' + T('сундука', 'chests') + '</small>' + (fr ? '<small class="ok"> · FREE</small>' : '');
   }
   function mount(){ try { btn(); cab(); } catch (e) {} }
   mount(); setInterval(mount, 1000);
