@@ -3415,8 +3415,10 @@ window.__phxTestFile = true;
       b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openM(); };
     }
     var l = [].slice.call(document.querySelectorAll('.siteHeader .langContainer, .cabHeader .langContainer, .siteHeader .mainItem .fileLink, .cabHeader .fileLink')).filter(function(x){ return x.offsetParent; })[0];
-    if (l && b.nextElementSibling !== l) { l.parentNode.insertBefore(b, l); b.classList.remove('fx'); }
-    if (!b.parentNode || (!l && !b.classList.contains('fx'))) { document.body.appendChild(b); b.classList.add('fx'); }
+    var hub = document.getElementById('phx-hub');
+    if (hub) { if (hub.firstElementChild !== b) hub.insertBefore(b, hub.firstChild); b.classList.remove('fx'); }
+    else { if (l && b.nextElementSibling !== l) { l.parentNode.insertBefore(b, l); b.classList.remove('fx'); }
+    if (!b.parentNode || (!l && !b.classList.contains('fx'))) { document.body.appendChild(b); b.classList.add('fx'); } }
     b.querySelector('b').textContent = count() + '/' + N;
     b.classList.toggle('new', !ENDED && missed().length > 0);
   }
@@ -3425,7 +3427,7 @@ window.__phxTestFile = true;
     var rc = document.querySelector('.cabRightContent'); var c = document.getElementById('phx-tree-cab');
     if (!rc || !rc.offsetParent || innerWidth <= 1000) { if (c) c.remove(); return; }
     if (!c) { c = document.createElement('div'); c.id = 'phx-tree-cab'; c.onclick = openM; c.innerHTML = '<img src="' + img(12) + '" alt=""><div><div class="t">' + T('МОЯ ЁЛКА', 'MY TREE') + '</div><div class="n"></div></div><span class="g">→</span>'; }
-    var bef = document.getElementById('phx-case-cab') || rc.querySelector('.phx-pdfc') || rc.firstElementChild; if (bef && c.nextElementSibling !== bef) rc.insertBefore(c, bef); else if (!bef && c.parentNode !== rc) rc.appendChild(c);
+    var hubc = document.getElementById('phx-hubc'); if (hubc) { if (hubc.firstElementChild !== c) hubc.insertBefore(c, hubc.firstChild); } else { var bef = rc.querySelector('.phx-pdfc') || rc.firstElementChild; if (bef && c.nextElementSibling !== bef) rc.insertBefore(c, bef); else if (!bef && c.parentNode !== rc) rc.appendChild(c); }
     c.querySelector('.n').innerHTML = count() + '<small> / ' + N + ' ' + T('собрано', 'collected') + '</small>';
   }
   /* big window */
@@ -3542,6 +3544,17 @@ window.__phxTestFile = true;
   + '#phx-case-cab{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:16px;border:1.5px solid #FD4B03;background:radial-gradient(120% 90% at 50% 0%,#24160f,#141418 60%,#0d0d10);box-shadow:0 0 22px rgba(253,75,3,.35);color:#fff;cursor:pointer;font-family:' + F + '}'
   + '#phx-case-cab img{height:46px;width:46px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(253,75,3,.6))}#phx-case-cab .t{font-size:11px;letter-spacing:2px;color:#FD4B03}#phx-case-cab .n{font-size:18px;margin-top:3px}#phx-case-cab .n small{font-size:11px;color:#b9b9c2}#phx-case-cab .n small.ok{color:#3ddc84}#phx-case-cab .g{margin-left:auto;font-size:18px;color:#FD4B03}'
   + 'html.phx-day #phx-case-cab{background:linear-gradient(160deg,#fcfbfb,#f2f0ee);border:.8px solid #ff9d1a;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px -22px #ff9d1a;color:#1c1c22}html.phx-day #phx-case-cab .t{color:#db5800}html.phx-day #phx-case-cab .n small{color:#6b6b75}html.phx-day #phx-case-cab .n small.ok{color:#1fa45c}html.phx-day #phx-case-cab img{filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}'
+  + '#phx-hub{display:inline-flex;align-items:center;height:32px;margin:0 8px;border-radius:16px;border:1px solid rgba(253,75,3,.55);background:rgba(253,75,3,.12);flex:none;vertical-align:middle}'
+  + 'html.phx-day #phx-hub{background:#fff;border-color:rgba(253,75,3,.45);box-shadow:0 2px 8px rgba(253,75,3,.15)}'
+  + '#phx-hub #phx-tree-btn,#phx-hub #phx-case-btn{position:relative!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;height:30px!important}'
+  + '#phx-hub #phx-tree-btn{border-radius:15px 0 0 15px!important}#phx-hub #phx-case-btn{border-radius:0 15px 15px 0!important;border-left:1px solid rgba(253,75,3,.35)!important}'
+  + '#phx-hub #phx-tree-btn:hover,#phx-hub #phx-case-btn:hover{background:rgba(253,75,3,.16)!important}'
+  + '#phx-hub.fx{position:fixed;left:12px;bottom:70px;z-index:9990;background:#141418}'
+  + '@media (max-width:700px){#phx-hub{margin:0 8px 0 0}#phx-hub #phx-tree-btn,#phx-hub #phx-case-btn{width:34px!important;padding:0!important;justify-content:center}}'
+  + '#phx-hubc{margin:0 0 12px;border-radius:16px;border:1.5px solid #FD4B03;background:radial-gradient(120% 90% at 50% 0%,#24160f,#141418 60%,#0d0d10);box-shadow:0 0 22px rgba(253,75,3,.35);overflow:hidden}'
+  + 'html.phx-day #phx-hubc{background:linear-gradient(160deg,#fcfbfb,#f2f0ee);border:.8px solid #ff9d1a;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px -22px #ff9d1a}'
+  + '#phx-hubc #phx-tree-cab,#phx-hubc #phx-case-cab{margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transition:background .2s}'
+  + '#phx-hubc #phx-case-cab{border-top:1px solid rgba(253,75,3,.3)!important}#phx-hubc #phx-tree-cab:hover,#phx-hubc #phx-case-cab:hover{background:rgba(253,75,3,.08)!important}'
   + 'html.phx-caseon #phx-zoom,html.phx-caseon #phx-support-btn,html.phx-caseon .phx-gift{display:none!important}html.phx-caseon{overflow:hidden!important}'
   + '#phx-case-m{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,5,8,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:phxcF .25s}'
   + '@keyframes phxcF{from{opacity:0}to{opacity:1}}'
@@ -3687,24 +3700,27 @@ window.__phxTestFile = true;
       b.innerHTML = '<img src="' + B + 'c3-gold.webp" alt=""><b>' + T('Сокровищница', 'Treasury') + '</b><i></i>';
       b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openM(); };
     }
-    var tb = document.getElementById('phx-tree-btn');
-    if (tb && tb.parentNode && !tb.classList.contains('fx')) { if (tb.nextElementSibling !== b) tb.after(b); b.classList.remove('fx'); }
-    else {
-      var l = [].slice.call(document.querySelectorAll('.siteHeader .langContainer, .cabHeader .langContainer, .siteHeader .mainItem .fileLink, .cabHeader .fileLink')).filter(function(x){ return x.offsetParent; })[0];
-      if (l && b.nextElementSibling !== l) { l.parentNode.insertBefore(b, l); b.classList.remove('fx'); }
-      if (!b.parentNode || (!l && !b.classList.contains('fx'))) { document.body.appendChild(b); b.classList.add('fx'); }
-    }
+    var h = document.getElementById('phx-hub');
+    if (!h) { h = document.createElement('span'); h.id = 'phx-hub'; }
+    var l = [].slice.call(document.querySelectorAll('.siteHeader .langContainer, .cabHeader .langContainer, .siteHeader .mainItem .fileLink, .cabHeader .fileLink')).filter(function(x){ return x.offsetParent; })[0];
+    if (l) { if (h.nextElementSibling !== l) l.parentNode.insertBefore(h, l); h.classList.remove('fx'); }
+    else if (!h.parentNode || !h.classList.contains('fx')) { document.body.appendChild(h); h.classList.add('fx'); }
+    if (h.lastElementChild !== b) h.appendChild(b);
+    b.classList.remove('fx');
     b.classList.toggle('new', freeLeft());
   }
   function cab(){
     var rc = document.querySelector('.cabRightContent'); var c = document.getElementById('phx-case-cab');
-    if (!rc || !rc.offsetParent || innerWidth <= 1000) { if (c) c.remove(); return; }
+    if (!rc || !rc.offsetParent || innerWidth <= 1000) { var hx = document.getElementById('phx-hubc'); if (hx) hx.remove(); if (c) c.remove(); return; }
     if (!c) {
       c = document.createElement('div'); c.id = 'phx-case-cab'; c.onclick = function(){ openM(); };
       c.innerHTML = '<img src="' + B + 'c3-gold.webp" alt=""><div><div class="t">' + T('СОКРОВИЩНИЦА', 'TREASURY') + '</div><div class="n"></div></div><span class="g">→</span>';
     }
+    var hc = document.getElementById('phx-hubc');
+    if (!hc) { hc = document.createElement('div'); hc.id = 'phx-hubc'; }
     var bef = rc.querySelector('.phx-pdfc') || rc.firstElementChild;
-    if (bef && bef !== c && c.nextElementSibling !== bef) rc.insertBefore(c, bef); else if (!bef && c.parentNode !== rc) rc.appendChild(c);
+    if (bef && bef !== hc && hc.nextElementSibling !== bef) rc.insertBefore(hc, bef); else if (!bef && hc.parentNode !== rc) rc.appendChild(hc);
+    if (hc.lastElementChild !== c) hc.appendChild(c);
     var fr = freeLeft();
     c.querySelector('.n').innerHTML = '4<small' + (fr ? ' class="ok"' : '') + '> ' + (fr ? T('сундука · VACUUM бесплатно', 'chests · VACUUM free') : T('сундука · бесплатно через ', 'chests · free in ') + untilMid().slice(0, 5)) + '</small>';
   }
