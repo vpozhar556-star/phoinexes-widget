@@ -3468,7 +3468,7 @@ window.__phxTestFile = true;
     return document.querySelector(sel);
   }
   function gifts(){
-    if (ENDED) return; var path = location.pathname, g = got();
+    if (ENDED || !READY) return; var path = location.pathname, g = got();
     for (var d = 1; d <= Math.min(TD, N); d++) {
       var D = DAYS[d - 1], ex = document.querySelector('.phx-gift:not(.ut)[data-d="' + d + '"]');
       if (g.indexOf(d) >= 0 || !new RegExp(D[0]).test(path)) { if (ex) ex.remove(); continue; }
@@ -3477,7 +3477,7 @@ window.__phxTestFile = true;
       if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
       var b = document.createElement('button'); b.type = 'button'; b.className = 'phx-gift' + (D[1] === '.phx-ny-gar' ? ' hg' : ''); b.setAttribute('data-d', d); b.setAttribute('aria-label', 'Gift');
       b.style.left = (D[1].indexOf('.cab') === 0 ? D[2] : Math.max(D[2], 10)) + '%'; b.style.top = D[3] + '%'; b.innerHTML = '<img src="' + img(d - 1) + '" alt="">';
-      b.onclick = take; c.appendChild(b);
+      b.onclick = take; b.style.opacity = '0'; b.style.transition = 'opacity 1.4s'; c.appendChild(b); (function(x){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ x.style.opacity = ''; }); }); })(b);
     }
   }
   function take(e){
@@ -3499,6 +3499,8 @@ window.__phxTestFile = true;
     t.classList.add('on'); clearTimeout(TT); TT = setTimeout(function(){ t.classList.remove('on'); }, 6000);
     if (n >= N) setTimeout(openM, 1200);
   }
+  /* gifts appear only after the page has fully loaded (+2.5 s) and fade in, so they can't be spotted while the page is still loading */
+  var READY = false; function arm(){ setTimeout(function(){ READY = true; tick(); }, 2500); } if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
   function tick(){ try { btn(); cab(); gifts(); } catch (e) {} }
   setInterval(tick, 1500); tick();
 })();
