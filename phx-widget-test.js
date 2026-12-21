@@ -3503,19 +3503,19 @@ window.__phxTestFile = true;
   setInterval(tick, 1500); tick();
 })();
 
-/* PHX-CASES (test) 21.12.2026: «PHOINEXES Treasury» (cases) page — 4 chests (VACUUM $1 + free once a day by London date, SILVER $100, GOLD $1 000, DIAMOND $10 000), roulette opening, result card, odds table. DEMO ONLY: the random pick runs in the browser, nothing is charged or credited. Real opening needs the server part (balance + server RNG). Images in cases/. */
+/* PHX-CASES (test) 21.12.2026: «PHOINEXES Treasury» (cases) page — 4 chests (SPARK $1 + free key once a day by London date, FLAME $100, BLAZE $1 000, PHOENIX $10 000), bought with keys, roulette opening, result card, odds table. DEMO ONLY: the random pick runs in the browser, nothing is charged or credited. Real opening needs the server part (balance + server RNG). Images in cases/. */
 (function(){
   if (window.__phxCases) return; window.__phxCases = 1;
   var B = 'https://vpozhar556-star.github.io/phoinexes-widget/cases/';
   var RU = /^ru/i.test(document.documentElement.lang || '');
   function T(ru, en){ return RU ? ru : en; }
   var F = '"Nasalization Rg",Arial,sans-serif';
-  var ODDS=[[["Cashback $0.10", "Cashback $0.10", "f02", 32.075], ["Cashback $0.20", "Cashback $0.20", "f02", 22], ["Cashback $0.30", "Cashback $0.30", "f02", 12], ["Cashback $0.50", "Cashback $0.50", "f02", 7], ["Подписка Plus на игру", "Game Plus subscription", "f13", 6.94], ["Restart (бесплатное открытие)", "Restart (free open)", "f04", 6], ["Deposit Bonus +5%", "Deposit Bonus +5%", "f01", 6], ["Full Cashback $1", "Full Cashback $1", "f03", 4], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 3], ["Депозит $10", "Deposit $10", "f10", 0.6], ["Депозит $20", "Deposit $20", "f10", 0.2], ["Ключ от кейса 2", "Key to case 2", "f07", 0.1], ["Депозит $50", "Deposit $50", "f10", 0.05], ["План VACUUM $100", "Plan VACUUM $100", "f09", 0.03], ["Ключ от кейса 3", "Key to case 3", "f07", 0.005]], [["Cashback $20", "Cashback $20", "f02", 25.0], ["Cashback $30", "Cashback $30", "f02", 19], ["Cashback $50", "Cashback $50", "f02", 14], ["Full Cashback $100", "Full Cashback $100", "f03", 7], ["Бесплатное открытие", "Free open", "f04", 7], ["Deposit Bonus +5%", "Deposit Bonus +5%", "f01", 7], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 5], ["500 000 гепов", "500 000 gems", "f12", 4.15], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 3], ["Double Case (2 открытия)", "Double Case (2 opens)", "f05", 2.5], ["Футболка Феникс", "PHOINEXES T-shirt", "p01", 2.5], ["План VACUUM $100", "Plan VACUUM $100", "f09", 2.5], ["Смартфон Samsung", "Samsung smartphone", "p02", 0.4], ["План SKYLINE $1 000", "Plan SKYLINE $1 000", "f09", 0.3], ["Ключ от кейса 3", "Key to case 3", "f07", 0.3], ["Планшет Samsung", "Samsung tablet", "f09", 0.2], ["Ноутбук Lenovo", "Lenovo laptop", "p04", 0.13], ["Ключ от кейса 4", "Key to case 4", "f08", 0.02]], [["Cashback $200", "Cashback $200", "f02", 22.0], ["Cashback $300", "Cashback $300", "f02", 18], ["Cashback $500", "Cashback $500", "f02", 13], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 9], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 7], ["Full Cashback $1 000", "Full Cashback $1 000", "f03", 6], ["Бесплатное открытие", "Free open", "f04", 6], ["Подписка Plus 15 дней", "Plus subscription 15 days", "f13", 4.07], ["Deposit Bonus +20%", "Deposit Bonus +20%", "f01", 4], ["1 500 000 гепов", "1 500 000 gems", "f12", 4], ["План VACUUM", "Plan VACUUM", "f09", 2], ["2 бесплатных открытия", "2 free opens", "f05", 1.8], ["План SKYLINE $1 000", "Plan SKYLINE $1 000", "f09", 1], ["Apple Watch Ultra", "Apple Watch Ultra", "p05", 0.35], ["PlayStation 5 Pro", "PlayStation 5 Pro", "p06", 0.35], ["4 бесплатных открытия", "4 free opens", "f06", 0.3], ["Apple iPhone Pro Max", "Apple iPhone Pro Max", "p02", 0.3], ["Apple iPad Pro", "Apple iPad Pro", "p03", 0.25], ["AURORA $3 000", "AURORA $3 000", "f09", 0.2], ["Apple MacBook Air", "Apple MacBook Air", "p04", 0.2], ["План IMMORTAL", "Plan IMMORTAL", "f09", 0.08], ["AURORA $5 000", "AURORA $5 000", "f09", 0.08], ["AURORA $10 000", "AURORA $10 000", "f09", 0.02]], [["Cashback $1 000", "Cashback $1 000", "f02", 20.11], ["Cashback $2 500", "Cashback $2 500", "f02", 17], ["Cashback $5 000", "Cashback $5 000", "f02", 12], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 9], ["Deposit Bonus +20%", "Deposit Bonus +20%", "f01", 7], ["Full Cashback $10 000", "Full Cashback $10 000", "f03", 6], ["Подписка Pulse Pro на неделю", "Pulse Pro subscription, 1 week", "f11", 5.13], ["Restart", "Restart", "f04", 5], ["Deposit Bonus +25%", "Deposit Bonus +25%", "f01", 4], ["5 000 000 гепов", "5 000 000 gems", "f12", 4], ["План SKYLINE", "Plan SKYLINE", "f09", 3], ["Deposit Bonus +30%", "Deposit Bonus +30%", "f01", 2], ["2 бесплатных открытия", "2 free opens", "f05", 1.2], ["План IMMORTAL", "Plan IMMORTAL", "f09", 1], ["iPhone Pro Max", "iPhone Pro Max", "p02", 0.9], ["iPad Pro", "iPad Pro", "p03", 0.6], ["MacBook Pro", "MacBook Pro", "p04", 0.4], ["iPhone + Watch", "iPhone + Watch", "p02", 0.4], ["План RADIANCE", "Plan RADIANCE", "f09", 0.3], ["MacBook + AirPods", "MacBook + AirPods", "p04", 0.3], ["MacBook + iPhone", "MacBook + iPhone", "p04", 0.15], ["Vision Pro + iPad", "Vision Pro + iPad", "p08", 0.12], ["5 бесплатных открытий", "5 free opens", "f06", 0.1], ["ETERNITY $20 000", "ETERNITY $20 000", "f09", 0.1], ["Семейный отпуск", "Family vacation", "p11", 0.07], ["ETERNITY $30 000", "ETERNITY $30 000", "f09", 0.05], ["BYD", "BYD", "p10", 0.03], ["ETERNITY $50 000", "ETERNITY $50 000", "f09", 0.02], ["Toyota", "Toyota", "p09", 0.02]]];
+  var ODDS=[[["Cashback $0.10", "Cashback $0.10", "f02", 32.075], ["Cashback $0.20", "Cashback $0.20", "f02", 22], ["Cashback $0.30", "Cashback $0.30", "f02", 12], ["Cashback $0.50", "Cashback $0.50", "f02", 7], ["Подписка Plus на игру", "Game Plus subscription", "f13", 6.94], ["Restart (бесплатное открытие)", "Restart (free open)", "f04", 6], ["Deposit Bonus +5%", "Deposit Bonus +5%", "f01", 6], ["Full Cashback $1", "Full Cashback $1", "f03", 4], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 3], ["Депозит $10", "Deposit $10", "f10", 0.6], ["Депозит $20", "Deposit $20", "f10", 0.2], ["Ключ FLAME", "FLAME key", "f07", 0.1], ["Депозит $50", "Deposit $50", "f10", 0.05], ["План VACUUM $100", "Plan VACUUM $100", "f09", 0.03], ["Ключ BLAZE", "BLAZE key", "f07", 0.005]], [["Cashback $20", "Cashback $20", "f02", 25.0], ["Cashback $30", "Cashback $30", "f02", 19], ["Cashback $50", "Cashback $50", "f02", 14], ["Full Cashback $100", "Full Cashback $100", "f03", 7], ["Бесплатное открытие", "Free open", "f04", 7], ["Deposit Bonus +5%", "Deposit Bonus +5%", "f01", 7], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 5], ["500 000 гепов", "500 000 gems", "f12", 4.15], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 3], ["Double Case (2 открытия)", "Double Case (2 opens)", "f05", 2.5], ["Футболка Феникс", "PHOINEXES T-shirt", "p01", 2.5], ["План VACUUM $100", "Plan VACUUM $100", "f09", 2.5], ["Смартфон Samsung", "Samsung smartphone", "p02", 0.4], ["План SKYLINE $1 000", "Plan SKYLINE $1 000", "f09", 0.3], ["Ключ BLAZE", "BLAZE key", "f07", 0.3], ["Планшет Samsung", "Samsung tablet", "f09", 0.2], ["Ноутбук Lenovo", "Lenovo laptop", "p04", 0.13], ["Ключ PHOENIX", "PHOENIX key", "f08", 0.02]], [["Cashback $200", "Cashback $200", "f02", 22.0], ["Cashback $300", "Cashback $300", "f02", 18], ["Cashback $500", "Cashback $500", "f02", 13], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 9], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 7], ["Full Cashback $1 000", "Full Cashback $1 000", "f03", 6], ["Бесплатное открытие", "Free open", "f04", 6], ["Подписка Plus 15 дней", "Plus subscription 15 days", "f13", 4.07], ["Deposit Bonus +20%", "Deposit Bonus +20%", "f01", 4], ["1 500 000 гепов", "1 500 000 gems", "f12", 4], ["План VACUUM", "Plan VACUUM", "f09", 2], ["2 бесплатных открытия", "2 free opens", "f05", 1.8], ["План SKYLINE $1 000", "Plan SKYLINE $1 000", "f09", 1], ["Apple Watch Ultra", "Apple Watch Ultra", "p05", 0.35], ["PlayStation 5 Pro", "PlayStation 5 Pro", "p06", 0.35], ["4 бесплатных открытия", "4 free opens", "f06", 0.3], ["Apple iPhone Pro Max", "Apple iPhone Pro Max", "p02", 0.3], ["Apple iPad Pro", "Apple iPad Pro", "p03", 0.25], ["AURORA $3 000", "AURORA $3 000", "f09", 0.2], ["Apple MacBook Air", "Apple MacBook Air", "p04", 0.2], ["План IMMORTAL", "Plan IMMORTAL", "f09", 0.08], ["AURORA $5 000", "AURORA $5 000", "f09", 0.08], ["AURORA $10 000", "AURORA $10 000", "f09", 0.02]], [["Cashback $1 000", "Cashback $1 000", "f02", 20.11], ["Cashback $2 500", "Cashback $2 500", "f02", 17], ["Cashback $5 000", "Cashback $5 000", "f02", 12], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 9], ["Deposit Bonus +20%", "Deposit Bonus +20%", "f01", 7], ["Full Cashback $10 000", "Full Cashback $10 000", "f03", 6], ["Подписка Pulse Pro на неделю", "Pulse Pro subscription, 1 week", "f11", 5.13], ["Restart", "Restart", "f04", 5], ["Deposit Bonus +25%", "Deposit Bonus +25%", "f01", 4], ["5 000 000 гепов", "5 000 000 gems", "f12", 4], ["План SKYLINE", "Plan SKYLINE", "f09", 3], ["Deposit Bonus +30%", "Deposit Bonus +30%", "f01", 2], ["2 бесплатных открытия", "2 free opens", "f05", 1.2], ["План IMMORTAL", "Plan IMMORTAL", "f09", 1], ["iPhone Pro Max", "iPhone Pro Max", "p02", 0.9], ["iPad Pro", "iPad Pro", "p03", 0.6], ["MacBook Pro", "MacBook Pro", "p04", 0.4], ["iPhone + Watch", "iPhone + Watch", "p02", 0.4], ["План RADIANCE", "Plan RADIANCE", "f09", 0.3], ["MacBook + AirPods", "MacBook + AirPods", "p04", 0.3], ["MacBook + iPhone", "MacBook + iPhone", "p04", 0.15], ["Vision Pro + iPad", "Vision Pro + iPad", "p08", 0.12], ["5 бесплатных открытий", "5 free opens", "f06", 0.1], ["ETERNITY $20 000", "ETERNITY $20 000", "f09", 0.1], ["Семейный отпуск", "Family vacation", "p11", 0.07], ["ETERNITY $30 000", "ETERNITY $30 000", "f09", 0.05], ["BYD", "BYD", "p10", 0.03], ["ETERNITY $50 000", "ETERNITY $50 000", "f09", 0.02], ["Toyota", "Toyota", "p09", 0.02]]];
   var CASES = [
-    { n: 'VACUUM', p: 1, img: 'c1-vacuum.webp', c: '#ff7a2f' },
-    { n: 'SILVER', p: 100, img: 'c2-silver.webp', c: '#dfe5ee' },
-    { n: 'GOLD', p: 1000, img: 'c3-gold.webp', c: '#ffbf3a' },
-    { n: 'DIAMOND', p: 10000, img: 'c4-diamond.webp', c: '#8fe9ff' }
+    { n: 'SPARK', p: 1, img: 'c1-vacuum.webp', c: '#ff7a2f' },
+    { n: 'FLAME', p: 100, img: 'c2-silver.webp', c: '#dfe5ee' },
+    { n: 'BLAZE', p: 1000, img: 'c3-gold.webp', c: '#ffbf3a' },
+    { n: 'PHOENIX', p: 10000, img: 'c4-diamond.webp', c: '#8fe9ff' }
   ];
   var RAR = [['Обычный','Common','#9aa3ad'],['Редкий','Rare','#4da3ff'],['Эпический','Epic','#b46bff'],['Легендарный','Legendary','#FD4B03']];
   function rar(p){ return p >= 5 ? 0 : p >= 1 ? 1 : p >= 0.1 ? 2 : 3; }
@@ -3670,6 +3670,8 @@ window.__phxTestFile = true;
   + '#phx-case-m .il .p{padding:10px;border-radius:12px;border:1px solid rgba(128,128,128,.2);border-bottom:3px solid var(--r);background:rgba(128,128,128,.06);text-align:center;font-size:12px;font-weight:700}#phx-case-m .il img{display:block;width:70px;height:70px;object-fit:contain;margin:0 auto 6px}'
   + '#phx-case-m .il .d{font-size:10px;font-weight:400;opacity:.6;margin-top:4px}#phx-case-m .il .s{margin-top:6px;font-size:11px;color:#ff9d1a}#phx-case-m .iv .em{padding:40px;text-align:center;opacity:.6}#phx-case-m .iv .nt{margin-top:12px;font-size:11px;opacity:.55}'
   + '@media (max-width:600px){#phx-case-m .inb span{display:none}#phx-case-m .inb{padding:0 10px!important}#phx-case-m .kk{grid-template-columns:repeat(2,1fr)}#phx-case-m .mr .rl{height:96px}#phx-case-m .mr .it{width:80px;height:78px}#phx-case-m .mr .it img{width:44px;height:44px}#phx-case-m .ac .bt{height:36px;padding:0 12px;font-size:11px}}'
+  + '#phx-case-m .il .s.ok{color:#3ddc84;font-weight:700}#phx-case-m .il .s.dn{color:#9aa3ad}#phx-case-m .il .us{height:32px;padding:0 18px;margin-top:8px;font-size:11px}'
+  + '#phx-case-m .ac .fs{padding:0 18px}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
   + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
   + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
@@ -3696,17 +3698,26 @@ window.__phxTestFile = true;
   function keys(){ var k = getJ('phxCaseKeys', null); return k && k.length === 4 ? k : [0, 0, 0, 0]; }
   function addKeys(i, n){ var k = keys(); k[i] = Math.max(0, (k[i] || 0) + n); setJ('phxCaseKeys', k); }
   function inv(){ return getJ('phxCaseInv', []); }
-  function save(r, ci){ var a = inv(); a.unshift({ r: r, c: ci, t: Date.now() }); if (a.length > 300) a.length = 300; setJ('phxCaseInv', a); }
+  function spinN(n){ var m = n.match(/^(\d) бесплатн/); if (m) return +m[1]; if (/Double Case/.test(n)) return 2; if (/Restart|Бесплатное открытие/.test(n)) return 1; return 0; }
+  function save(r, ci){ var a = inv(), sp = spinN(r[0]); a.unshift(sp ? { r: r, c: ci, t: Date.now(), sp: sp, u: 0 } : { r: r, c: ci, t: Date.now() }); if (a.length > 300) a.length = 300; setJ('phxCaseInv', a); }
+  function spins(ci){ var s = 0; inv().forEach(function(p){ if (p.sp && p.c === ci) s += p.sp - (p.u || 0); }); return s; }
+  function useSpin(ci, idx){
+    var a = inv(), j = -1;
+    if (typeof idx === 'number' && a[idx] && a[idx].sp && a[idx].c === ci && a[idx].sp - (a[idx].u || 0) > 0) j = idx;
+    else for (var q = a.length - 1; q >= 0; q--) { if (a[q].sp && a[q].c === ci && a[q].sp - (a[q].u || 0) > 0) { j = q; break; } }
+    if (j < 0) return false; a[j].u = (a[j].u || 0) + 1; setJ('phxCaseInv', a); return true;
+  }
+  var lastSpin = false;
   var FAST = !!getJ('phxCaseFast', false);
-  /* completed tree (18/18) -> one SILVER key, once */
+  /* completed tree (18/18) -> one FLAME key, once */
   function treeKey(){ try { if (getJ('phxTree', []).length >= 18 && !localStorage.getItem('phxTreeKey')) { localStorage.setItem('phxTreeKey', '1'); addKeys(1, 1); return true; } } catch (e) {} return false; }
   /* prizes that are keys / free opens turn into keys */
   function effect(r, ci){
-    var n = r[0], m = n.match(/Ключ от кейса (\d)/);
-    if (m) { addKeys(+m[1] - 1, 1); return T('🔑 Ключ от ' + CASES[+m[1] - 1].n + ' добавлен', '🔑 ' + CASES[+m[1] - 1].n + ' key added'); }
-    m = n.match(/^(\d) бесплатн/) || (/Double Case/.test(n) ? ['', '2'] : null);
-    if (m) { addKeys(ci, +m[1]); return T('🔑 +' + m[1] + ' ключа ' + CASES[ci].n, '🔑 +' + m[1] + ' ' + CASES[ci].n + ' keys'); }
-    if (/Restart|Бесплатное открытие/.test(n)) { addKeys(ci, 1); return T('🔑 +1 ключ ' + CASES[ci].n, '🔑 +1 ' + CASES[ci].n + ' key'); }
+    var n = r[0], m = n.match(/^Ключ (SPARK|FLAME|BLAZE|PHOENIX)$/), ki = -1;
+    if (m) CASES.forEach(function(c, q){ if (c.n === m[1]) ki = q; });
+    if (ki >= 0) { addKeys(ki, 1); return T('🔑 Ключ ' + CASES[ki].n + ' добавлен', '🔑 ' + CASES[ki].n + ' key added'); }
+    var sp = spinN(n);
+    if (sp) return T('🎟 +' + sp + ' бесплатн. прокрут ' + CASES[ci].n + ' — в «Мои призы»', '🎟 +' + sp + ' free ' + CASES[ci].n + ' spin(s) — in «My prizes»');
     return '';
   }
   function ldate(t){ try { return new Intl.DateTimeFormat(RU ? 'ru-RU' : 'en-GB', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(t)); } catch (e) { return ''; } }
@@ -3730,7 +3741,7 @@ window.__phxTestFile = true;
       + '<div class="op"><div class="tp"><img class="ch" alt=""><div><div class="nm"></div><div class="pr"></div><div class="sb"></div></div><button class="bt gh bk" type="button">← ' + T('Все сундуки', 'All chests') + '</button></div>'
       + '<div class="rl bl"><div class="tr"></div><i class="mk"></i><div class="lk"><b>?</b>' + T('Открой сундук — узнаешь приз', 'Open the chest to reveal the prize') + '</div></div>'
       + '<div class="mr"></div>'
-      + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gh mx" data-n="3" type="button"></button><button class="bt gh mx" data-n="5" type="button"></button><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div></div>'
+      + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gr fs" type="button"></button><button class="bt gh mx" data-n="3" type="button"></button><button class="bt gh mx" data-n="5" type="button"></button><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div></div>'
       + '<div class="by"><span class="kq"></span><button class="bt gh bu" data-n="1" type="button"></button><button class="bt gh bu" data-n="5" type="button"></button></div>'
       + '<div class="tb"></div></div>'
       + '<div class="iv"></div>'
@@ -3747,10 +3758,12 @@ window.__phxTestFile = true;
       var cc = t.closest('.cc'); if (cc) return view(+cc.getAttribute('data-i'));
       if (t.closest('.bk')) { if (!busy) { M.classList.remove('o', 'mm'); M.querySelector('.ls').innerHTML = list(); } return; }
       if (t.closest('.od')) { M.querySelector('.tb').classList.toggle('on'); return; }
+      if (t.closest('.fs')) return start(1, true);
+      var us = t.closest('.us'); if (us) { if (busy) return; var a = inv(), ii = +us.getAttribute('data-i'); if (!a[ii]) return; view(a[ii].c); return start(1, true, ii); }
       if (t.closest('.go')) return start(1);
       var mx = t.closest('.mx'); if (mx) return start(+mx.getAttribute('data-n'));
       var bu = t.closest('.bu'); if (bu) { buy(+bu.getAttribute('data-n')); return; }
-      if (t.closest('.ag')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return start(multi); }
+      if (t.closest('.ag')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return start(multi, lastSpin); }
       if (t.closest('.cl')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return; }
     });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.documentElement.classList.contains('phx-caseon')) closeM(); });
@@ -3764,6 +3777,7 @@ window.__phxTestFile = true;
     g.classList.toggle('gr', fr);
     g.textContent = fr ? T('Открыть бесплатно', 'Open for free') : (k > 0 ? T('Открыть · 🔑 1', 'Open · 🔑 1') : T('Нужен ключ 🔑', 'Key needed 🔑'));
     g.disabled = busy || (!fr && k < 1);
+    var sN = spins(cur), fsb = M.querySelector('.fs'); fsb.style.display = sN > 0 ? '' : 'none'; fsb.textContent = T('🎟 Бесплатный прокрут', '🎟 Free spin') + ' (' + sN + ')'; fsb.disabled = busy;
     [].forEach.call(M.querySelectorAll('.mx'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = T('Открыть ×', 'Open ×') + n + ' · 🔑 ' + n; b.disabled = busy || k < n; });
     M.querySelector('.kq').innerHTML = '🔑 ' + T('Ключей ', 'Keys ') + CASES[cur].n + ': <b>' + k + '</b>';
     [].forEach.call(M.querySelectorAll('.bu'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = (n === 1 ? T('Купить ключ', 'Buy key') : T('Купить 5 ключей', 'Buy 5 keys')) + ' · ' + money(p * n); b.disabled = busy; });
@@ -3814,12 +3828,13 @@ window.__phxTestFile = true;
     setTimeout(function(){ sg.classList.add('out'); }, 2900);
     setTimeout(function(){ sg.className = 'stg'; cb(); }, 3350);
   }
-  function start(n){
+  function start(n, viaSpin, idx){
     if (busy) return;
-    var k = keys()[cur] || 0, fr = n === 1 && cur === 0 && freeLeft();
-    if (!fr && k < n) return;
-    busy = true; multi = n; ac();
-    if (fr) useFree(); else addKeys(cur, -n);
+    var k = keys()[cur] || 0, fr = !viaSpin && n === 1 && cur === 0 && freeLeft();
+    if (viaSpin) { n = 1; if (!useSpin(cur, idx)) return; }
+    else if (!fr && k < n) return;
+    busy = true; multi = n; lastSpin = !!viaSpin; ac();
+    if (!viaSpin) { if (fr) useFree(); else addKeys(cur, -n); }
     var wins = []; for (var i = 0; i < n; i++) wins.push(pick(ODDS[cur]));
     var wsh = WISH[Math.floor(Math.random() * WISH.length)]; window.__phxWish = T(wsh[0], wsh[1]);
     M.classList.toggle('mm', n > 1);
@@ -3878,7 +3893,7 @@ window.__phxTestFile = true;
     } else {
       body = '<div class="rn">' + T('Твои призы ×', 'Your prizes ×') + wins.length + '</div><div class="rg">' + wins.map(function(r){ var k = rar(r[3]); return '<div style="--r:' + RAR[k][2] + '"><img src="' + ic(r[2]) + '" alt="">' + T(r[0], r[1]) + '</div>'; }).join('') + '</div>';
     }
-    var kk = keys()[cur] || 0, can = multi === 1 ? (kk >= 1 || (cur === 0 && freeLeft())) : kk >= multi;
+    var kk = keys()[cur] || 0, can = lastSpin ? spins(cur) > 0 : (multi === 1 ? (kk >= 1 || (cur === 0 && freeLeft())) : kk >= multi);
     rs.innerHTML = '<div class="ry" style="--rc:' + RAR[best][2] + '66"></div><div class="sp"></div><div class="rc' + (wins.length > 1 ? ' wide' : '') + '" style="--r:' + RAR[best][2] + '">' + body
       + (efs.length ? '<div class="ef">' + efs.join(' · ') + '</div>' : '')
       + '<div class="rd">' + T('Демо — приз сохранён в «Мои призы», но не начисляется', 'Demo — saved to «My prizes», not credited') + '</div>'
@@ -3892,8 +3907,8 @@ window.__phxTestFile = true;
     M.classList.add('i');
     var k = keys(), a = inv();
     M.querySelector('.iv').innerHTML = '<div class="ivh"><button class="bt gh ib" type="button">← ' + T('Назад', 'Back') + '</button><h3>🎁 ' + T('Мои призы', 'My prizes') + '</h3></div>'
-      + '<div class="kk">' + CASES.map(function(c, i){ return '<div><img src="' + B + c.img + '" alt=""><span>' + c.n + '<br><b>🔑 ' + (k[i] || 0) + '</b></span></div>'; }).join('') + '</div>'
-      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rar(p.r[3]); return '<div class="p" style="--r:' + RAR[q][2] + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div><div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div></div>'; }).join('') + '</div>'
+      + '<div class="kk">' + CASES.map(function(c, i){ return '<div><img src="' + B + c.img + '" alt=""><span>' + c.n + '<br><b>🔑 ' + (k[i] || 0) + '</b>' + (spins(i) ? ' <b style="color:#3ddc84">🎟 ' + spins(i) + '</b>' : '') + '</span></div>'; }).join('') + '</div>'
+      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rar(p.r[3]); return '<div class="p" style="--r:' + RAR[q][2] + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Крутить', 'Spin') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>') + '</div>'; }).join('') + '</div>'
         : '<div class="em">' + T('Пока пусто — открой сундук!', 'Nothing yet — open a chest!') + '</div>')
       + '<div class="nt">' + T('Демо: список хранится в этом браузере. В рабочей версии призы, ключи и статусы будут с сервера.', 'Demo: kept in this browser. In the live version prizes, keys and statuses come from the server.') + '</div>';
   }
@@ -3905,7 +3920,7 @@ window.__phxTestFile = true;
     if (typeof i === 'number') view(i);
     if (treeKey()) {
       var rs = M.querySelector('.rs');
-      rs.innerHTML = '<div class="ry" style="--rc:#3ddc8466"></div><div class="sp"></div><div class="rc" style="--r:#3ddc84"><img src="' + B + CASES[1].img + '" alt=""><div class="rr">PHOINEXES TREE</div><div class="rn">' + T('Ёлка собрана! 🎄', 'Tree completed! 🎄') + '</div><div class="ef">' + T('🔑 Ключ от SILVER в подарок', '🔑 A SILVER key as a gift') + '</div><div class="ac" style="margin:0"><button class="bt cl" type="button">' + T('Отлично', 'Great') + '</button></div></div>';
+      rs.innerHTML = '<div class="ry" style="--rc:#3ddc8466"></div><div class="sp"></div><div class="rc" style="--r:#3ddc84"><img src="' + B + CASES[1].img + '" alt=""><div class="rr">PHOINEXES TREE</div><div class="rn">' + T('Ёлка собрана! 🎄', 'Tree completed! 🎄') + '</div><div class="ef">' + T('🔑 Ключ FLAME в подарок', '🔑 A FLAME key as a gift') + '</div><div class="ac" style="margin:0"><button class="bt cl" type="button">' + T('Отлично', 'Great') + '</button></div></div>';
       sparks(rs.querySelector('.sp'), '#3ddc84'); rs.classList.add('on'); void rs.offsetWidth; rs.classList.add('go2');
       M.querySelector('.ls').innerHTML = list();
     }
