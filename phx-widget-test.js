@@ -3540,6 +3540,7 @@ window.__phxTestFile = true;
     function z(x){ return (x < 10 ? '0' : '') + x; }
     return z(Math.floor(left / 3600)) + ':' + z(Math.floor(left % 3600 / 60)) + ':' + z(left % 60);
   }
+  function pickLeg(rows){ var L = rows.filter(function(r){ return rar(r[3]) === 3; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
   function pick(rows){ var r = Math.random() * 100, a = 0; for (var i = 0; i < rows.length; i++) { a += rows[i][3]; if (r < a) return rows[i]; } return rows[0]; }
   function tease(rows){ var w = rows.map(function(r){ return Math.sqrt(r[3]); }), s = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * s; for (var i = 0; i < rows.length; i++) { r -= w[i]; if (r < 0) return rows[i]; } return rows[0]; }
 
@@ -3713,6 +3714,16 @@ window.__phxTestFile = true;
   + 'html.phx-day #phx-case-m .it{background:radial-gradient(120% 80% at 50% 100%,color-mix(in srgb,var(--r) 40%,transparent) 0,transparent 72%),linear-gradient(180deg,color-mix(in srgb,var(--r) 14%,#fff),#fff)!important}'
   + '#phx-case-m .it span{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}html.phx-day #phx-case-m .it span{color:#1c1c22;text-shadow:none}'
   + '#phx-case-m .tb .rw{background:linear-gradient(90deg,color-mix(in srgb,var(--r) 22%,transparent),transparent 80%)}'
+  + '#phx-case-m .qn{display:inline-flex;align-items:center;gap:4px}#phx-case-m .qn .bt{width:40px;padding:0!important;font-size:18px}#phx-case-m .qn .qv{min-width:38px;text-align:center;font-weight:800;color:#FD4B03;font-size:15px}'
+  + '#phx-case-m .pt{width:100%;text-align:center;font-size:12px;color:#ffb27a}#phx-case-m .pt b{color:#FD4B03}#phx-case-m .tb .pn{margin:-4px 0 10px;font-size:12px;color:#ffb27a}'
+  + '#phx-case-m .mr.sq{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}'
+  + '#phx-case-m .mr.sq .q{width:74px;height:74px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 16px/1 inherit;color:rgba(255,255,255,.35);overflow:hidden}'
+  + '#phx-case-m .mr.sq .q.on{border:1px solid var(--r);border-bottom:3px solid var(--r);background:radial-gradient(100% 80% at 50% 100%,color-mix(in srgb,var(--r) 45%,transparent),transparent 70%),#141418;animation:phxcSw .4s}'
+  + '#phx-case-m .mr.sq .q img{width:40px;height:40px;object-fit:contain}#phx-case-m .mr.sq .q span{font-size:9px;font-weight:600;color:#fff;text-align:center;line-height:1.1;padding:2px 3px;max-height:22px;overflow:hidden}'
+  + 'html.phx-day #phx-case-m .mr.sq .q{border-color:rgba(0,0,0,.18);color:rgba(0,0,0,.3)}html.phx-day #phx-case-m .mr.sq .q.on{background:radial-gradient(100% 80% at 50% 100%,color-mix(in srgb,var(--r) 35%,transparent),transparent 70%),#fff}html.phx-day #phx-case-m .mr.sq .q span{color:#1c1c22}'
+  + '#phx-case-m .hs{margin:0 0 14px;padding:12px 14px;border:1px solid rgba(253,75,3,.25);border-radius:14px;background:rgba(253,75,3,.06)}#phx-case-m .hs h4{margin:0 0 10px;font-size:14px}'
+  + '#phx-case-m .hg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#phx-case-m .hg>div{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12px}#phx-case-m .hg i{font-style:normal;font-weight:800;color:#FD4B03}'
+  + 'html.phx-day #phx-case-m .hg>div{background:rgba(0,0,0,.04)}@media (max-width:600px){#phx-case-m .hg{grid-template-columns:repeat(2,1fr)}}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
   + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
   + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
@@ -3732,7 +3743,7 @@ window.__phxTestFile = true;
   try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); }
   catch (e) { var st = document.createElement('style'); st.id = 'phx-case-css'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
 
-  var M, cur = 0, busy = false, tick, multi = 1;
+  var M, cur = 0, busy = false, tick, multi = 1, qty = 1;
   /* keys + inventory: DEMO, kept in this browser. Live version = server (balance, keys, prizes, statuses). */
   function getJ(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function setJ(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -3784,7 +3795,7 @@ window.__phxTestFile = true;
       + '<div class="dots">' + CASES.map(function(c, i){ return '<i data-i="' + i + '"></i>'; }).join('') + '</div><button class="bt gh bk" type="button">←</button></div>'
       + '<div class="rl bl"><div class="tr"></div><i class="mk"></i><div class="lk"><b>?</b>' + T('Открой сундук — узнаешь приз', 'Open the chest to reveal the prize') + '</div></div>'
       + '<div class="mr"></div>'
-      + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gr fs" type="button"></button><button class="bt gh mx" data-n="3" type="button"></button><button class="bt gh mx" data-n="5" type="button"></button><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div></div>'
+      + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gr fs" type="button"></button><span class="qn"><button class="bt gh qm" type="button" aria-label="-">−</button><b class="qv">1</b><button class="bt gh qp" type="button" aria-label="+">+</button></span><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div><div class="pt"></div></div>'
       + '<div class="by"><span class="kq"></span><button class="bt gh bu" data-n="1" type="button"></button><button class="bt gh bu" data-n="5" type="button"></button></div>'
       + '<div class="tb"></div></div><div class="kp"></div></div>'
       + '<div class="iv"></div>'
@@ -3808,7 +3819,9 @@ window.__phxTestFile = true;
       var dt = t.closest('.dots i'); if (dt) { if (!busy) view(+dt.getAttribute('data-i')); return; }
       if (t.closest('.fs')) return start(1, true);
       var us = t.closest('.us'); if (us) { if (busy) return; var a = inv(), ii = +us.getAttribute('data-i'); if (!a[ii]) return; view(a[ii].c); return start(1, true, ii); }
-      if (t.closest('.go')) return start(1);
+      if (t.closest('.qm')) { if (!busy && qty > 1) { qty--; goTxt(); } return; }
+      if (t.closest('.qp')) { if (!busy && qty < 10) { qty++; goTxt(); } return; }
+      if (t.closest('.go')) return start(qty);
       var mx = t.closest('.mx'); if (mx) return start(+mx.getAttribute('data-n'));
       if (t.closest('.ag')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return start(multi, lastSpin); }
       if (t.closest('.cl')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return; }
@@ -3822,9 +3835,14 @@ window.__phxTestFile = true;
     var g = M.querySelector('.go'), tm = M.querySelector('.tm');
     tm.classList.remove('wl');
     g.classList.toggle('gr', fr);
-    g.textContent = fr ? T('Открыть бесплатно', 'Open for free') : (k > 0 ? T('Открыть · 🔑 1', 'Open · 🔑 1') : T('Нужен ключ 🔑', 'Key needed 🔑'));
-    g.disabled = busy || (!fr && k < 1);
-    var sN = spins(cur), fsb = M.querySelector('.fs'); fsb.style.display = sN > 0 ? '' : 'none'; fsb.textContent = T('🎟 Бесплатный прокрут', '🎟 Free spin') + ' (' + sN + ')'; fsb.disabled = busy;
+    var fq = fr && qty === 1; g.classList.toggle('gr', fq);
+    g.textContent = fq ? T('Открыть бесплатно', 'Open for free') : (k >= qty ? T('Открыть', 'Open') + (qty > 1 ? ' ×' + qty : '') + ' · 🔑 ' + qty : (qty > 1 ? T('Нужно ключей: ', 'Keys needed: ') + qty + ' 🔑' : T('Нужен ключ 🔑', 'Key needed 🔑')));
+    g.disabled = busy || (!fq && k < qty);
+    var qv = M.querySelector('.qv'); if (qv) qv.textContent = '×' + qty;
+    [].forEach.call(M.querySelectorAll('.qm,.qp'), function(b){ b.disabled = busy || (b.classList.contains('qm') ? qty <= 1 : qty >= 10); });
+    var pl = 10 - (getJ('phxCasePity', [0, 0, 0, 0])[cur] || 0), pt = M.querySelector('.pt');
+    if (pt) pt.innerHTML = '🔥 ' + (pl <= 1 ? T('Следующее открытие — <b>гарантированный легендарный приз</b>', 'Next opening — <b>guaranteed legendary prize</b>') : T('Гарантированный легендарный приз через <b>' + pl + '</b> откр.', 'Guaranteed legendary prize in <b>' + pl + '</b> openings')) + ' · ' + T('Открыто: ', 'Opened: ') + '<b>' + (getJ('phxCaseOpens', [0, 0, 0, 0])[cur] || 0) + '</b>';
+    var sN = spins(cur), fsb = M.querySelector('.fs'); fsb.style.display = sN > 0 ? '' : 'none'; fsb.textContent = T('🎟 Бесплатное открытие', '🎟 Free open') + ' (' + sN + ')'; fsb.disabled = busy;
     [].forEach.call(M.querySelectorAll('.mx'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = T('Открыть ×', 'Open ×') + n + ' · 🔑 ' + n; b.disabled = busy || k < n; });
     var ka = keys(), sig = ka.join(',') + '|' + cur + '|' + busy;
     var kp = M.querySelector('.kp');
@@ -3858,7 +3876,7 @@ window.__phxTestFile = true;
   function slide(d){
     var st = M.querySelector('.stage'); if (!st || !st.animate) return false;
     var ch = M.querySelector('.ch'), pv = M.querySelector('.sd.pv'), nx = M.querySelector('.sd.nx');
-    [].forEach.call(st.querySelectorAll('.gh'), function(x){ x.remove(); }); clearTimeout(slide.t);
+    [].forEach.call(st.querySelectorAll('.phxg'), function(x){ x.remove(); }); clearTimeout(slide.t);
     [ch, pv, nx].forEach(function(e){ e.style.visibility = ''; e.style.opacity = ''; });
     if (!pv.offsetParent) { ch.animate([{ transform: 'translateX(' + d * 90 + 'px) scale(.85)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' }); return true; }
     var sr = st.getBoundingClientRect();
@@ -3866,7 +3884,7 @@ window.__phxTestFile = true;
     var C = bx(ch), P = bx(pv), N = bx(nx), from = d > 0 ? N : P, to = d > 0 ? P : N, gone = d > 0 ? pv : nx, fresh = d > 0 ? nx : pv;
     var off = [to[0] - d * 150, to[1] + 10, to[2] * .8, to[3] * .8], DIM = 'saturate(.6) brightness(.75)', T0 = 600;
     function g(src, a, b, oa, ob, fa, fb, z){
-      var im = document.createElement('img'); im.src = src; im.className = 'gh'; im.alt = '';
+      var im = document.createElement('img'); im.src = src; im.className = 'phxg'; im.alt = '';
       im.style.cssText = 'position:absolute;margin:0;left:' + a[0] + 'px;top:' + a[1] + 'px;width:' + a[2] + 'px;height:' + a[3] + 'px;object-fit:contain;transform-origin:0 0;pointer-events:none;z-index:' + z;
       st.appendChild(im);
       im.animate([{ transform: 'none', opacity: oa, filter: fa }, { transform: 'translate(' + (b[0] - a[0]) + 'px,' + (b[1] - a[1]) + 'px) scale(' + (b[2] / a[2]) + ',' + (b[3] / a[3]) + ')', opacity: ob, filter: fb }], { duration: T0, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'forwards' });
@@ -3896,11 +3914,11 @@ window.__phxTestFile = true;
     M.querySelector('.sd.pv').src = B + CASES[(i + 3) % 4].img; M.querySelector('.sd.nx').src = B + CASES[(i + 1) % 4].img;
     [].forEach.call(M.querySelectorAll('.dots i'), function(d, q){ d.classList.toggle('on', q === i); });
     M.querySelector('.tp .nm').textContent = c.n; M.querySelector('.tp .pr').textContent = T('Ключ · ', 'Key · ') + money(c.p);
-    M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="gr2">' + ODDS[i].map(function(r){
+    M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="pn">🔥 ' + T('Каждое 10-е открытие этого сундука — гарантированный легендарный приз (оранжевые).', 'Every 10th opening of this chest gives a guaranteed legendary prize (orange).') + '</div><div class="gr2">' + ODDS[i].map(function(r){
       var k = rar(r[3]); return '<div class="rw" style="--r:' + RAR[k][2] + '" title="' + T(RAR[k][0], RAR[k][1]) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span><b>' + pct(r[3]) + '</b></div>';
     }).join('') + '</div><div class="nt">' + T('Предварительные шансы (демо). Финальные шансы утверждает компания.', 'Preliminary odds (demo). Final odds are set by the company.') + '</div>';
     var rl = M.querySelector('.mn > .rl'); stripIn(rl.querySelector('.tr'), null); rl.classList.add('bl'); park(rl);
-    M.querySelector('.mr').innerHTML = '';
+    M.querySelector('.mr').innerHTML = ''; M.querySelector('.mr').classList.remove('sq');
     goTxt();
   }
   function sparks(el, col){
@@ -3927,21 +3945,29 @@ window.__phxTestFile = true;
     else if (!fr && k < n) return;
     busy = true; multi = n; lastSpin = !!viaSpin; ac();
     if (!viaSpin) { if (fr) useFree(); else addKeys(cur, -n); }
-    var wins = []; for (var i = 0; i < n; i++) wins.push(pick(ODDS[cur]));
+    var wins = [], gar = [], pc = getJ('phxCasePity', [0, 0, 0, 0]);
+    for (var i = 0; i < n; i++) { pc[cur] = (pc[cur] || 0) + 1; if (pc[cur] >= 10) { pc[cur] = 0; gar.push(i); wins.push(pickLeg(ODDS[cur])); } else wins.push(pick(ODDS[cur])); }
+    setJ('phxCasePity', pc); var oc = getJ('phxCaseOpens', [0, 0, 0, 0]); oc[cur] = (oc[cur] || 0) + n; setJ('phxCaseOpens', oc);
     var wsh = WISH[Math.floor(Math.random() * WISH.length)]; window.__phxWish = T(wsh[0], wsh[1]);
-    M.classList.toggle('mm', n > 1);
+    M.classList.remove('mm');
     goTxt(); M.querySelector('.bk').disabled = true;
     var rows, mr = M.querySelector('.mr');
-    if (n === 1) { rows = [M.querySelector('.mn > .rl')]; mr.innerHTML = ''; }
-    else {
-      var h = ''; for (var j = 0; j < n; j++) h += '<div class="rl bl"><div class="tr"></div><i class="mk"></i></div>';
-      mr.innerHTML = h; rows = [].slice.call(mr.children);
-    }
-    rows.forEach(function(rl, j){ stripIn(rl.querySelector('.tr'), wins[j]); park(rl); });
+    rows = [M.querySelector('.mn > .rl')]; mr.innerHTML = ''; mr.classList.toggle('sq', n > 1);
+    if (n > 1) { var h = ''; for (var j = 0; j < n; j++) h += '<div class="q">' + (j + 1) + '</div>'; mr.innerHTML = h; }
+    stripIn(rows[0].querySelector('.tr'), wins[0]); park(rows[0]);
     function go(){
       var tmw = M.querySelector('.tm'); tmw.textContent = window.__phxWish; tmw.classList.add('wl');
-      var done = 0;
-      rows.forEach(function(rl, j){ roll(rl, wins[j], (FAST ? 1300 : (n > 1 ? 6000 : 8500)) + j * (FAST ? 120 : 450), j === n - 1, function(){ if (++done === n) finish(wins); }); });
+      var rl = rows[0], j = 0;
+      function one(){
+        if (n > 1) { tmw.textContent = T('Прокрут ', 'Spin ') + (j + 1) + T(' из ', ' of ') + n + (gar.indexOf(j) >= 0 ? T(' · 🔥 гарантированный легендарный', ' · 🔥 guaranteed legendary') : ''); }
+        else if (gar.length) tmw.textContent = T('🔥 Гарантированный легендарный приз!', '🔥 Guaranteed legendary prize!');
+        if (j > 0) { stripIn(rl.querySelector('.tr'), wins[j]); park(rl); }
+        roll(rl, wins[j], FAST ? (n > 1 ? 900 : 1300) : (n > 1 ? 3600 : 8500), true, function(){
+          if (n > 1) { var q = mr.children[j], r = wins[j], kq = rar(r[3]); if (q) { q.className = 'q on'; q.style.setProperty('--r', RAR[kq][2]); q.innerHTML = '<img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span>'; } if (kq >= 2) SND.win(kq); }
+          if (++j < n) setTimeout(one, FAST ? 250 : 700); else finish(wins);
+        });
+      }
+      one();
     }
     if (FAST) { SND.open(); go(); } else intro(go);
   }
@@ -4003,8 +4029,11 @@ window.__phxTestFile = true;
     M.classList.add('i');
     var k = keys(), a = inv();
     M.querySelector('.iv').innerHTML = '<div class="ivh"><button class="bt gh ib" type="button">← ' + T('Назад', 'Back') + '</button><h3>🎁 ' + T('Мои призы', 'My prizes') + '</h3></div>'
+      + (function(){ var oc = getJ('phxCaseOpens', [0, 0, 0, 0]), pc = getJ('phxCasePity', [0, 0, 0, 0]), tot = oc.reduce(function(s, x){ return s + (x || 0); }, 0);
+          return '<div class="hs"><h4>📜 ' + T('История открытий', 'Opening history') + ' · ' + T('всего ', 'total ') + tot + '</h4><div class="hg">' + CASES.map(function(c, i){ var w = a.filter(function(p){ return p.c === i && !p.sp; }).length, lg = a.filter(function(p){ return p.c === i && rar(p.r[3]) === 3; }).length;
+            return '<div><b style="color:' + c.c + '">' + c.n + '</b><span>' + T('Открыто: ', 'Opened: ') + '<i>' + (oc[i] || 0) + '</i></span><span>' + T('Легендарных: ', 'Legendary: ') + '<i>' + lg + '</i></span><span>🔥 ' + T('До гарантии: ', 'To guarantee: ') + '<i>' + (10 - (pc[i] || 0)) + '</i></span></div>'; }).join('') + '</div></div>'; })()
       + '<div class="kk">' + CASES.map(function(c, i){ return '<div><img src="' + B + c.img + '" alt=""><span>' + c.n + '<br><b>🔑 ' + (k[i] || 0) + '</b>' + (spins(i) ? ' <b style="color:#3ddc84">🎟 ' + spins(i) + '</b>' : '') + '</span></div>'; }).join('') + '</div>'
-      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rar(p.r[3]); return '<div class="p" style="--r:' + RAR[q][2] + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Крутить', 'Spin') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>') + '</div>'; }).join('') + '</div>'
+      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rar(p.r[3]); return '<div class="p" style="--r:' + RAR[q][2] + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Открыть', 'Open') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>') + '</div>'; }).join('') + '</div>'
         : '<div class="em">' + T('Пока пусто — открой сундук!', 'Nothing yet — open a chest!') + '</div>')
       + '<div class="nt">' + T('Демо: список хранится в этом браузере. В рабочей версии призы, ключи и статусы будут с сервера.', 'Demo: kept in this browser. In the live version prizes, keys and statuses come from the server.') + '</div>';
   }
