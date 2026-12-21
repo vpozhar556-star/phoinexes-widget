@@ -3817,6 +3817,7 @@ window.__phxTestFile = true;
     var l = [].slice.call(document.querySelectorAll('.siteHeader .langContainer, .cabHeader .langContainer, .siteHeader .mainItem .fileLink, .cabHeader .fileLink')).filter(function(x){ return x.offsetParent; })[0];
     if (l) { if (h.nextElementSibling !== l) l.parentNode.insertBefore(h, l); h.classList.remove('fx'); }
     else if (!h.parentNode || !h.classList.contains('fx')) { document.body.appendChild(h); h.classList.add('fx'); }
+    var tbn = document.getElementById('phx-tree-btn'); if (tbn && h.firstElementChild !== tbn) h.insertBefore(tbn, h.firstChild); if (tbn) tbn.classList.remove('fx');
     if (h.lastElementChild !== b) h.appendChild(b);
     b.classList.remove('fx');
     b.classList.toggle('new', freeLeft());
@@ -3832,11 +3833,12 @@ window.__phxTestFile = true;
     if (!hc) { hc = document.createElement('div'); hc.id = 'phx-hubc'; }
     var bef = rc.querySelector('.phx-pdfc') || rc.firstElementChild;
     if (bef && bef !== hc && hc.nextElementSibling !== bef) rc.insertBefore(hc, bef); else if (!bef && hc.parentNode !== rc) rc.appendChild(hc);
+    var tcd = document.getElementById('phx-tree-cab'); if (tcd && hc.firstElementChild !== tcd) hc.insertBefore(tcd, hc.firstChild);
     if (hc.lastElementChild !== c) hc.appendChild(c);
     var fr = freeLeft();
     c.querySelector('.n').innerHTML = '4<small> ' + T('сундука', 'chests') + '</small>' + (fr ? '<small class="ok"> · FREE</small>' : '');
   }
   function mount(){ try { btn(); cab(); } catch (e) {} }
-  mount(); setInterval(mount, 1000);
+  mount(); var fastN = 0, fastT = setInterval(function(){ mount(); if (++fastN > 60) clearInterval(fastT); }, 100); setInterval(mount, 1000);
   try { if (/[?&]phxcases=1/.test(location.search)) setTimeout(function(){ openM(); }, 800); } catch (e) {}
 })();
