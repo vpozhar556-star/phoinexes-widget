@@ -3501,7 +3501,7 @@ window.__phxTestFile = true;
   setInterval(tick, 1500); tick();
 })();
 
-/* PHX-CASES (test) 21.12.2026: «PHOINEXES Cases» page — 4 chests (VACUUM $1 + free once a day by London date, SILVER $100, GOLD $1 000, DIAMOND $10 000), roulette opening, result card, odds table. DEMO ONLY: the random pick runs in the browser, nothing is charged or credited. Real opening needs the server part (balance + server RNG). Images in cases/. */
+/* PHX-CASES (test) 21.12.2026: «PHOINEXES Treasury» (cases) page — 4 chests (VACUUM $1 + free once a day by London date, SILVER $100, GOLD $1 000, DIAMOND $10 000), roulette opening, result card, odds table. DEMO ONLY: the random pick runs in the browser, nothing is charged or credited. Real opening needs the server part (balance + server RNG). Images in cases/. */
 (function(){
   if (window.__phxCases) return; window.__phxCases = 1;
   var B = 'https://vpozhar556-star.github.io/phoinexes-widget/cases/';
@@ -3543,8 +3543,8 @@ window.__phxTestFile = true;
   + 'html.phx-day #phx-case-cab{background:linear-gradient(180deg,#fcfbfb,#f2f0ee);border:.8px solid #ff9d1a;color:#1b1b1f}'
   + '#phx-case-cab .t{font:700 14px/1.2 ' + F + ';letter-spacing:.5px}#phx-case-cab .t b{color:#FD4B03;font-weight:700}'
   + '#phx-case-cab .s{font:12px/1.35 Arial,sans-serif;opacity:.75;margin-top:4px}'
-  + '#phx-case-cab .r{display:flex;align-items:flex-end;gap:2px;margin-top:8px}#phx-case-cab .r img{width:25%;max-width:64px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));transition:.25s}#phx-case-cab:hover .r img{transform:translateY(-3px)}'
-  + '#phx-case-cab .g{position:absolute;right:14px;top:14px;font:700 11px/1 ' + F + ';padding:7px 12px;border-radius:14px;background:linear-gradient(90deg,#FD4B03,#ff8a1f);color:#fff}'
+  + '#phx-case-cab .r{display:flex;align-items:flex-end;gap:2px;margin-top:8px}#phx-case-cab .r img{display:block;width:25%;max-width:64px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));transition:.25s}#phx-case-cab:hover .r img{transform:translateY(-3px)}'
+  + '#phx-case-cab .g{display:block;text-align:center;margin-top:10px;font:700 12px/1 ' + F + ';padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#FD4B03,#ff8a1f);color:#fff}'
   + '#phx-case-cab .f{display:inline-block;margin-top:6px;font:700 11px/1 Arial,sans-serif;color:#3ddc84}'
   + 'html.phx-caseon #phx-zoom,html.phx-caseon #phx-support-btn,html.phx-caseon .phx-gift{display:none!important}html.phx-caseon{overflow:hidden!important}'
   + '#phx-case-m{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,5,8,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:phxcF .25s}'
@@ -3560,7 +3560,7 @@ window.__phxTestFile = true;
   + 'html.phx-day #phx-case-m .cc{background:linear-gradient(180deg,#fff,#f7f3ef)}'
   + '#phx-case-m .cc:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 24px color-mix(in srgb,var(--c) 35%,transparent)}'
   + '#phx-case-m .cc .im{position:relative;aspect-ratio:1/1}#phx-case-m .cc .im:before{content:"";position:absolute;left:12%;right:12%;bottom:6%;height:22%;border-radius:50%;background:var(--c);filter:blur(22px);opacity:.35}'
-  + '#phx-case-m .cc img{position:relative;width:100%;height:100%;object-fit:contain;transition:.3s}#phx-case-m .cc:hover img{transform:scale(1.05) rotate(-2deg)}'
+  + '#phx-case-m .cc img{position:relative;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));width:100%;height:100%;object-fit:contain;transition:.3s}#phx-case-m .cc:hover img{transform:scale(1.05) rotate(-2deg)}'
   + '#phx-case-m .nm{font:700 17px/1 ' + F + ';letter-spacing:1px;margin-top:6px}#phx-case-m .pr{font:700 15px/1 Arial,sans-serif;color:#FD4B03;margin-top:8px}'
   + '#phx-case-m .sb{font-size:12px;opacity:.7;margin-top:6px;min-height:15px}#phx-case-m .sb.ok{color:#3ddc84;opacity:1;font-weight:700}'
   + '#phx-case-m .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 22px;border:0;border-radius:12px;background:linear-gradient(90deg,#FD4B03,#ff8a1f);color:#fff;font:700 13px/1 ' + F + ';letter-spacing:.5px;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(253,75,3,.35)}'
@@ -3569,7 +3569,7 @@ window.__phxTestFile = true;
   + '#phx-case-m .cc .bt{margin-top:12px;width:100%}'
   + '#phx-case-m .ft{margin-top:16px;font-size:11px;opacity:.55;text-align:center}'
   + '#phx-case-m .op{display:none}#phx-case-m.o .ls{display:none}#phx-case-m.o .op{display:block}'
-  + '#phx-case-m .tp{display:flex;align-items:center;gap:20px;margin-bottom:16px}#phx-case-m .tp .ch{width:170px;height:170px;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}'
+  + '#phx-case-m .tp{display:flex;align-items:center;gap:20px;margin-bottom:16px}#phx-case-m .tp .ch{display:block;width:170px;height:170px;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}'
   + '#phx-case-m .tp .ch.sh{animation:phxcS .7s}@keyframes phxcS{0%,100%{transform:none}15%{transform:rotate(-7deg) scale(1.04)}30%{transform:rotate(6deg) scale(1.06)}45%{transform:rotate(-5deg) scale(1.06)}60%{transform:rotate(4deg) scale(1.08)}80%{transform:scale(1.12);filter:drop-shadow(0 0 30px #FD4B03) brightness(1.3)}}'
   + '#phx-case-m .tp .nm{font-size:26px;margin:0}#phx-case-m .tp .pr{font-size:18px}#phx-case-m .tp .sb{text-align:left}'
   + '#phx-case-m .rl{position:relative;height:150px;border-radius:16px;overflow:hidden;border:1px solid rgba(128,128,128,.25);background:rgba(0,0,0,.25)}html.phx-day #phx-case-m .rl{background:rgba(0,0,0,.04)}'
@@ -3579,7 +3579,7 @@ window.__phxTestFile = true;
   + '#phx-case-m .tr{position:absolute;left:0;top:11px;display:flex;gap:8px;will-change:transform}'
   + '#phx-case-m .it{flex:none;width:120px;height:126px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-bottom:3px solid var(--r);box-shadow:inset 0 -24px 30px -20px var(--r)}'
   + 'html.phx-day #phx-case-m .it{background:#fff}'
-  + '#phx-case-m .it img{width:72px;height:72px;object-fit:contain}#phx-case-m .it span{font-size:10.5px;line-height:1.15;text-align:center;padding:0 6px;opacity:.85;max-height:25px;overflow:hidden}'
+  + '#phx-case-m .it img{display:block;width:72px;height:72px;object-fit:contain}#phx-case-m .it span{font-size:10.5px;line-height:1.15;text-align:center;padding:0 6px;opacity:.85;max-height:25px;overflow:hidden}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
   + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
   + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
@@ -3591,7 +3591,7 @@ window.__phxTestFile = true;
   + '#phx-case-m .rc{width:min(360px,90%);text-align:center;padding:26px 22px;border-radius:20px;border:1px solid var(--r);background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--r) 30%,transparent),transparent),#141418;box-shadow:0 0 50px color-mix(in srgb,var(--r) 45%,transparent);animation:phxcP .45s cubic-bezier(.2,1.4,.4,1)}'
   + 'html.phx-day #phx-case-m .rc{background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--r) 25%,transparent),transparent),#fff}'
   + '@keyframes phxcP{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}'
-  + '#phx-case-m .rc img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 24px var(--r))}#phx-case-m .rc .rr{font:700 11px/1 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--r);margin-top:8px}'
+  + '#phx-case-m .rc img{display:block;margin:0 auto;width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 24px var(--r))}#phx-case-m .rc .rr{font:700 11px/1 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--r);margin-top:8px}'
   + '#phx-case-m .rc .rn{font:700 20px/1.2 ' + F + ';margin:8px 0 6px}#phx-case-m .rc .rd{font-size:12px;opacity:.6;margin-bottom:16px}'
   + '@media (max-width:860px){#phx-case-m .ls{grid-template-columns:repeat(2,1fr);gap:10px}#phx-case-m .tb .gr2{grid-template-columns:1fr}}'
   + '@media (max-width:600px){#phx-case-m{padding:0}#phx-case-m .bx{max-height:100vh;height:100%;border-radius:0;padding:14px 12px 20px}#phx-case-m .tt{font-size:16px}#phx-case-m .nm{font-size:14px}#phx-case-m .pr{font-size:13px}#phx-case-m .cc{padding:10px 8px 12px}#phx-case-m .cc .bt{height:34px;font-size:11px;padding:0 8px}'
@@ -3610,9 +3610,9 @@ window.__phxTestFile = true;
   }
   function build(){
     M = document.createElement('div'); M.id = 'phx-case-m';
-    M.innerHTML = '<div class="bx"><div class="hd"><div class="tt">PHOINEXES <b>CASES</b><span class="dm">' + T('ДЕМО', 'DEMO') + '</span></div><button class="x" type="button" aria-label="close">×</button></div>'
+    M.innerHTML = '<div class="bx"><div class="hd"><div class="tt">PHOINEXES <b>TREASURY</b><span class="dm">' + T('ДЕМО', 'DEMO') + '</span></div><button class="x" type="button" aria-label="close">×</button></div>'
       + '<div class="ls"></div>'
-      + '<div class="op"><div class="tp"><img class="ch" alt=""><div><div class="nm"></div><div class="pr"></div><div class="sb"></div></div><button class="bt gh bk" type="button" style="margin-left:auto">← ' + T('Все кейсы', 'All cases') + '</button></div>'
+      + '<div class="op"><div class="tp"><img class="ch" alt=""><div><div class="nm"></div><div class="pr"></div><div class="sb"></div></div><button class="bt gh bk" type="button" style="margin-left:auto">← ' + T('Все сундуки', 'All chests') + '</button></div>'
       + '<div class="rl"><div class="tr"></div><i class="mk"></i></div>'
       + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div></div>'
       + '<div class="tb"></div></div>'
@@ -3687,8 +3687,8 @@ window.__phxTestFile = true;
   function btn(){
     var b = document.getElementById('phx-case-btn');
     if (!b) {
-      b = document.createElement('button'); b.id = 'phx-case-btn'; b.type = 'button'; b.setAttribute('aria-label', 'PHOINEXES Cases');
-      b.innerHTML = '<img src="' + B + 'c3-gold.webp" alt=""><span>' + T('Кейсы', 'Cases') + '</span>';
+      b = document.createElement('button'); b.id = 'phx-case-btn'; b.type = 'button'; b.setAttribute('aria-label', 'PHOINEXES Treasury');
+      b.innerHTML = '<img src="' + B + 'c3-gold.webp" alt=""><span>' + T('Сокровищница', 'Treasury') + '</span>';
       b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openM(); };
     }
     var tb = document.getElementById('phx-tree-btn');
@@ -3701,13 +3701,12 @@ window.__phxTestFile = true;
     if (!rc) return;
     if (!c) {
       c = document.createElement('div'); c.id = 'phx-case-cab';
-      c.innerHTML = '<div class="t">PHOINEXES <b>CASES</b></div><div class="s">' + T('4 кейса · VACUUM бесплатно раз в день', '4 cases · VACUUM free once a day') + '</div><span class="f"></span><span class="g">' + T('Открыть', 'Open') + '</span><div class="r">' + CASES.map(function(x){ return '<img src="' + B + x.img + '" alt="">'; }).join('') + '</div>';
+      c.innerHTML = '<div class="t">PHOINEXES <b>TREASURY</b></div><div class="s">' + T('4 сундука · VACUUM бесплатно раз в день', '4 chests · VACUUM free once a day') + '</div><span class="f"></span><div class="r">' + CASES.map(function(x){ return '<img src="' + B + x.img + '" alt="">'; }).join('') + '</div><span class="g">' + T('Открыть сокровищницу', 'Open treasury') + '</span>';
       c.onclick = function(){ openM(); };
     }
-    var tc = document.getElementById('phx-tree-cab'), pd = rc.querySelector('.phx-pdfc');
-    if (tc && tc.parentNode === rc) { if (tc.nextElementSibling !== c) tc.after(c); }
-    else if (pd) { if (pd.previousElementSibling !== c) rc.insertBefore(c, pd); }
-    else if (!c.parentNode) rc.appendChild(c);
+    var pd = rc.querySelector('.phx-pdfc');
+    if (pd) { if (pd.nextElementSibling !== c) pd.after(c); }
+    else if (c.parentNode !== rc) rc.appendChild(c);
     var f = c.querySelector('.f'); f.textContent = freeLeft() ? T('● Бесплатное открытие доступно', '● Free open available') : '';
   }
   function mount(){ try { btn(); cab(); } catch (e) {} }
