@@ -3724,6 +3724,12 @@ window.__phxTestFile = true;
   + '#phx-case-m .hs{margin:0 0 14px;padding:12px 14px;border:1px solid rgba(253,75,3,.25);border-radius:14px;background:rgba(253,75,3,.06)}#phx-case-m .hs h4{margin:0 0 10px;font-size:14px}'
   + '#phx-case-m .hg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#phx-case-m .hg>div{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12px}#phx-case-m .hg i{font-style:normal;font-weight:800;color:#FD4B03}'
   + 'html.phx-day #phx-case-m .hg>div{background:rgba(0,0,0,.04)}@media (max-width:600px){#phx-case-m .hg{grid-template-columns:repeat(2,1fr)}}'
+  + '#phx-case-m .dbn{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(61,220,132,.35);background:rgba(61,220,132,.07);font-size:12px;line-height:1.45}#phx-case-m .dbn b{color:#3ddc84}'
+  + '#phx-case-m .p .pcd{height:30px!important;padding:0 10px!important;font:700 12px/1 monospace!important;letter-spacing:.04em;margin:2px 0}'
+  + '#phx-case-m .pcm{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);}#phx-case-m .pcm.on{display:flex}'
+  + '#phx-case-m .pcb{width:min(420px,92%);padding:22px;border-radius:18px;background:#16161b;border:1px solid #3ddc84;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:phxcSw .35s}#phx-case-m .pcb h4{margin:0 0 12px;font-size:17px}'
+  + '#phx-case-m .pcv{font:800 24px/1.2 monospace;letter-spacing:.08em;color:#3ddc84;padding:12px;border:1px dashed #3ddc84;border-radius:12px;margin-bottom:12px;user-select:all}#phx-case-m .pcb p{font-size:13px;margin:0 0 10px;opacity:.9}#phx-case-m .pcb .pcs{font-size:11px;opacity:.65}'
+  + 'html.phx-day #phx-case-m .pcb{background:#fff;color:#1c1c22}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
   + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
   + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
@@ -3749,6 +3755,13 @@ window.__phxTestFile = true;
   function setJ(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function keys(){ var k = getJ('phxCaseKeys', null); return k && k.length === 4 ? k : [0, 0, 0, 0]; }
   function addKeys(i, n){ var k = keys(); k[i] = Math.max(0, (k[i] || 0) + n); setJ('phxCaseKeys', k); }
+  function isDB(p){ return p && p.r && /^Deposit Bonus/.test(p.r[1]); }
+  function mkCode(p){ var s = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', x = ''; for (var i = 0; i < 6; i++) x += s[Math.floor(Math.random() * s.length)]; var m = /(\d+)%/.exec(p.r[1]); return 'PHX-' + CASES[p.c].n.slice(0, 2) + (m ? m[1] : '') + '-' + x; }
+  function pcPop(code, txt){
+    var o = M.querySelector('.pcm'); if (!o) { o = document.createElement('div'); o.className = 'pcm'; M.appendChild(o); }
+    o.innerHTML = '<div class="pcb"><h4>🎫 ' + T('Твой промокод', 'Your promo code') + '</h4><div class="pcv">' + code + '</div><p>' + txt + '</p><p class="pcs">' + T('Бонусы к депозиту не суммируются: один промокод — один депозит.', 'Deposit bonuses do not stack: one code — one deposit.') + '</p><div class="ac" style="margin:0;justify-content:center"><button class="bt gr pcd" type="button" data-c="' + code + '">' + T('Скопировать', 'Copy') + '</button><button class="bt gh pcx" type="button">' + T('Закрыть', 'Close') + '</button></div></div>';
+    o.classList.add('on');
+  }
   function inv(){ return getJ('phxCaseInv', []); }
   function spinN(n){ var m = n.match(/^(\d) бесплатн/); if (m) return +m[1]; if (/Double Case/.test(n)) return 2; if (/Restart|Бесплатное открытие/.test(n)) return 1; return 0; }
   function save(r, ci){ var a = inv(), sp = spinN(r[0]); a.unshift(sp ? { r: r, c: ci, t: Date.now(), sp: sp, u: 0 } : { r: r, c: ci, t: Date.now() }); if (a.length > 300) a.length = 300; setJ('phxCaseInv', a); }
@@ -3818,6 +3831,9 @@ window.__phxTestFile = true;
       if (t.closest('.ar.r') || t.closest('.sd.nx')) { if (!busy) view((cur + 1) % 4); return; }
       var dt = t.closest('.dots i'); if (dt) { if (!busy) view(+dt.getAttribute('data-i')); return; }
       if (t.closest('.fs')) return start(1, true);
+      var dbx = t.closest('.dbx'); if (dbx) { var a2 = inv(), i2 = +dbx.getAttribute('data-i'), p2 = a2[i2]; if (!p2 || !isDB(p2)) return; if (!p2.pc) { p2.pc = mkCode(p2); p2.pa = Date.now(); setJ('phxCaseInv', a2); } showInv(); pcPop(p2.pc, T('Напиши в техподдержку и отправь этот промокод, чтобы получить «' + p2.r[0] + '» к депозиту.', 'Message support with this code to receive «' + p2.r[1] + '» on your deposit.')); return; }
+      var pcd = t.closest('.pcd'); if (pcd) { var cd = pcd.getAttribute('data-c'); try { navigator.clipboard.writeText(cd); } catch (x) {} var old = pcd.innerHTML; pcd.innerHTML = '✅ ' + T('Скопировано', 'Copied'); setTimeout(function(){ pcd.innerHTML = old; }, 1400); return; }
+      if (t.closest('.pcx') || t.classList.contains('pcm')) { var pm = M.querySelector('.pcm'); if (pm) pm.classList.remove('on'); return; }
       var us = t.closest('.us'); if (us) { if (busy) return; var a = inv(), ii = +us.getAttribute('data-i'); if (!a[ii]) return; view(a[ii].c); return start(1, true, ii); }
       if (t.closest('.qm')) { if (!busy && qty > 1) { qty--; goTxt(); } return; }
       if (t.closest('.qp')) { if (!busy && qty < 10) { qty++; goTxt(); } return; }
@@ -4033,7 +4049,8 @@ window.__phxTestFile = true;
           return '<div class="hs"><h4>📜 ' + T('История открытий', 'Opening history') + ' · ' + T('всего ', 'total ') + tot + '</h4><div class="hg">' + CASES.map(function(c, i){ var w = a.filter(function(p){ return p.c === i && !p.sp; }).length, lg = a.filter(function(p){ return p.c === i && rar(p.r[3]) === 3; }).length;
             return '<div><b style="color:' + c.c + '">' + c.n + '</b><span>' + T('Открыто: ', 'Opened: ') + '<i>' + (oc[i] || 0) + '</i></span><span>' + T('Легендарных: ', 'Legendary: ') + '<i>' + lg + '</i></span><span>🔥 ' + T('До гарантии: ', 'To guarantee: ') + '<i>' + (10 - (pc[i] || 0)) + '</i></span></div>'; }).join('') + '</div></div>'; })()
       + '<div class="kk">' + CASES.map(function(c, i){ return '<div><img src="' + B + c.img + '" alt=""><span>' + c.n + '<br><b>🔑 ' + (k[i] || 0) + '</b>' + (spins(i) ? ' <b style="color:#3ddc84">🎟 ' + spins(i) + '</b>' : '') + '</span></div>'; }).join('') + '</div>'
-      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rar(p.r[3]); return '<div class="p" style="--r:' + RAR[q][2] + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Открыть', 'Open') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>') + '</div>'; }).join('') + '</div>'
+      + (a.some(isDB) ? '<div class="dbn">🎫 ' + T('Бонусы к депозиту <b>не суммируются</b>: каждый активируется отдельно по своему промокоду — один промокод на один депозит. Нажми «Активировать», получи промокод и напиши с ним в техподдержку, чтобы получить бонус.', 'Deposit bonuses <b>do not stack</b>: each one is activated separately with its own promo code — one code per deposit. Press «Activate», get the code and send it to support to receive the bonus.') + '</div>' : '')
+      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rar(p.r[3]); return '<div class="p" style="--r:' + RAR[q][2] + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Открыть', 'Open') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : isDB(p) ? (p.pc ? '<div class="s ok">🎫 ' + T('Промокод:', 'Promo code:') + '</div><button class="bt gh pcd" type="button" data-c="' + p.pc + '" title="' + T('Скопировать', 'Copy') + '">' + p.pc + ' 📋</button><div class="s">' + T('Отправь в техподдержку', 'Send it to support') + '</div>' : '<button class="bt gr dbx" type="button" data-i="' + a.indexOf(p) + '">' + T('Активировать', 'Activate') + '</button>') : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>') + '</div>'; }).join('') + '</div>'
         : '<div class="em">' + T('Пока пусто — открой сундук!', 'Nothing yet — open a chest!') + '</div>')
       + '<div class="nt">' + T('Демо: список хранится в этом браузере. В рабочей версии призы, ключи и статусы будут с сервера.', 'Demo: kept in this browser. In the live version prizes, keys and statuses come from the server.') + '</div>';
   }
