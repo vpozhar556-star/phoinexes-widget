@@ -3732,6 +3732,7 @@ window.__phxTestFile = true;
   + '#phx-case-m .pcv{font:800 24px/1.2 monospace;letter-spacing:.08em;color:#3ddc84;padding:12px;border:1px dashed #3ddc84;border-radius:12px;margin-bottom:12px;user-select:all}#phx-case-m .pcb p{font-size:13px;margin:0 0 10px;opacity:.9}#phx-case-m .pcb .pcs{font-size:11px;opacity:.65}'
   + 'html.phx-day #phx-case-m .pcb{background:#fff;color:#1c1c22}'
   + '#phx-case-m .rw .ng{font-style:normal;color:#ffb27a;font-size:11px;opacity:.8}'
+  + '#phx-case-m .rl .mk{transition:opacity .35s}#phx-case-m .rl.bl .mk{opacity:0!important;visibility:hidden}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
   + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
   + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
