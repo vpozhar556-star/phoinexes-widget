@@ -3652,6 +3652,23 @@ window.__phxTestFile = true;
   + '#phx-case-m .tp .ch{width:230px!important;height:230px!important;margin:-6px auto 0;animation:phxcFt 3.2s ease-in-out infinite}@keyframes phxcFt{0%,100%{transform:translateY(0);filter:drop-shadow(0 14px 22px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(253,75,3,.25))}50%{transform:translateY(-8px);filter:drop-shadow(0 22px 26px rgba(0,0,0,.35)) drop-shadow(0 0 30px rgba(253,75,3,.45))}}'
   + '#phx-case-m .tp .nm{font-size:24px!important;margin-top:2px}#phx-case-m .tp .pr{margin-top:6px}#phx-case-m .tp .sb{text-align:center!important}'
   + '@media (max-width:600px){#phx-case-m .tp .ch{width:150px!important;height:150px!important}#phx-case-m .tp .bk{height:30px;padding:0 10px;font-size:10px}#phx-case-m .tp .nm{font-size:18px!important}}'
+  + '#phx-case-m .iv{display:none}#phx-case-m.i .ls,#phx-case-m.i .op{display:none!important}#phx-case-m.i .iv{display:block}'
+  + '#phx-case-m .inb{height:36px!important;padding:0 14px!important;margin-right:8px;font-size:12px!important}#phx-case-m .inb b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#FD4B03;color:#fff;font:700 11px/1 Arial,sans-serif}'
+  + '#phx-case-m .fst.on{background:linear-gradient(90deg,#FD4B03,#ff8a1f);border-color:#FD4B03;color:#fff}'
+  + '#phx-case-m .by{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:10px;border-radius:14px;border:1px dashed rgba(253,75,3,.35)}'
+  + '#phx-case-m .by .kq{font:13px/1 ' + F + '}#phx-case-m .by .kq b{color:#FD4B03;font-size:17px}#phx-case-m .by .kq.pl b{display:inline-block;animation:phxcP .45s cubic-bezier(.2,1.6,.4,1)}#phx-case-m .by .bt{height:34px;padding:0 16px;font-size:11px}'
+  + '#phx-case-m .ac .mx{padding:0 16px}'
+  + '#phx-case-m .mr{display:none;flex-direction:column;gap:8px}#phx-case-m.mm .mr{display:flex}#phx-case-m.mm .op > .rl{display:none}'
+  + '#phx-case-m .mr .rl{height:112px}#phx-case-m .mr .tr{top:9px}#phx-case-m .mr .it{width:100px;height:92px}#phx-case-m .mr .it img{width:58px;height:58px}#phx-case-m .mr .it span{font-size:10px;max-height:24px}'
+  + '#phx-case-m .rc.wide{width:min(680px,94%)}#phx-case-m .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:8px 0 14px}'
+  + '#phx-case-m .rg div{padding:10px 6px;border-radius:12px;border:1px solid var(--r);background:rgba(128,128,128,.08);font-size:11px;font-weight:700;text-align:center}#phx-case-m .rg img{display:block;width:64px;height:64px;object-fit:contain;margin:0 auto 6px;filter:drop-shadow(0 0 10px var(--r))}'
+  + '#phx-case-m .rc .ef{color:#3ddc84;font-weight:700;font-size:13px;margin:-6px 0 12px}'
+  + '#phx-case-m .ivh{display:flex;align-items:center;gap:14px;margin-bottom:14px}#phx-case-m .ivh h3{margin:0;font:700 18px/1 ' + F + '}#phx-case-m .ivh .bt{height:34px;padding:0 14px;font-size:12px}'
+  + '#phx-case-m .kk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}#phx-case-m .kk div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.2);font:12px/1.3 ' + F + '}#phx-case-m .kk img{width:44px;height:44px;object-fit:contain}#phx-case-m .kk b{font-size:16px;color:#FD4B03}'
+  + '#phx-case-m .il{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:50vh;overflow:auto;padding:2px}'
+  + '#phx-case-m .il .p{padding:10px;border-radius:12px;border:1px solid rgba(128,128,128,.2);border-bottom:3px solid var(--r);background:rgba(128,128,128,.06);text-align:center;font-size:12px;font-weight:700}#phx-case-m .il img{display:block;width:70px;height:70px;object-fit:contain;margin:0 auto 6px}'
+  + '#phx-case-m .il .d{font-size:10px;font-weight:400;opacity:.6;margin-top:4px}#phx-case-m .il .s{margin-top:6px;font-size:11px;color:#ff9d1a}#phx-case-m .iv .em{padding:40px;text-align:center;opacity:.6}#phx-case-m .iv .nt{margin-top:12px;font-size:11px;opacity:.55}'
+  + '@media (max-width:600px){#phx-case-m .inb span{display:none}#phx-case-m .inb{padding:0 10px!important}#phx-case-m .kk{grid-template-columns:repeat(2,1fr)}#phx-case-m .mr .rl{height:96px}#phx-case-m .mr .it{width:80px;height:78px}#phx-case-m .mr .it img{width:44px;height:44px}#phx-case-m .ac .bt{height:36px;padding:0 12px;font-size:11px}}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
   + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
   + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
@@ -3671,64 +3688,113 @@ window.__phxTestFile = true;
   try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); }
   catch (e) { var st = document.createElement('style'); st.id = 'phx-case-css'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
 
-  var M, cur = 0, busy = false, tick;
-  function freeTxt(){ return freeLeft() ? T('Бесплатно сегодня', 'Free today') : T('Бесплатно через ', 'Free in ') + untilMid(); }
+  var M, cur = 0, busy = false, tick, multi = 1;
+  /* keys + inventory: DEMO, kept in this browser. Live version = server (balance, keys, prizes, statuses). */
+  function getJ(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function setJ(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function keys(){ var k = getJ('phxCaseKeys', null); return k && k.length === 4 ? k : [0, 0, 0, 0]; }
+  function addKeys(i, n){ var k = keys(); k[i] = Math.max(0, (k[i] || 0) + n); setJ('phxCaseKeys', k); }
+  function inv(){ return getJ('phxCaseInv', []); }
+  function save(r, ci){ var a = inv(); a.unshift({ r: r, c: ci, t: Date.now() }); if (a.length > 300) a.length = 300; setJ('phxCaseInv', a); }
+  var FAST = !!getJ('phxCaseFast', false);
+  /* completed tree (18/18) -> one SILVER key, once */
+  function treeKey(){ try { if (getJ('phxTree', []).length >= 18 && !localStorage.getItem('phxTreeKey')) { localStorage.setItem('phxTreeKey', '1'); addKeys(1, 1); return true; } } catch (e) {} return false; }
+  /* prizes that are keys / free opens turn into keys */
+  function effect(r, ci){
+    var n = r[0], m = n.match(/Ключ от кейса (\d)/);
+    if (m) { addKeys(+m[1] - 1, 1); return T('🔑 Ключ от ' + CASES[+m[1] - 1].n + ' добавлен', '🔑 ' + CASES[+m[1] - 1].n + ' key added'); }
+    m = n.match(/^(\d) бесплатн/) || (/Double Case/.test(n) ? ['', '2'] : null);
+    if (m) { addKeys(ci, +m[1]); return T('🔑 +' + m[1] + ' ключа ' + CASES[ci].n, '🔑 +' + m[1] + ' ' + CASES[ci].n + ' keys'); }
+    if (/Restart|Бесплатное открытие/.test(n)) { addKeys(ci, 1); return T('🔑 +1 ключ ' + CASES[ci].n, '🔑 +1 ' + CASES[ci].n + ' key'); }
+    return '';
+  }
+  function ldate(t){ try { return new Intl.DateTimeFormat(RU ? 'ru-RU' : 'en-GB', { timeZone: 'Europe/London', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(t)); } catch (e) { return ''; } }
+  function freeTxt(){ return freeLeft() ? T('Бесплатный ключ сегодня', 'Free key today') : T('Бесплатный ключ через ', 'Free key in ') + untilMid(); }
   function list(){
+    var k = keys();
     return CASES.map(function(c, i){
-      return '<div class="cc" data-i="' + i + '" style="--c:' + c.c + '"><div class="im"><img src="' + B + c.img + '" alt=""></div><div class="nm">' + c.n + '</div><div class="pr">' + money(c.p) + '</div>'
-        + '<div class="sb' + (i === 0 && freeLeft() ? ' ok' : '') + '">' + (i === 0 ? freeTxt() : T(ODDS[i].length + ' призов', ODDS[i].length + ' prizes')) + '</div>'
+      var fr = i === 0 && freeLeft();
+      return '<div class="cc" data-i="' + i + '" style="--c:' + c.c + '"><div class="im"><img src="' + B + c.img + '" alt=""></div><div class="nm">' + c.n + '</div><div class="pr">' + T('Ключ · ', 'Key · ') + money(c.p) + '</div>'
+        + '<div class="sb' + (fr ? ' ok' : '') + '">' + (i === 0 ? freeTxt() : '🔑 ' + T('у тебя: ', 'you have: ') + (k[i] || 0)) + '</div>'
         + '<button class="bt" type="button">' + T('Открыть', 'Open') + '</button></div>';
     }).join('');
   }
   function build(){
     M = document.createElement('div'); M.id = 'phx-case-m';
-    M.innerHTML = '<div class="bx"><div class="hd"><div class="tt">PHOINEXES <b>TREASURY</b><span class="dm">' + T('ДЕМО', 'DEMO') + '</span></div><div class="rt"><button class="snd" type="button" aria-label="sound">' + (MUTE ? '🔇' : '🔊') + '</button><button class="x" type="button" aria-label="close">×</button></div></div>'
+    M.innerHTML = '<div class="bx"><div class="hd"><div class="tt">PHOINEXES <b>TREASURY</b><span class="dm">' + T('ДЕМО', 'DEMO') + '</span></div><div class="rt">'
+      + '<button class="bt gh inb" type="button">🎁 <span>' + T('Мои призы', 'My prizes') + '</span> <b>0</b></button>'
+      + '<button class="snd fst' + (FAST ? ' on' : '') + '" type="button" title="' + T('Быстрое открытие (без анимации)', 'Fast open (skip animation)') + '">⚡</button>'
+      + '<button class="snd" type="button" aria-label="sound">' + (MUTE ? '🔇' : '🔊') + '</button><button class="x" type="button" aria-label="close">×</button></div></div>'
       + '<div class="ls"></div>'
       + '<div class="op"><div class="tp"><img class="ch" alt=""><div><div class="nm"></div><div class="pr"></div><div class="sb"></div></div><button class="bt gh bk" type="button">← ' + T('Все сундуки', 'All chests') + '</button></div>'
       + '<div class="rl bl"><div class="tr"></div><i class="mk"></i><div class="lk"><b>?</b>' + T('Открой сундук — узнаешь приз', 'Open the chest to reveal the prize') + '</div></div>'
-      + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div></div>'
+      + '<div class="mr"></div>'
+      + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gh mx" data-n="3" type="button"></button><button class="bt gh mx" data-n="5" type="button"></button><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div></div>'
+      + '<div class="by"><span class="kq"></span><button class="bt gh bu" data-n="1" type="button"></button><button class="bt gh bu" data-n="5" type="button"></button></div>'
       + '<div class="tb"></div></div>'
-      + '<div class="ft">' + T('Демо-режим: открытие для примера, средства не списываются и призы не начисляются. Шансы предварительные.', 'Demo mode: nothing is charged or credited. Odds are preliminary.') + '</div>'
+      + '<div class="iv"></div>'
+      + '<div class="ft">' + T('Демо-режим: ключи и призы для примера, средства не списываются и ничего не начисляется. Шансы предварительные.', 'Demo mode: keys and prizes are examples, nothing is charged or credited. Odds are preliminary.') + '</div>'
       + '<div class="rs"></div><div class="stg"><div class="ws"></div><div class="ry"></div><div class="fl"></div><div class="sp"></div><div class="cb"><img class="c1" alt=""><img class="c2" alt=""></div></div></div>';
     document.body.appendChild(M);
     M.addEventListener('click', function(e){
       var t = e.target;
+      if (t.closest('.fst')) { FAST = !FAST; setJ('phxCaseFast', FAST); t.closest('.fst').classList.toggle('on', FAST); return; }
       if (t.closest('.snd')) { MUTE = !MUTE; try { localStorage.setItem('phxCaseMute', MUTE ? '1' : '0'); } catch (x) {} t.closest('.snd').textContent = MUTE ? '🔇' : '🔊'; if (!MUTE) tone(880, .12, 'sine', .1); return; }
       if (t === M || t.closest('.x')) return closeM();
+      if (t.closest('.inb') || t.closest('.ip')) { if (!busy) { M.querySelector('.rs').classList.remove('on'); showInv(); } return; }
+      if (t.closest('.ib')) { M.classList.remove('i'); M.querySelector('.ls').innerHTML = list(); if (M.classList.contains('o')) goTxt(); return; }
       var cc = t.closest('.cc'); if (cc) return view(+cc.getAttribute('data-i'));
-      if (t.closest('.bk')) { if (!busy) M.classList.remove('o'); M.querySelector('.ls').innerHTML = list(); return; }
+      if (t.closest('.bk')) { if (!busy) { M.classList.remove('o', 'mm'); M.querySelector('.ls').innerHTML = list(); } return; }
       if (t.closest('.od')) { M.querySelector('.tb').classList.toggle('on'); return; }
-      if (t.closest('.go')) return spin();
-      if (t.closest('.ag')) { M.querySelector('.rs').classList.remove('on'); M.querySelector('.rl').classList.add('bl'); return spin(); }
-      if (t.closest('.cl')) { M.querySelector('.rs').classList.remove('on'); M.querySelector('.rl').classList.add('bl'); return; }
+      if (t.closest('.go')) return start(1);
+      var mx = t.closest('.mx'); if (mx) return start(+mx.getAttribute('data-n'));
+      var bu = t.closest('.bu'); if (bu) { buy(+bu.getAttribute('data-n')); return; }
+      if (t.closest('.ag')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return start(multi); }
+      if (t.closest('.cl')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return; }
     });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.documentElement.classList.contains('phx-caseon')) closeM(); });
   }
+  function blurAll(){ [].forEach.call(M.querySelectorAll('.op .rl'), function(r){ r.classList.add('bl'); }); }
+  function badge(){ var b = M.querySelector('.inb b'); if (b) b.textContent = inv().length; }
   function goTxt(){
-    var g = M.querySelector('.go'), tm = M.querySelector('.tm'), fr = cur === 0 && freeLeft();
+    var k = keys()[cur] || 0, fr = cur === 0 && freeLeft(), p = CASES[cur].p;
+    var g = M.querySelector('.go'), tm = M.querySelector('.tm');
     tm.classList.remove('wl');
     g.classList.toggle('gr', fr);
-    g.textContent = fr ? T('Открыть бесплатно', 'Open for free') : T('Открыть · ', 'Open · ') + money(CASES[cur].p);
-    tm.textContent = cur === 0 && !fr ? T('Бесплатное открытие через ', 'Next free open in ') + untilMid() + T(' (по Лондону)', ' (London time)') : '';
-    var sb = M.querySelector('.tp .sb'); sb.className = 'sb' + (cur === 0 && fr ? ' ok' : ''); sb.textContent = cur === 0 ? freeTxt() : T(ODDS[cur].length + ' призов', ODDS[cur].length + ' prizes');
+    g.textContent = fr ? T('Открыть бесплатно', 'Open for free') : (k > 0 ? T('Открыть · 🔑 1', 'Open · 🔑 1') : T('Нужен ключ 🔑', 'Key needed 🔑'));
+    g.disabled = busy || (!fr && k < 1);
+    [].forEach.call(M.querySelectorAll('.mx'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = T('Открыть ×', 'Open ×') + n + ' · 🔑 ' + n; b.disabled = busy || k < n; });
+    M.querySelector('.kq').innerHTML = '🔑 ' + T('Ключей ', 'Keys ') + CASES[cur].n + ': <b>' + k + '</b>';
+    [].forEach.call(M.querySelectorAll('.bu'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = (n === 1 ? T('Купить ключ', 'Buy key') : T('Купить 5 ключей', 'Buy 5 keys')) + ' · ' + money(p * n); b.disabled = busy; });
+    tm.textContent = cur === 0 && !fr ? T('Бесплатный ключ через ', 'Next free key in ') + untilMid() + T(' (по Лондону)', ' (London time)') : '';
+    var sb = M.querySelector('.tp .sb'); sb.className = 'sb' + (fr ? ' ok' : ''); sb.textContent = cur === 0 ? freeTxt() : T(ODDS[cur].length + ' призов', ODDS[cur].length + ' prizes');
+    badge();
+  }
+  function buy(n){
+    if (busy) return; ac();
+    addKeys(cur, n); /* DEMO: no payment. Live: request to server, charge balance, then add keys */
+    tone(1320, .12, 'triangle', .1); tone(1760, .16, 'sine', .08, .08);
+    goTxt();
+    var q = M.querySelector('.kq'); q.classList.remove('pl'); void q.offsetWidth; q.classList.add('pl');
   }
   function cell(r){ return '<div class="it" style="--r:' + RAR[rar(r[3])][2] + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span></div>'; }
   var WIN = 84;
-  function strip(win){
+  function stripIn(tr, win){
     var rows = ODDS[cur], h = '';
     for (var i = 0; i < 96; i++) h += cell(i === WIN && win ? win : tease(rows));
-    var tr = M.querySelector('.tr'); tr.style.transition = 'none'; tr.style.transform = 'translateX(0)'; tr.innerHTML = h;
+    tr.style.transition = 'none'; tr.style.transform = 'translateX(0)'; tr.innerHTML = h;
   }
+  function park(rl){ var tr = rl.querySelector('.tr'), w = tr.firstChild.offsetWidth + 8; tr.style.transform = 'translateX(' + Math.round(rl.offsetWidth / 2 - 6 * w - (w - 8) / 2) + 'px)'; }
   function view(i){
     cur = i; var c = CASES[i]; try { new Image().src = openImg(c); } catch (e) {}
-    M.classList.add('o'); M.querySelector('.ch').src = B + c.img;
-    M.querySelector('.tp .nm').textContent = c.n; M.querySelector('.tp .pr').textContent = money(c.p);
+    M.classList.remove('i', 'mm'); M.classList.add('o'); M.querySelector('.ch').src = B + c.img;
+    M.querySelector('.tp .nm').textContent = c.n; M.querySelector('.tp .pr').textContent = T('Ключ · ', 'Key · ') + money(c.p);
     M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="gr2">' + ODDS[i].map(function(r){
       var k = rar(r[3]); return '<div class="rw" style="--r:' + RAR[k][2] + '" title="' + T(RAR[k][0], RAR[k][1]) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span><b>' + pct(r[3]) + '</b></div>';
     }).join('') + '</div><div class="nt">' + T('Предварительные шансы (демо). Финальные шансы утверждает компания.', 'Preliminary odds (demo). Final odds are set by the company.') + '</div>';
-    strip(null); goTxt(); M.querySelector('.rl').classList.add('bl');
-    var tr = M.querySelector('.tr'), rl = M.querySelector('.rl'), it = tr.firstChild, w = it.offsetWidth + 8;
-    tr.style.transform = 'translateX(' + Math.round(rl.offsetWidth / 2 - 6 * w - w / 2) + 'px)';
+    var rl = M.querySelector('.op > .rl'); stripIn(rl.querySelector('.tr'), null); rl.classList.add('bl'); park(rl);
+    M.querySelector('.mr').innerHTML = '';
+    goTxt();
   }
   function sparks(el, col){
     var h = '';
@@ -3740,33 +3806,45 @@ window.__phxTestFile = true;
     var sg = M.querySelector('.stg'), c = CASES[cur];
     sg.querySelector('.c1').src = B + c.img; sg.querySelector('.c2').src = openImg(c);
     sparks(sg.querySelector('.sp'), '#ffcf6a');
-    var wsh = WISH[Math.floor(Math.random() * WISH.length)]; window.__phxWish = T(wsh[0], wsh[1]);
-    sg.querySelector('.ws').textContent = window.__phxWish;
+    sg.querySelector('.ws').textContent = window.__phxWish || '';
     sg.className = 'stg'; void sg.offsetWidth; sg.className = 'stg on';
     setTimeout(function(){ sg.classList.add('sh'); SND.rattle(); }, 450);
     setTimeout(function(){ sg.classList.remove('sh'); sg.classList.add('op'); void sg.offsetWidth; sg.classList.add('go2'); SND.open(); }, 1700);
     setTimeout(function(){ sg.classList.add('out'); }, 2900);
     setTimeout(function(){ sg.className = 'stg'; cb(); }, 3350);
   }
-  function spin(){
-    if (busy) return; busy = true;
-    if (cur === 0 && freeLeft()) useFree();
-    ac();
-    var win = pick(ODDS[cur]); strip(win);
-    M.querySelector('.go').disabled = true; M.querySelector('.bk').disabled = true;
-    intro(function(){ roll(win); });
+  function start(n){
+    if (busy) return;
+    var k = keys()[cur] || 0, fr = n === 1 && cur === 0 && freeLeft();
+    if (!fr && k < n) return;
+    busy = true; multi = n; ac();
+    if (fr) useFree(); else addKeys(cur, -n);
+    var wins = []; for (var i = 0; i < n; i++) wins.push(pick(ODDS[cur]));
+    var wsh = WISH[Math.floor(Math.random() * WISH.length)]; window.__phxWish = T(wsh[0], wsh[1]);
+    M.classList.toggle('mm', n > 1);
+    goTxt(); M.querySelector('.bk').disabled = true;
+    var rows, mr = M.querySelector('.mr');
+    if (n === 1) { rows = [M.querySelector('.op > .rl')]; mr.innerHTML = ''; }
+    else {
+      var h = ''; for (var j = 0; j < n; j++) h += '<div class="rl bl"><div class="tr"></div><i class="mk"></i></div>';
+      mr.innerHTML = h; rows = [].slice.call(mr.children);
+    }
+    rows.forEach(function(rl, j){ stripIn(rl.querySelector('.tr'), wins[j]); park(rl); });
+    function go(){
+      var tmw = M.querySelector('.tm'); tmw.textContent = window.__phxWish; tmw.classList.add('wl');
+      var done = 0;
+      rows.forEach(function(rl, j){ roll(rl, wins[j], (FAST ? 1300 : (n > 1 ? 6000 : 8500)) + j * (FAST ? 120 : 450), j === n - 1, function(){ if (++done === n) finish(wins); }); });
+    }
+    if (FAST) { SND.open(); go(); } else intro(go);
   }
-  function roll(win){
-    var tr = M.querySelector('.tr'), rl = M.querySelector('.rl'), mk = M.querySelector('.mk'), cells = tr.children, w = cells[0].offsetWidth + 8, cw = w - 8;
+  function roll(rl, win, D, snd, cb){
+    var tr = rl.querySelector('.tr'), mk = rl.querySelector('.mk'), cells = tr.children, w = cells[0].offsetWidth + 8, cw = w - 8;
     var mid = rl.offsetWidth / 2, start = mid - 6 * w - cw / 2;
     /* stop near the right edge of the prize cell: the next one "almost" comes */
-    var frac = 0.8 + Math.random() * 0.14;
-    var end = mid - (WIN * w + cw * frac);
-    var D = 8500, t0 = 0, last = -1;
+    var frac = 0.8 + Math.random() * 0.14, end = mid - (WIN * w + cw * frac), t0 = 0, last = -1;
     function ease(x){ return 1 - Math.pow(1 - x, 4.2); }
     tr.style.transition = 'none'; tr.style.transform = 'translateX(' + start + 'px)';
     rl.classList.remove('bl');
-    var tmw = M.querySelector('.tm'); tmw.textContent = window.__phxWish || ''; tmw.classList.add('wl');
     function step(ts){
       if (!t0) t0 = ts;
       var p = Math.min(1, (ts - t0) / D), x = start + (end - start) * ease(p);
@@ -3776,31 +3854,61 @@ window.__phxTestFile = true;
         if (last >= 0 && cells[last]) cells[last].classList.remove('on');
         cells[idx].classList.add('on'); last = idx;
         mk.classList.remove('tk'); void mk.offsetWidth; mk.classList.add('tk');
-        SND.tick();
+        if (snd) SND.tick();
       }
       if (p < 1) requestAnimationFrame(step);
-      else setTimeout(function(){
-        cells[WIN].classList.add('wn');
-        setTimeout(function(){ busy = false; M.querySelector('.go').disabled = false; M.querySelector('.bk').disabled = false; goTxt(); result(win); }, 900);
-      }, 250);
+      else setTimeout(function(){ cells[WIN].classList.add('wn'); cb(); }, 250);
     }
     requestAnimationFrame(step);
   }
-  function result(r){
-    var k = rar(r[3]), rs = M.querySelector('.rs');
-    rs.innerHTML = '<div class="rc" style="--r:' + RAR[k][2] + '"><img src="' + ic(r[2]) + '" alt=""><div class="rr">' + T(RAR[k][0], RAR[k][1]) + ' · ' + pct(r[3]) + '</div><div class="rn">' + T(r[0], r[1]) + '</div><div class="rd">' + T('Демо — приз не начисляется', 'Demo — prize is not credited') + '</div>'
-      + '<div class="ac" style="margin:0"><button class="bt ag" type="button">' + T('Ещё раз', 'Again') + '</button><button class="bt gh cl" type="button">' + T('Закрыть', 'Close') + '</button></div></div>';
-    rs.insertAdjacentHTML('afterbegin', '<div class="ry" style="--rc:' + RAR[k][2] + '66"></div><div class="sp"></div>');
-    sparks(rs.querySelector('.sp'), RAR[k][2]);
-    SND.win(k);
+  function finish(wins){
+    setTimeout(function(){
+      var efs = [];
+      wins.forEach(function(r){ save(r, cur); var e = effect(r, cur); if (e) efs.push(e); });
+      busy = false; M.querySelector('.bk').disabled = false; goTxt(); result(wins, efs);
+    }, FAST ? 350 : 900);
+  }
+  function result(wins, efs){
+    var best = 0; wins.forEach(function(r){ best = Math.max(best, rar(r[3])); });
+    var rs = M.querySelector('.rs'), body;
+    if (wins.length === 1) {
+      var r = wins[0], k = rar(r[3]);
+      body = '<img src="' + ic(r[2]) + '" alt=""><div class="rr">' + T(RAR[k][0], RAR[k][1]) + ' · ' + pct(r[3]) + '</div><div class="rn">' + T(r[0], r[1]) + '</div>';
+    } else {
+      body = '<div class="rn">' + T('Твои призы ×', 'Your prizes ×') + wins.length + '</div><div class="rg">' + wins.map(function(r){ var k = rar(r[3]); return '<div style="--r:' + RAR[k][2] + '"><img src="' + ic(r[2]) + '" alt="">' + T(r[0], r[1]) + '</div>'; }).join('') + '</div>';
+    }
+    var kk = keys()[cur] || 0, can = multi === 1 ? (kk >= 1 || (cur === 0 && freeLeft())) : kk >= multi;
+    rs.innerHTML = '<div class="ry" style="--rc:' + RAR[best][2] + '66"></div><div class="sp"></div><div class="rc' + (wins.length > 1 ? ' wide' : '') + '" style="--r:' + RAR[best][2] + '">' + body
+      + (efs.length ? '<div class="ef">' + efs.join(' · ') + '</div>' : '')
+      + '<div class="rd">' + T('Демо — приз сохранён в «Мои призы», но не начисляется', 'Demo — saved to «My prizes», not credited') + '</div>'
+      + '<div class="ac" style="margin:0">' + (can ? '<button class="bt ag" type="button">' + T('Ещё раз', 'Again') + (multi > 1 ? ' ×' + multi : '') + '</button>' : '')
+      + '<button class="bt gh ip" type="button">🎁 ' + T('Мои призы', 'My prizes') + '</button><button class="bt gh cl" type="button">' + T('Закрыть', 'Close') + '</button></div></div>';
+    sparks(rs.querySelector('.sp'), RAR[best][2]);
+    SND.win(best);
     rs.classList.remove('go2'); rs.classList.add('on'); void rs.offsetWidth; rs.classList.add('go2');
+  }
+  function showInv(){
+    M.classList.add('i');
+    var k = keys(), a = inv();
+    M.querySelector('.iv').innerHTML = '<div class="ivh"><button class="bt gh ib" type="button">← ' + T('Назад', 'Back') + '</button><h3>🎁 ' + T('Мои призы', 'My prizes') + '</h3></div>'
+      + '<div class="kk">' + CASES.map(function(c, i){ return '<div><img src="' + B + c.img + '" alt=""><span>' + c.n + '<br><b>🔑 ' + (k[i] || 0) + '</b></span></div>'; }).join('') + '</div>'
+      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rar(p.r[3]); return '<div class="p" style="--r:' + RAR[q][2] + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div><div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div></div>'; }).join('') + '</div>'
+        : '<div class="em">' + T('Пока пусто — открой сундук!', 'Nothing yet — open a chest!') + '</div>')
+      + '<div class="nt">' + T('Демо: список хранится в этом браузере. В рабочей версии призы, ключи и статусы будут с сервера.', 'Demo: kept in this browser. In the live version prizes, keys and statuses come from the server.') + '</div>';
   }
   function openM(i){
     if (!M) build();
     M.style.display = ''; document.documentElement.classList.add('phx-caseon');
-    M.querySelector('.ls').innerHTML = list(); M.classList.remove('o'); M.querySelector('.rs').classList.remove('on');
+    M.querySelector('.ls').innerHTML = list(); M.classList.remove('o', 'i', 'mm'); M.querySelector('.rs').classList.remove('on');
+    badge();
     if (typeof i === 'number') view(i);
-    clearInterval(tick); tick = setInterval(function(){ if (!M || M.style.display === 'none') return; if (M.classList.contains('o')) { if (!busy) goTxt(); } else { var s = M.querySelector('.cc .sb'); if (s) { s.textContent = freeTxt(); s.className = 'sb' + (freeLeft() ? ' ok' : ''); } } }, 1000);
+    if (treeKey()) {
+      var rs = M.querySelector('.rs');
+      rs.innerHTML = '<div class="ry" style="--rc:#3ddc8466"></div><div class="sp"></div><div class="rc" style="--r:#3ddc84"><img src="' + B + CASES[1].img + '" alt=""><div class="rr">PHOINEXES TREE</div><div class="rn">' + T('Ёлка собрана! 🎄', 'Tree completed! 🎄') + '</div><div class="ef">' + T('🔑 Ключ от SILVER в подарок', '🔑 A SILVER key as a gift') + '</div><div class="ac" style="margin:0"><button class="bt cl" type="button">' + T('Отлично', 'Great') + '</button></div></div>';
+      sparks(rs.querySelector('.sp'), '#3ddc84'); rs.classList.add('on'); void rs.offsetWidth; rs.classList.add('go2');
+      M.querySelector('.ls').innerHTML = list();
+    }
+    clearInterval(tick); tick = setInterval(function(){ if (!M || M.style.display === 'none') return; if (M.classList.contains('o') && !M.classList.contains('i')) { if (!busy) goTxt(); } else { var s = M.querySelector('.cc .sb'); if (s) { s.textContent = freeTxt(); s.className = 'sb' + (freeLeft() ? ' ok' : ''); } } }, 1000);
   }
   function closeM(){ if (busy) return; if (M) M.style.display = 'none'; document.documentElement.classList.remove('phx-caseon'); clearInterval(tick); }
   window.phxCasesOpen = openM;
