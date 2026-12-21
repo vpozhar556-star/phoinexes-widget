@@ -3681,6 +3681,30 @@ window.__phxTestFile = true;
   + '@media (max-width:600px){#phx-case-m .inb span{display:none}#phx-case-m .inb{padding:0 10px!important}#phx-case-m .kk{grid-template-columns:repeat(2,1fr)}#phx-case-m .mr .rl{height:96px}#phx-case-m .mr .it{width:80px;height:78px}#phx-case-m .mr .it img{width:44px;height:44px}#phx-case-m .ac .bt{height:36px;padding:0 12px;font-size:11px}}'
   + '#phx-case-m .il .s.ok{color:#3ddc84;font-weight:700}#phx-case-m .il .s.dn{color:#9aa3ad}#phx-case-m .il .us{height:32px;padding:0 18px;margin-top:8px;font-size:11px}'
   + '#phx-case-m .ac .fs{padding:0 18px}'
+  + '#phx-case-m .bx{width:min(1200px,100%)}#phx-case-m .ls,#phx-case-m .by{display:none!important}'
+  + '#phx-case-m.o .op{display:grid!important;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}#phx-case-m.i .op{display:none!important}#phx-case-m .op .mn{min-width:0}'
+  + '#phx-case-m .tp .bk{display:none!important}#phx-case-m .tp{margin-bottom:6px!important}'
+  + '#phx-case-m .tp .nm{font-size:42px!important;letter-spacing:3px;background:linear-gradient(180deg,#fff3c4,#ffb340 55%,#e07a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(253,140,30,.45))}'
+  + 'html.phx-day #phx-case-m .tp .nm{background:linear-gradient(180deg,#ffb340,#e05a00);-webkit-background-clip:text;background-clip:text;filter:none}'
+  + '#phx-case-m .stage{position:relative;width:100%;height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden}'
+  + '#phx-case-m .stage .ray{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;background:repeating-conic-gradient(rgba(255,170,60,.22) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);animation:phxcR 40s linear infinite;pointer-events:none}'
+  + '#phx-case-m .stage:after{content:"";position:absolute;left:50%;bottom:10px;width:300px;height:44px;margin-left:-150px;border-radius:50%;border:2px solid rgba(255,170,60,.75);box-shadow:0 0 30px rgba(253,75,3,.7),inset 0 0 20px rgba(253,75,3,.5);background:radial-gradient(ellipse,rgba(253,75,3,.35),transparent 70%);z-index:0}'
+  + '#phx-case-m .tp .stage .ch{position:relative;z-index:2;width:250px!important;height:250px!important;margin:0 0 18px!important}'
+  + '#phx-case-m .tp .ch.swp{animation:phxcSw .45s cubic-bezier(.2,1.3,.4,1),phxcFt 3.2s ease-in-out .45s infinite}@keyframes phxcSw{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}'
+  + '#phx-case-m .sd{position:absolute;top:50%;width:140px;height:140px;object-fit:contain;margin-top:-62px;opacity:.42;filter:saturate(.6) brightness(.75);cursor:pointer;transition:.25s;z-index:1}#phx-case-m .sd:hover{opacity:.85;filter:none}'
+  + '#phx-case-m .sd.pv{left:calc(50% - 320px)}#phx-case-m .sd.nx{right:calc(50% - 320px)}'
+  + '#phx-case-m .ar{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(253,75,3,.65);background:rgba(20,20,24,.65);color:#FD4B03;font:400 28px/1 Arial,sans-serif;cursor:pointer;z-index:3;transition:.2s}#phx-case-m .ar:hover{background:#FD4B03;color:#fff}#phx-case-m .ar.l{left:6px}#phx-case-m .ar.r{right:6px}'
+  + 'html.phx-day #phx-case-m .ar{background:rgba(255,255,255,.85)}'
+  + '#phx-case-m .dots{display:flex;gap:7px;justify-content:center;margin:2px 0 6px}#phx-case-m .dots i{width:9px;height:9px;border-radius:50%;background:rgba(128,128,128,.4);cursor:pointer;transition:.2s}#phx-case-m .dots i.on{background:#FD4B03;box-shadow:0 0 8px #FD4B03;width:22px;border-radius:5px}'
+  + '#phx-case-m .ac .go{height:56px!important;min-width:320px;font-size:18px!important;letter-spacing:1.5px;border-radius:0!important;padding:0 44px!important;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}'
+  + '#phx-case-m .kp{position:sticky;top:0;border-radius:18px;border:1px solid rgba(253,75,3,.45);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));padding:14px}html.phx-day #phx-case-m .kp{background:linear-gradient(180deg,#fff,#fbf6f2)}'
+  + '#phx-case-m .kp h4{margin:2px 0 12px;text-align:center;font:700 24px/1 ' + F + ';letter-spacing:3px;background:linear-gradient(180deg,#fff3c4,#ffb340 55%,#e07a00);-webkit-background-clip:text;background-clip:text;color:transparent}'
+  + '#phx-case-m .kr{display:grid;grid-template-columns:60px 1fr auto;gap:8px;align-items:center;padding:8px;border-radius:12px;border:1px solid rgba(128,128,128,.22);margin-bottom:8px;cursor:pointer;transition:.2s}#phx-case-m .kr:hover{border-color:rgba(253,75,3,.6)}#phx-case-m .kr.on{border-color:#FD4B03;box-shadow:0 0 16px rgba(253,75,3,.35)}'
+  + '#phx-case-m .kr img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}#phx-case-m .kr .kn{font:700 12.5px/1.2 ' + F + '}#phx-case-m .kr .ks{font-size:10.5px;opacity:.65;margin-top:3px}'
+  + '#phx-case-m .kr .kc{display:inline-block;margin-top:6px;font:700 12px/1 ' + F + ';color:#FD4B03;padding:3px 8px;border-radius:8px;border:1px solid rgba(253,75,3,.5)}#phx-case-m .kr .kc.pl{animation:phxcP .45s cubic-bezier(.2,1.6,.4,1)}'
+  + '#phx-case-m .kr .kb{display:flex;flex-direction:column;gap:5px}#phx-case-m .kr .kb .bt{height:32px;padding:0 10px;font-size:11px;min-width:86px}#phx-case-m .kr .kb .b5{height:24px;font-size:9.5px;background:transparent;color:inherit;border:1px solid rgba(253,75,3,.5);box-shadow:none}'
+  + '#phx-case-m .kp .tot{text-align:center;font-size:11px;opacity:.65;margin-top:4px}'
+  + '@media (max-width:900px){#phx-case-m.o .op{grid-template-columns:1fr}#phx-case-m .kp{position:static}#phx-case-m .sd{display:none}#phx-case-m .stage{height:210px}#phx-case-m .tp .stage .ch{width:180px!important;height:180px!important}#phx-case-m .stage:after{width:210px;margin-left:-105px}#phx-case-m .ac .go{min-width:0;width:100%}#phx-case-m .tp .nm{font-size:30px!important}}'
   + '#phx-case-m .ac{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:16px}'
   + '#phx-case-m .tm{width:100%;text-align:center;font-size:12px;opacity:.7}'
   + '#phx-case-m .tb{margin-top:18px;display:none}#phx-case-m .tb.on{display:block}'
@@ -3747,12 +3771,14 @@ window.__phxTestFile = true;
       + '<button class="snd fst' + (FAST ? ' on' : '') + '" type="button" title="' + T('Быстрое открытие (без анимации)', 'Fast open (skip animation)') + '">⚡</button>'
       + '<button class="snd" type="button" aria-label="sound">' + (MUTE ? '🔇' : '🔊') + '</button><button class="x" type="button" aria-label="close">×</button></div></div>'
       + '<div class="ls"></div>'
-      + '<div class="op"><div class="tp"><img class="ch" alt=""><div><div class="nm"></div><div class="pr"></div><div class="sb"></div></div><button class="bt gh bk" type="button">← ' + T('Все сундуки', 'All chests') + '</button></div>'
+      + '<div class="op"><div class="mn"><div class="tp"><div class="inf"><div class="nm"></div><div class="pr"></div><div class="sb"></div></div>'
+      + '<div class="stage"><div class="ray"></div><img class="sd pv" alt=""><img class="ch" alt=""><img class="sd nx" alt=""><button class="ar l" type="button" aria-label="prev">‹</button><button class="ar r" type="button" aria-label="next">›</button></div>'
+      + '<div class="dots">' + CASES.map(function(c, i){ return '<i data-i="' + i + '"></i>'; }).join('') + '</div><button class="bt gh bk" type="button">←</button></div>'
       + '<div class="rl bl"><div class="tr"></div><i class="mk"></i><div class="lk"><b>?</b>' + T('Открой сундук — узнаешь приз', 'Open the chest to reveal the prize') + '</div></div>'
       + '<div class="mr"></div>'
       + '<div class="ac"><button class="bt go" type="button"></button><button class="bt gr fs" type="button"></button><button class="bt gh mx" data-n="3" type="button"></button><button class="bt gh mx" data-n="5" type="button"></button><button class="bt gh od" type="button">' + T('Шансы', 'Odds') + '</button><div class="tm"></div></div>'
       + '<div class="by"><span class="kq"></span><button class="bt gh bu" data-n="1" type="button"></button><button class="bt gh bu" data-n="5" type="button"></button></div>'
-      + '<div class="tb"></div></div>'
+      + '<div class="tb"></div></div><div class="kp"></div></div>'
       + '<div class="iv"></div>'
       + '<div class="ft">' + T('Демо-режим: ключи и призы для примера, средства не списываются и ничего не начисляется. Шансы предварительные.', 'Demo mode: keys and prizes are examples, nothing is charged or credited. Odds are preliminary.') + '</div>'
       + '<div class="rs"></div><div class="stg"><div class="ws"></div><div class="ry"></div><div class="fl"></div><div class="sp"></div><div class="cb"><img class="c1" alt=""><img class="c2" alt=""></div></div></div>';
@@ -3767,11 +3793,15 @@ window.__phxTestFile = true;
       var cc = t.closest('.cc'); if (cc) return view(+cc.getAttribute('data-i'));
       if (t.closest('.bk')) { if (!busy) { M.classList.remove('o', 'mm'); M.querySelector('.ls').innerHTML = list(); } return; }
       if (t.closest('.od')) { M.querySelector('.tb').classList.toggle('on'); return; }
+      var kb = t.closest('.kbuy'); if (kb) { buyK(+kb.getAttribute('data-i'), +kb.getAttribute('data-n')); return; }
+      var kr = t.closest('.kr'); if (kr) { if (!busy) view(+kr.getAttribute('data-i')); return; }
+      if (t.closest('.ar.l') || t.closest('.sd.pv')) { if (!busy) view((cur + 3) % 4); return; }
+      if (t.closest('.ar.r') || t.closest('.sd.nx')) { if (!busy) view((cur + 1) % 4); return; }
+      var dt = t.closest('.dots i'); if (dt) { if (!busy) view(+dt.getAttribute('data-i')); return; }
       if (t.closest('.fs')) return start(1, true);
       var us = t.closest('.us'); if (us) { if (busy) return; var a = inv(), ii = +us.getAttribute('data-i'); if (!a[ii]) return; view(a[ii].c); return start(1, true, ii); }
       if (t.closest('.go')) return start(1);
       var mx = t.closest('.mx'); if (mx) return start(+mx.getAttribute('data-n'));
-      var bu = t.closest('.bu'); if (bu) { buy(+bu.getAttribute('data-n')); return; }
       if (t.closest('.ag')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return start(multi, lastSpin); }
       if (t.closest('.cl')) { M.querySelector('.rs').classList.remove('on'); blurAll(); return; }
     });
@@ -3788,18 +3818,26 @@ window.__phxTestFile = true;
     g.disabled = busy || (!fr && k < 1);
     var sN = spins(cur), fsb = M.querySelector('.fs'); fsb.style.display = sN > 0 ? '' : 'none'; fsb.textContent = T('🎟 Бесплатный прокрут', '🎟 Free spin') + ' (' + sN + ')'; fsb.disabled = busy;
     [].forEach.call(M.querySelectorAll('.mx'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = T('Открыть ×', 'Open ×') + n + ' · 🔑 ' + n; b.disabled = busy || k < n; });
-    M.querySelector('.kq').innerHTML = '🔑 ' + T('Ключей ', 'Keys ') + CASES[cur].n + ': <b>' + k + '</b>';
-    [].forEach.call(M.querySelectorAll('.bu'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = (n === 1 ? T('Купить ключ', 'Buy key') : T('Купить 5 ключей', 'Buy 5 keys')) + ' · ' + money(p * n); b.disabled = busy; });
+    var ka = keys(), sig = ka.join(',') + '|' + cur + '|' + busy;
+    var kp = M.querySelector('.kp');
+    if (kp.getAttribute('data-s') !== sig) {
+      kp.setAttribute('data-s', sig);
+      kp.innerHTML = '<h4>' + T('КЛЮЧИ', 'KEYS') + '</h4>' + CASES.map(function(c, i){
+        return '<div class="kr' + (i === cur ? ' on' : '') + '" data-i="' + i + '"><img src="' + B + 'k' + (i + 1) + '.webp" alt=""><div><div class="kn">' + T('Ключ ' + c.n, c.n + ' key') + '</div><div class="ks">' + T('открывает 1 сундук ', 'opens 1 ') + c.n + '</div><span class="kc">🔑 ×' + (ka[i] || 0) + '</span></div>'
+          + '<div class="kb"><button class="bt kbuy" data-i="' + i + '" data-n="1" type="button"' + (busy ? ' disabled' : '') + '>' + money(c.p) + '</button><button class="bt kbuy b5" data-i="' + i + '" data-n="5" type="button"' + (busy ? ' disabled' : '') + '>×5 · ' + money(c.p * 5) + '</button></div></div>';
+      }).join('') + '<div class="tot">' + T('1 ключ = 1 открытие сундука. Демо: без оплаты.', '1 key = 1 chest opening. Demo: no payment.') + '</div>';
+    }
+    [].forEach.call(M.querySelectorAll('.ar,.sd'), function(b){ b.style.pointerEvents = busy ? 'none' : ''; });
     tm.textContent = cur === 0 && !fr ? T('Бесплатный ключ через ', 'Next free key in ') + untilMid() + T(' (по Лондону)', ' (London time)') : '';
     var sb = M.querySelector('.tp .sb'); sb.className = 'sb' + (fr ? ' ok' : ''); sb.textContent = cur === 0 ? freeTxt() : T(ODDS[cur].length + ' призов', ODDS[cur].length + ' prizes');
     badge();
   }
-  function buy(n){
+  function buyK(i, n){
     if (busy) return; ac();
-    addKeys(cur, n); /* DEMO: no payment. Live: request to server, charge balance, then add keys */
+    addKeys(i, n); /* DEMO: no payment. Live: request to server, charge balance, then add keys */
     tone(1320, .12, 'triangle', .1); tone(1760, .16, 'sine', .08, .08);
     goTxt();
-    var q = M.querySelector('.kq'); q.classList.remove('pl'); void q.offsetWidth; q.classList.add('pl');
+    var q = M.querySelector('.kr[data-i="' + i + '"] .kc'); if (q) { q.classList.remove('pl'); void q.offsetWidth; q.classList.add('pl'); }
   }
   function cell(r){ return '<div class="it" style="--r:' + RAR[rar(r[3])][2] + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span></div>'; }
   var WIN = 84;
@@ -3811,7 +3849,9 @@ window.__phxTestFile = true;
   function park(rl){ var tr = rl.querySelector('.tr'), w = tr.firstChild.offsetWidth + 8; tr.style.transform = 'translateX(' + Math.round(rl.offsetWidth / 2 - 6 * w - (w - 8) / 2) + 'px)'; }
   function view(i){
     cur = i; var c = CASES[i]; try { new Image().src = openImg(c); } catch (e) {}
-    M.classList.remove('i', 'mm'); M.classList.add('o'); M.querySelector('.ch').src = B + c.img;
+    M.classList.remove('i', 'mm'); M.classList.add('o'); var chI = M.querySelector('.ch'); chI.src = B + c.img; chI.classList.remove('swp'); void chI.offsetWidth; chI.classList.add('swp');
+    M.querySelector('.sd.pv').src = B + CASES[(i + 3) % 4].img; M.querySelector('.sd.nx').src = B + CASES[(i + 1) % 4].img;
+    [].forEach.call(M.querySelectorAll('.dots i'), function(d, q){ d.classList.toggle('on', q === i); });
     M.querySelector('.tp .nm').textContent = c.n; M.querySelector('.tp .pr').textContent = T('Ключ · ', 'Key · ') + money(c.p);
     M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="gr2">' + ODDS[i].map(function(r){
       var k = rar(r[3]); return '<div class="rw" style="--r:' + RAR[k][2] + '" title="' + T(RAR[k][0], RAR[k][1]) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span><b>' + pct(r[3]) + '</b></div>';
@@ -3930,7 +3970,7 @@ window.__phxTestFile = true;
     M.style.display = ''; document.documentElement.classList.add('phx-caseon');
     M.querySelector('.ls').innerHTML = list(); M.classList.remove('o', 'i', 'mm'); M.querySelector('.rs').classList.remove('on');
     badge();
-    if (typeof i === 'number') view(i);
+    view(typeof i === 'number' ? i : cur);
     if (treeKey()) {
       var rs = M.querySelector('.rs');
       rs.innerHTML = '<div class="ry" style="--rc:#3ddc8466"></div><div class="sp"></div><div class="rc" style="--r:#3ddc84"><img src="' + B + CASES[1].img + '" alt=""><div class="rr">PHOINEXES TREE</div><div class="rn">' + T('Ёлка собрана! 🎄', 'Tree completed! 🎄') + '</div><div class="ef">' + T('🔑 Ключ FLAME в подарок', '🔑 A FLAME key as a gift') + '</div><div class="ac" style="margin:0"><button class="bt cl" type="button">' + T('Отлично', 'Great') + '</button></div></div>';
