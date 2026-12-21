@@ -3444,11 +3444,11 @@ window.__phxTestFile = true;
       h += '<span class="s' + (!on && d === TD ? ' td' : '') + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%">' + (on ? '<img src="' + img(i) + '" alt="' + T(NAMES[i][0], NAMES[i][1]) + '">' : '<em>' + d + '</em>') + '</span>'; }
     if (!ENDED && TD >= 12 && g.indexOf(12) < 0) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
     h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
-    h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 07.01 и открой Secret Plan', 'ornaments on the tree · collect all 18 by 07.01 to unlock the Secret Plan') + '</div>';
+    h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 07.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 07.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
     h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span class="' + (g.indexOf(j + 1) >= 0 ? 'on' : '') + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : (j + 1)) + '</span>'; h += '</div>';
     h += '<div class="br"><i style="width:' + Math.round(n / N * 100) + '%"></i></div><div class="dy"><span>' + (ENDED ? T('АКЦИЯ ЗАВЕРШЕНА', 'PROMO ENDED') : T('ДЕНЬ ', 'DAY ') + TD + T(' ИЗ ', ' OF ') + N) + '</span><span>' + T('ДО 07.01', 'UNTIL 07.01') + '</span></div>';
     if (all) {
-      h += '<div class="hn"><em>SECRET PLAN</em><p>' + T('Все 18 подарков собраны! Ваш промокод на Secret Plan:', 'All 18 gifts collected! Your Secret Plan promo code:') + '</p><div class="cd">PHX-TEST-CODE</div><p>' + T('Активируйте его в кабинете. (В тесте код ненастоящий.)', 'Activate it in your cabinet. (Test code, not real.)') + '</p></div>';
+      h += '<div class="hn"><em>SECRET PLAN</em><p>' + T('Все 18 подарков собраны! Ваш промокод на Secret Plan:', 'All 18 gifts collected! Your Secret Plan promo code:') + '</p><div class="cd">PHX-TEST-CODE</div><p>' + T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK уже ждут в Сокровищнице! (В тесте код ненастоящий.)', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys are waiting in the Treasury! (Test code, not real.)') + '</p></div>';
     } else if (!ENDED) {
       var ms = missed(), tdDone = g.indexOf(TD) >= 0;
       h += '<div class="hn"><em>' + T('ПОДСКАЗКА ДНЯ', 'HINT OF THE DAY') + '</em><p>' + (tdDone ? T('Сегодняшний подарок уже на ёлке! Следующий появится завтра.', 'Today\u2019s gift is already on the tree! The next one appears tomorrow.') : T(DAYS[TD - 1][4], DAYS[TD - 1][5])) + '</p>';
@@ -3785,8 +3785,8 @@ window.__phxTestFile = true;
   }
   var lastSpin = false;
   var FAST = !!getJ('phxCaseFast', false);
-  /* completed tree (18/18) -> one FLAME key, once */
-  function treeKey(){ try { if (getJ('phxTree', []).length >= 18 && !localStorage.getItem('phxTreeKey')) { localStorage.setItem('phxTreeKey', '1'); addKeys(1, 1); return true; } } catch (e) {} return false; }
+  /* completed tree (18/18) -> 10 SPARK keys, once */
+  function treeKey(){ try { if (getJ('phxTree', []).length >= 18 && !localStorage.getItem('phxTreeKey')) { localStorage.setItem('phxTreeKey', '1'); addKeys(0, 10); return true; } } catch (e) {} return false; }
   /* prizes that are keys / free opens turn into keys */
   function effect(r, ci){
     var n = r[0], m = n.match(/^Ключ (SPARK|FLAME|BLAZE|PHOENIX)$/), ki = -1;
@@ -4075,7 +4075,7 @@ window.__phxTestFile = true;
     view(typeof i === 'number' ? i : cur);
     if (treeKey()) {
       var rs = M.querySelector('.rs');
-      rs.innerHTML = '<div class="ry" style="--rc:#3ddc8466"></div><div class="sp"></div><div class="rc" style="--r:#3ddc84"><img src="' + B + CASES[1].img + '" alt=""><div class="rr">PHOINEXES TREE</div><div class="rn">' + T('Ёлка собрана! 🎄', 'Tree completed! 🎄') + '</div><div class="ef">' + T('🔑 Ключ FLAME в подарок', '🔑 A FLAME key as a gift') + '</div><div class="ac" style="margin:0"><button class="bt cl" type="button">' + T('Отлично', 'Great') + '</button></div></div>';
+      rs.innerHTML = '<div class="ry" style="--rc:#3ddc8466"></div><div class="sp"></div><div class="rc" style="--r:#3ddc84"><img src="' + B + CASES[0].img + '" alt=""><div class="rr">PHOINEXES TREE</div><div class="rn">' + T('Ёлка собрана! 🎄', 'Tree completed! 🎄') + '</div><div class="ef">' + T('🔑 10 ключей SPARK в подарок', '🔑 10 SPARK keys as a gift') + '</div><div class="ac" style="margin:0"><button class="bt cl" type="button">' + T('Отлично', 'Great') + '</button></div></div>';
       sparks(rs.querySelector('.sp'), '#3ddc84'); cover(rs); rs.classList.add('on'); void rs.offsetWidth; rs.classList.add('go2');
       M.querySelector('.ls').innerHTML = list();
     }
