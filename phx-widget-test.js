@@ -3618,7 +3618,7 @@ window.__phxTestFile = true;
   + '#phx-case-m .it{flex:none;width:164px;height:178px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-bottom:3px solid var(--r);box-shadow:inset 0 -24px 30px -20px var(--r)}'
   + 'html.phx-day #phx-case-m .it{background:#fff}'
   + '#phx-case-m .it img{display:block;width:116px;height:116px;object-fit:contain}#phx-case-m .it span{font-size:12.5px;font-weight:700;line-height:1.2;text-align:center;padding:0 8px;opacity:.9;max-height:31px;overflow:hidden}'
-  + '#phx-case-m .it{transition:transform .15s,box-shadow .15s}#phx-case-m .it.on{transform:translateY(-3px);box-shadow:inset 0 -24px 30px -20px var(--r),0 0 0 1px var(--r)}'
+  + '#phx-case-m .it{transition:transform .25s ease-out,box-shadow .25s ease-out}#phx-case-m .it.on{transform:translateY(-3px);box-shadow:inset 0 -24px 30px -20px var(--r),0 0 0 1px var(--r)}'
   + '#phx-case-m .it.wn{animation:phxcW .9s ease-in-out}@keyframes phxcW{0%,100%{transform:translateY(-3px)}50%{transform:translateY(-3px) scale(1.08);box-shadow:0 0 24px var(--r),0 0 0 2px var(--r)}}'
   + '#phx-case-m .mk.tk{animation:phxcT .12s}@keyframes phxcT{50%{transform:scaleX(1.8);box-shadow:0 0 20px #FD4B03}}'
   + '#phx-case-m .stg{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;border-radius:22px;background:radial-gradient(60% 60% at 50% 50%,rgba(70,28,6,.9),rgba(5,5,8,.96));overflow:hidden}'
@@ -3857,14 +3857,18 @@ window.__phxTestFile = true;
     var tr = rl.querySelector('.tr'), mk = rl.querySelector('.mk'), cells = tr.children, w = cells[0].offsetWidth + 8, cw = w - 8;
     var mid = rl.offsetWidth / 2, start = mid - 6 * w - cw / 2;
     /* stop near the right edge of the prize cell: the next one "almost" comes */
-    var frac = 0.8 + Math.random() * 0.14, end = mid - (WIN * w + cw * frac), t0 = 0, last = -1;
-    function ease(x){ return 1 - Math.pow(1 - x, 4.2); }
-    tr.style.transition = 'none'; tr.style.transform = 'translateX(' + start + 'px)';
+    var frac = 0.78 + Math.random() * 0.12, end = mid - (WIN * w + cw * frac), t0 = 0, last = -1;
+    var over = Math.min(cw * 0.06, 9), SET = D > 2000 ? 650 : 220; /* roll slightly past, then settle back softly */
+    function ease(x){ return 1 - Math.pow(1 - x, 5); }
+    function settle(x){ return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    tr.style.transition = 'none'; tr.style.transform = 'translate3d(' + start + 'px,0,0)';
     rl.classList.remove('bl');
     function step(ts){
       if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / D), x = start + (end - start) * ease(p);
-      tr.style.transform = 'translateX(' + x + 'px)';
+      var el = ts - t0, p = Math.min(1, el / D), x;
+      if (el < D) x = start + (end - over - start) * ease(p);
+      else x = end - over + over * settle(Math.min(1, (el - D) / SET));
+      tr.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
       var idx = Math.floor((mid - x) / w);
       if (idx !== last && idx >= 0 && idx < cells.length) {
         if (last >= 0 && cells[last]) cells[last].classList.remove('on');
@@ -3872,8 +3876,8 @@ window.__phxTestFile = true;
         mk.classList.remove('tk'); void mk.offsetWidth; mk.classList.add('tk');
         if (snd) SND.tick();
       }
-      if (p < 1) requestAnimationFrame(step);
-      else setTimeout(function(){ cells[WIN].classList.add('wn'); cb(); }, 250);
+      if (el < D + SET) requestAnimationFrame(step);
+      else { tr.style.transform = 'translate3d(' + end + 'px,0,0)'; setTimeout(function(){ cells[WIN].classList.add('wn'); cb(); }, 300); }
     }
     requestAnimationFrame(step);
   }
