@@ -3018,3 +3018,12 @@ try { if (window.innerWidth > 600 && /^\/(account|settings|wallets|withdraw|inve
   s.textContent = 'html body .inputContainer .phx-cur:not(#phx-zz){width:auto!important;min-width:46px!important;flex:none!important;white-space:nowrap!important;text-align:right!important;margin-right:6px!important}';
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* PHX-NYCDFIX 21.12.2026: the New Year countdown under the clock («До Нового года …», .phx-ny-cd from phx-ny-theme.js) was shown only in day mode, so the clock card and the whole header were 15px taller in day mode and the page jumped when switching day/night. Show it in night mode too, same size, light colours. */
+(function(){
+  if (window.__phxNyCdFix) return; window.__phxNyCdFix = 1;
+  var CSS = 'html.phx-ny:not(.phx-day) .phx-ny-cd{display:block!important;margin-top:4px;font-size:12px;font-weight:600;color:#ff8a3d!important;letter-spacing:.03em;white-space:nowrap}'
+    + 'html.phx-ny:not(.phx-day) .phx-ny-cd span{color:#fff!important;font-variant-numeric:tabular-nums}';
+  try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); }
+  catch (e) { var st = document.createElement('style'); st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
+})();
