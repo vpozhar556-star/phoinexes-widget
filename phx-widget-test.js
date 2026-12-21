@@ -3880,7 +3880,16 @@ window.__phxTestFile = true;
     }, T0);
     return true;
   }
+  function bgfit(){
+    var bx = M && M.querySelector('.bx'), st = M && M.querySelector('.stage'); if (!bx || !st || !st.offsetParent) return;
+    var br = bx.getBoundingClientRect(), sr = st.getBoundingClientRect(), cx = sr.left + sr.width / 2 - br.left, cy = sr.top + sr.height / 2 - br.top + bx.scrollTop * 0, bw = bx.clientWidth, R = 1.788;
+    var w = Math.max(2 * Math.max(cx, bw - cx), bw), h = Math.max(w / R, cy / .43); w = h * R;
+    bx.style.setProperty('background-size', 'auto, ' + Math.round(w) + 'px ' + Math.round(h) + 'px', 'important');
+    bx.style.setProperty('background-position', '0 0, ' + Math.round(cx - w / 2) + 'px ' + Math.round(cy - h * .43) + 'px', 'important');
+  }
+  if (!window.__phxBgFit) { window.__phxBgFit = 1; addEventListener('resize', function(){ clearTimeout(bgfit.t); bgfit.t = setTimeout(function(){ try { bgfit(); } catch (e) {} }, 120); }); }
   function view(i){
+    setTimeout(function(){ try { bgfit(); } catch (e) {} }, 30);
     var dd = (i - cur + 4) % 4, sl = M.classList.contains('o') && (dd === 1 || dd === 3) && slide(dd === 1 ? 1 : -1);
     cur = i; var c = CASES[i]; try { new Image().src = openImg(c); } catch (e) {}
     M.classList.remove('i', 'mm'); M.classList.add('o'); var chI = M.querySelector('.ch'); chI.src = B + c.img; chI.classList.remove('swp'); if (!sl) { void chI.offsetWidth; chI.classList.add('swp'); }
