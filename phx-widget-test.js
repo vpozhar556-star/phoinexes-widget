@@ -3553,7 +3553,6 @@ window.__phxTestFile = true;
       h += '<div class="hn"><em>' + T('ПОДСКАЗКА ДНЯ', 'HINT OF THE DAY') + '</em><p>' + (tdDone ? T('Сегодняшний подарок уже на ёлке! Следующий появится завтра.', 'Today\u2019s gift is already on the tree! The next one appears tomorrow.') : T(DAYS[TD - 1][4], DAYS[TD - 1][5])) + '</p>';
       var old = ms.filter(function(x){ return x !== TD; });
       if (old.length) h += '<p>' + T('Пропущенные подарки ещё ждут (' + old.length + '): ', 'Missed gifts are still waiting (' + old.length + '): ') + old.slice(0, 3).map(function(x){ return T(DAYS[x - 1][4], DAYS[x - 1][5]).toLowerCase(); }).join('; ') + (old.length > 3 ? '…' : '') + '</p>';
-      if (G12 && !G12here) h += '<p>🎄 ' + (G12[4] === '/' ? T('Подарок под ёлкой забирается в окне ёлки на главной странице.', 'The gift under the tree is taken in the tree window on the home page.') : T('Подарок под ёлкой забирается в окне ёлки на странице ' + G12[4].replace(/[<>&"]/g, '') + '.', 'The gift under the tree is taken in the tree window on the page ' + G12[4].replace(/[<>&"]/g, '') + '.')) + '</p>';
       h += '</div><button class="go" type="button">' + T('ИСКАТЬ ПОДАРОК →', 'FIND THE GIFT →') + '</button>';
     }
     h += '</div><button class="x" type="button" aria-label="Close">×</button></div>';
