@@ -3027,3 +3027,283 @@ try { if (window.innerWidth > 600 && /^\/(account|settings|wallets|withdraw|inve
   try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); }
   catch (e) { var st = document.createElement('style'); st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
 })();
+
+/* PHX-TREE (live 22.12.2026, from the test build): advent tree «PHOINEXES Tree» — 18 ornaments, one hidden gift a day on the site pages (22.12–08.01, London time), progress, finds and the reward come from the site server (<script id="phx-tree-data">, POST /tree/collect). Shown only to signed-in users (the server block is on the page). Entry: the «Моя ёлка» card in the cabinet on desktop, the header tree icon on phones/tablets. */
+;(function(){
+var __phxTreeGo = function(){
+  if (window.__phxTree) return; if (!document.getElementById('phx-tree-data')) return; window.__phxTree = 1;
+  var B = 'https://vpozhar556-star.github.io/phoinexes-widget/tree/';
+  var START = Date.UTC(2026, 11, 22), N = 18;
+  var RU = /^ru/i.test(document.documentElement.lang || '');
+  function T(ru, en){ return RU ? ru : en; }
+  var NAMES = [['Оранжевый шар','Orange bauble'],['Золотой колокольчик','Golden bell'],['Месяц','Crescent moon'],['Золотая звезда','Golden star'],['Снежинка','Snowflake'],['Леденец','Candy cane'],['Стеклянное сердце','Glass heart'],['Корона','Golden crown'],['Бриллиант','Diamond'],['Золотая монета','Gold coin'],['Носок','Stocking'],['Подарок','Gift box'],['Ёлочка','Little tree'],['Снеговик','Snowman'],['Варежка','Mitten'],['Фонарик','Lantern'],['Кубок','Trophy'],['Шар феникса','Phoenix bauble']];
+  var DAYS = [
+   ['^/$','H',88,30,'Начни с главной страницы — с самого начала','Start at the very beginning: the home page'],
+   ['^/faq/','.phx-ny-gar',63,60,'Среди огоньков гирлянды там, где на все вопросы есть ответы','Among the garland lights where every question has an answer'],
+   ['^/about/','S1',6,20,'Там, где рассказывают, кто мы','Where we tell who we are'],
+   ['^/investors/','S1',94,15,'Там, где ждут инвесторов','Where investors are welcome'],
+   ['^/partners/','S1',5,25,'Там, где ждут партнёров','Where partners are welcome'],
+   ['^/industry/','.phx-ny-gar',22,60,'Среди огоньков гирлянды там, где объясняют методологию','Among the garland lights where the methodology is explained'],
+   ['^/$','.calcSection',95,8,'Там, где собраны наши предложения','Where our offers are'],
+   ['^/account/?$','.cabContainer',50,1,'В твоём личном кабинете','In your own office'],
+   ['^/$','.stepsSection',4,6,'Там, где рассказывают, как начать','Where we explain how to start'],
+   ['^/faq/','F',90,10,'В самом низу страницы с вопросами','At the very bottom of the FAQ page'],
+   ['^/about/','F',8,10,'В подвале страницы «О нас»','In the footer of the About page'],
+   ['TREE','TREE',0,0,'Новогодний подарок прячется под самой ёлкой','The New Year gift is hiding right under the tree'],
+   ['^/investors/','.phx-ny-gar',80,60,'Среди огоньков гирлянды на странице для инвесторов','Among the garland lights on the Investors page'],
+   ['^/partners/','F',6,12,'В самом низу страницы для партнёров','At the very bottom of the Partners page'],
+   ['^/$','.bulletSection',94,8,'Там, где строят основу для осознанных решений','Where the base for smart decisions is built'],
+   ['^/industry/','F',92,12,'В самом низу страницы методологии','At the very bottom of the Methodology page'],
+   ['^/account/?$','.cabContainer',3,60,'Снова в кабинете, но слева','In your office again, on the left'],
+   ['^/$','F',50,8,'В самом низу главной страницы','At the very bottom of the home page']
+  ];
+  var SD=[[70.6,23.6],[68.6,31.8],[72.6,31.8],[65.9,40.1],[70.6,40.1],[75.2,40.1],[63.9,48.3],[70.6,48.3],[77.2,48.3],[61.9,56.6],[67.2,56.6],[73.2,56.6],[79.2,56.6],[60.0,64.9],[65.3,64.9],[70.6,64.9],[75.9,64.9],[81.2,64.9]];
+  var SM=[[49.6,33.0],[44.5,40.1],[54.6,40.1],[38.2,47.2],[49.6,47.2],[60.9,47.2],[34.0,53.1],[49.6,53.1],[65.1,53.1],[28.6,59.0],[42.4,59.0],[56.7,59.0],[70.6,59.0],[23.5,64.9],[36.6,64.9],[49.6,64.9],[62.6,64.9],[75.6,64.9]];
+  function img(i){ var k = i === 2 ? 11 : (i === 11 ? 2 : i); return B + 'o' + (k < 9 ? '0' : '') + (k + 1) + '.webp'; }
+  function lday(){ var o = {}; new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date()).forEach(function(x){ o[x.type] = x.value; }); return Date.UTC(+o.year, +o.month - 1, +o.day); }
+  /* PHX-TREE-SRV 22.12.2026: server data from Вася — <script type="application/json" id="phx-tree-data">{today, collected[], gifts[{day,page,place,x,y}], reward}</script>; a find = POST /tree/collect, form field day=N (+ Yii CSRF). Without that block the tree works on local demo data as before. */
+  var SRV = null;
+  try { var se = document.getElementById('phx-tree-data'); if (se) SRV = JSON.parse(se.textContent); if (!SRV || !Array.isArray(SRV.collected)) SRV = null; else { SRV.collected = SRV.collected.map(Number); if (!Array.isArray(SRV.gifts) || !SRV.gifts.length) SRV.gifts = DAYS.map(function(D, i){ return D[1] === 'TREE' ? { day: i + 1, page: '/', place: 'TREE' } : { day: i + 1, page: D[0].replace(/^\^/, '').replace(/[$?]/g, ''), place: D[1], x: D[2], y: D[3] }; }); } } catch (e) { SRV = null; }
+  function gday(d){
+    if (!SRV) return DAYS[d - 1];
+    for (var k = 0; k < SRV.gifts.length; k++) { var q = SRV.gifts[k]; if (+q.day === d) {
+      var pg = q.page && q.page !== 'TREE' ? String(q.page) : '/', p = pg.replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (q.place === 'TREE' || q.page === 'TREE') return ['^' + p + '/?$', 'TREE', 0, 0, pg];
+      return ['^' + p + '/?$', String(q.place || 'H'), +q.x || 50, +q.y || 50, pg];
+    } }
+    return null;
+  }
+  function rwCode(){ var r = SRV && SRV.reward; if (!r) return ''; var c = typeof r === 'object' ? (r.code || r.promo || '') : r; return String(c).replace(/[<>&"]/g, ''); }
+  function srvTake(d){
+    var pm = document.querySelector('meta[name="csrf-param"]'), tm = document.querySelector('meta[name="csrf-token"]'), tk = tm ? tm.content : '', body = { day: d };
+    body[pm ? pm.content : '_csrf'] = tk;
+    function undo(){ var i = SRV.collected.indexOf(d); if (i >= 0) SRV.collected.splice(i, 1); tick(); if (M && M.classList.contains('on')) build();
+      var t = document.getElementById('phx-tree-t'); if (t) { t.innerHTML = '<div>' + T('Не удалось сохранить подарок — обновите страницу и попробуйте ещё раз.', 'Could not save the gift — reload the page and try again.') + '</div>'; t.classList.add('on'); clearTimeout(TT); TT = setTimeout(function(){ t.classList.remove('on'); }, 6000); } }
+    fetch('/tree/collect', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': tk, 'X-Requested-With': 'XMLHttpRequest' }, body: new URLSearchParams(body) })
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+      .then(function(x){ var j = null; try { j = JSON.parse(x); } catch (e) {}
+        if (j && (j.ok === false || j.success === false || j.error)) throw new Error('srv');
+        if (j && Array.isArray(j.collected)) { SRV.collected = j.collected.map(Number); if (SRV.collected.indexOf(d) < 0) throw new Error('not saved'); }
+        if (j && j.reward != null) SRV.reward = j.reward;
+        tick(); if (M && M.classList.contains('on')) build(); })
+      .catch(undo);
+  }
+  function today(){
+    if (SRV && +SRV.today > 0) return +SRV.today;
+    try { var q = location.search.match(/phxtreeday=(\d+)/); if (q) localStorage.setItem('phxTreeDay', q[1]); var o = localStorage.getItem('phxTreeDay'); if (o) return Math.max(1, Math.min(N, +o)); } catch (e) {}
+    var d = Math.floor((lday() - START) / 864e5) + 1;
+    return d < 1 ? 1 : d; /* TEST: before the start the test shows day 1 */
+  }
+  function got(){ if (SRV) return SRV.collected.slice(); try { return JSON.parse(localStorage.getItem('phxTree22') || '[]'); } catch (e) { return []; } }
+  function save(a){ if (SRV) { SRV.collected = a.slice(); return; } try { localStorage.setItem('phxTree22', JSON.stringify(a)); } catch (e) {} }
+  var TD = today(), ENDED = TD > N;
+  var F = '"Nasalization Rg",Arial,sans-serif';
+  var CSS = ''
+  + '#phx-tree-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 6px;margin:0 8px;border-radius:16px;border:1px solid rgba(253,75,3,.55);background:rgba(253,75,3,.12);color:#FD4B03;font:11px/1 ' + F + ';letter-spacing:1px;cursor:pointer;position:relative;vertical-align:middle;box-shadow:0 0 12px rgba(253,75,3,.25)}'
+  + '#phx-tree-btn img{height:24px;width:auto;filter:drop-shadow(0 0 4px rgba(253,75,3,.6))}#phx-tree-btn b{font-weight:400}'
+  + '#phx-tree-btn i{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;display:none}#phx-tree-btn.new i{display:block}'
+  + '#phx-tree-btn.fx{position:fixed;left:12px;bottom:70px;z-index:9990;background:#141418}'
+  + '#phx-tree-cab{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:16px;border:1.5px solid #FD4B03;background:radial-gradient(120% 90% at 50% 0%,#24160f,#141418 60%,#0d0d10);box-shadow:0 0 22px rgba(253,75,3,.35);color:#fff;cursor:pointer;font-family:' + F + ';position:relative}'
+  + '#phx-tree-cab img{height:46px;filter:drop-shadow(0 0 6px rgba(253,75,3,.6))}#phx-tree-cab .t{font-size:9.5px;letter-spacing:2px;color:#FD4B03}#phx-tree-cab .n{font-size:18px;margin-top:3px}#phx-tree-cab .n small{font-size:11px;color:#b9b9c2}#phx-tree-cab .g{margin-left:auto;font-size:18px;color:#FD4B03}html.phx-day #phx-tree-cab{background:linear-gradient(160deg,#fcfbfb,#f2f0ee);border:.8px solid #ff9d1a;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px -22px #ff9d1a;color:#1c1c22}html.phx-day #phx-tree-cab .t{color:#db5800}html.phx-day #phx-tree-cab .n small{color:#6b6b75}html.phx-day #phx-tree-cab img{filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}html.phx-day #phx-tree-btn{background:#fff;border-color:rgba(253,75,3,.45);box-shadow:0 2px 8px rgba(253,75,3,.15)}'
+  + '#phx-tree-m{position:fixed;inset:0;z-index:2147483600;background:rgba(5,5,8,.82);display:none;align-items:center;justify-content:center;font-family:' + F + '}#phx-tree-m.on{display:flex}'
+  + '#phx-tree-m .bx{position:relative;width:min(1180px,94vw,155vh);aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1.5px solid #FD4B03;box-shadow:0 0 40px rgba(253,75,3,.45);background:#0d0d10}'
+  + '#phx-tree-m .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
+  + '#phx-tree-m .s{position:absolute;width:3.4%;aspect-ratio:1;transform:translate(-50%,-50%)}'
+  + '#phx-tree-m .s em{position:absolute;inset:12%;border-radius:50%;border:1.5px dashed rgba(255,190,140,.45);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:clamp(8px,.8vw,11px);color:rgba(255,220,190,.75);background:rgba(10,10,14,.35)}'
+  + '#phx-tree-m .s.td em{border-color:#FD4B03;color:#fff;animation:phxTp 1.4s ease-in-out infinite}@keyframes phxTp{50%{box-shadow:0 0 14px #FD4B03}}'
+  + '#phx-tree-m .s img{position:absolute;left:50%;top:0;width:118%;transform:translateX(-50%);transform-origin:50% 0;animation:phxSw 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}@keyframes phxSw{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(4deg)}}'
+  + '#phx-tree-m .star{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,180,80,.85),rgba(253,75,3,.35) 40%,transparent 70%);mix-blend-mode:screen;display:none;animation:phxSt 2s ease-in-out infinite}#phx-tree-m.all .star{display:block}@keyframes phxSt{50%{opacity:.6}}'
+  + '#phx-tree-m .pn{position:absolute;left:0;top:0;bottom:0;width:46%;padding:4.2% 3.6%;box-sizing:border-box;background:linear-gradient(90deg,rgba(8,8,11,.92) 60%,rgba(8,8,11,0));color:#fff;display:flex;flex-direction:column}'
+  + '#phx-tree-m .k{font-size:clamp(9px,.85vw,12px);letter-spacing:3px;color:#FD4B03}#phx-tree-m .h1{font-size:clamp(20px,2.6vw,36px);margin:.35em 0 .1em;letter-spacing:1px}'
+  + '#phx-tree-m .cn{font-size:clamp(30px,4.4vw,62px);line-height:1;color:#FD4B03;text-shadow:0 0 18px rgba(253,75,3,.6)}#phx-tree-m .cn small{font-size:.42em;color:#c9cad2;text-shadow:none}'
+  + '#phx-tree-m .lb{font-family:Arial,sans-serif;font-size:clamp(11px,.95vw,13px);color:#b9b9c2;margin-top:4px}'
+  + '#phx-tree-m .rw{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:3.2% 0 2.4%}#phx-tree-m .rw span{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(253,75,3,.25);display:flex;align-items:center;justify-content:center;font-size:10px;color:#6d6d78}#phx-tree-m .rw span img{width:78%;height:78%;object-fit:contain}#phx-tree-m .rw span.on{background:rgba(253,75,3,.15);border-color:#FD4B03;box-shadow:0 0 8px rgba(253,75,3,.4)}'
+  + '#phx-tree-m .br{height:6px;border-radius:3px;background:#26262d;overflow:hidden}#phx-tree-m .br i{display:block;height:100%;background:linear-gradient(90deg,#ff7a2e,#FD4B03);box-shadow:0 0 10px rgba(253,75,3,.7)}'
+  + '#phx-tree-m .dy{display:flex;justify-content:space-between;font-size:clamp(9px,.8vw,11px);letter-spacing:1.5px;color:#b9b9c2;margin:8px 0 0}'
+  + '#phx-tree-m .hn{margin-top:auto;border:1px solid rgba(253,75,3,.35);border-radius:12px;padding:10px 12px;background:rgba(253,75,3,.07)}#phx-tree-m .hn em{display:block;font-style:normal;font-size:clamp(9px,.75vw,10px);letter-spacing:2px;color:#FD4B03;margin-bottom:4px}#phx-tree-m .hn p{margin:0;font-family:Arial,sans-serif;font-size:clamp(12px,1.05vw,15px);line-height:1.4;color:#f1f1f4}#phx-tree-m .hn p+p{margin-top:5px;font-size:clamp(11px,.9vw,13px);color:#b9b9c2}'
+  + '#phx-tree-m .go{margin-top:12px;border:0;border-radius:10px;padding:12px;background:linear-gradient(180deg,#ff7a2e,#FD4B03);color:#fff;font:clamp(10px,.85vw,12px)/1 ' + F + ';letter-spacing:2px;cursor:pointer;box-shadow:0 4px 18px rgba(253,75,3,.5)}'
+  + '#phx-tree-m .cd{margin-top:8px;padding:10px;border-radius:10px;border:1px dashed #FD4B03;text-align:center;font-size:clamp(14px,1.4vw,20px);letter-spacing:3px;color:#fff;background:rgba(0,0,0,.4)}'
+  + '#phx-tree-m .x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font:20px/32px Arial;cursor:pointer;z-index:3}'
+  + '@media (max-width:700px){#phx-tree-m .bx{width:min(100vw,56.25vh);aspect-ratio:9/16;border-radius:0;border:0}#phx-tree-m .s{width:7.4%}#phx-tree-m .star{width:16%}#phx-tree-m .pn{inset:0;width:auto;padding:14px 16px;background:linear-gradient(180deg,rgba(8,8,11,.9) 0,rgba(8,8,11,0) 26%,rgba(8,8,11,0) 66%,rgba(8,8,11,.95) 80%)}#phx-tree-m .h1{font-size:20px}#phx-tree-m .cn{font-size:34px}#phx-tree-m .rw{display:none}#phx-tree-m .lb{font-size:11px}#phx-tree-m .dy{margin-top:6px}#phx-tree-m .br{margin-top:8px}#phx-tree-btn{width:32px;height:32px;padding:0;margin:0 8px 0 0;gap:0;justify-content:center;border-radius:50%;flex:none}#phx-tree-btn img{height:22px}#phx-tree-btn b{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-size:8px;line-height:1.3;padding:0 4px;border-radius:6px;background:#FD4B03;color:#fff;white-space:nowrap;letter-spacing:0}#phx-tree-btn i{top:-1px;right:-1px;width:8px;height:8px}.siteHeader .mainItem:has(#phx-tree-btn){display:flex!important;align-items:center;width:auto!important;max-width:none!important}#phx-tree-m .hn{padding:8px 10px}#phx-tree-m .hn p{font-size:12px}#phx-tree-m .go{padding:11px}#phx-tree-m .s em{font-size:9px}}'
+  + '.phx-gift{position:absolute;z-index:40;width:30px;height:30px;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;transform-origin:50% 0;animation:phxGs 4s ease-in-out infinite}.phx-gift img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:filter .3s}.phx-gift:hover img{filter:drop-shadow(0 0 8px rgba(253,75,3,.9))}@keyframes phxGs{0%,100%{rotate:-3deg}50%{rotate:3deg}}.phx-gift.hg{transform:translate(-50%,0);width:24px;height:24px}.phx-gift.hg:before{content:"";position:absolute;left:50%;top:-10px;width:1px;height:12px;background:rgba(120,90,60,.7)}.phx-gift.ut{width:3%;height:auto;aspect-ratio:1;transform:translate(-50%,-92%);animation:none;z-index:2}.phx-gift.ut img{filter:brightness(.82) drop-shadow(0 3px 3px rgba(0,0,0,.55))}@media (max-width:700px){.phx-gift{width:26px;height:26px}.phx-gift.ut{width:6.5%}}'
+  + '.phx-gfly{position:fixed;z-index:99999;width:46px;height:46px;pointer-events:none;transition:all .9s cubic-bezier(.5,-.3,.3,1)}.phx-gfly img{width:100%;height:100%;object-fit:contain}'
+  + 'html.phx-treeon #phx-zoom,html.phx-treeon #phx-support-btn,html.phx-treeon .phx-gift:not(.ut){visibility:hidden!important}#phx-tree-t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:2147483601;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid #FD4B03;background:#141418;color:#fff;font:12px/1.3 ' + F + ';letter-spacing:1px;box-shadow:0 0 24px rgba(253,75,3,.5);transition:transform .4s;cursor:pointer}#phx-tree-t.on{transform:translate(-50%,0)}#phx-tree-t img{height:36px}#phx-tree-t b{color:#FD4B03;font-weight:400}';
+  try { var sh = new CSSStyleSheet(); sh.replaceSync(CSS); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); }
+  catch (e) { var st = document.createElement('style'); st.id = 'phx-tree-css'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
+
+  function count(){ return got().length; }
+  function done(d){ return got().indexOf(d) >= 0; }
+  function missed(){ var g = got(), r = []; for (var d = 1; d <= Math.min(TD, N); d++) if (g.indexOf(d) < 0) r.push(d); return r; }
+
+  /* header icon */
+  function btn(){
+    var b = document.getElementById('phx-tree-btn');
+    if (!b) {
+      b = document.createElement('button'); b.id = 'phx-tree-btn'; b.type = 'button'; b.setAttribute('aria-label', 'PHOINEXES Tree');
+      b.innerHTML = '<img src="' + img(12) + '" alt=""><b></b><i></i>';
+      b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openM(); };
+    }
+    var l = [].slice.call(document.querySelectorAll('.siteHeader .langContainer, .cabHeader .langContainer, .siteHeader .mainItem .fileLink, .cabHeader .fileLink')).filter(function(x){ return x.offsetParent; })[0];
+    var hub = document.getElementById('phx-hub');
+    if (hub) { if (hub.firstElementChild !== b) hub.insertBefore(b, hub.firstChild); b.classList.remove('fx'); }
+    else { if (l && b.nextElementSibling !== l) { l.parentNode.insertBefore(b, l); b.classList.remove('fx'); }
+    if (!b.parentNode || (!l && !b.classList.contains('fx'))) { document.body.appendChild(b); b.classList.add('fx'); } }
+    b.querySelector('b').textContent = count() + '/' + N;
+    b.classList.toggle('new', !ENDED && missed().length > 0);
+  }
+  /* cabinet card under the Zoom card / Partner of the day */
+  function cab(){
+    var rc = document.querySelector('.cabRightContent'); var c = document.getElementById('phx-tree-cab');
+    var hx0 = document.getElementById('phx-hubc'); if (!(hx0 && hx0.offsetParent) && (!rc || !rc.offsetParent || innerWidth <= 1000)) { if (c) c.remove(); return; }
+    if (!c) { c = document.createElement('div'); c.id = 'phx-tree-cab'; c.onclick = openM; c.innerHTML = '<img src="' + img(12) + '" alt=""><div><div class="t">' + T('МОЯ ЁЛКА', 'MY TREE') + '</div><div class="n"></div></div><span class="g">→</span>'; }
+    var hubc = document.getElementById('phx-hubc'); if (hubc) { if (hubc.firstElementChild !== c) hubc.insertBefore(c, hubc.firstChild); } else { var bef = rc.querySelector('.phx-pdfc') || rc.firstElementChild; if (bef && c.nextElementSibling !== bef) rc.insertBefore(c, bef); else if (!bef && c.parentNode !== rc) rc.appendChild(c); }
+    c.querySelector('.n').innerHTML = count() + '<small> / ' + N + ' ' + T('собрано', 'collected') + '</small>' + (count() >= N ? '<br><span class="bd">🏅 ' + T('Ёлка 2027 собрана', 'Tree 2027 completed') + '</span>' : '');
+  }
+  /* PHX-TREEFX 22.12.2026: lights that grow with the ornaments, star + confetti on 18/18, sound and sparks on a find, timer to the next gift, «Ёлка 2027 собрана» badge */
+  var FXCSS = '#phx-tree-m .lt{position:absolute;width:.55%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#ffd27a;box-shadow:0 0 6px 2px rgba(255,190,90,.85),0 0 14px 4px rgba(253,120,30,.45);animation:phxLt 2.4s ease-in-out infinite;pointer-events:none;z-index:1}'
+    + '#phx-tree-m .lt.c2{background:#ff8a4a;box-shadow:0 0 6px 2px rgba(255,120,60,.85),0 0 14px 4px rgba(253,75,3,.45)}#phx-tree-m .lt.c3{background:#fff3c4;box-shadow:0 0 6px 2px rgba(255,240,190,.9),0 0 14px 4px rgba(255,200,120,.4)}'
+    + '@media (max-width:700px){#phx-tree-m .lt{width:1.2%}}@keyframes phxLt{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.75)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}'
+    + '#phx-tree-m.all .star{animation:phxSt 2s ease-in-out infinite,phxStBig 1.6s ease-out 1}@keyframes phxStBig{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}60%{transform:translate(-50%,-50%) scale(1.6);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}'
+    + '#phx-tree-m .nx{margin-top:6px;font-size:clamp(9px,.8vw,11px);letter-spacing:1px;color:#ffb27a}html.phx-day #phx-tree-m .nx b,#phx-tree-m .nx b{color:#fff!important;font-weight:400;font-variant-numeric:tabular-nums}'
+    + '#phx-tree-m .cf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}#phx-tree-m .cf i{position:absolute;top:-4%;width:.8%;aspect-ratio:.5;border-radius:2px}'
+    + '.phx-tspk{position:fixed;z-index:2147483646;width:6px;height:6px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}'
+    + '#phx-tree-cab .bd{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:10px;letter-spacing:.5px;color:#1c1c22;background:linear-gradient(90deg,#ffd27a,#ff9d1a);box-shadow:0 0 10px rgba(255,157,26,.5)}';
+  (function(){ var s = document.createElement('style'); s.id = 'phx-treefx'; s.textContent = FXCSS; (document.head || document.documentElement).appendChild(s); })();
+  /* PHX-TREEINFO 22.12.2026: dates in the 18 cells, «main prize» card, click on an ornament = where and when it was found */
+  function tDt(d){ var x = new Date(START + (d - 1) * 864e5); function p(v){ return (v < 10 ? '0' : '') + v; } return p(x.getUTCDate()) + '.' + p(x.getUTCMonth() + 1); }
+  function tPg(d){ var D = gday(d), p0 = SRV && D ? D[4] : ''; D = D || DAYS[d - 1]; if (!D) return ''; if (D[1] === 'TREE') return T('под ёлкой', 'under the tree'); var p = (p0 || D[0].replace(/^\^/, '').replace(/[$?\\]/g, '')).replace(/\/+$/, '').toLowerCase();
+    var mp = { '': ['Главная', 'Home'], '/faq': ['FAQ', 'FAQ'], '/about': ['О нас', 'About'], '/investors': ['Инвесторам', 'Investors'], '/partners': ['Партнёрам', 'Partners'], '/industry': ['Методология', 'Methodology'], '/account': ['Кабинет', 'Cabinet'] };
+    return mp[p] ? T(mp[p][0], mp[p][1]) : p.replace(/[<>&"]/g, ''); }
+  function tInfo(d){
+    var g = got(), i = d - 1, h;
+    if (g.indexOf(d) >= 0) h = '<img src="' + img(i) + '" alt=""><span><b>' + T(NAMES[i][0], NAMES[i][1]) + '</b> — ' + T('День ', 'Day ') + d + ' · ' + tPg(d) + ' · ' + tDt(d) + '</span>';
+    else if (d > TD) h = '<span>' + T('День ', 'Day ') + d + ' · ' + T('откроется ', 'opens on ') + tDt(d) + '</span>';
+    else h = '<span>' + T('День ', 'Day ') + d + ' · ' + tDt(d) + ' — ' + T('ещё не найден. Подсказка: ', 'not found yet. Hint: ') + T(DAYS[i][4], DAYS[i][5]).toLowerCase() + '</span>';
+    return h;
+  }
+  function tShow(d){
+    if (!M) return; [].forEach.call(M.querySelectorAll('.rw span.sel'), function(x){ x.classList.remove('sel'); });
+    var c = M.querySelector('.rw span[data-d="' + d + '"]'), ci = M.querySelector('.ci');
+    if (c && ci && c.offsetParent) { c.classList.add('sel'); ci.innerHTML = tInfo(d); ci.classList.add('on'); return; }
+    var t = document.getElementById('phx-tree-t'); if (!t) { t = document.createElement('div'); t.id = 'phx-tree-t'; document.body.appendChild(t); }
+    t.onclick = function(){ t.classList.remove('on'); }; t.innerHTML = tInfo(d); t.classList.add('on'); clearTimeout(TT); TT = setTimeout(function(){ t.classList.remove('on'); }, 5000);
+  }
+  function tWire(){
+    [].forEach.call(M.querySelectorAll('.rw span[data-d]'), function(c){ c.onclick = function(e){ e.stopPropagation(); tShow(+c.getAttribute('data-d')); }; });
+    [].forEach.call(M.querySelectorAll('.s'), function(c, k){ if (c.querySelector('img')) { c.style.cursor = 'pointer'; c.onclick = function(e){ e.stopPropagation(); tShow(k + 1); }; } });
+    var pn = M.querySelector('.pn'), rd = M.querySelector('.rwd'); if (pn && rd && pn.scrollHeight > pn.clientHeight + 2) rd.remove();
+  }
+  (function(){ var s = { textContent: '' }; s.textContent = ''
+    + '#phx-tree-m .bx .cw{position:relative;height:0}#phx-tree-m .bx .rw span{flex-direction:column;gap:2px;cursor:pointer;background:#121217;transition:border-color .2s,box-shadow .2s}'
+    + '#phx-tree-m .bx .rw span.on{background:rgba(52,24,10,.94)}#phx-tree-m .bx .rw span b{font-weight:400;font-size:clamp(10px,.9vw,12px);line-height:1;color:#8e8e9a!important}'
+    + '#phx-tree-m .bx .rw span small{font-family:Arial,sans-serif;font-size:clamp(7px,.6vw,9px);line-height:1;letter-spacing:.2px;color:#6d6d78!important}#phx-tree-m .bx .rw span.on small{color:#ffb27a!important}'
+    + '#phx-tree-m .bx .rw span img{width:62%;height:62%}#phx-tree-m .bx .rw span.fu{opacity:.55}#phx-tree-m .bx .rw span.tdc{border-color:#FD4B03;animation:phxTp 1.4s ease-in-out infinite}#phx-tree-m .bx .rw span.tdc b{color:#fff!important}'
+    + '#phx-tree-m .bx .rw span:hover,#phx-tree-m .bx .rw span.sel{border-color:#ffb24a;box-shadow:0 0 10px rgba(255,157,26,.6);opacity:1}'
+    + '#phx-tree-m .bx .ci{position:absolute;left:0;right:0;top:-6px;z-index:3;display:none;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,178,74,.55);background:rgba(16,16,21,.97);box-shadow:0 6px 20px rgba(0,0,0,.5);font:clamp(11px,.9vw,13px)/1.35 Arial,sans-serif;color:#f1f1f4!important;text-align:left}'
+    + '#phx-tree-m .bx .ci.on{display:flex}#phx-tree-m .bx .ci img{width:26px;height:26px;object-fit:contain;flex:none}#phx-tree-m .bx .ci b{font-weight:700;color:#ffb27a!important}'
+    + '#phx-tree-m .bx .rwd{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,190,90,.45);background:linear-gradient(90deg,rgba(255,157,26,.16),rgba(18,18,23,.75));flex:none}'
+    + '#phx-tree-m .bx .rwd .sp{width:clamp(32px,3.2vw,42px);aspect-ratio:1;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,1.6vw,22px);color:#fff!important;background:linear-gradient(145deg,#ff9d1a,#FD4B03);box-shadow:0 0 14px rgba(253,75,3,.6)}'
+    + '#phx-tree-m .bx .rwd .ky{width:clamp(36px,3.6vw,48px);height:auto;flex:none;filter:drop-shadow(0 0 8px rgba(255,122,47,.55))}'
+    + '#phx-tree-m .bx .rwd em{display:block;font-style:normal;font-size:clamp(8px,.7vw,10px);letter-spacing:2px;color:#FD4B03!important}#phx-tree-m .bx .rwd p{margin:2px 0;font:clamp(11px,1vw,14px)/1.25 Arial,sans-serif;color:#fff!important}#phx-tree-m .bx .rwd small{font:clamp(10px,.8vw,12px)/1.2 Arial,sans-serif;color:#b9b9c2!important}'
+    + '#phx-tree-t img{height:30px}#phx-tree-t span{font-family:Arial,sans-serif;letter-spacing:0}#phx-tree-t b{font-weight:700}'
+    + '@media (min-width:701px){#phx-tree-m .bx .pn{background:linear-gradient(90deg,rgba(8,8,11,.93) 74%,rgba(8,8,11,0))}}@media (max-width:700px){#phx-tree-m .bx .rwd{display:none}}';
+    try { var sh = new CSSStyleSheet(); sh.replaceSync(s.textContent); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); } catch (e) { var st = document.createElement('style'); st.id = 'phx-treeinfo'; st.textContent = s.textContent; (document.head || document.documentElement).appendChild(st); } })();
+  var LP = {};
+  function lightPts(mob){
+    var key = mob ? 'm' : 'd'; if (LP[key]) return LP[key];
+    var A = mob ? [49.6, 30, 68, 28] : [70.4, 16, 68, 12.6], seed = mob ? 7 : 3, pts = [];
+    function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var k = 0; k < 72; k++) { var t = Math.sqrt(rnd()), y = A[1] + t * (A[2] - A[1]), hw = t * A[3]; pts.push([A[0] + (rnd() * 2 - 1) * hw * .9, y, Math.floor(rnd() * 3), (rnd() * 2.4).toFixed(2)]); }
+    return (LP[key] = pts);
+  }
+  function lights(n, mob){ var p = lightPts(mob), m = Math.min(p.length, n * 4), h = ''; for (var k = 0; k < m; k++) h += '<i class="lt' + (p[k][2] ? ' c' + (p[k][2] + 1) : '') + '" style="left:' + p[k][0].toFixed(2) + '%;top:' + p[k][1].toFixed(2) + '%;animation-delay:-' + p[k][3] + 's"></i>'; return h; }
+  function untilMid(){ var o = {}; new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).formatToParts(new Date()).forEach(function(x){ o[x.type] = x.value; }); var s = 86400 - ((+o.hour % 24) * 3600 + (+o.minute) * 60 + (+o.second)); function p(v){ return (v < 10 ? '0' : '') + v; } return p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60); }
+  var AC = null;
+  function ding(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var t0 = AC.currentTime; [[1318.5, 0], [1975.5, .09], [2637, .18]].forEach(function(f){ var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f[0]; g.gain.setValueAtTime(0, t0 + f[1]); g.gain.linearRampToValueAtTime(.13, t0 + f[1] + .01); g.gain.exponentialRampToValueAtTime(.0005, t0 + f[1] + .6); o.connect(g); g.connect(AC.destination); o.start(t0 + f[1]); o.stop(t0 + f[1] + .65); }); } catch (e) {} }
+  function sparkle(x, y){ var cs = ['#ffd27a', '#ff9d1a', '#FD4B03', '#fff3c4']; for (var k = 0; k < 22; k++) (function(){ var s = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 60, c = cs[k % 4]; s.className = 'phx-tspk'; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.background = c; s.style.boxShadow = '0 0 8px ' + c; document.body.appendChild(s); var an = s.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + (Math.cos(a) * r).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(a) * r + 20).toFixed(1) + 'px)) scale(.2)', opacity: 0 }], { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.3,1)' }); an.onfinish = function(){ s.remove(); }; })(); }
+  function confetti(box){ var w = document.createElement('div'), cs = ['#FD4B03', '#ffd27a', '#ff9d1a', '#fff', '#3ddc84', '#b46bff'], h = ''; w.className = 'cf'; for (var k = 0; k < 90; k++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + cs[k % cs.length] + '"></i>'; w.innerHTML = h; box.appendChild(w); [].forEach.call(w.children, function(c){ c.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: 'translateY(' + (box.offsetHeight * (1 + Math.random() * .2)) + 'px) rotate(' + (Math.random() * 900 - 450) + 'deg)', opacity: .9 }], { duration: 2200 + Math.random() * 1800, delay: Math.random() * 600, easing: 'cubic-bezier(.3,.1,.5,1)', fill: 'forwards' }); }); setTimeout(function(){ w.remove(); }, 4800); }
+  var TMR;
+  /* big window */
+  var M;
+  function openM(){ build(); M.classList.add('on'); document.documentElement.style.overflow = 'hidden'; document.documentElement.classList.add('phx-treeon'); }
+  function closeM(){ if (M) M.classList.remove('on'); document.documentElement.style.overflow = ''; document.documentElement.classList.remove('phx-treeon'); }
+  function build(){
+    if (!M) { M = document.createElement('div'); M.id = 'phx-tree-m'; M.onclick = function(e){ if (e.target === M) closeM(); }; document.body.appendChild(M); document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeM(); }); }
+    var mob = innerWidth <= 700, P = mob ? SM : SD, g = got(), n = g.length, all = n >= N;
+    var h = '<div class="bx"><img class="bg" src="' + B + (mob ? 'bg-mob.webp' : 'bg-desk.webp') + '" alt="">';
+    var star = mob ? [49.6, 24.3] : [70.2, 10.6];
+    h += '<div class="star" style="left:' + star[0] + '%;top:' + star[1] + '%"></div>' + lights(n, mob);
+    for (var i = 0; i < N; i++) { var d = i + 1, on = g.indexOf(d) >= 0;
+      h += '<span class="s' + (!on && d === TD ? ' td' : '') + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%">' + (on ? '<img src="' + img(i) + '" alt="' + T(NAMES[i][0], NAMES[i][1]) + '">' : '<em>' + d + '</em>') + '</span>'; }
+    var G12 = SRV && g.indexOf(12) < 0 ? gday(12) : null, G12here = G12 && new RegExp(G12[0]).test(location.pathname);
+    if (!ENDED && TD >= 12 && g.indexOf(12) < 0 && (!SRV || G12here)) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
+    h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
+    h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 08.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 08.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
+    h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span data-d="' + (j + 1) + '" class="' + (g.indexOf(j + 1) >= 0 ? 'on' : (j + 1 > TD ? 'fu' : (j + 1 === TD && !ENDED ? 'tdc' : ''))) + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : '<b>' + (j + 1) + '</b>') + '<small>' + tDt(j + 1) + '</small></span>'; h += '</div><div class="cw"><div class="ci"></div></div>';
+    h += '<div class="br"><i style="width:' + Math.round(n / N * 100) + '%"></i></div><div class="dy"><span>' + (ENDED ? T('АКЦИЯ ЗАВЕРШЕНА', 'PROMO ENDED') : T('ДЕНЬ ', 'DAY ') + TD + T(' ИЗ ', ' OF ') + N) + '</span><span>' + T('ДО 08.01', 'UNTIL 08.01') + '</span></div>' + (!ENDED && TD < N && count() < N ? '<div class="nx">⏳ ' + T('Новый подарок через ', 'Next gift in ') + '<b class="tmr">' + untilMid() + '</b>' + T(' (по Лондону)', ' (London time)') + '</div>' : '');
+    if (!all && !ENDED) h += '<div class="rwd"><span class="sp">?</span><img class="ky" src="https://vpozhar556-star.github.io/phoinexes-widget/cases/c1-vacuum.webp" alt=""><div><em>' + T('ГЛАВНЫЙ ПРИЗ', 'MAIN PRIZE') + '</em><p>Secret Plan + 🔑 ' + T('10 ключей SPARK', '10 SPARK keys') + '</p><small>' + T('Собери все 18 — получишь это', 'Collect all 18 — and it is yours') + '</small></div></div>';
+    if (all) {
+      h += '<div class="hn"><em>SECRET PLAN</em><p>' + T('Все 18 подарков собраны! Ваш промокод на Secret Plan:', 'All 18 gifts collected! Your Secret Plan promo code:') + '</p><div class="cd">' + (SRV ? (rwCode() || T('Код скоро появится здесь', 'The code will appear here soon')) : 'PHX-TEST-CODE') + '</div><p>' + (SRV ? T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK в подарок!', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys as a gift!') : T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK уже ждут в Сокровищнице! (В тесте код ненастоящий.)', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys are waiting in the Treasury! (Test code, not real.)')) + '</p></div>';
+    } else if (!ENDED) {
+      var ms = missed(), tdDone = g.indexOf(TD) >= 0;
+      h += '<div class="hn"><em>' + T('ПОДСКАЗКА ДНЯ', 'HINT OF THE DAY') + '</em><p>' + (tdDone ? T('Сегодняшний подарок уже на ёлке! Следующий появится завтра.', 'Today\u2019s gift is already on the tree! The next one appears tomorrow.') : T(DAYS[TD - 1][4], DAYS[TD - 1][5])) + '</p>';
+      var old = ms.filter(function(x){ return x !== TD; });
+      if (old.length) h += '<p>' + T('Пропущенные подарки ещё ждут (' + old.length + '): ', 'Missed gifts are still waiting (' + old.length + '): ') + old.slice(0, 3).map(function(x){ return T(DAYS[x - 1][4], DAYS[x - 1][5]).toLowerCase(); }).join('; ') + (old.length > 3 ? '…' : '') + '</p>';
+      h += '</div><button class="go" type="button">' + T('ИСКАТЬ ПОДАРОК →', 'FIND THE GIFT →') + '</button>';
+    }
+    h += '</div><button class="x" type="button" aria-label="Close">×</button></div>';
+    M.innerHTML = h; M.classList.toggle('all', all);
+    clearInterval(TMR); TMR = setInterval(function(){ var e = M.querySelector('.tmr'); if (!e || !M.classList.contains('on')) { clearInterval(TMR); return; } e.textContent = untilMid(); }, 1000);
+    if (all && window.__phxTreeParty) { window.__phxTreeParty = 0; setTimeout(function(){ confetti(M.querySelector('.bx')); ding(); }, 250); }
+    M.querySelector('.x').onclick = closeM; tWire(); var ug = M.querySelector('.phx-gift.ut'); if (ug) ug.onclick = function(e){ take(e); setTimeout(build, 1000); }; var go = M.querySelector('.go'); if (go) go.onclick = closeM;
+  }
+  /* hidden gifts on the pages */
+  function place(sel){
+    if (sel === 'H') return document.querySelector('section.hero') || document.querySelector('section');
+    if (sel === 'F') return document.querySelector('footer') || [].slice.call(document.querySelectorAll('section')).pop();
+    if (/^S\d/.test(sel)) { var ss = [].slice.call(document.querySelectorAll('section')).filter(function(s){ return s.offsetHeight > 150; }); return ss[Math.min(+sel.slice(1), ss.length - 1)]; }
+    return document.querySelector(sel);
+  }
+  function gifts(){
+    if (ENDED || !READY) return; var path = location.pathname, g = got();
+    for (var d = 1; d <= Math.min(TD, N); d++) {
+      var D = gday(d), ex = document.querySelector('.phx-gift:not(.ut)[data-d="' + d + '"]');
+      if (!D || g.indexOf(d) >= 0 || !new RegExp(D[0]).test(path)) { if (ex) ex.remove(); continue; }
+      if (ex) continue;
+      var c = place(D[1]); if (!c || !c.getClientRects().length) continue;
+      if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'phx-gift' + (D[1] === '.phx-ny-gar' ? ' hg' : ''); b.setAttribute('data-d', d); b.setAttribute('aria-label', 'Gift');
+      b.style.left = (D[1].indexOf('.cab') === 0 ? D[2] : Math.max(D[2], 10)) + '%'; b.style.top = D[3] + '%'; b.innerHTML = '<img src="' + img(d - 1) + '" alt="">';
+      b.onclick = take; b.style.opacity = '0'; b.style.transition = 'opacity 1.4s'; c.appendChild(b); (function(x){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ x.style.opacity = ''; }); }); })(b);
+    }
+  }
+  function take(e){
+    e.preventDefault(); e.stopPropagation();
+    var b = e.currentTarget, d = +b.getAttribute('data-d'), r = b.getBoundingClientRect(), g = got();
+    if (g.indexOf(d) < 0) { g.push(d); save(g); if (SRV) srvTake(d); }
+    ding(); sparkle(r.left + r.width / 2, r.top + r.height / 2); if (got().length >= N) window.__phxTreeParty = 1;
+    var fl = document.createElement('div'); fl.className = 'phx-gfly'; fl.innerHTML = '<img src="' + img(d - 1) + '" alt="">';
+    fl.style.left = r.left + 'px'; fl.style.top = r.top + 'px'; document.body.appendChild(fl); b.remove();
+    var t = document.getElementById('phx-tree-btn'), tr = t && t.offsetParent ? t.getBoundingClientRect() : {left: innerWidth / 2, top: 10};
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ fl.style.left = tr.left + 'px'; fl.style.top = tr.top + 'px'; fl.style.transform = 'scale(.4) rotate(360deg)'; fl.style.opacity = '.3'; }); });
+    setTimeout(function(){ fl.remove(); tick(); toast(d); }, 950);
+  }
+  var TT;
+  function toast(d){
+    var t = document.getElementById('phx-tree-t');
+    if (!t) { t = document.createElement('div'); t.id = 'phx-tree-t'; t.onclick = function(){ t.classList.remove('on'); openM(); }; document.body.appendChild(t); }
+    var n = count();
+    t.innerHTML = '<img src="' + img(d - 1) + '" alt=""><div>+1 ' + T(NAMES[d - 1][0], NAMES[d - 1][1]) + '<br><b>' + n + ' / ' + N + '</b> · ' + (n >= N ? T('Ёлка собрана! Открыть →', 'Tree complete! Open →') : T('Открыть ёлку →', 'Open my tree →')) + '</div>';
+    t.classList.add('on'); clearTimeout(TT); TT = setTimeout(function(){ t.classList.remove('on'); }, 6000);
+    if (n >= N) setTimeout(openM, 1200);
+  }
+  /* gifts appear only after the page has fully loaded (+2.5 s) and fade in, so they can't be spotted while the page is still loading */
+  var READY = false; function arm(){ setTimeout(function(){ READY = true; tick(); }, 2500); } if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
+  function tick(){ try { btn(); cab(); gifts(); } catch (e) {} }
+  setInterval(tick, 1500); tick();
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __phxTreeGo); else __phxTreeGo();
+})();
+
+/* PHX-TREE-LIVE 22.12.2026: header tree icon only on phones/tablets (desktop uses the cabinet card); hidden gifts blend into the dark site */
+;(function(){ try { var c = '@media (min-width:1001px){#phx-tree-btn{display:none!important}}html:not(.phx-day) .phx-gift:not(.ut) img{opacity:.85!important;filter:brightness(.55) saturate(.75) sepia(.3) drop-shadow(0 1px 2px rgba(0,0,0,.6))!important}html:not(.phx-day) .phx-gift:not(.ut):hover img{opacity:1!important;filter:drop-shadow(0 0 8px rgba(253,75,3,.9))!important}'; var sh = new CSSStyleSheet(); sh.replaceSync(c); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); } catch (e) { try { var st = document.createElement('style'); st.textContent = c; (document.head || document.documentElement).appendChild(st); } catch (x) {} } })();
