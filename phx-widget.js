@@ -3564,4 +3564,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 /* PHX-HERODAY 22.12.2026: cabinet balance banner in day mode uses the light (white, snowy) chip picture */
 ;(function () { try { var c = 'html.phx-day.phx-day.phx-day.phx-day.phx-day.phx-day.phx-cab2 body .phx-d2 .c.hero:not(#phx-zz):not(#phx-zy):not(#phx-zx)::before{background:url(https://vpozhar556-star.github.io/phoinexes-widget/phx-hero-day.webp) 70% 45%/cover no-repeat!important}'; var sh = new CSSStyleSheet(); sh.replaceSync(c); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); } catch (e) {} })();
 
+/* PHX-GARFIT 22.12.2026: cabinet — the New Year garland hangs only over the middle column (it used to run over «Данные профиля» on the left and the clock column on the right) */
+;(function () { try { var fit = function () { try { var g = document.querySelector('header.cabHeader > .phx-ny-gar'), h = document.querySelector('.cabHeadContent'); if (!g || !h) return; var gr = g.getBoundingClientRect(), hr = h.getBoundingClientRect(); if (!gr.width || !hr.width) return; var l = Math.max(0, Math.round(hr.left - gr.left) + 10), r = Math.max(0, Math.round(gr.right - hr.right) + 10); g.style.setProperty('clip-path', 'inset(0 ' + r + 'px 0 ' + l + 'px)', 'important'); } catch (x) {} }; setInterval(fit, 1500); window.addEventListener('resize', fit); } catch (e) {} })();
+
 })();
