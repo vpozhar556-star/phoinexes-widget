@@ -1,5 +1,5 @@
 /* PHX-DAYBETA 22.12.2026: day / night is being checked on the live site — it is on only in a browser opened once with ?phxdn=1 (?phxdn=0 turns it off). Players see the normal night site. */
-;(function () { try { var q = location.search; if (/[?&]phxdn=1/.test(q)) localStorage.setItem('phxDayBeta', '1'); if (/[?&]phxdn=0/.test(q)) localStorage.removeItem('phxDayBeta'); window.__phxDayOn = localStorage.getItem('phxDayBeta') === '1'; } catch (e) { window.__phxDayOn = false; } })();
+;(function () { try { var q = location.search; if (/[?&]phxdn=1/.test(q)) localStorage.setItem('phxDayBeta', '1'); if (/[?&]phxdn=0/.test(q)) localStorage.removeItem('phxDayBeta'); window.__phxDayOn = true; /* 22.12.2026: day / night released for everyone */ } catch (e) { window.__phxDayOn = false; } })();
 /* PHX-DAYEARLY 18.12.2026 (test): day mode from the first frame — the light colours were added only once the theme scripts
    had loaded, so for 1–2 s after a reload the panels showed grey/see-through. The light palette saved on this device from the
    last visit is applied right away, in the page head; the theme scripts then take over and this early copy is removed. */
