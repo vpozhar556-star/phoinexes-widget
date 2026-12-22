@@ -136,7 +136,7 @@ try { if (window.innerWidth > 600 && /^\/(account|settings|wallets|withdraw|inve
       if (/[?&]phxtest=0/.test(tq)) localStorage.removeItem('phxTest');
       if (localStorage.getItem('phxTest') === '1') {
         var ts = document.createElement('script');
-        ts.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-widget-test.js?v=' + Math.floor(Date.now() / 6e5);
+        ts.src = 'https://vpozhar556-star.github.io/phoinexes-widget/phx-widget-test.js?v=' + Math.floor(Date.now() / 6e4);
         ts.onerror = function(){ try { localStorage.removeItem('phxTest'); } catch (e) {} location.reload(); };
         window.__phxTestLoading = 1;
         document.head.appendChild(ts);
