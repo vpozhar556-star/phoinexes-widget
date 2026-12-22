@@ -3468,6 +3468,45 @@ window.__phxTestFile = true;
     + '.phx-tspk{position:fixed;z-index:2147483646;width:6px;height:6px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}'
     + '#phx-tree-cab .bd{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:10px;letter-spacing:.5px;color:#1c1c22;background:linear-gradient(90deg,#ffd27a,#ff9d1a);box-shadow:0 0 10px rgba(255,157,26,.5)}';
   (function(){ var s = document.createElement('style'); s.id = 'phx-treefx'; s.textContent = FXCSS; (document.head || document.documentElement).appendChild(s); })();
+  /* PHX-TREEINFO 22.12.2026: dates in the 18 cells, «main prize» card, click on an ornament = where and when it was found */
+  function tDt(d){ var x = new Date(START + (d - 1) * 864e5); function p(v){ return (v < 10 ? '0' : '') + v; } return p(x.getUTCDate()) + '.' + p(x.getUTCMonth() + 1); }
+  function tPg(d){ var D = gday(d); if (!D) return ''; if (D[1] === 'TREE') return T('под ёлкой', 'under the tree'); var p = (D[4] || D[0].replace(/^\^/, '').replace(/[$?\\]/g, '')).replace(/\/+$/, '').toLowerCase();
+    var mp = { '': ['Главная', 'Home'], '/faq': ['FAQ', 'FAQ'], '/about': ['О нас', 'About'], '/investors': ['Инвесторам', 'Investors'], '/partners': ['Партнёрам', 'Partners'], '/industry': ['Методология', 'Methodology'], '/account': ['Кабинет', 'Cabinet'] };
+    return mp[p] ? T(mp[p][0], mp[p][1]) : p.replace(/[<>&"]/g, ''); }
+  function tInfo(d){
+    var g = got(), i = d - 1, h;
+    if (g.indexOf(d) >= 0) h = '<img src="' + img(i) + '" alt=""><span><b>' + T(NAMES[i][0], NAMES[i][1]) + '</b> — ' + T('День ', 'Day ') + d + ' · ' + tPg(d) + ' · ' + tDt(d) + '</span>';
+    else if (d > TD) h = '<span>' + T('День ', 'Day ') + d + ' · ' + T('откроется ', 'opens on ') + tDt(d) + '</span>';
+    else h = '<span>' + T('День ', 'Day ') + d + ' · ' + tDt(d) + ' — ' + T('ещё не найден. Подсказка: ', 'not found yet. Hint: ') + T(DAYS[i][4], DAYS[i][5]).toLowerCase() + '</span>';
+    return h;
+  }
+  function tShow(d){
+    if (!M) return; [].forEach.call(M.querySelectorAll('.rw span.sel'), function(x){ x.classList.remove('sel'); });
+    var c = M.querySelector('.rw span[data-d="' + d + '"]'), ci = M.querySelector('.ci');
+    if (c && ci && c.offsetParent) { c.classList.add('sel'); ci.innerHTML = tInfo(d); ci.classList.add('on'); return; }
+    var t = document.getElementById('phx-tree-t'); if (!t) { t = document.createElement('div'); t.id = 'phx-tree-t'; document.body.appendChild(t); }
+    t.onclick = function(){ t.classList.remove('on'); }; t.innerHTML = tInfo(d); t.classList.add('on'); clearTimeout(TT); TT = setTimeout(function(){ t.classList.remove('on'); }, 5000);
+  }
+  function tWire(){
+    [].forEach.call(M.querySelectorAll('.rw span[data-d]'), function(c){ c.onclick = function(e){ e.stopPropagation(); tShow(+c.getAttribute('data-d')); }; });
+    [].forEach.call(M.querySelectorAll('.s'), function(c, k){ if (c.querySelector('img')) { c.style.cursor = 'pointer'; c.onclick = function(e){ e.stopPropagation(); tShow(k + 1); }; } });
+    var pn = M.querySelector('.pn'), rd = M.querySelector('.rwd'); if (pn && rd && pn.scrollHeight > pn.clientHeight + 2) rd.remove();
+  }
+  (function(){ var s = document.createElement('style'); s.id = 'phx-treeinfo'; s.textContent = ''
+    + '#phx-tree-m .bx .rw{position:relative}#phx-tree-m .bx .rw span{flex-direction:column;gap:2px;cursor:pointer;background:rgba(18,18,23,.94);transition:border-color .2s,box-shadow .2s}'
+    + '#phx-tree-m .bx .rw span.on{background:rgba(52,24,10,.94)}#phx-tree-m .bx .rw span b{font-weight:400;font-size:clamp(10px,.9vw,12px);line-height:1;color:#8e8e9a!important}'
+    + '#phx-tree-m .bx .rw span small{font-family:Arial,sans-serif;font-size:clamp(7px,.6vw,9px);line-height:1;letter-spacing:.2px;color:#6d6d78!important}#phx-tree-m .bx .rw span.on small{color:#ffb27a!important}'
+    + '#phx-tree-m .bx .rw span img{width:62%;height:62%}#phx-tree-m .bx .rw span.fu{opacity:.55}#phx-tree-m .bx .rw span.tdc{border-color:#FD4B03;animation:phxTp 1.4s ease-in-out infinite}#phx-tree-m .bx .rw span.tdc b{color:#fff!important}'
+    + '#phx-tree-m .bx .rw span:hover,#phx-tree-m .bx .rw span.sel{border-color:#ffb24a;box-shadow:0 0 10px rgba(255,157,26,.6);opacity:1}'
+    + '#phx-tree-m .bx .ci{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:3;display:none;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,178,74,.55);background:rgba(16,16,21,.97);box-shadow:0 6px 20px rgba(0,0,0,.5);font:clamp(11px,.9vw,13px)/1.35 Arial,sans-serif;color:#f1f1f4!important;text-align:left}'
+    + '#phx-tree-m .bx .ci.on{display:flex}#phx-tree-m .bx .ci img{width:26px;height:26px;object-fit:contain;flex:none}#phx-tree-m .bx .ci b{font-weight:700;color:#ffb27a!important}'
+    + '#phx-tree-m .bx .rwd{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,190,90,.45);background:linear-gradient(90deg,rgba(255,157,26,.16),rgba(18,18,23,.75));flex:none}'
+    + '#phx-tree-m .bx .rwd .sp{width:clamp(32px,3.2vw,42px);aspect-ratio:1;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,1.6vw,22px);color:#fff!important;background:linear-gradient(145deg,#ff9d1a,#FD4B03);box-shadow:0 0 14px rgba(253,75,3,.6)}'
+    + '#phx-tree-m .bx .rwd .ky{width:clamp(36px,3.6vw,48px);height:auto;flex:none;filter:drop-shadow(0 0 8px rgba(255,122,47,.55))}'
+    + '#phx-tree-m .bx .rwd em{display:block;font-style:normal;font-size:clamp(8px,.7vw,10px);letter-spacing:2px;color:#FD4B03!important}#phx-tree-m .bx .rwd p{margin:2px 0;font:clamp(11px,1vw,14px)/1.25 Arial,sans-serif;color:#fff!important}#phx-tree-m .bx .rwd small{font:clamp(10px,.8vw,12px)/1.2 Arial,sans-serif;color:#b9b9c2!important}'
+    + '#phx-tree-t img{height:30px}#phx-tree-t span{font-family:Arial,sans-serif;letter-spacing:0}#phx-tree-t b{font-weight:700}'
+    + '@media (min-width:701px){#phx-tree-m .bx .pn{background:linear-gradient(90deg,rgba(8,8,11,.93) 74%,rgba(8,8,11,0))}}@media (max-width:700px){#phx-tree-m .bx .rwd{display:none}}';
+    (document.head || document.documentElement).appendChild(s); })();
   var LP = {};
   function lightPts(mob){
     var key = mob ? 'm' : 'd'; if (LP[key]) return LP[key];
@@ -3499,8 +3538,9 @@ window.__phxTestFile = true;
     if (!ENDED && TD >= 12 && g.indexOf(12) < 0 && (!SRV || G12here)) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
     h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
     h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 08.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 08.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
-    h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span class="' + (g.indexOf(j + 1) >= 0 ? 'on' : '') + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : (j + 1)) + '</span>'; h += '</div>';
+    h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span data-d="' + (j + 1) + '" class="' + (g.indexOf(j + 1) >= 0 ? 'on' : (j + 1 > TD ? 'fu' : (j + 1 === TD && !ENDED ? 'tdc' : ''))) + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : '<b>' + (j + 1) + '</b>') + '<small>' + tDt(j + 1) + '</small></span>'; h += '<div class="ci"></div></div>';
     h += '<div class="br"><i style="width:' + Math.round(n / N * 100) + '%"></i></div><div class="dy"><span>' + (ENDED ? T('АКЦИЯ ЗАВЕРШЕНА', 'PROMO ENDED') : T('ДЕНЬ ', 'DAY ') + TD + T(' ИЗ ', ' OF ') + N) + '</span><span>' + T('ДО 08.01', 'UNTIL 08.01') + '</span></div>' + (!ENDED && TD < N && count() < N ? '<div class="nx">⏳ ' + T('Новый подарок через ', 'Next gift in ') + '<b class="tmr">' + untilMid() + '</b>' + T(' (по Лондону)', ' (London time)') + '</div>' : '');
+    if (!all && !ENDED) h += '<div class="rwd"><span class="sp">?</span><img class="ky" src="https://vpozhar556-star.github.io/phoinexes-widget/cases/c1-vacuum.webp" alt=""><div><em>' + T('ГЛАВНЫЙ ПРИЗ', 'MAIN PRIZE') + '</em><p>Secret Plan + 🔑 ' + T('10 ключей SPARK', '10 SPARK keys') + '</p><small>' + T('Собери все 18 — получишь это', 'Collect all 18 — and it is yours') + '</small></div></div>';
     if (all) {
       h += '<div class="hn"><em>SECRET PLAN</em><p>' + T('Все 18 подарков собраны! Ваш промокод на Secret Plan:', 'All 18 gifts collected! Your Secret Plan promo code:') + '</p><div class="cd">' + (SRV ? (rwCode() || T('Код скоро появится здесь', 'The code will appear here soon')) : 'PHX-TEST-CODE') + '</div><p>' + (SRV ? T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK в подарок!', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys as a gift!') : T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK уже ждут в Сокровищнице! (В тесте код ненастоящий.)', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys are waiting in the Treasury! (Test code, not real.)')) + '</p></div>';
     } else if (!ENDED) {
@@ -3515,7 +3555,7 @@ window.__phxTestFile = true;
     M.innerHTML = h; M.classList.toggle('all', all);
     clearInterval(TMR); TMR = setInterval(function(){ var e = M.querySelector('.tmr'); if (!e || !M.classList.contains('on')) { clearInterval(TMR); return; } e.textContent = untilMid(); }, 1000);
     if (all && window.__phxTreeParty) { window.__phxTreeParty = 0; setTimeout(function(){ confetti(M.querySelector('.bx')); ding(); }, 250); }
-    M.querySelector('.x').onclick = closeM; var ug = M.querySelector('.phx-gift.ut'); if (ug) ug.onclick = function(e){ take(e); setTimeout(build, 1000); }; var go = M.querySelector('.go'); if (go) go.onclick = closeM;
+    M.querySelector('.x').onclick = closeM; tWire(); var ug = M.querySelector('.phx-gift.ut'); if (ug) ug.onclick = function(e){ take(e); setTimeout(build, 1000); }; var go = M.querySelector('.go'); if (go) go.onclick = closeM;
   }
   /* hidden gifts on the pages */
   function place(sel){
