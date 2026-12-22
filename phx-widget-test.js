@@ -3366,9 +3366,9 @@ window.__phxTestFile = true;
   function gday(d){
     if (!SRV) return DAYS[d - 1];
     for (var k = 0; k < SRV.gifts.length; k++) { var q = SRV.gifts[k]; if (+q.day === d) {
-      if (q.place === 'TREE' || q.page === 'TREE') return ['TREE', 'TREE', 0, 0];
-      var p = String(q.page || '/').replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return ['^' + p + '/?$', String(q.place || 'H'), +q.x || 50, +q.y || 50];
+      var pg = q.page && q.page !== 'TREE' ? String(q.page) : '/', p = pg.replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (q.place === 'TREE' || q.page === 'TREE') return ['^' + p + '/?$', 'TREE', 0, 0, pg];
+      return ['^' + p + '/?$', String(q.place || 'H'), +q.x || 50, +q.y || 50, pg];
     } }
     return null;
   }
@@ -3495,7 +3495,8 @@ window.__phxTestFile = true;
     h += '<div class="star" style="left:' + star[0] + '%;top:' + star[1] + '%"></div>' + lights(n, mob);
     for (var i = 0; i < N; i++) { var d = i + 1, on = g.indexOf(d) >= 0;
       h += '<span class="s' + (!on && d === TD ? ' td' : '') + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%">' + (on ? '<img src="' + img(i) + '" alt="' + T(NAMES[i][0], NAMES[i][1]) + '">' : '<em>' + d + '</em>') + '</span>'; }
-    if (!ENDED && TD >= 12 && g.indexOf(12) < 0 && (!SRV || gday(12))) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
+    var G12 = SRV && g.indexOf(12) < 0 ? gday(12) : null, G12here = G12 && new RegExp(G12[0]).test(location.pathname);
+    if (!ENDED && TD >= 12 && g.indexOf(12) < 0 && (!SRV || G12here)) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
     h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
     h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 08.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 08.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
     h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span class="' + (g.indexOf(j + 1) >= 0 ? 'on' : '') + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : (j + 1)) + '</span>'; h += '</div>';
@@ -3507,6 +3508,7 @@ window.__phxTestFile = true;
       h += '<div class="hn"><em>' + T('ПОДСКАЗКА ДНЯ', 'HINT OF THE DAY') + '</em><p>' + (tdDone ? T('Сегодняшний подарок уже на ёлке! Следующий появится завтра.', 'Today\u2019s gift is already on the tree! The next one appears tomorrow.') : T(DAYS[TD - 1][4], DAYS[TD - 1][5])) + '</p>';
       var old = ms.filter(function(x){ return x !== TD; });
       if (old.length) h += '<p>' + T('Пропущенные подарки ещё ждут (' + old.length + '): ', 'Missed gifts are still waiting (' + old.length + '): ') + old.slice(0, 3).map(function(x){ return T(DAYS[x - 1][4], DAYS[x - 1][5]).toLowerCase(); }).join('; ') + (old.length > 3 ? '…' : '') + '</p>';
+      if (G12 && !G12here) h += '<p>🎄 ' + (G12[4] === '/' ? T('Подарок под ёлкой забирается в окне ёлки на главной странице.', 'The gift under the tree is taken in the tree window on the home page.') : T('Подарок под ёлкой забирается в окне ёлки на странице ' + G12[4].replace(/[<>&"]/g, '') + '.', 'The gift under the tree is taken in the tree window on the page ' + G12[4].replace(/[<>&"]/g, '') + '.')) + '</p>';
       h += '</div><button class="go" type="button">' + T('ИСКАТЬ ПОДАРОК →', 'FIND THE GIFT →') + '</button>';
     }
     h += '</div><button class="x" type="button" aria-label="Close">×</button></div>';
