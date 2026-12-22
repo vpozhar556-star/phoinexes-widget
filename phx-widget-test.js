@@ -3360,13 +3360,41 @@ window.__phxTestFile = true;
   var SM=[[49.6,33.0],[44.5,40.1],[54.6,40.1],[38.2,47.2],[49.6,47.2],[60.9,47.2],[34.0,53.1],[49.6,53.1],[65.1,53.1],[28.6,59.0],[42.4,59.0],[56.7,59.0],[70.6,59.0],[23.5,64.9],[36.6,64.9],[49.6,64.9],[62.6,64.9],[75.6,64.9]];
   function img(i){ var k = i === 2 ? 11 : (i === 11 ? 2 : i); return B + 'o' + (k < 9 ? '0' : '') + (k + 1) + '.webp'; }
   function lday(){ var o = {}; new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date()).forEach(function(x){ o[x.type] = x.value; }); return Date.UTC(+o.year, +o.month - 1, +o.day); }
+  /* PHX-TREE-SRV 22.12.2026: server data from Вася — <script type="application/json" id="phx-tree-data">{today, collected[], gifts[{day,page,place,x,y}], reward}</script>; a find = POST /tree/collect {"day":N}. Without that block the tree works on local demo data as before. */
+  var SRV = null;
+  try { var se = document.getElementById('phx-tree-data'); if (se) SRV = JSON.parse(se.textContent); if (!SRV || !Array.isArray(SRV.collected)) SRV = null; else { SRV.collected = SRV.collected.map(Number); if (!Array.isArray(SRV.gifts)) SRV.gifts = []; } } catch (e) { SRV = null; }
+  function gday(d){
+    if (!SRV) return DAYS[d - 1];
+    for (var k = 0; k < SRV.gifts.length; k++) { var q = SRV.gifts[k]; if (+q.day === d) {
+      if (q.place === 'TREE' || q.page === 'TREE') return ['TREE', 'TREE', 0, 0];
+      var p = String(q.page || '/').replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return ['^' + p + '/?$', String(q.place || 'H'), +q.x || 50, +q.y || 50];
+    } }
+    return null;
+  }
+  function rwCode(){ var r = SRV && SRV.reward; if (!r) return ''; var c = typeof r === 'object' ? (r.code || r.promo || '') : r; return String(c).replace(/[<>&"]/g, ''); }
+  function srvTake(d){
+    var pm = document.querySelector('meta[name="csrf-param"]'), tm = document.querySelector('meta[name="csrf-token"]'), tk = tm ? tm.content : '', body = { day: d };
+    body[pm ? pm.content : '_csrf'] = tk;
+    function undo(){ var i = SRV.collected.indexOf(d); if (i >= 0) SRV.collected.splice(i, 1); tick(); if (M && M.classList.contains('on')) build();
+      var t = document.getElementById('phx-tree-t'); if (t) { t.innerHTML = '<div>' + T('Не удалось сохранить подарок — обновите страницу и попробуйте ещё раз.', 'Could not save the gift — reload the page and try again.') + '</div>'; t.classList.add('on'); clearTimeout(TT); TT = setTimeout(function(){ t.classList.remove('on'); }, 6000); } }
+    fetch('/tree/collect', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': tk, 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify(body) })
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+      .then(function(x){ var j = null; try { j = JSON.parse(x); } catch (e) {}
+        if (j && (j.ok === false || j.success === false || j.error)) throw new Error('srv');
+        if (j && Array.isArray(j.collected)) { SRV.collected = j.collected.map(Number); if (SRV.collected.indexOf(d) < 0) throw new Error('not saved'); }
+        if (j && j.reward != null) SRV.reward = j.reward;
+        tick(); if (M && M.classList.contains('on')) build(); })
+      .catch(undo);
+  }
   function today(){
+    if (SRV && +SRV.today > 0) return +SRV.today;
     try { var q = location.search.match(/phxtreeday=(\d+)/); if (q) localStorage.setItem('phxTreeDay', q[1]); var o = localStorage.getItem('phxTreeDay'); if (o) return Math.max(1, Math.min(N, +o)); } catch (e) {}
     var d = Math.floor((lday() - START) / 864e5) + 1;
     return d < 1 ? 1 : d; /* TEST: before the start the test shows day 1 */
   }
-  function got(){ try { return JSON.parse(localStorage.getItem('phxTree22') || '[]'); } catch (e) { return []; } }
-  function save(a){ try { localStorage.setItem('phxTree22', JSON.stringify(a)); } catch (e) {} }
+  function got(){ if (SRV) return SRV.collected.slice(); try { return JSON.parse(localStorage.getItem('phxTree22') || '[]'); } catch (e) { return []; } }
+  function save(a){ if (SRV) { SRV.collected = a.slice(); return; } try { localStorage.setItem('phxTree22', JSON.stringify(a)); } catch (e) {} }
   var TD = today(), ENDED = TD > N;
   var F = '"Nasalization Rg",Arial,sans-serif';
   var CSS = ''
@@ -3467,13 +3495,13 @@ window.__phxTestFile = true;
     h += '<div class="star" style="left:' + star[0] + '%;top:' + star[1] + '%"></div>' + lights(n, mob);
     for (var i = 0; i < N; i++) { var d = i + 1, on = g.indexOf(d) >= 0;
       h += '<span class="s' + (!on && d === TD ? ' td' : '') + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%">' + (on ? '<img src="' + img(i) + '" alt="' + T(NAMES[i][0], NAMES[i][1]) + '">' : '<em>' + d + '</em>') + '</span>'; }
-    if (!ENDED && TD >= 12 && g.indexOf(12) < 0) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
+    if (!ENDED && TD >= 12 && g.indexOf(12) < 0 && (!SRV || gday(12))) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
     h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
     h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 08.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 08.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
     h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span class="' + (g.indexOf(j + 1) >= 0 ? 'on' : '') + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : (j + 1)) + '</span>'; h += '</div>';
     h += '<div class="br"><i style="width:' + Math.round(n / N * 100) + '%"></i></div><div class="dy"><span>' + (ENDED ? T('АКЦИЯ ЗАВЕРШЕНА', 'PROMO ENDED') : T('ДЕНЬ ', 'DAY ') + TD + T(' ИЗ ', ' OF ') + N) + '</span><span>' + T('ДО 08.01', 'UNTIL 08.01') + '</span></div>' + (!ENDED && TD < N && count() < N ? '<div class="nx">⏳ ' + T('Новый подарок через ', 'Next gift in ') + '<b class="tmr">' + untilMid() + '</b>' + T(' (по Лондону)', ' (London time)') + '</div>' : '');
     if (all) {
-      h += '<div class="hn"><em>SECRET PLAN</em><p>' + T('Все 18 подарков собраны! Ваш промокод на Secret Plan:', 'All 18 gifts collected! Your Secret Plan promo code:') + '</p><div class="cd">PHX-TEST-CODE</div><p>' + T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK уже ждут в Сокровищнице! (В тесте код ненастоящий.)', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys are waiting in the Treasury! (Test code, not real.)') + '</p></div>';
+      h += '<div class="hn"><em>SECRET PLAN</em><p>' + T('Все 18 подарков собраны! Ваш промокод на Secret Plan:', 'All 18 gifts collected! Your Secret Plan promo code:') + '</p><div class="cd">' + (SRV ? (rwCode() || T('Код скоро появится здесь', 'The code will appear here soon')) : 'PHX-TEST-CODE') + '</div><p>' + (SRV ? T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK в подарок!', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys as a gift!') : T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK уже ждут в Сокровищнице! (В тесте код ненастоящий.)', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys are waiting in the Treasury! (Test code, not real.)')) + '</p></div>';
     } else if (!ENDED) {
       var ms = missed(), tdDone = g.indexOf(TD) >= 0;
       h += '<div class="hn"><em>' + T('ПОДСКАЗКА ДНЯ', 'HINT OF THE DAY') + '</em><p>' + (tdDone ? T('Сегодняшний подарок уже на ёлке! Следующий появится завтра.', 'Today\u2019s gift is already on the tree! The next one appears tomorrow.') : T(DAYS[TD - 1][4], DAYS[TD - 1][5])) + '</p>';
@@ -3497,8 +3525,8 @@ window.__phxTestFile = true;
   function gifts(){
     if (ENDED || !READY) return; var path = location.pathname, g = got();
     for (var d = 1; d <= Math.min(TD, N); d++) {
-      var D = DAYS[d - 1], ex = document.querySelector('.phx-gift:not(.ut)[data-d="' + d + '"]');
-      if (g.indexOf(d) >= 0 || !new RegExp(D[0]).test(path)) { if (ex) ex.remove(); continue; }
+      var D = gday(d), ex = document.querySelector('.phx-gift:not(.ut)[data-d="' + d + '"]');
+      if (!D || g.indexOf(d) >= 0 || !new RegExp(D[0]).test(path)) { if (ex) ex.remove(); continue; }
       if (ex) continue;
       var c = place(D[1]); if (!c || !c.getClientRects().length) continue;
       if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
@@ -3510,7 +3538,7 @@ window.__phxTestFile = true;
   function take(e){
     e.preventDefault(); e.stopPropagation();
     var b = e.currentTarget, d = +b.getAttribute('data-d'), r = b.getBoundingClientRect(), g = got();
-    if (g.indexOf(d) < 0) { g.push(d); save(g); }
+    if (g.indexOf(d) < 0) { g.push(d); save(g); if (SRV) srvTake(d); }
     ding(); sparkle(r.left + r.width / 2, r.top + r.height / 2); if (got().length >= N) window.__phxTreeParty = 1;
     var fl = document.createElement('div'); fl.className = 'phx-gfly'; fl.innerHTML = '<img src="' + img(d - 1) + '" alt="">';
     fl.style.left = r.left + 'px'; fl.style.top = r.top + 'px'; document.body.appendChild(fl); b.remove();
