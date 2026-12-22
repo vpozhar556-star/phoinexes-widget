@@ -3360,7 +3360,7 @@ window.__phxTestFile = true;
   var SM=[[49.6,33.0],[44.5,40.1],[54.6,40.1],[38.2,47.2],[49.6,47.2],[60.9,47.2],[34.0,53.1],[49.6,53.1],[65.1,53.1],[28.6,59.0],[42.4,59.0],[56.7,59.0],[70.6,59.0],[23.5,64.9],[36.6,64.9],[49.6,64.9],[62.6,64.9],[75.6,64.9]];
   function img(i){ var k = i === 2 ? 11 : (i === 11 ? 2 : i); return B + 'o' + (k < 9 ? '0' : '') + (k + 1) + '.webp'; }
   function lday(){ var o = {}; new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date()).forEach(function(x){ o[x.type] = x.value; }); return Date.UTC(+o.year, +o.month - 1, +o.day); }
-  /* PHX-TREE-SRV 22.12.2026: server data from Вася — <script type="application/json" id="phx-tree-data">{today, collected[], gifts[{day,page,place,x,y}], reward}</script>; a find = POST /tree/collect {"day":N}. Without that block the tree works on local demo data as before. */
+  /* PHX-TREE-SRV 22.12.2026: server data from Вася — <script type="application/json" id="phx-tree-data">{today, collected[], gifts[{day,page,place,x,y}], reward}</script>; a find = POST /tree/collect, form field day=N (+ Yii CSRF). Without that block the tree works on local demo data as before. */
   var SRV = null;
   try { var se = document.getElementById('phx-tree-data'); if (se) SRV = JSON.parse(se.textContent); if (!SRV || !Array.isArray(SRV.collected)) SRV = null; else { SRV.collected = SRV.collected.map(Number); if (!Array.isArray(SRV.gifts)) SRV.gifts = []; } } catch (e) { SRV = null; }
   function gday(d){
@@ -3378,7 +3378,7 @@ window.__phxTestFile = true;
     body[pm ? pm.content : '_csrf'] = tk;
     function undo(){ var i = SRV.collected.indexOf(d); if (i >= 0) SRV.collected.splice(i, 1); tick(); if (M && M.classList.contains('on')) build();
       var t = document.getElementById('phx-tree-t'); if (t) { t.innerHTML = '<div>' + T('Не удалось сохранить подарок — обновите страницу и попробуйте ещё раз.', 'Could not save the gift — reload the page and try again.') + '</div>'; t.classList.add('on'); clearTimeout(TT); TT = setTimeout(function(){ t.classList.remove('on'); }, 6000); } }
-    fetch('/tree/collect', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': tk, 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify(body) })
+    fetch('/tree/collect', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': tk, 'X-Requested-With': 'XMLHttpRequest' }, body: new URLSearchParams(body) })
       .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
       .then(function(x){ var j = null; try { j = JSON.parse(x); } catch (e) {}
         if (j && (j.ok === false || j.success === false || j.error)) throw new Error('srv');
