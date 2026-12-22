@@ -3428,8 +3428,33 @@ window.__phxTestFile = true;
     var hx0 = document.getElementById('phx-hubc'); if (!(hx0 && hx0.offsetParent) && (!rc || !rc.offsetParent || innerWidth <= 1000)) { if (c) c.remove(); return; }
     if (!c) { c = document.createElement('div'); c.id = 'phx-tree-cab'; c.onclick = openM; c.innerHTML = '<img src="' + img(12) + '" alt=""><div><div class="t">' + T('МОЯ ЁЛКА', 'MY TREE') + '</div><div class="n"></div></div><span class="g">→</span>'; }
     var hubc = document.getElementById('phx-hubc'); if (hubc) { if (hubc.firstElementChild !== c) hubc.insertBefore(c, hubc.firstChild); } else { var bef = rc.querySelector('.phx-pdfc') || rc.firstElementChild; if (bef && c.nextElementSibling !== bef) rc.insertBefore(c, bef); else if (!bef && c.parentNode !== rc) rc.appendChild(c); }
-    c.querySelector('.n').innerHTML = count() + '<small> / ' + N + ' ' + T('собрано', 'collected') + '</small>';
+    c.querySelector('.n').innerHTML = count() + '<small> / ' + N + ' ' + T('собрано', 'collected') + '</small>' + (count() >= N ? '<br><span class="bd">🏅 ' + T('Ёлка 2027 собрана', 'Tree 2027 completed') + '</span>' : '');
   }
+  /* PHX-TREEFX 22.12.2026: lights that grow with the ornaments, star + confetti on 18/18, sound and sparks on a find, timer to the next gift, «Ёлка 2027 собрана» badge */
+  var FXCSS = '#phx-tree-m .lt{position:absolute;width:.55%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#ffd27a;box-shadow:0 0 6px 2px rgba(255,190,90,.85),0 0 14px 4px rgba(253,120,30,.45);animation:phxLt 2.4s ease-in-out infinite;pointer-events:none;z-index:1}'
+    + '#phx-tree-m .lt.c2{background:#ff8a4a;box-shadow:0 0 6px 2px rgba(255,120,60,.85),0 0 14px 4px rgba(253,75,3,.45)}#phx-tree-m .lt.c3{background:#fff3c4;box-shadow:0 0 6px 2px rgba(255,240,190,.9),0 0 14px 4px rgba(255,200,120,.4)}'
+    + '@media (max-width:700px){#phx-tree-m .lt{width:1.2%}}@keyframes phxLt{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.75)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}'
+    + '#phx-tree-m.all .star{animation:phxSt 2s ease-in-out infinite,phxStBig 1.6s ease-out 1}@keyframes phxStBig{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}60%{transform:translate(-50%,-50%) scale(1.6);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}'
+    + '#phx-tree-m .nx{margin-top:6px;font-size:clamp(9px,.8vw,11px);letter-spacing:1px;color:#ffb27a}#phx-tree-m .nx b{color:#fff;font-weight:400;font-variant-numeric:tabular-nums}'
+    + '#phx-tree-m .cf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}#phx-tree-m .cf i{position:absolute;top:-4%;width:.8%;aspect-ratio:.5;border-radius:2px}'
+    + '.phx-tspk{position:fixed;z-index:2147483646;width:6px;height:6px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}'
+    + '#phx-tree-cab .bd{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:10px;letter-spacing:.5px;color:#1c1c22;background:linear-gradient(90deg,#ffd27a,#ff9d1a);box-shadow:0 0 10px rgba(255,157,26,.5)}';
+  (function(){ var s = document.createElement('style'); s.id = 'phx-treefx'; s.textContent = FXCSS; (document.head || document.documentElement).appendChild(s); })();
+  var LP = {};
+  function lightPts(mob){
+    var key = mob ? 'm' : 'd'; if (LP[key]) return LP[key];
+    var A = mob ? [49.6, 30, 68, 28] : [70.4, 16, 68, 12.6], seed = mob ? 7 : 3, pts = [];
+    function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var k = 0; k < 72; k++) { var t = Math.sqrt(rnd()), y = A[1] + t * (A[2] - A[1]), hw = t * A[3]; pts.push([A[0] + (rnd() * 2 - 1) * hw * .9, y, Math.floor(rnd() * 3), (rnd() * 2.4).toFixed(2)]); }
+    return (LP[key] = pts);
+  }
+  function lights(n, mob){ var p = lightPts(mob), m = Math.min(p.length, n * 4), h = ''; for (var k = 0; k < m; k++) h += '<i class="lt' + (p[k][2] ? ' c' + (p[k][2] + 1) : '') + '" style="left:' + p[k][0].toFixed(2) + '%;top:' + p[k][1].toFixed(2) + '%;animation-delay:-' + p[k][3] + 's"></i>'; return h; }
+  function untilMid(){ var o = {}; new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).formatToParts(new Date()).forEach(function(x){ o[x.type] = x.value; }); var s = 86400 - ((+o.hour % 24) * 3600 + (+o.minute) * 60 + (+o.second)); function p(v){ return (v < 10 ? '0' : '') + v; } return p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60); }
+  var AC = null;
+  function ding(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var t0 = AC.currentTime; [[1318.5, 0], [1975.5, .09], [2637, .18]].forEach(function(f){ var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f[0]; g.gain.setValueAtTime(0, t0 + f[1]); g.gain.linearRampToValueAtTime(.13, t0 + f[1] + .01); g.gain.exponentialRampToValueAtTime(.0005, t0 + f[1] + .6); o.connect(g); g.connect(AC.destination); o.start(t0 + f[1]); o.stop(t0 + f[1] + .65); }); } catch (e) {} }
+  function sparkle(x, y){ var cs = ['#ffd27a', '#ff9d1a', '#FD4B03', '#fff3c4']; for (var k = 0; k < 22; k++) (function(){ var s = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 60, c = cs[k % 4]; s.className = 'phx-tspk'; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.background = c; s.style.boxShadow = '0 0 8px ' + c; document.body.appendChild(s); var an = s.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + (Math.cos(a) * r).toFixed(1) + 'px),calc(-50% + ' + (Math.sin(a) * r + 20).toFixed(1) + 'px)) scale(.2)', opacity: 0 }], { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.3,1)' }); an.onfinish = function(){ s.remove(); }; })(); }
+  function confetti(box){ var w = document.createElement('div'), cs = ['#FD4B03', '#ffd27a', '#ff9d1a', '#fff', '#3ddc84', '#b46bff'], h = ''; w.className = 'cf'; for (var k = 0; k < 90; k++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + cs[k % cs.length] + '"></i>'; w.innerHTML = h; box.appendChild(w); [].forEach.call(w.children, function(c){ c.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: 'translateY(' + (box.offsetHeight * (1 + Math.random() * .2)) + 'px) rotate(' + (Math.random() * 900 - 450) + 'deg)', opacity: .9 }], { duration: 2200 + Math.random() * 1800, delay: Math.random() * 600, easing: 'cubic-bezier(.3,.1,.5,1)', fill: 'forwards' }); }); setTimeout(function(){ w.remove(); }, 4800); }
+  var TMR;
   /* big window */
   var M;
   function openM(){ build(); M.classList.add('on'); document.documentElement.style.overflow = 'hidden'; document.documentElement.classList.add('phx-treeon'); }
@@ -3439,14 +3464,14 @@ window.__phxTestFile = true;
     var mob = innerWidth <= 700, P = mob ? SM : SD, g = got(), n = g.length, all = n >= N;
     var h = '<div class="bx"><img class="bg" src="' + B + (mob ? 'bg-mob.webp' : 'bg-desk.webp') + '" alt="">';
     var star = mob ? [49.6, 24.3] : [70.2, 10.6];
-    h += '<div class="star" style="left:' + star[0] + '%;top:' + star[1] + '%"></div>';
+    h += '<div class="star" style="left:' + star[0] + '%;top:' + star[1] + '%"></div>' + lights(n, mob);
     for (var i = 0; i < N; i++) { var d = i + 1, on = g.indexOf(d) >= 0;
       h += '<span class="s' + (!on && d === TD ? ' td' : '') + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%">' + (on ? '<img src="' + img(i) + '" alt="' + T(NAMES[i][0], NAMES[i][1]) + '">' : '<em>' + d + '</em>') + '</span>'; }
     if (!ENDED && TD >= 12 && g.indexOf(12) < 0) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
     h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
     h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 08.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 08.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
     h += '<div class="rw">'; for (var j = 0; j < N; j++) h += '<span class="' + (g.indexOf(j + 1) >= 0 ? 'on' : '') + '">' + (g.indexOf(j + 1) >= 0 ? '<img src="' + img(j) + '" alt="">' : (j + 1)) + '</span>'; h += '</div>';
-    h += '<div class="br"><i style="width:' + Math.round(n / N * 100) + '%"></i></div><div class="dy"><span>' + (ENDED ? T('АКЦИЯ ЗАВЕРШЕНА', 'PROMO ENDED') : T('ДЕНЬ ', 'DAY ') + TD + T(' ИЗ ', ' OF ') + N) + '</span><span>' + T('ДО 08.01', 'UNTIL 08.01') + '</span></div>';
+    h += '<div class="br"><i style="width:' + Math.round(n / N * 100) + '%"></i></div><div class="dy"><span>' + (ENDED ? T('АКЦИЯ ЗАВЕРШЕНА', 'PROMO ENDED') : T('ДЕНЬ ', 'DAY ') + TD + T(' ИЗ ', ' OF ') + N) + '</span><span>' + T('ДО 08.01', 'UNTIL 08.01') + '</span></div>' + (!ENDED && TD < N ? '<div class="nx">⏳ ' + T('Новый подарок через ', 'Next gift in ') + '<b class="tmr">' + untilMid() + '</b>' + T(' (по Лондону)', ' (London time)') + '</div>' : '');
     if (all) {
       h += '<div class="hn"><em>SECRET PLAN</em><p>' + T('Все 18 подарков собраны! Ваш промокод на Secret Plan:', 'All 18 gifts collected! Your Secret Plan promo code:') + '</p><div class="cd">PHX-TEST-CODE</div><p>' + T('Активируйте его в кабинете. А ещё 🔑 10 ключей SPARK уже ждут в Сокровищнице! (В тесте код ненастоящий.)', 'Activate it in your cabinet. Plus 🔑 10 SPARK keys are waiting in the Treasury! (Test code, not real.)') + '</p></div>';
     } else if (!ENDED) {
@@ -3458,6 +3483,8 @@ window.__phxTestFile = true;
     }
     h += '</div><button class="x" type="button" aria-label="Close">×</button></div>';
     M.innerHTML = h; M.classList.toggle('all', all);
+    clearInterval(TMR); TMR = setInterval(function(){ var e = M.querySelector('.tmr'); if (!e || !M.classList.contains('on')) { clearInterval(TMR); return; } e.textContent = untilMid(); }, 1000);
+    if (all && window.__phxTreeParty) { window.__phxTreeParty = 0; setTimeout(function(){ confetti(M.querySelector('.bx')); ding(); }, 250); }
     M.querySelector('.x').onclick = closeM; var ug = M.querySelector('.phx-gift.ut'); if (ug) ug.onclick = function(e){ take(e); setTimeout(build, 1000); }; var go = M.querySelector('.go'); if (go) go.onclick = closeM;
   }
   /* hidden gifts on the pages */
@@ -3484,6 +3511,7 @@ window.__phxTestFile = true;
     e.preventDefault(); e.stopPropagation();
     var b = e.currentTarget, d = +b.getAttribute('data-d'), r = b.getBoundingClientRect(), g = got();
     if (g.indexOf(d) < 0) { g.push(d); save(g); }
+    ding(); sparkle(r.left + r.width / 2, r.top + r.height / 2); if (got().length >= N) window.__phxTreeParty = 1;
     var fl = document.createElement('div'); fl.className = 'phx-gfly'; fl.innerHTML = '<img src="' + img(d - 1) + '" alt="">';
     fl.style.left = r.left + 'px'; fl.style.top = r.top + 'px'; document.body.appendChild(fl); b.remove();
     var t = document.getElementById('phx-tree-btn'), tr = t && t.offsetParent ? t.getBoundingClientRect() : {left: innerWidth / 2, top: 10};
