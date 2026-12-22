@@ -4322,8 +4322,7 @@ window.__phxTestFile = true;
     g.style.clipPath = 'inset(-30px ' + r.toFixed(2) + '% -60px ' + l.toFixed(2) + '%)';
   } catch (e) {} }
   if (document.querySelector('.cabWrapper') || /^\/(account|wallets|withdraw|invest|deposits|partner|partner-info|transactions|payments)\//.test(location.pathname)) {
-    var t = 0; var go = function(){ gar(); if (++t < 12) setTimeout(go, 800); };
+    var t = 0; var go = function(){ /* 22.12.2026: the garland is fitted by PHX-GARFIT in the live file only (two scripts fought and made it flicker) */ };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-    addEventListener('resize', gar);
   }
 } catch (e) {} })();
