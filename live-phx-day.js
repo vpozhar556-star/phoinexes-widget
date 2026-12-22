@@ -17,7 +17,7 @@
     '@media (max-width:700px){header.siteHeader .phx-dn{width:58px;height:30px;margin:0 6px}header.siteHeader .phx-dn::before{width:22px;height:22px}header.siteHeader .phx-dn.on::before{transform:translateX(28px)}header.siteHeader .phx-dn svg{top:7px}}';
   document.head.appendChild(st2);
   (function () {
-    var R = document.documentElement, K = 'phxTheme', V = 'phxDayPub2', day = false, b = null;
+    var R = document.documentElement, K = 'phxTheme', V = 'phxDayPub3', day = false, b = null;
     /* day / night stays only in the cabinet: the public pages are always night (the switch is not shown here) */
     var cl = function (v, a, z) { return Math.max(a, Math.min(z, v)); };
     var hsl = function (r, g, bb) {
@@ -186,9 +186,16 @@
         var bi = getComputedStyle(e).backgroundImage; if (/url\(/.test(bi) && !/\.svg|data:image\/svg/i.test(bi)) e.classList.add('phx-dz');
       });
     };
+    /* 12.12.2026 (test): the switch is shown next to the language and the last choice is remembered on this device */
+    /* live: only where day / night is switched on (PHX-DAYBETA); the test copy always */
+    if (window.__phxDayOn || window.__phxTestFile) { try { day = localStorage.getItem(K) === 'day'; } catch (e) {}
+    mount(); setTimeout(mount, 1200); }
     if (day) { mark(); setTimeout(mark, 1500); setTimeout(mark, 4000); set(true); }
     pics(); setTimeout(pics, 1500);
     /* styles added later by other parts (team page, widgets): rebuild once things settle */
     if (day) setTimeout(function () { if (day) ensure(); }, 3500);
+    /* 22.12.2026: after a normal (cached) reload the palette was sometimes built before every site stylesheet was ready, so some blocks stayed dark with white labels until Ctrl+F5 — rebuild once the page has fully loaded */
+    var late = function () { setTimeout(function () { if (!day) return; build(function (css) { if (!day) return; apply(css); try { localStorage.setItem(V, JSON.stringify({ sig: sig(), css: css })); } catch (e) {} }); }, 400); };
+    if (document.readyState === 'complete') late(); else window.addEventListener('load', late);
   })();
 })();
