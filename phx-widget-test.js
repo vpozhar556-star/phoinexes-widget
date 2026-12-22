@@ -1,4 +1,6 @@
 window.__phxTestFile = true;
+/* PHX-EARLYDAY 22.12.2026 (test): day mode chosen — turn the page light at once from the saved palette, so a reload does not show the dark site first (public pages; the full palette script still rebuilds it after load) */
+;(function () { try { if (localStorage.getItem('phxTheme') !== 'day' || /\/account|\/cabinet/.test(location.pathname)) return; var R = document.documentElement; R.classList.add('phx-day'); if (document.getElementById('phx-daycss-early')) return; var c = JSON.parse(localStorage.getItem('phxDayPub3') || 'null'); if (c && c.css) { var t = document.createElement('style'); t.id = 'phx-daycss-early'; t.textContent = c.css; (document.head || R).appendChild(t); } } catch (e) {} })();
 /* TEST build of phx-widget.js — loaded only in browsers that opened phoinexes.com/?phxtest=1. Promote to phx-widget.js when approved (drop these first lines). */
 /* Blocked visitors: the site's own Cloudflare trace (same domain, no third party) gives the visitor IP; a listed IP gets a blank page, remembered in this browser. Checked once per browser session. */
 (function () {
