@@ -2951,7 +2951,7 @@ window.__phxTestFile = true;
     var st = document.createElement('style'); st.id = 'phxCabSoc'; st.textContent = css; document.head.appendChild(st);
     ul.classList.add('phx-cabsoc');
     var li = document.createElement('li'); li.className = 'phx-cabpdf';
-    li.innerHTML = '<a href="#" title="PHOINEXES PDF"><span class="socIcon icon-pdf"></span></a>';
+    li.innerHTML = '<a href="/pdf/" title="PHOINEXES PDF"><span class="socIcon icon-pdf"></span></a>';
     li.firstChild.addEventListener('click', function (e) {
       e.preventDefault(); var s = document.querySelector('section.phx-pdfc'); if (!s) return;
       s.scrollIntoView({ behavior: 'smooth', block: 'center' }); s.classList.add('phx-flash'); setTimeout(function () { s.classList.remove('phx-flash'); }, 1800);
@@ -3002,7 +3002,7 @@ window.__phxTestFile = true;
     [].forEach.call(document.querySelectorAll('.swiper-slide .planCard'), function (c) {
       var n = c.querySelector('.planHead .name'), im = c.querySelector('.imageContainer img'); if (!n || !im) return;
       var k = (n.textContent || '').trim().toLowerCase(); if (!OK.test(k)) return;
-      if (day) { if (!im.getAttribute('data-phx-nsrc')) im.setAttribute('data-phx-nsrc', im.getAttribute('src') || ''); var u = G + k + '.webp'; if (im.getAttribute('src') !== u) { im.removeAttribute('srcset'); im.setAttribute('src', u); } im.style.setProperty('object-fit', 'cover', 'important'); im.style.setProperty('object-position', '72% 50%', 'important'); }
+      if (day) { if (!im.getAttribute('data-phx-nsrc')) im.setAttribute('data-phx-nsrc', im.getAttribute('src') || ''); var u = G + k + '.webp'; if (im.getAttribute('src') !== u) { im.removeAttribute('srcset'); im.setAttribute('src', u); } im.style.setProperty('object-fit', 'cover', 'important'); im.style.setProperty('object-position', '93% 50%', 'important'); }
       else { var o = im.getAttribute('data-phx-nsrc'); if (o && im.getAttribute('src') !== o) { im.setAttribute('src', o); im.style.removeProperty('object-fit'); im.style.removeProperty('object-position'); } }
     });
   } catch (x) {} };
