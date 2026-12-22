@@ -3555,4 +3555,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     addEventListener('resize', gar);
   }
 } catch (e) {} })();
+/* PHX-DAYHOME 22.12.2026: home banner in day mode — the picture shows through (the dark base of page banners is not used on the home banner), soft light glow behind the text and the plan panel */
+;(function () { try { var c = 'html.phx-day.phx-day body .homeWrapper section.hero.phx-dz .layoutItem.layoutItem:not(.dark){background-color:transparent!important}html.phx-day.phx-day body .homeWrapper section.hero.phx-dz .layoutItem.contentItem.mainItem{background:radial-gradient(115% 100% at 0% 100%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.32) 45%,rgba(255,255,255,0) 78%)!important}html.phx-day body section.hero .layoutItem.contentItem.mainItem::after{display:none!important}html.phx-day body .heroBonus.phx-pc::before{background:radial-gradient(120% 100% at 100% 100%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.32) 45%,rgba(255,255,255,0) 78%)!important;-webkit-mask-image:none!important;mask-image:none!important;border-radius:0!important}html.phx-day body .heroBonus.phx-pc i.sh{background:none!important;opacity:0!important}html.phx-day body .heroBonus.phx-pc *{text-shadow:none!important}'; var sh = new CSSStyleSheet(); sh.replaceSync(c); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); } catch (e) {} })();
+
 })();
