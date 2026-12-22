@@ -4134,8 +4134,8 @@ window.__phxTestFile = true;
   function roll(rl, win, D, snd, cb){
     var tr = rl.querySelector('.tr'), mk = rl.querySelector('.mk'), cells = tr.children, w = cells[0].offsetWidth + 8, cw = w - 8;
     var mid = rl.offsetWidth / 2, start = mid - 6 * w - cw / 2;
-    /* stop near the right edge of the prize cell: the next one "almost" comes */
-    var frac = 0.78 + Math.random() * 0.12, end = mid - (WIN * w + cw * frac), t0 = 0, last = -1;
+    /* stop at a random spot of the prize cell (10–90 %), so the stop point is different every time */
+    var frac = 0.1 + Math.random() * 0.8, end = mid - (WIN * w + cw * frac), t0 = 0, last = -1;
     var over = Math.min(cw * 0.06, 9), SET = D > 2000 ? 650 : 220; /* roll slightly past, then settle back softly */
     function ease(x){ return 1 - Math.pow(1 - x, 5); }
     function settle(x){ return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
