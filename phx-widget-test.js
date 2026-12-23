@@ -3612,6 +3612,15 @@ window.__phxTestFile = true;
   var READY = false; function arm(){ setTimeout(function(){ READY = true; tick(); }, 2500); } if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
   function tick(){ try { btn(); cab(); gifts(); } catch (e) {} }
   setInterval(tick, 1500); tick();
+  /* PHX-TREEAUTO 23.12.2026: the tree window opens by itself once a day (London day) on the player's first visit, while the promo runs and the tree isn't complete; waits while another site window is open */
+  (function(){ var K = 'phxTreeAuto', dk = String(lday()), tries = 0;
+    try { if (localStorage.getItem(K) === dk) return; } catch (e) { return; }
+    if (ENDED || count() >= N) return;
+    function mark(){ try { localStorage.setItem(K, dk); } catch (e) {} }
+    function busy(){ try { if (/modal-open/.test(document.body.className) || document.querySelector('.modal.show,.modal.in,.fancybox-container,[role=dialog][aria-modal=true]:not([hidden])')) return true; var e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); for (; e && e !== document.body && e !== document.documentElement; e = e.parentElement) { if (e.id === 'phx-tree-m') return false; var s = getComputedStyle(e); if (s.position === 'fixed' && (+s.zIndex || 0) >= 50 && e.offsetWidth > innerWidth * .3 && e.offsetHeight > innerHeight * .3) return true; } } catch (x) {} return false; }
+    function go(){ tries++; if (M && M.classList.contains('on')) { mark(); return; } if (busy()) { if (tries < 40) setTimeout(go, 1500); return; } mark(); openM(); }
+    function arm2(){ setTimeout(go, 3500); } if (document.readyState === 'complete') arm2(); else addEventListener('load', arm2);
+  })();
 })();
 
 /* PHX-NYCDFIX 21.12.2026: the New Year countdown under the clock («До Нового года …», .phx-ny-cd from phx-ny-theme.js) was shown only in day mode, so the clock card and the whole header were 15px taller in day mode and the page jumped when switching day/night. Show it in night mode too, same size, light colours. */
