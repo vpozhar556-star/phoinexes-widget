@@ -4339,3 +4339,6 @@ window.__phxTestFile = true;
 
 /* PHX-HEROSTUB 23.12.2026: day mode, wide screens — the dark base of the empty «stub» cell under the page banners showed through the fade of the picture as a dark band (FAQ, About, Investors, Partners, Methodology, Contacts); it is transparent now */
 ;(function () { try { var c = 'html.phx-day.phx-day body section.hero.phx-dz .layoutItem.stubItem.stubItem{background-color:transparent!important}'; var sh = new CSSStyleSheet(); sh.replaceSync(c); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); } catch (e) {} })();
+
+/* PHX-ERNFIT 23.12.2026: cabinet «Всего заработано» — the card is never shorter than the amount + the payback chart (on new accounts with no deposits the row was short and the chart with the % badge slid over the $0, seen on laptops) */
+;(function () { try { var c = '@media (min-width:1025px){html.phx-cab2 .phx-d2 .t-ern.t-ern{min-height:236px!important}}'; var sh = new CSSStyleSheet(); sh.replaceSync(c); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); } catch (e) {} })();
