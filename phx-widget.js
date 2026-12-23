@@ -3575,3 +3575,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 
 })();
+
+/* PHX-TEAMMOB 23.12.2026: «Моя команда» on phones and small tablets (up to 767px) — the last-partner, bonuses, referral-payments and turnover cards take a full row each (two per row squeezed the text letter by letter and pushed the numbers off the screen) */
+;(function () { try { var c = '@media (max-width:767px){html body .cabContent.teamDashboard > .itemPanel.lastPartner,html body .cabContent.teamDashboard > .itemPanel.phx-glass,html body .cabContent.teamDashboard > .itemPanel.leadersResults{flex:1 1 100%!important;width:100%!important;max-width:100%!important}}'; var sh = new CSSStyleSheet(); sh.replaceSync(c); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); } catch (e) {} })();
