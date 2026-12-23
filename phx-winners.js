@@ -1292,3 +1292,6 @@
   if (/^#winners/.test(location.hash)) setTimeout(function () { open(location.hash === '#winners-rating' ? 'rate' : undefined); }, 600);
   window.addEventListener('hashchange', function () { if (/^#winners/.test(location.hash)) open(location.hash === '#winners-rating' ? 'rate' : undefined); });
 })();
+
+/* 23.12.2026: day mode — the Challenge card perks in the cabinet were white on the white card */
+;(function () { try { var st = document.createElement('style'); st.textContent = 'html.phx-day .phx-wnc .tx li{color:#3a2416!important}'; document.head.appendChild(st); } catch (e) {} })();
