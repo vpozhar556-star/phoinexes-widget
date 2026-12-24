@@ -3682,7 +3682,7 @@ window.__phxTestFile = true;
   /* 24.12.2026: extra spins (free opens / Restart / Double Case) shown in soft pink, whatever their rarity */
   function rc(r){ return /^f0[456]$/.test(r[2]) ? '#ffb6d5' : RAR[rr(r)][2]; }
   function pickEpic(rows){ var L = rows.filter(function(r){ return rr(r) === 2 && !r[5]; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
-  function pickLeg(rows){ var L = rows.filter(function(r){ return rr(r) === 3 && !r[5]; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
+  function pickLeg(rows){ /* 24.12.2026: the guaranteed legendary never gives Full Cashback (f03) or ✦ prizes */ var L = rows.filter(function(r){ return rr(r) === 3 && !r[5] && r[2] !== 'f03'; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
   function pick(rows){ var r = Math.random() * 100, a = 0; for (var i = 0; i < rows.length; i++) { a += rows[i][3]; if (r < a) return rows[i]; } return rows[0]; }
   function tease(rows){ var w = rows.map(function(r){ return Math.sqrt(r[3]); }), s = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * s; for (var i = 0; i < rows.length; i++) { r -= w[i]; if (r < 0) return rows[i]; } return rows[0]; }
 
