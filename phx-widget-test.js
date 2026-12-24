@@ -3681,9 +3681,9 @@ window.__phxTestFile = true;
   function rr(r){ return r[4] != null ? r[4] : rar(r[3]); }
   /* 24.12.2026: extra spins (free opens / Restart / Double Case) shown in soft pink, whatever their rarity */
   function rc(r){ return /^f0[456]$/.test(r[2]) ? '#ffb6d5' : RAR[rr(r)][2]; }
-  function pickEpic(rows){ var L = rows.filter(function(r){ return rr(r) === 2 && !r[5]; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
-  function pickRare(rows){ var L = rows.filter(function(r){ return rr(r) === 1 && !r[5]; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
-  function pickLeg(rows){ /* 24.12.2026: the guaranteed legendary never gives Full Cashback (f03) or ✦ prizes */ var L = rows.filter(function(r){ return rr(r) === 3 && !r[5] && r[2] !== 'f03'; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
+  function pickEpic(rows){ /* 24.12.2026: guaranteed colours never give extra spins (free opens / Restart / Double Case) */ var L = rows.filter(function(r){ return rr(r) === 2 && !r[5] && !/^f0[456]$/.test(r[2]); }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
+  function pickRare(rows){ var L = rows.filter(function(r){ return rr(r) === 1 && !r[5] && !/^f0[456]$/.test(r[2]); }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
+  function pickLeg(rows){ /* 24.12.2026: the guaranteed legendary never gives Full Cashback (f03) or ✦ prizes */ var L = rows.filter(function(r){ return rr(r) === 3 && !r[5] && r[2] !== 'f03' && !/^f0[456]$/.test(r[2]); }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
   function pick(rows){ var r = Math.random() * 100, a = 0; for (var i = 0; i < rows.length; i++) { a += rows[i][3]; if (r < a) return rows[i]; } return rows[0]; }
   function tease(rows){ var w = rows.map(function(r){ return Math.sqrt(r[3]); }), s = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * s; for (var i = 0; i < rows.length; i++) { r -= w[i]; if (r < 0) return rows[i]; } return rows[0]; }
 
@@ -4173,7 +4173,7 @@ window.__phxTestFile = true;
       if (pc[cur] >= 10) { pc[cur] = 0; ep[cur] = 0; bl[cur] = 0; gar.push(i); w = pickLeg(ODDS[cur]); }
       else if (cur > 0 && pc[cur] >= 6 && !ep[cur]) { ep[cur] = 1; gpe.push(i); w = pickEpic(ODDS[cur]); }
       else if (pc[cur] >= 2 && !bl[cur]) { bl[cur] = 1; w = pickRare(ODDS[cur]); }
-      else { w = pick(ODDS[cur]); if (rr(w) === 2) ep[cur] = 1; if (rr(w) === 1) bl[cur] = 1; }
+      else { w = pick(ODDS[cur]); var spn = /^f0[456]$/.test(w[2]); if (rr(w) === 2 && !spn) ep[cur] = 1; if (rr(w) === 1 && !spn) bl[cur] = 1; }
       wins.push(w); }
     setJ('phxCasePity', pc); setJ('phxCaseEpic', ep); setJ('phxCaseBlue', bl); var oc = getJ('phxCaseOpens', [0, 0, 0, 0]); oc[cur] = (oc[cur] || 0) + n; setJ('phxCaseOpens', oc);
     var wsh = WISH[Math.floor(Math.random() * WISH.length)]; window.__phxWish = T(wsh[0], wsh[1]);
