@@ -3594,3 +3594,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 /* PHX-ERNFIT 23.12.2026: cabinet «Всего заработано» — the card is never shorter than the amount + the payback chart (on new accounts with no deposits the row was short and the chart with the % badge slid over the $0, seen on laptops) */
 ;(function () { try { var c = '@media (min-width:1025px){html.phx-cab2 .phx-d2 .t-ern.t-ern{min-height:236px!important}}'; var sh = new CSSStyleSheet(); sh.replaceSync(c); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sh]); } catch (e) {} })();
+
+/* PHX-GIFTTAP 24.12.2026: tree gifts on phones — a bigger invisible tap area (about 54px) around each 26–30px gift, so a finger doesn't miss it; the look is unchanged */
+;(function () { try { var st = document.createElement('style'); st.textContent = '@media (pointer:coarse),(max-width:1000px){.phx-gift:not(.ut)::after{content:"";position:absolute;left:-14px;top:-14px;right:-14px;bottom:-14px;border-radius:50%}.phx-gift:not(.ut){touch-action:manipulation;-webkit-tap-highlight-color:transparent}}'; document.head.appendChild(st); } catch (e) {} })();
