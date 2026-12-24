@@ -3682,6 +3682,7 @@ window.__phxTestFile = true;
   /* 24.12.2026: extra spins (free opens / Restart / Double Case) shown in soft pink, whatever their rarity */
   function rc(r){ return /^f0[456]$/.test(r[2]) ? '#ffb6d5' : RAR[rr(r)][2]; }
   function pickEpic(rows){ var L = rows.filter(function(r){ return rr(r) === 2 && !r[5]; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
+  function pickRare(rows){ var L = rows.filter(function(r){ return rr(r) === 1 && !r[5]; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
   function pickLeg(rows){ /* 24.12.2026: the guaranteed legendary never gives Full Cashback (f03) or ✦ prizes */ var L = rows.filter(function(r){ return rr(r) === 3 && !r[5] && r[2] !== 'f03'; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
   function pick(rows){ var r = Math.random() * 100, a = 0; for (var i = 0; i < rows.length; i++) { a += rows[i][3]; if (r < a) return rows[i]; } return rows[0]; }
   function tease(rows){ var w = rows.map(function(r){ return Math.sqrt(r[3]); }), s = w.reduce(function(a, b){ return a + b; }, 0), r = Math.random() * s; for (var i = 0; i < rows.length; i++) { r -= w[i]; if (r < 0) return rows[i]; } return rows[0]; }
@@ -4088,7 +4089,7 @@ window.__phxTestFile = true;
     M.querySelector('.sd.pv').src = B + CASES[(i + 3) % 4].img; M.querySelector('.sd.nx').src = B + CASES[(i + 1) % 4].img;
     [].forEach.call(M.querySelectorAll('.dots i'), function(d, q){ d.classList.toggle('on', q === i); });
     M.querySelector('.tp .nm').textContent = c.n; M.querySelector('.tp .pr').textContent = T('Ключ · ', 'Key · ') + money(c.p);
-    M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="pn">🔥 ' + T('Каждое 10-е открытие этого сундука — гарантированный легендарный приз (оранжевые). Призы со знаком ✦ в гарантию не входят — выпадают только по своему шансу.', 'Every 10th opening of this chest gives a guaranteed legendary prize (orange). Prizes marked ✦ are not part of the guarantee — they drop only at their own odds.') + (i > 0 ? T(' А ещё в каждых 10 открытиях — 1 гарантированный фиолетовый (эпический) приз.', ' Plus 1 guaranteed purple (epic) prize in every 10 openings.') : '') + '</div><div class="gr2">' + ODDS[i].map(function(r){
+    M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="pn">🔥 ' + T('Каждое 10-е открытие этого сундука — гарантированный легендарный приз (оранжевые). Призы со знаком ✦ и Full Cashback в гарантию не входят — выпадают только по своему шансу.', 'Every 10th opening of this chest gives a guaranteed legendary prize (orange). Prizes marked ✦ and Full Cashback are not part of the guarantee — they drop only at their own odds.') + T(' А ещё в каждых 10 открытиях: синий (редкий) приз — не позже 2-го открытия', ' Also in every 10 openings: a blue (rare) prize by the 2nd opening') + (i > 0 ? T(', фиолетовый (эпический) — не позже 6-го', ', a purple (epic) one by the 6th') : '') + '.' + '</div><div class="gr2">' + ODDS[i].map(function(r){
       var k = rr(r); return '<div class="rw" style="--r:' + rc(r) + '" title="' + T(RAR[k][0], RAR[k][1]) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + (r[5] ? ' <i class="ng" title="' + T('Не входит в гарантию', 'Not part of the guarantee') + '">✦</i>' : '') + '</span><b>' + pct(r[3]) + '</b></div>';
     }).join('') + '</div><div class="nt">' + T('Предварительные шансы (демо). Финальные шансы утверждает компания.', 'Preliminary odds (demo). Final odds are set by the company.') + '</div>';
     var rl = M.querySelector('.mn > .rl'); stripIn(rl.querySelector('.tr'), null); rl.classList.add('bl'); park(rl);
@@ -4162,13 +4163,15 @@ window.__phxTestFile = true;
     busy = true; multi = n; lastSpin = !!viaSpin; ac();
     if (!viaSpin) { if (fr) useFree(); else addKeys(cur, -n); }
     var wins = [], gar = [], gpe = [], pc = getJ('phxCasePity', [0, 0, 0, 0]), ep = getJ('phxCaseEpic', [0, 0, 0, 0]);
-    /* every 10 openings: the 10th is a guaranteed legendary; FLAME, BLAZE and PHOENIX also give one purple (epic) prize in each 10 — if none dropped by itself, the 9th opening gives it */
+    /* 24.12.2026: in every 10 openings of a chest — a blue (rare) prize by the 2nd opening, a purple (epic) one by the 6th (FLAME, BLAZE, PHOENIX), and the 10th is a guaranteed legendary; a colour that already dropped by itself in these 10 is not forced again */
+    var bl = getJ('phxCaseBlue', [0, 0, 0, 0]);
     for (var i = 0; i < n; i++) { pc[cur] = (pc[cur] || 0) + 1; var w;
-      if (pc[cur] >= 10) { pc[cur] = 0; ep[cur] = 0; gar.push(i); w = pickLeg(ODDS[cur]); }
-      else if (cur > 0 && pc[cur] >= 9 && !ep[cur]) { ep[cur] = 1; gpe.push(i); w = pickEpic(ODDS[cur]); }
-      else { w = pick(ODDS[cur]); if (rr(w) === 2) ep[cur] = 1; }
+      if (pc[cur] >= 10) { pc[cur] = 0; ep[cur] = 0; bl[cur] = 0; gar.push(i); w = pickLeg(ODDS[cur]); }
+      else if (cur > 0 && pc[cur] >= 6 && !ep[cur]) { ep[cur] = 1; gpe.push(i); w = pickEpic(ODDS[cur]); }
+      else if (pc[cur] >= 2 && !bl[cur]) { bl[cur] = 1; w = pickRare(ODDS[cur]); }
+      else { w = pick(ODDS[cur]); if (rr(w) === 2) ep[cur] = 1; if (rr(w) === 1) bl[cur] = 1; }
       wins.push(w); }
-    setJ('phxCasePity', pc); setJ('phxCaseEpic', ep); var oc = getJ('phxCaseOpens', [0, 0, 0, 0]); oc[cur] = (oc[cur] || 0) + n; setJ('phxCaseOpens', oc);
+    setJ('phxCasePity', pc); setJ('phxCaseEpic', ep); setJ('phxCaseBlue', bl); var oc = getJ('phxCaseOpens', [0, 0, 0, 0]); oc[cur] = (oc[cur] || 0) + n; setJ('phxCaseOpens', oc);
     var wsh = WISH[Math.floor(Math.random() * WISH.length)]; window.__phxWish = T(wsh[0], wsh[1]);
     M.classList.remove('mm');
     goTxt(); M.querySelector('.bk').disabled = true;
