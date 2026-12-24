@@ -3709,10 +3709,14 @@ window.__phxTestFile = true;
     rattle: function(){ [0, .25, .45, .6, .72, .82, .9, .97, 1.03, 1.08, 1.13].forEach(function(w, i){ tone(140 + i * 8 + Math.random() * 30, .06, 'square', .035 + i * .004, w); noise(.05, .05, w, 800, 300); }); },
     open: function(){ noise(.8, .22, 0, 300, 5000); tone(200, .45, 'sawtooth', .04, 0, 90); [523, 659, 784, 1047, 1319].forEach(function(f, i){ tone(f, .7, 'sine', .1, .18 + i * .06); }); },
     tick: function(){ var n = performance.now(); if (n - lastTick < 38) return; lastTick = n; tone(2200, .025, 'square', .035); tone(700, .03, 'triangle', .05); },
+    /* 24.12.2026: a different sound for each rarity — green: coin blip, blue: bright chime, purple: magic rising sweep, orange: big fanfare */
     win: function(k){
-      var seq = [[523, 659, 784], [523, 659, 784, 1047], [587, 740, 880, 1175, 1480], [523, 659, 784, 1047, 1319, 1568, 2093]][k];
-      seq.forEach(function(f, i){ tone(f, .45 + k * .15, 'triangle', .12, i * .09); tone(f * 2, .3, 'sine', .03, i * .09); });
-      if (k >= 2) noise(1.4, .05, .25, 3000, 9000);
+      if (k === 0) { tone(1046, .12, 'sine', .08, 0); tone(1568, .16, 'sine', .07, .08); noise(.08, .03, 0, 4000, 9000); return; }
+      if (k === 1) { [784, 988, 1175, 1568].forEach(function(f, i){ tone(f, .35, 'sine', .1, i * .07); tone(f * 2, .25, 'sine', .025, i * .07); }); noise(.5, .03, .1, 5000, 10000); return; }
+      if (k === 2) { tone(300, .5, 'sawtooth', .04, 0, 1200); [587, 740, 880, 1175].forEach(function(f, i){ tone(f, .8, 'triangle', .1, .25 + i * .1); tone(f * 1.5, .6, 'sine', .03, .25 + i * .1); }); tone(1760, 1.2, 'sine', .06, .7); noise(1.2, .05, .3, 3000, 9000); return; }
+      tone(65, .9, 'sine', .25, 0, 40); noise(.6, .12, 0, 60, 600);
+      [[523, 659, 784], [587, 740, 880], [659, 831, 988], [784, 988, 1175, 1568]].forEach(function(ch, j){ ch.forEach(function(f){ tone(f, j === 3 ? 1.4 : .28, 'sawtooth', .035, .15 + j * .22); tone(f, j === 3 ? 1.6 : .3, 'triangle', .08, .15 + j * .22); }); });
+      tone(2093, 1.8, 'sine', .07, .85); tone(3136, 1.4, 'sine', .03, .95); noise(2, .07, .8, 3000, 11000);
     }
   };
   var CSS = ''
@@ -4187,7 +4191,7 @@ window.__phxTestFile = true;
         else if (gar.length) tmw.textContent = T('🔥 Гарантированный легендарный приз!', '🔥 Guaranteed legendary prize!'); else if (gpe.length) tmw.textContent = T('💜 Гарантированный фиолетовый приз!', '💜 Guaranteed purple prize!');
         if (j > 0) { stripIn(rl.querySelector('.tr'), wins[j]); park(rl); }
         roll(rl, wins[j], FAST ? (n > 1 ? 900 : 1300) : (n > 1 ? 3600 : 8500), true, function(){
-          if (n > 1) { var q = mr.children[j], r = wins[j], kq = rr(r); if (q) { q.className = 'q on'; q.style.setProperty('--r', rc(r)); q.innerHTML = '<img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span>'; } if (kq >= 2) SND.win(kq); }
+          if (n > 1) { var q = mr.children[j], r = wins[j], kq = rr(r); if (q) { q.className = 'q on'; q.style.setProperty('--r', rc(r)); q.innerHTML = '<img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span>'; } if (kq >= 1) SND.win(kq); }
           if (++j < n) setTimeout(one, FAST ? 250 : 700); else finish(wins);
         });
       }
