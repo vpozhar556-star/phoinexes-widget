@@ -3629,6 +3629,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     return z(Math.floor(left / 3600)) + ':' + z(Math.floor(left % 3600 / 60)) + ':' + z(left % 60);
   }
   function rr(r){ return r[4] != null ? r[4] : rar(r[3]); }
+  /* 24.12.2026: extra spins (free opens / Restart / Double Case) shown in soft pink, whatever their rarity */
+  function rc(r){ return /^f0[456]$/.test(r[2]) ? '#ffb6d5' : RAR[rr(r)][2]; }
   function pickEpic(rows){ var L = rows.filter(function(r){ return rr(r) === 2 && !r[5]; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
   function pickLeg(rows){ var L = rows.filter(function(r){ return rr(r) === 3 && !r[5]; }); if (!L.length) return pick(rows); var s = 0; L.forEach(function(r){ s += r[3]; }); var x = Math.random() * s; for (var i = 0; i < L.length; i++) { x -= L[i][3]; if (x < 0) return L[i]; } return L[0]; }
   function pick(rows){ var r = Math.random() * 100, a = 0; for (var i = 0; i < rows.length; i++) { a += rows[i][3]; if (r < a) return rows[i]; } return rows[0]; }
@@ -3986,7 +3988,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     goTxt();
     var q = M.querySelector('.kr[data-i="' + i + '"] .kc'); if (q) { q.classList.remove('pl'); void q.offsetWidth; q.classList.add('pl'); }
   }
-  function cell(r){ return '<div class="it" style="--r:' + RAR[rr(r)][2] + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span></div>'; }
+  function cell(r){ return '<div class="it" style="--r:' + rc(r) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span></div>'; }
   var WIN = 84;
   function stripIn(tr, win){
     var rows = ODDS[cur], h = '';
@@ -4037,7 +4039,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     [].forEach.call(M.querySelectorAll('.dots i'), function(d, q){ d.classList.toggle('on', q === i); });
     M.querySelector('.tp .nm').textContent = c.n; M.querySelector('.tp .pr').textContent = T('Ключ · ', 'Key · ') + money(c.p);
     M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="pn">🔥 ' + T('Каждое 10-е открытие этого сундука — гарантированный легендарный приз (оранжевые). Призы со знаком ✦ в гарантию не входят — выпадают только по своему шансу.', 'Every 10th opening of this chest gives a guaranteed legendary prize (orange). Prizes marked ✦ are not part of the guarantee — they drop only at their own odds.') + (i > 0 ? T(' А ещё в каждых 10 открытиях — 1 гарантированный фиолетовый (эпический) приз.', ' Plus 1 guaranteed purple (epic) prize in every 10 openings.') : '') + '</div><div class="gr2">' + ODDS[i].map(function(r){
-      var k = rr(r); return '<div class="rw" style="--r:' + RAR[k][2] + '" title="' + T(RAR[k][0], RAR[k][1]) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + (r[5] ? ' <i class="ng" title="' + T('Не входит в гарантию', 'Not part of the guarantee') + '">✦</i>' : '') + '</span><b>' + pct(r[3]) + '</b></div>';
+      var k = rr(r); return '<div class="rw" style="--r:' + rc(r) + '" title="' + T(RAR[k][0], RAR[k][1]) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + (r[5] ? ' <i class="ng" title="' + T('Не входит в гарантию', 'Not part of the guarantee') + '">✦</i>' : '') + '</span><b>' + pct(r[3]) + '</b></div>';
     }).join('') + '</div><div class="nt">' + T('Предварительные шансы (демо). Финальные шансы утверждает компания.', 'Preliminary odds (demo). Final odds are set by the company.') + '</div>';
     var rl = M.querySelector('.mn > .rl'); stripIn(rl.querySelector('.tr'), null); rl.classList.add('bl'); park(rl);
     M.querySelector('.mr').innerHTML = ''; M.querySelector('.mr').classList.remove('sq');
@@ -4132,7 +4134,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         else if (gar.length) tmw.textContent = T('🔥 Гарантированный легендарный приз!', '🔥 Guaranteed legendary prize!'); else if (gpe.length) tmw.textContent = T('💜 Гарантированный фиолетовый приз!', '💜 Guaranteed purple prize!');
         if (j > 0) { stripIn(rl.querySelector('.tr'), wins[j]); park(rl); }
         roll(rl, wins[j], FAST ? (n > 1 ? 900 : 1300) : (n > 1 ? 3600 : 8500), true, function(){
-          if (n > 1) { var q = mr.children[j], r = wins[j], kq = rr(r); if (q) { q.className = 'q on'; q.style.setProperty('--r', RAR[kq][2]); q.innerHTML = '<img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span>'; } if (kq >= 2) SND.win(kq); }
+          if (n > 1) { var q = mr.children[j], r = wins[j], kq = rr(r); if (q) { q.className = 'q on'; q.style.setProperty('--r', rc(r)); q.innerHTML = '<img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + '</span>'; } if (kq >= 2) SND.win(kq); }
           if (++j < n) setTimeout(one, FAST ? 250 : 700); else finish(wins);
         });
       }
@@ -4183,7 +4185,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       var r = wins[0], k = rr(r);
       body = '<img src="' + ic(r[2]) + '" alt=""><div class="rr">' + T(RAR[k][0], RAR[k][1]) + ' · ' + pct(r[3]) + '</div><div class="rn">' + T(r[0], r[1]) + '</div>';
     } else {
-      body = '<div class="rn">' + T('Твои призы ×', 'Your prizes ×') + wins.length + '</div><div class="rg">' + wins.map(function(r){ var k = rr(r); return '<div style="--r:' + RAR[k][2] + '"><img src="' + ic(r[2]) + '" alt="">' + T(r[0], r[1]) + '</div>'; }).join('') + '</div>';
+      body = '<div class="rn">' + T('Твои призы ×', 'Your prizes ×') + wins.length + '</div><div class="rg">' + wins.map(function(r){ var k = rr(r); return '<div style="--r:' + rc(r) + '"><img src="' + ic(r[2]) + '" alt="">' + T(r[0], r[1]) + '</div>'; }).join('') + '</div>';
     }
     var kk = keys()[cur] || 0, can = lastSpin ? spins(cur) > 0 : (multi === 1 ? (kk >= 1 || (cur === 0 && freeLeft())) : kk >= multi);
     rs.innerHTML = '<div class="ry" style="--rc:' + RAR[best][2] + '66"></div><div class="sp"></div><div class="rc' + (wins.length > 1 ? ' wide' : '') + '" style="--r:' + RAR[best][2] + '">' + body
@@ -4204,7 +4206,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
             return '<div><b style="color:' + c.c + '">' + c.n + '</b><span>' + T('Открыто: ', 'Opened: ') + '<i>' + (oc[i] || 0) + '</i></span><span>' + T('Легендарных: ', 'Legendary: ') + '<i>' + lg + '</i></span><span>🔥 ' + T('До гарантии: ', 'To guarantee: ') + '<i>' + (10 - (pc[i] || 0)) + '</i></span></div>'; }).join('') + '</div></div>'; })()
       + '<div class="kk">' + CASES.map(function(c, i){ return '<div><img src="' + B + c.img + '" alt=""><span>' + c.n + '<br><b>🔑 ' + (k[i] || 0) + '</b>' + (spins(i) ? ' <b style="color:#3ddc84">🎟 ' + spins(i) + '</b>' : '') + '</span></div>'; }).join('') + '</div>'
       + (a.some(isDB) ? '<div class="dbn">🎫 ' + T('Бонусы к депозиту <b>не суммируются</b>: каждый активируется отдельно по своему промокоду — один промокод на один депозит. Нажми «Активировать», получи промокод и напиши с ним в техподдержку, чтобы получить бонус.', 'Deposit bonuses <b>do not stack</b>: each one is activated separately with its own promo code — one code per deposit. Press «Activate», get the code and send it to support to receive the bonus.') + '</div>' : '')
-      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rr(p.r); return '<div class="p" style="--r:' + RAR[q][2] + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Открыть', 'Open') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : isDB(p) ? (p.pc ? '<div class="s ok">🎫 ' + T('Промокод:', 'Promo code:') + '</div><button class="bt gh pcd" type="button" data-c="' + p.pc + '" title="' + T('Скопировать', 'Copy') + '">' + p.pc + ' 📋</button><div class="s">' + T('Отправь в техподдержку', 'Send it to support') + '</div>' : '<button class="bt gr dbx" type="button" data-i="' + a.indexOf(p) + '">' + T('Активировать', 'Activate') + '</button>') : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>') + '</div>'; }).join('') + '</div>'
+      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rr(p.r); return '<div class="p" style="--r:' + rc(p.r) + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Открыть', 'Open') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : isDB(p) ? (p.pc ? '<div class="s ok">🎫 ' + T('Промокод:', 'Promo code:') + '</div><button class="bt gh pcd" type="button" data-c="' + p.pc + '" title="' + T('Скопировать', 'Copy') + '">' + p.pc + ' 📋</button><div class="s">' + T('Отправь в техподдержку', 'Send it to support') + '</div>' : '<button class="bt gr dbx" type="button" data-i="' + a.indexOf(p) + '">' + T('Активировать', 'Activate') + '</button>') : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>') + '</div>'; }).join('') + '</div>'
         : '<div class="em">' + T('Пока пусто — открой сундук!', 'Nothing yet — open a chest!') + '</div>')
       + '<div class="nt">' + T('Демо: список хранится в этом браузере. В рабочей версии призы, ключи и статусы будут с сервера.', 'Demo: kept in this browser. In the live version prizes, keys and statuses come from the server.') + '</div>';
   }
