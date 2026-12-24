@@ -3664,7 +3664,7 @@ window.__phxTestFile = true;
     { n: 'BLAZE', p: 1000, img: 'c3-gold.webp', c: '#ffbf3a' },
     { n: 'PHOENIX', p: 10000, img: 'c4-diamond.webp', c: '#8fe9ff' }
   ];
-  var RAR = [['Обычный','Common','#9aa3ad'],['Редкий','Rare','#4da3ff'],['Эпический','Epic','#b46bff'],['Легендарный','Legendary','#FD4B03']];
+  var RAR = [['Обычный','Common','#3ddc84'],['Редкий','Rare','#4da3ff'],['Эпический','Epic','#b46bff'],['Легендарный','Legendary','#FD4B03']];
   function rar(p){ return p >= 5 ? 0 : p >= 1 ? 1 : p >= 0.1 ? 2 : 3; }
   function money(v){ return '$' + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function pct(p){ return (p >= 1 ? +p.toFixed(2) : p >= 0.01 ? +p.toFixed(3) : +p.toFixed(4)) + '%'; }
