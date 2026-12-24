@@ -3455,7 +3455,7 @@ window.__phxTestFile = true;
       b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openM(); };
     }
     var l = [].slice.call(document.querySelectorAll('.siteHeader .langContainer, .cabHeader .langContainer, .siteHeader .mainItem .fileLink, .cabHeader .fileLink')).filter(function(x){ return x.offsetParent; })[0];
-    var hub = document.getElementById('phx-hub');
+    var hub = null; /* 24.12.2026: the header hub stays hidden — the tree icon sits on its own next to the language switch (phones) */
     if (hub) { if (hub.firstElementChild !== b) hub.insertBefore(b, hub.firstChild); b.classList.remove('fx'); }
     else { if (l && b.nextElementSibling !== l) { l.parentNode.insertBefore(b, l); b.classList.remove('fx'); }
     if (!b.parentNode || (!l && !b.classList.contains('fx'))) { document.body.appendChild(b); b.classList.add('fx'); } }
@@ -4296,7 +4296,7 @@ window.__phxTestFile = true;
     var l = [].slice.call(document.querySelectorAll('.siteHeader .langContainer, .cabHeader .langContainer, .siteHeader .mainItem .fileLink, .cabHeader .fileLink')).filter(function(x){ return x.offsetParent; })[0];
     if (l) { if (h.nextElementSibling !== l) l.parentNode.insertBefore(h, l); h.classList.remove('fx'); }
     else if (!h.parentNode || !h.classList.contains('fx')) { document.body.appendChild(h); h.classList.add('fx'); }
-    var tbn = document.getElementById('phx-tree-btn'); if (tbn && h.firstElementChild !== tbn) h.insertBefore(tbn, h.firstChild); if (tbn) tbn.classList.remove('fx');
+    /* 24.12.2026: the tree icon is not moved into the (hidden) header hub */
     if (h.lastElementChild !== b) h.appendChild(b);
     b.classList.remove('fx');
     b.classList.toggle('new', freeLeft());
