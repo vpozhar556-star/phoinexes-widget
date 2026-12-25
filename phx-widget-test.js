@@ -4375,7 +4375,7 @@ window.__phxTestFile = true;
 ;(function () { try { var st = document.createElement('style'); st.textContent = '@media (min-width:1001px){#phx-case-m .op>.kp{position:static!important;top:auto!important}}'; document.head.appendChild(st); } catch (e) {} })();
 
 /* PHX-CASEIMG 25.12.2026: Treasury — hide stray pixels under some prize icons (Restart, Full Cashback, cashback, deposit bonus) */
-;(function () { try { var st = document.createElement('style'); st.textContent = '#phx-case-m img[src$="/cases/f03.webp"],#phx-case-m img[src$="/cases/f04.webp"]{clip-path:inset(0 0 6% 0)}#phx-case-m img[src$="/cases/f01.webp"],#phx-case-m img[src$="/cases/f02.webp"]{clip-path:inset(0 0 3% 0)}'; document.head.appendChild(st); } catch (e) {} })();
+;(function () { try { var st = document.createElement('style'); st.textContent = ''; /* 25.12.2026: new icons have no stray pixels — clipping off */ document.head.appendChild(st); } catch (e) {} })();
 
 /* PHX-CASEQ 25.12.2026: Treasury multi-open tiles — room for 3 lines so long names show the full amount (Plan ETERNITY $10 000) */
 ;(function () { try { var st = document.createElement('style'); st.textContent = '#phx-case-m .mr.sq .q{width:82px!important;height:90px!important}#phx-case-m .mr.sq .q img{width:38px!important;height:38px!important;flex:0 0 auto}#phx-case-m .mr.sq .q span{font-size:8.5px!important;line-height:1.12!important;max-height:31px!important;padding:2px 2px 0!important}'; document.head.appendChild(st); } catch (e) {} })();
