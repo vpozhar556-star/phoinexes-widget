@@ -2612,15 +2612,23 @@ try { if (window.innerWidth > 600 && /^\/(account|settings|wallets|withdraw|inve
 /* PHX-MAILBLOCK 14.12.2026: registration form — e-mails on blocked domains (euploading.com) are refused before sending, with a message under the field */
 ;(function () { try {
   if (window.__phxMailBlock) return; window.__phxMailBlock = 1;
-  var BAD = ['euploading.com', 'mailvh.com', 'nip.io', 'guerrillamailblock.com', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz', 'guerrillamail.de', 'guerrillamail.info', 'sharklasers.com', 'grr.la', 'pokemail.net', 'spam4.me']; /* 15.12.2026: + mailvh.com, *.nip.io; 18.12.2026: + Guerrilla Mail family */
+  var BAD = ['euploading.com', 'mailvh.com', 'nip.io', 'guerrillamailblock.com', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz', 'guerrillamail.de', 'guerrillamail.info', 'sharklasers.com', 'grr.la', 'pokemail.net', 'spam4.me', 'maildrop.cc', 'olipii.com', 'ripelane.com', 'ooynib.com', 'tanpony.com']; /* 15.12.2026: + mailvh.com, *.nip.io; 18.12.2026: + Guerrilla Mail family; 26.12.2026: + maildrop/olipii/ripelane/ooynib/tanpony and the public disposable-email list (~12 700 domains, loaded only on the signup form) */
+  var OK = ['gmail.com', 'googlemail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'live.com', 'icloud.com', 'me.com', 'mail.ru', 'yandex.ru', 'ya.ru', 'bk.ru', 'inbox.ru', 'list.ru', 'rambler.ru', 'ukr.net', 'i.ua', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de', 'aol.com', 'zoho.com', 'yandex.com', 'mail.com', 'web.de', 'qq.com'];
+  var EXT = null, extLd = 0;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   var MSG = RU ? 'Эта почта не принимается, используйте другую' : 'This e-mail is not accepted, please use another one';
   var bad = function (v) {
     var m = String(v || '').trim().toLowerCase().match(/@([^@\s]+)$/); if (!m) return false;
     var d = m[1].replace(/\.+$/, '');
-    return BAD.some(function (b) { return d === b || d.slice(-(b.length + 1)) === '.' + b; });
+    if (OK.indexOf(d) >= 0) return false;
+    if (BAD.some(function (b) { return d === b || d.slice(-(b.length + 1)) === '.' + b; })) return true;
+    if (EXT) { var pp = d.split('.'); for (var k = 0; k < pp.length - 1; k++) if (EXT[pp.slice(k).join('.')]) return true; }
+    return false;
   };
   var field = function () { return document.querySelector('input[name="SignupForm[email]"]'); };
+  var loadExt = function () { if (extLd) return; extLd = 1; try { fetch('https://cdn.jsdelivr.net/gh/disposable-email-domains/disposable-email-domains@main/disposable_email_blocklist.conf').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { if (!t) return; var o = {}; t.split(/\r?\n/).forEach(function (x) { x = x.trim().toLowerCase(); if (x && x.charAt(0) !== '#') o[x] = 1; }); OK.forEach(function (x) { delete o[x]; }); EXT = o; try { var f = field(); if (f && f.value) check(); } catch (e) {} }).catch(function () {}); } catch (e) {} };
+  var tryExt = function () { if (field()) loadExt(); }; setTimeout(tryExt, 800); setTimeout(tryExt, 3000);
+  document.addEventListener('focusin', function (e) { if (e.target === field()) loadExt(); }, true);
   var show = function (on) {
     var f = field(); if (!f) return;
     var p = f.parentNode, box = p.querySelector('.error-form'), mine = p.querySelector('.phx-mb');
