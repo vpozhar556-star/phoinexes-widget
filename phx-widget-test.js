@@ -4379,3 +4379,49 @@ window.__phxTestFile = true;
 
 /* PHX-CASEQ 25.12.2026: Treasury multi-open tiles — room for 3 lines so long names show the full amount (Plan ETERNITY $10 000) */
 ;(function () { try { var st = document.createElement('style'); st.textContent = '#phx-case-m .mr.sq .q{width:82px!important;height:90px!important}#phx-case-m .mr.sq .q img{width:38px!important;height:38px!important;flex:0 0 auto}#phx-case-m .mr.sq .q span{font-size:8.5px!important;line-height:1.12!important;max-height:31px!important;padding:2px 2px 0!important}'; document.head.appendChild(st); } catch (e) {} })();
+
+/* PHX-CASELID 25.12.2026: Treasury — the chosen chest opens its lid and feathers fly out by itself (no hover needed): on choosing a chest and again every 8 s */
+;(function () {
+  if (window.__phxLidOn) return; window.__phxLidOn = 1;
+  try {
+    var CUT = 46, last = '', next = 0, playing = 0;
+    var FE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 60"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff7de"/><stop offset=".55" stop-color="#ffc54d"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs><path d="M10 1C2 14 1 31 5 46c1.3 5 3.3 9 5 13 1.7-4 3.7-8 5-13 4-15 3-32-5-45z" fill="url(#g)"/><path d="M10 5v54" stroke="#9a4e00" stroke-width=".9" fill="none" opacity=".75"/></svg>');
+    var st = document.createElement('style');
+    st.textContent = '.phx-lidfx{position:absolute;z-index:3;pointer-events:none}'
+      + '.phx-lidfx .lid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;clip-path:inset(0 0 ' + (100 - CUT) + '% 0);transform-origin:50% ' + CUT + '%;animation:phxLid 3.4s ease-in-out forwards;filter:drop-shadow(0 -6px 14px rgba(255,190,80,.45))}'
+      + '.phx-lidfx .gl{position:absolute;left:12%;right:12%;top:' + (CUT - 12) + '%;height:22%;border-radius:50%;background:radial-gradient(closest-side,#fffbe9,rgba(255,206,90,.95) 40%,rgba(255,122,26,0) 100%);filter:blur(5px);opacity:0;animation:phxLidGl 3.4s ease-out forwards}'
+      + '.phx-lidfx b{position:absolute;top:' + (CUT - 4) + '%;width:15px;height:44px;margin-left:-7px;background:url("' + FE + '") center/contain no-repeat;opacity:0;animation-name:phxFea;animation-timing-function:cubic-bezier(.2,.7,.3,1);animation-fill-mode:forwards;filter:drop-shadow(0 0 4px rgba(255,180,60,.7))}'
+      + '@keyframes phxLid{0%{transform:none}16%{transform:translateY(-17%) rotate(-5deg) scaleY(.94)}24%{transform:translateY(-15%) rotate(-4deg) scaleY(.95)}72%{transform:translateY(-15%) rotate(-4deg) scaleY(.95)}90%,100%{transform:none}}'
+      + '@keyframes phxLidGl{0%,8%{opacity:0;transform:scale(.6)}22%{opacity:1;transform:scale(1.15)}60%{opacity:.7}88%,100%{opacity:0;transform:scale(.8)}}'
+      + '@keyframes phxFea{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rt)) scale(var(--sc))}}';
+    document.head.appendChild(st);
+    function play(ch){
+      var stg = ch.parentNode; if (playing || !stg || !ch.offsetWidth || !ch.complete) return; playing = 1;
+      var w = ch.offsetWidth, h = ch.offsetHeight;
+      var fx = document.createElement('div'); fx.className = 'phx-lidfx';
+      fx.style.cssText = 'left:' + ch.offsetLeft + 'px;top:' + ch.offsetTop + 'px;width:' + w + 'px;height:' + h + 'px';
+      var gl = document.createElement('i'); gl.className = 'gl'; fx.appendChild(gl);
+      var lid = document.createElement('img'); lid.className = 'lid'; lid.alt = ''; lid.src = ch.src; fx.appendChild(lid);
+      for (var i = 0; i < 18; i++) {
+        var f = document.createElement('b');
+        f.style.cssText = 'left:' + (38 + Math.random() * 24) + '%;--dx:' + Math.round((Math.random() * 2 - 1) * w * .8) + 'px;--dy:' + Math.round(-(h * .4 + Math.random() * h * .65)) + 'px;--rt:' + Math.round((Math.random() * 2 - 1) * 520) + 'deg;--sc:' + (.55 + Math.random() * .75).toFixed(2) + ';animation-duration:' + (1.7 + Math.random() * 1.1).toFixed(2) + 's;animation-delay:' + (.3 + Math.random() * .5).toFixed(2) + 's';
+        fx.appendChild(f);
+      }
+      var ps = ch.style.animationPlayState; ch.style.animationPlayState = 'paused';
+      var tf = getComputedStyle(ch).transform; if (tf && tf !== 'none') fx.style.transform = tf;
+      ch.style.clipPath = 'inset(' + CUT + '% 0 0 0)';
+      stg.appendChild(fx);
+      setTimeout(function(){ try { fx.remove(); } catch (e) {} ch.style.clipPath = ''; ch.style.animationPlayState = ps; playing = 0; }, 3450);
+    }
+    setInterval(function(){
+      try {
+        var M = document.getElementById('phx-case-m');
+        if (!M || !M.classList.contains('o') || M.classList.contains('i') || document.hidden) { last = ''; return; }
+        var ch = M.querySelector('.stage img.ch'); if (!ch || !ch.offsetWidth) { last = ''; return; }
+        var now = Date.now();
+        if (ch.src !== last) { last = ch.src; next = now + 500; }
+        else if (next && now >= next) { next = now + 8000; play(ch); }
+      } catch (e) {}
+    }, 250);
+  } catch (e) {}
+})();
