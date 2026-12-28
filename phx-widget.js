@@ -3983,7 +3983,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     g.disabled = busy || (!fq && k < qty);
     var qv = M.querySelector('.qv'); if (qv) qv.textContent = '×' + qty;
     [].forEach.call(M.querySelectorAll('.qm,.qp'), function(b){ b.disabled = busy || (b.classList.contains('qm') ? qty <= 1 : qty >= 10); });
-    var pl = 10 - (getJ('phxCasePity', [0, 0, 0, 0])[cur] || 0), pt = M.querySelector('.pt');
+    var pl = (cur === 0 ? 50 : 10) - (getJ('phxCasePity', [0, 0, 0, 0])[cur] || 0), pt = M.querySelector('.pt');
     if (pt) pt.innerHTML = '🔥 ' + (pl <= 1 ? T('Следующее открытие — <b>гарантированный легендарный приз</b>', 'Next opening — <b>guaranteed legendary prize</b>') : T('Гарантированный легендарный приз через <b>' + pl + '</b> откр.', 'Guaranteed legendary prize in <b>' + pl + '</b> openings')) + ' · ' + T('Открыто: ', 'Opened: ') + '<b>' + (getJ('phxCaseOpens', [0, 0, 0, 0])[cur] || 0) + '</b>';
     var sN = spins(cur), fsb = M.querySelector('.fs'); fsb.style.display = sN > 0 ? '' : 'none'; fsb.textContent = T('🎟 Бесплатное открытие', '🎟 Free open') + ' (' + sN + ')'; fsb.disabled = busy;
     [].forEach.call(M.querySelectorAll('.mx'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = T('Открыть ×', 'Open ×') + n + ' · 🔑 ' + n; b.disabled = busy || k < n; });
@@ -4058,7 +4058,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     M.querySelector('.sd.pv').src = B + CASES[(i + 3) % 4].img; M.querySelector('.sd.nx').src = B + CASES[(i + 1) % 4].img;
     [].forEach.call(M.querySelectorAll('.dots i'), function(d, q){ d.classList.toggle('on', q === i); });
     M.querySelector('.tp .nm').textContent = c.n; M.querySelector('.tp .pr').textContent = T('Ключ · ', 'Key · ') + money(c.p);
-    M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="pn">🔥 ' + T('Каждое 10-е открытие этого сундука — гарантированный легендарный приз (оранжевые).', 'Every 10th opening of this chest gives a guaranteed legendary prize (orange).') + T(' А ещё в каждых 10 открытиях: синий (редкий) приз — не позже 2-го открытия', ' Also in every 10 openings: a blue (rare) prize by the 2nd opening') + (i > 0 ? T(', фиолетовый (эпический) — не позже 6-го', ', a purple (epic) one by the 6th') : '') + '.' + '</div><div class="gr2">' + ODDS[i].map(function(r){
+    M.querySelector('.tb').innerHTML = '<h4>' + T('Шансы выпадения', 'Drop chances') + ' · ' + c.n + '</h4><div class="pn">🔥 ' + T('Каждое ' + (i === 0 ? '50' : '10') + '-е открытие этого сундука — гарантированный легендарный приз (оранжевые).', 'Every ' + (i === 0 ? '50' : '10') + 'th opening of this chest gives a guaranteed legendary prize (orange).') + T(' А ещё в каждых 10 открытиях: синий (редкий) приз — не позже 2-го открытия', ' Also in every 10 openings: a blue (rare) prize by the 2nd opening') + (i > 0 ? T(', фиолетовый (эпический) — не позже 6-го', ', a purple (epic) one by the 6th') : '') + '.' + '</div><div class="gr2">' + ODDS[i].map(function(r){
       var k = rr(r); return '<div class="rw" style="--r:' + rc(r) + '" title="' + T(RAR[k][0], RAR[k][1]) + '"><img src="' + ic(r[2]) + '" alt=""><span>' + T(r[0], r[1]) + (r[5] ? ' <i class="ng" title="' + T('Не входит в гарантию', 'Not part of the guarantee') + '">✦</i>' : '') + '</span><b>' + pct(r[3]) + '</b></div>';
     }).join('') + '</div><div class="nt">' + T('Предварительные шансы (демо). Финальные шансы утверждает компания.', 'Preliminary odds (demo). Final odds are set by the company.') + '</div>';
     var rl = M.querySelector('.mn > .rl'); stripIn(rl.querySelector('.tr'), null); rl.classList.add('bl'); park(rl);
@@ -4135,9 +4135,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     /* 24.12.2026: in every 10 openings of a chest — a blue (rare) prize by the 2nd opening, a purple (epic) one by the 6th (FLAME, BLAZE, PHOENIX), and the 10th is a guaranteed legendary; a colour that already dropped by itself in these 10 is not forced again */
     var bl = getJ('phxCaseBlue', [0, 0, 0, 0]);
     for (var i = 0; i < n; i++) { pc[cur] = (pc[cur] || 0) + 1; var w;
-      if (pc[cur] >= 10) { pc[cur] = 0; ep[cur] = 0; bl[cur] = 0; gar.push(i); w = pickLeg(ODDS[cur]); }
-      else if (cur > 0 && pc[cur] >= 6 && !ep[cur]) { ep[cur] = 1; gpe.push(i); w = pickEpic(ODDS[cur]); }
-      else if (pc[cur] >= 2 && !bl[cur]) { bl[cur] = 1; w = pickRare(ODDS[cur]); }
+      var PT = cur === 0 ? 50 : 10, pos = (pc[cur] - 1) % 10 + 1; /* 28.12.2026: SPARK — guaranteed legendary every 50 openings (others every 10); blue/purple still every 10 */ if (pos === 1 && pc[cur] > 1) { ep[cur] = 0; bl[cur] = 0; }
+      if (pc[cur] >= PT) { pc[cur] = 0; ep[cur] = 0; bl[cur] = 0; gar.push(i); w = pickLeg(ODDS[cur]); }
+      else if (cur > 0 && pos >= 6 && !ep[cur]) { ep[cur] = 1; gpe.push(i); w = pickEpic(ODDS[cur]); }
+      else if (pos >= 2 && !bl[cur]) { bl[cur] = 1; w = pickRare(ODDS[cur]); }
       else { w = pick(ODDS[cur]); var spn = /^(f0[456]|k\d)$/.test(w[2]); if (rr(w) === 2 && !spn) ep[cur] = 1; if (rr(w) === 1 && !spn) bl[cur] = 1; }
       wins.push(w); }
     setJ('phxCasePity', pc); setJ('phxCaseEpic', ep); setJ('phxCaseBlue', bl); try { feedAdd(wins, cur); setTimeout(feedR, 9000); } catch (e) {} var oc = getJ('phxCaseOpens', [0, 0, 0, 0]); oc[cur] = (oc[cur] || 0) + n; setJ('phxCaseOpens', oc);
