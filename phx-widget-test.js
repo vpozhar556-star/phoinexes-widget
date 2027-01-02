@@ -3657,6 +3657,8 @@ window.__phxTestFile = true;
   var RU = /^ru/i.test(document.documentElement.lang || '');
   function T(ru, en){ /* 25.12.2026: thousands never split across lines ($10 000) */ return String(RU ? ru : en).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0'); }
   var F = '"Nasalization Rg",Arial,sans-serif';
+  /* PHX-CASES-API 02.01.2027 (test only): real server — Вася's /api/treasury (state, buy, open, feed). Keys, the free key of the day, free opens and the legendary counter come from the server; keys are paid from the wallet the player picks; the roulette stops on the prize the server picked and the prize is credited by the server. Until state loads (or without login) the old demo logic works. */
+  var SV = null, WAL = null, SVB = true;
   var ODDS=[[["Cashback $0.10", "Cashback $0.10", "f02", 27.8717, 0], ["Cashback $0.20", "Cashback $0.20", "f02", 27.8716, 0], ["Cashback $0.30", "Cashback $0.30", "f02", 27.8716, 0], ["Cashback $0.50", "Cashback $0.50", "f02", 6.94, 1], ["Подписка Plus на игру", "Game Plus subscription", "f13", 2, 1], ["Restart (бесплатное открытие)", "Restart (free open)", "f04", 3, 1], ["План MONEY SHOT $10", "Plan MONEY SHOT $10", "f09", 1.5, 2], ["План MONEY SHOT $15", "Plan MONEY SHOT $15", "f09", 0.9, 2], ["План AURORA $100", "Plan AURORA $100", "f09", 0.02, 3], ["План AURORA $150", "Plan AURORA $150", "f09", 0.01, 3], ["План AURORA $200", "Plan AURORA $200", "f09", 0.005, 3], ["Full Cashback $1", "Full Cashback $1", "f03", 0.01, 3], ["Deposit Bonus +5%", "Deposit Bonus +5%", "f01", 0.0001, 3, 1], ["2 бесплатных открытия", "2 free opens", "f05", 2, 2]], [["Cashback $20", "Cashback $20", "f02", 30.6541, 0], ["Cashback $30", "Cashback $30", "f02", 30.654, 0], ["Ключ SPARK", "SPARK key", "k1", 3, 1], ["Cashback $50", "Cashback $50", "f02", 16.4517, 1], ["Full Cashback $100", "Full Cashback $100", "f03", 1.5, 2], ["Бесплатное открытие", "Free open", "f04", 7, 1], ["План MONEY SHOT $100", "Plan MONEY SHOT $100", "f09", 4, 1], ["План MONEY SHOT $130", "Plan MONEY SHOT $130", "f09", 1, 2], ["План MONEY SHOT $150", "Plan MONEY SHOT $150", "f09", 0.5, 2], ["План MONEY SHOT $200", "Plan MONEY SHOT $200", "f09", 0.3, 3], ["План AURORA $100", "Plan AURORA $100", "f09", 3, 1], ["План AURORA $150", "Plan AURORA $150", "f09", 0.7, 2], ["План AURORA $200", "Plan AURORA $200", "f09", 0.4, 2], ["Double Case (2 открытия)", "Double Case (2 opens)", "f05", 0.8, 2], ["План AURORA $400", "Plan AURORA $400", "f09", 0.02, 3, 1], ["План AURORA $500", "Plan AURORA $500", "f09", 0.01, 3, 1], ["Deposit Bonus +5%", "Deposit Bonus +5%", "f01", 0.01, 3], ["50 000 GEP", "50 000 GEP", "f14", 0.0001, 3], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 0.0001, 3]], [["Cashback $200", "Cashback $200", "f02", 29.8023, 0], ["Cashback $300", "Cashback $300", "f02", 29.8024, 0], ["Ключ FLAME", "FLAME key", "k2", 3, 1], ["Cashback $500", "Cashback $500", "f02", 18.1041, 1], ["Full Cashback $1 000", "Full Cashback $1 000", "f03", 1.5, 2], ["Бесплатное открытие", "Free open", "f04", 6, 1], ["План MONEY SHOT $1 000", "Plan MONEY SHOT $1 000", "f09", 6, 1], ["План MONEY SHOT $1 300", "Plan MONEY SHOT $1 300", "f09", 0.7, 2], ["План MONEY SHOT $1 500", "Plan MONEY SHOT $1 500", "f09", 0.5, 2], ["План ETERNITY $1 000", "Plan ETERNITY $1 000", "f09", 0.6, 2], ["План ETERNITY $3 000", "Plan ETERNITY $3 000", "f09", 0.05, 3], ["План ETERNITY $5 000", "Plan ETERNITY $5 000", "f09", 0.025, 3], ["План ETERNITY $10 000", "Plan ETERNITY $10 000", "f09", 0.015, 3, 1], ["Подписка Plus 15 дней", "Plus subscription 15 days", "f13", 2.6, 1], ["2 бесплатных открытия", "2 free opens", "f05", 1.27, 1], ["Apple Watch Ultra", "Apple Watch Ultra", "p05", 0.01, 2], ["PlayStation 5 Pro", "PlayStation 5 Pro", "p06", 0.0001, 2], ["Apple iPhone Pro Max", "Apple iPhone Pro Max", "p02", 0.001, 3, 1], ["Deposit Bonus +10%", "Deposit Bonus +10%", "f01", 0.01, 3], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 0.01, 3], ["150 000 GEP", "150 000 GEP", "f14", 0.0001, 3]], [["Cashback $1 000", "Cashback $1 000", "f02", 33.6828, 0], ["Cashback $2 500", "Cashback $2 500", "f02", 33.6828, 0], ["Ключ BLAZE", "BLAZE key", "k3", 3, 1], ["Cashback $5 000", "Cashback $5 000", "f02", 19.1441, 1], ["Restart", "Restart", "f04", 5, 2], ["Full Cashback $10 000", "Full Cashback $10 000", "f03", 1, 2], ["iPhone Pro Max", "iPhone Pro Max", "p02", 0.1, 2], ["iPad Pro", "iPad Pro", "p03", 0.1, 2], ["MacBook Pro", "MacBook Pro", "p04", 0.1, 2], ["iPhone + Watch", "iPhone + Watch", "p02", 0.1, 2], ["MacBook + AirPods", "MacBook + AirPods", "p04", 0.1, 2], ["План ETERNITY $10 000", "Plan ETERNITY $10 000", "f09", 1.5, 2], ["План ETERNITY $15 000", "Plan ETERNITY $15 000", "f09", 1, 2], ["План ETERNITY $20 000", "Plan ETERNITY $20 000", "f09", 0.6, 2], ["План MONEY SHOT $11 000", "Plan MONEY SHOT $11 000", "f09", 0.5, 3], ["План MONEY SHOT $13 000", "Plan MONEY SHOT $13 000", "f09", 0.2, 3], ["План ETERNITY $30 000", "Plan ETERNITY $30 000", "f09", 0.07, 3], ["План ETERNITY $50 000", "Plan ETERNITY $50 000", "f09", 0.04, 3], ["Семейный отпуск", "Family vacation", "p11", 0.05, 3], ["Deposit Bonus +15%", "Deposit Bonus +15%", "f01", 0.01, 3], ["Deposit Bonus +20%", "Deposit Bonus +20%", "f01", 0.01, 3], ["Deposit Bonus +25%", "Deposit Bonus +25%", "f01", 0.01, 3], ["500 000 GEP", "500 000 GEP", "f14", 0.0001, 3], ["BYD", "BYD", "p10", 0.0001, 3, 1], ["Toyota", "Toyota", "p09", 0.0001, 3, 1]]];
   var CASES = [
     { n: 'SPARK', p: 1, img: 'c1-vacuum.webp', c: '#ff7a2f' },
@@ -3962,7 +3964,7 @@ window.__phxTestFile = true;
   }
   function build(){
     M = document.createElement('div'); M.id = 'phx-case-m';
-    M.innerHTML = '<div class="bx"><div class="hd"><div class="tt">PHOINEXES <b>TREASURY</b><span class="dm">' + T('ДЕМО', 'DEMO') + '</span></div><div class="rt">'
+    M.innerHTML = '<div class="bx"><div class="hd"><div class="tt">PHOINEXES <b>TREASURY</b></div><div class="rt">'
       + '<button class="bt gh inb" type="button">🎁 <span>' + T('Мои призы', 'My prizes') + '</span> <b>0</b></button>'
       + '<button class="snd fst' + (FAST ? ' on' : '') + '" type="button" title="' + T('Быстрое открытие (без анимации)', 'Fast open (skip animation)') + '">⚡</button>'
       + '<button class="snd" type="button" aria-label="sound">' + (MUTE ? '🔇' : '🔊') + '</button><button class="x" type="button" aria-label="close">×</button></div></div>'
@@ -4022,18 +4024,18 @@ window.__phxTestFile = true;
     g.disabled = busy || (!fq && k < qty);
     var qv = M.querySelector('.qv'); if (qv) qv.textContent = '×' + qty;
     [].forEach.call(M.querySelectorAll('.qm,.qp'), function(b){ b.disabled = busy || (b.classList.contains('qm') ? qty <= 1 : qty >= 10); });
-    var pl = (cur === 0 ? 50 : 10) - (getJ('phxCasePity', [0, 0, 0, 0])[cur] || 0), pt = M.querySelector('.pt');
-    if (pt) pt.innerHTML = '🔥 ' + (pl <= 1 ? T('Следующее открытие — <b>гарантированный легендарный приз</b>', 'Next opening — <b>guaranteed legendary prize</b>') : T('Гарантированный легендарный приз через <b>' + pl + '</b> откр.', 'Guaranteed legendary prize in <b>' + pl + '</b> openings')) + ' · ' + T('Открыто: ', 'Opened: ') + '<b>' + (getJ('phxCaseOpens', [0, 0, 0, 0])[cur] || 0) + '</b>';
+    var pl = SV && SV.pity && SV.pity[cur] ? +SV.pity[cur].to_legendary : (cur === 0 ? 50 : 10) - (getJ('phxCasePity', [0, 0, 0, 0])[cur] || 0), pt = M.querySelector('.pt');
+    if (pt) pt.innerHTML = '🔥 ' + (pl <= 1 ? T('Следующее открытие — <b>гарантированный легендарный приз</b>', 'Next opening — <b>guaranteed legendary prize</b>') : T('Гарантированный легендарный приз через <b>' + pl + '</b> откр.', 'Guaranteed legendary prize in <b>' + pl + '</b> openings')) + ' · ' + T('Открыто: ', 'Opened: ') + '<b>' + (SV && SV.pity && SV.pity[cur] ? +SV.pity[cur].opened : (getJ('phxCaseOpens', [0, 0, 0, 0])[cur] || 0)) + '</b>';
     var sN = spins(cur), fsb = M.querySelector('.fs'); fsb.style.display = sN > 0 ? '' : 'none'; fsb.textContent = T('🎟 Бесплатное открытие', '🎟 Free open') + ' (' + sN + ')'; fsb.disabled = busy;
     [].forEach.call(M.querySelectorAll('.mx'), function(b){ var n = +b.getAttribute('data-n'); b.textContent = T('Открыть ×', 'Open ×') + n + ' · 🔑 ' + n; b.disabled = busy || k < n; });
-    var ka = keys(), sig = ka.join(',') + '|' + cur + '|' + busy;
+    var ka = keys(), sig = ka.join(',') + '|' + cur + '|' + busy + '|' + !!SV;
     var kp = M.querySelector('.kp');
     if (kp.getAttribute('data-s') !== sig) {
       kp.setAttribute('data-s', sig);
       kp.innerHTML = '<h4>' + T('КЛЮЧИ', 'KEYS') + '</h4>' + CASES.map(function(c, i){
         return '<div class="kr' + (i === cur ? ' on' : '') + '" data-i="' + i + '"><img src="' + B + 'k' + (i + 1) + '.webp" alt=""><div><div class="kn">' + T('Ключ ' + c.n, c.n + ' key') + '</div><div class="ks">' + T('открывает 1 сундук ', 'opens 1 ') + c.n + '</div><span class="kc">🔑 ×' + (ka[i] || 0) + '</span></div>'
           + '<div class="kb"><button class="bt kbuy" data-i="' + i + '" data-n="1" type="button"' + (busy ? ' disabled' : '') + '>' + money(c.p) + '</button><button class="bt kbuy b5" data-i="' + i + '" data-n="5" type="button"' + (busy ? ' disabled' : '') + '>×5 · ' + money(c.p * 5) + '</button></div></div>';
-      }).join('') + '<div class="tot">' + T('1 ключ = 1 открытие сундука. Демо: без оплаты.', '1 key = 1 chest opening. Demo: no payment.') + '</div>';
+      }).join('') + '<div class="tot">' + (SV ? T('1 ключ = 1 открытие сундука. Оплата — с баланса выбранного кошелька.', '1 key = 1 chest opening. Paid from the balance of the wallet you choose.') : T('1 ключ = 1 открытие сундука. Демо: без оплаты.', '1 key = 1 chest opening. Demo: no payment.')) + '</div>';
     }
     [].forEach.call(M.querySelectorAll('.ar,.sd'), function(b){ b.style.pointerEvents = busy ? 'none' : ''; });
     tm.textContent = cur === 0 && !fr ? T('Бесплатный ключ через ', 'Next free key in ') + untilMid() + T(' (по Лондону)', ' (London time)') : '';
@@ -4165,6 +4167,7 @@ window.__phxTestFile = true;
   }
   function start(n, viaSpin, idx){
     if (busy) return; hovOff();
+    if (SV) { svOpen(n, viaSpin); return; }
     var k = keys()[cur] || 0, fr = !viaSpin && n === 1 && cur === 0 && freeLeft();
     if (viaSpin) { n = 1; if (!useSpin(cur, idx)) return; }
     else if (!fr && k < n) return;
@@ -4181,6 +4184,9 @@ window.__phxTestFile = true;
       else { w = pick(ODDS[cur]); var spn = /^(f0[456]|k\d)$/.test(w[2]); if (rr(w) === 2 && !spn) ep[cur] = 1; if (rr(w) === 1 && !spn) bl[cur] = 1; }
       wins.push(w); }
     setJ('phxCasePity', pc); setJ('phxCaseEpic', ep); setJ('phxCaseBlue', bl); try { feedAdd(wins, cur); setTimeout(feedR, 9000); } catch (e) {} var oc = getJ('phxCaseOpens', [0, 0, 0, 0]); oc[cur] = (oc[cur] || 0) + n; setJ('phxCaseOpens', oc);
+    run(wins, gar, gpe);
+  }
+  function run(wins, gar, gpe){ var n = wins.length;
     var wsh = WISH[Math.floor(Math.random() * WISH.length)]; window.__phxWish = T(wsh[0], wsh[1]);
     M.classList.remove('mm');
     goTxt(); M.querySelector('.bk').disabled = true;
@@ -4252,7 +4258,7 @@ window.__phxTestFile = true;
     var kk = keys()[cur] || 0, can = lastSpin ? spins(cur) > 0 : (multi === 1 ? (kk >= 1 || (cur === 0 && freeLeft())) : kk >= multi);
     rs.innerHTML = '<div class="ry" style="--rc:' + RAR[best][2] + '66"></div><div class="sp"></div><div class="rc' + (wins.length > 1 ? ' wide' : '') + '" style="--r:' + RAR[best][2] + '">' + body
       + (efs.length ? '<div class="ef">' + efs.join(' · ') + '</div>' : '')
-      + '<div class="rd">' + T('Демо — приз сохранён в «Мои призы», но не начисляется', 'Demo — saved to «My prizes», not credited') + '</div>'
+      + '<div class="rd">' + (SV ? T('Приз начислен на твой аккаунт', 'The prize is credited to your account') : T('Демо — приз сохранён в «Мои призы», но не начисляется', 'Demo — saved to «My prizes», not credited')) + '</div>'
       + '<div class="ac" style="margin:0">' + (can ? '<button class="bt ag" type="button">' + T('Ещё раз', 'Again') + (multi > 1 ? ' ×' + multi : '') + '</button>' : '')
       + '<button class="bt gh ip" type="button">🎁 ' + T('Мои призы', 'My prizes') + '</button><button class="bt gh cl" type="button">' + T('Закрыть', 'Close') + '</button></div></div>';
     sparks(rs.querySelector('.sp'), RAR[best][2]);
@@ -4274,7 +4280,7 @@ window.__phxTestFile = true;
   }
   function openM(i){
     if (CLOCK) { clockToast(); return; }
-    if (!M) build(); try { feedR(); } catch (e) {}
+    if (!M) build(); try { feedR(); } catch (e) {} if (SVB) sync();
     M.style.display = ''; document.documentElement.classList.add('phx-caseon');
     M.querySelector('.ls').innerHTML = list(); M.classList.remove('o', 'i', 'mm'); M.querySelector('.rs').classList.remove('on');
     badge();
@@ -4334,6 +4340,79 @@ window.__phxTestFile = true;
   function mount(){ try { btn(); cab(); [document.getElementById('phx-case-btn'), document.getElementById('phx-case-cab')].forEach(function(x){ if (x) x.classList.toggle('phx-clock', CLOCK); }); } catch (e) {} }
   mount(); var fastN = 0, fastT = setInterval(function(){ mount(); if (++fastN > 60) clearInterval(fastT); }, 100); setInterval(mount, 1000);
   try { if (/[?&]phxcases=1/.test(location.search)) setTimeout(function(){ openM(); }, 800); } catch (e) {}
+  /* PHX-CASES-API: server layer */
+  function csrf(){ var m = document.querySelector('meta[name="csrf-token"]'); return m ? m.content : ''; }
+  function rid(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function apiPost(p, q, cb){
+    var fd = new FormData(), qs = []; fd.append('_csrf', csrf());
+    for (var k in q) { fd.append(k, q[k]); qs.push(k + '=' + encodeURIComponent(q[k])); }
+    fetch('/api/treasury/' + p + '/' + (qs.length ? '?' + qs.join('&') : ''), { method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': csrf(), 'X-Requested-With': 'XMLHttpRequest' }, body: fd })
+      .then(function(r){ return r.json().catch(function(){ return { ok: false, error: 'HTTP ' + r.status }; }); })
+      .then(function(j){ j = j || { ok: false }; if (j.ok == null && j.success != null) j.ok = !!j.success; try { if (p === 'open' || p === 'buy') console.log('[phx-cases] ' + p, JSON.stringify(j)); } catch (e) {} cb(j); }, function(){ cb({ ok: false, error: T('Нет связи с сервером', 'No connection to the server') }); });
+  }
+  function svApply(j){ if (!j) return; SV = SV || {}; ['keys', 'spins', 'pity', 'odds', 'chests'].forEach(function(k){ if (Array.isArray(j[k])) SV[k] = j[k]; }); if (typeof j.daily_free === 'boolean') SV.daily_free = j.daily_free; }
+  function sync(cb){ apiPost('state', {}, function(j){ if (j && j.ok) { svApply(j); try { if (M) { M.querySelector('.ls').innerHTML = list(); goTxt(); } } catch (e) {} } if (cb) cb(j); }); feedSync(); }
+  function feedSync(){ apiPost('feed', {}, function(j){ if (!j || !j.ok || !Array.isArray(j.items)) return; window.__phxCaseFeed = j.items.map(function(x){ return { u: x.user || x.login || x.u || '***', c: (+(x.chest || x.chest_id || 1)) - 1, n: x.name || x.prize || '', e: x.name_en || x.name || x.prize || '' }; }); try { feedR(); } catch (e) {} }); }
+  function svBox(){ var o = M.querySelector('.pcm'); if (!o) { o = document.createElement('div'); o.className = 'pcm'; M.appendChild(o); } o.classList.add('on'); return o; }
+  function svClose(o){ [].forEach.call(o.querySelectorAll('.pcx'), function(x){ x.onclick = function(e){ e.stopPropagation(); o.classList.remove('on'); }; }); }
+  function svMsg(t){ var o = svBox(); o.innerHTML = '<div class="pcb"><h4>PHOINEXES TREASURY</h4><p>' + fe(t) + '</p><div class="ac" style="margin:0;justify-content:center"><button class="bt gh pcx" type="button">' + T('Закрыть', 'Close') + '</button></div></div>'; svClose(o); }
+  function svWins(j, ci, n){
+    var a = j.wins || j.opened || j.results || j.result || j.items || j.prizes || (j.prize ? [j.prize] : []);
+    if (!Array.isArray(a)) a = [a]; if (a.length > n) a = a.slice(0, n);
+    var so = SV && SV.odds && SV.odds[ci];
+    return a.map(function(x){
+      if (typeof x !== 'object' || !x) x = { prize_id: x };
+      var id = +(x.prize_id || x.id_prize || x.id), nm = x.name || '', r = null;
+      if (so) for (var q = 0; q < so.length; q++) if (+so[q].prize_id === id) { nm = nm || so[q].name; if (ODDS[ci][q] && ODDS[ci][q][1] === so[q].name) r = ODDS[ci][q]; break; }
+      if (!r && nm) ODDS[ci].forEach(function(o){ if (!r && (o[1] === nm || o[0] === nm)) r = o; });
+      return r || [nm || '?', nm || '?', x.code || 'f02', +x.chance || 1, x.rarity != null ? +x.rarity : 0];
+    });
+  }
+  function svOpen(n, viaSpin){
+    var k = keys()[cur] || 0, fr = !viaSpin && n === 1 && cur === 0 && freeLeft();
+    if (viaSpin) { n = 1; if (spins(cur) < 1) return; } else if (!fr && k < n) return;
+    busy = true; multi = n; lastSpin = !!viaSpin; ac(); goTxt();
+    var c0 = cur;
+    apiPost('open', { chest: c0 + 1, qty: n, mode: viaSpin ? 'spin' : (fr ? 'daily' : 'key'), request_id: rid() }, function(j){
+      var ws = j && j.ok ? svWins(j, c0, n) : [];
+      if (!ws.length) { busy = false; goTxt(); svMsg((j && (j.error || j.message)) || T('Не удалось открыть сундук. Попробуй ещё раз.', 'Could not open the chest. Please try again.')); sync(); return; }
+      svApply(j); multi = ws.length; run(ws, [], []); sync();
+    });
+  }
+  function svWallets(cb){ if (WAL) return cb(WAL); fetch('/invest/', { credentials: 'include' }).then(function(r){ return r.text(); }).then(function(h){ var d = new DOMParser().parseFromString(h, 'text/html'), s = d.querySelector('select[name="DepositForm[id_wallet]"]'), a = []; if (s) [].forEach.call(s.options, function(o){ var ic = ''; try { ic = JSON.parse(o.getAttribute('data-custom-properties') || '{}').icon || ''; } catch (e) {} var m = /_ps\/([^\/.]+)\.svg/.exec(ic), cu = o.getAttribute('data-currency') || o.textContent.trim(); a.push({ id: o.value, sum: parseFloat(String(o.getAttribute('data-sum') || '0').replace(/,/g, '')) || 0, cur: cu, nm: m ? m[1].replace(/_/g, ' ') : cu }); }); WAL = a; cb(a); }, function(){ cb([]); }); }
+  function svBuy(i, n, ws){
+    var cost = CASES[i].p * n, L = ws.filter(function(w){ return w.sum > 0; }), o = svBox(), hd = '<h4>🔑 ' + T('Ключи ', '') + CASES[i].n + T('', ' keys') + ' ×' + n + '</h4>';
+    o.innerHTML = '<div class="pcb">' + hd + '<p>' + T('К оплате: ', 'To pay: ') + '<b>' + money(cost) + '</b>. ' + T('Выбери кошелёк — сумма спишется с его баланса.', 'Choose a wallet — the amount is charged to its balance.') + '</p><div style="display:grid;gap:8px;margin:10px 0">'
+      + (L.length ? L.map(function(w){ var low = /^(USDT|USDC)$/i.test(w.cur) && w.sum < cost; return '<button class="bt gh wb" type="button" data-w="' + fe(w.id) + '" data-nm="' + fe(w.nm) + '"' + (low ? ' disabled' : '') + '>' + fe(w.nm) + ' · ' + fe(w.sum.toLocaleString('en-US', { maximumFractionDigits: 8 })) + ' ' + fe(w.cur) + (low ? ' · ' + T('мало средств', 'not enough') : '') + '</button>'; }).join('') : '<p>' + T('На кошельках нет средств. Сначала пополни баланс.', 'Your wallets are empty. Top up first.') + '</p>')
+      + '</div><div class="ac" style="margin:0;justify-content:center"><button class="bt gh pcx" type="button">' + T('Отмена', 'Cancel') + '</button></div></div>';
+    svClose(o);
+    [].forEach.call(o.querySelectorAll('.wb'), function(bw){ bw.onclick = function(e){ e.stopPropagation(); var id = bw.getAttribute('data-w'), nm = bw.getAttribute('data-nm');
+      o.querySelector('.pcb').innerHTML = hd + '<p>' + T('Списать ', 'Charge ') + '<b>' + money(cost) + '</b>' + T(' с кошелька ', ' from ') + '<b>' + nm + '</b>?</p><p class="er" style="color:#ff6b6b"></p><div class="ac" style="margin:0;justify-content:center"><button class="bt gr ok" type="button">' + T('Купить', 'Buy') + '</button><button class="bt gh pcx" type="button">' + T('Отмена', 'Cancel') + '</button></div>';
+      svClose(o);
+      var okb = o.querySelector('.ok'); okb.onclick = function(ev){ ev.stopPropagation(); okb.disabled = true; okb.textContent = '…';
+        apiPost('buy', { chest: i + 1, qty: n, id_wallet: id, request_id: rid() }, function(j){
+          if (j && j.ok) { o.classList.remove('on'); WAL = null; svApply(j); tone(1320, .12, 'triangle', .1); tone(1760, .16, 'sine', .08, .08); goTxt(); var q = M.querySelector('.kr[data-i="' + i + '"] .kc'); if (q) { q.classList.remove('pl'); void q.offsetWidth; q.classList.add('pl'); } sync(); }
+          else { okb.disabled = false; okb.textContent = T('Купить', 'Buy'); o.querySelector('.er').textContent = (j && (j.error || j.message)) || T('Не удалось купить. Попробуй ещё раз.', 'Could not buy. Please try again.'); }
+        });
+      };
+    }; });
+  }
+  /* overrides: with server state (SV) these read the server, otherwise they keep the demo behaviour */
+  function keys(){ if (SV && SV.keys) return SV.keys.slice(0, 4).map(Number); var k = getJ('phxCaseKeys', null); return k && k.length === 4 ? k : [0, 0, 0, 0]; }
+  function addKeys(i, n){ if (SV) return; var k = keys(); k[i] = Math.max(0, (k[i] || 0) + n); setJ('phxCaseKeys', k); }
+  function freeLeft(){ if (SV) return !!SV.daily_free; try { return localStorage.getItem('phxCaseFree') !== lday(); } catch (e) { return true; } }
+  function useFree(){ if (SV) { SV.daily_free = false; return; } try { localStorage.setItem('phxCaseFree', lday()); } catch (e) {} }
+  function spins(ci){ if (SV && SV.spins) return +SV.spins[ci] || 0; var s = 0; inv().forEach(function(p){ if (p.sp && p.c === ci) s += p.sp - (p.u || 0); }); return s; }
+  function buyK(i, n){
+    if (busy) return; ac();
+    if (SV) { svWallets(function(ws){ svBuy(i, n, ws); }); return; }
+    addKeys(i, n); /* DEMO: no payment */
+    tone(1320, .12, 'triangle', .1); tone(1760, .16, 'sine', .08, .08);
+    goTxt();
+    var q = M.querySelector('.kr[data-i="' + i + '"] .kc'); if (q) { q.classList.remove('pl'); void q.offsetWidth; q.classList.add('pl'); }
+  }
+  setTimeout(function(){ try { if (SVB && csrf()) sync(function(){ try { mount(); } catch (e) {} }); } catch (e) {} }, 1200);
+  /* /PHX-CASES-API */
 })();
 
 /* PHX-DAYFIX2 22.12.2026 (test): light (day) mode contrast fixes from the review — cabinet (balance banner, «К активным депозитам», team orbit dots, constellation card, wallet / withdraw notes, plan names and calculator values on the Invest page), public pages (01–04 captions, «Наши предложения» plan card, footer, company card, roadmap boxes), the Zoom card, and light versions of the «Обучение», «Zoom» and «Победители» windows. In the cabinet the garland no longer hangs over the left and right columns. Night mode is not touched. */
