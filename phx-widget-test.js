@@ -3978,7 +3978,7 @@ window.__phxTestFile = true;
       + '<div class="by"><span class="kq"></span><button class="bt gh bu" data-n="1" type="button"></button><button class="bt gh bu" data-n="5" type="button"></button></div>'
       + '<div class="tb"></div></div><div class="kp"></div></div>'
       + '<div class="iv"></div>'
-      + '<div class="ft">' + T('Демо-режим: ключи и призы для примера, средства не списываются и ничего не начисляется. Шансы предварительные.', 'Demo mode: keys and prizes are examples, nothing is charged or credited. Odds are preliminary.') + '</div>'
+      + '<div class="ft">' + (SVB ? T('Ключи оплачиваются с баланса кошелька, приз выбирает и начисляет сервер.', 'Keys are paid from your wallet balance; the server picks and credits the prize.') : T('Демо-режим: ключи и призы для примера, средства не списываются и ничего не начисляется. Шансы предварительные.', 'Demo mode: keys and prizes are examples, nothing is charged or credited. Odds are preliminary.')) + '</div>'
       + '<div class="rs"></div><div class="stg"><div class="ws"></div><div class="ry"></div><div class="fl"></div><div class="sp"></div><div class="cb"><img class="c1" alt=""><img class="c2" alt=""></div></div></div>';
     document.body.appendChild(M);
     M.addEventListener('mouseover', function(e){ var c = e.target.closest && e.target.closest('.stage .ch'); if (c) hovOn(); });
@@ -4168,6 +4168,7 @@ window.__phxTestFile = true;
   function start(n, viaSpin, idx){
     if (busy) return; hovOff();
     if (SV) { svOpen(n, viaSpin); return; }
+    if (SVB) { svMsg(T('Подключаемся к серверу… Попробуй ещё раз через пару секунд.', 'Connecting to the server… Try again in a couple of seconds.')); sync(); return; }
     var k = keys()[cur] || 0, fr = !viaSpin && n === 1 && cur === 0 && freeLeft();
     if (viaSpin) { n = 1; if (!useSpin(cur, idx)) return; }
     else if (!fr && k < n) return;
@@ -4269,14 +4270,14 @@ window.__phxTestFile = true;
     M.classList.add('i');
     var k = keys(), a = inv();
     M.querySelector('.iv').innerHTML = '<div class="ivh"><button class="bt gh ib" type="button">← ' + T('Назад', 'Back') + '</button><h3>🎁 ' + T('Мои призы', 'My prizes') + '</h3></div>'
-      + (function(){ var oc = getJ('phxCaseOpens', [0, 0, 0, 0]), pc = getJ('phxCasePity', [0, 0, 0, 0]), tot = oc.reduce(function(s, x){ return s + (x || 0); }, 0);
+      + (function(){ var oc = SV && SV.pity ? SV.pity.map(function(x){ return +x.opened || 0; }) : getJ('phxCaseOpens', [0, 0, 0, 0]), pc = SV && SV.pity ? SV.pity.map(function(x){ return 10 - (+x.to_legendary || 0); }) : getJ('phxCasePity', [0, 0, 0, 0]), tot = oc.reduce(function(s, x){ return s + (x || 0); }, 0);
           return '<div class="hs"><h4>📜 ' + T('История открытий', 'Opening history') + ' · ' + T('всего ', 'total ') + tot + '</h4><div class="hg">' + CASES.map(function(c, i){ var w = a.filter(function(p){ return p.c === i && !p.sp; }).length, lg = a.filter(function(p){ return p.c === i && rr(p.r) === 3; }).length;
             return '<div><b style="color:' + c.c + '">' + c.n + '</b><span>' + T('Открыто: ', 'Opened: ') + '<i>' + (oc[i] || 0) + '</i></span><span>' + T('Легендарных: ', 'Legendary: ') + '<i>' + lg + '</i></span><span>🔥 ' + T('До гарантии: ', 'To guarantee: ') + '<i>' + (10 - (pc[i] || 0)) + '</i></span></div>'; }).join('') + '</div></div>'; })()
       + '<div class="kk">' + CASES.map(function(c, i){ return '<div><img src="' + B + c.img + '" alt=""><span>' + c.n + '<br><b>🔑 ' + (k[i] || 0) + '</b>' + (spins(i) ? ' <b style="color:#3ddc84">🎟 ' + spins(i) + '</b>' : '') + '</span></div>'; }).join('') + '</div>'
       + (a.some(isDB) ? '<div class="dbn">🎫 ' + T('Бонусы к депозиту <b>не суммируются</b>: каждый активируется отдельно по своему промокоду — один промокод на один депозит. Нажми «Активировать», получи промокод и напиши с ним в техподдержку, чтобы получить бонус.', 'Deposit bonuses <b>do not stack</b>: each one is activated separately with its own promo code — one code per deposit. Press «Activate», get the code and send it to support to receive the bonus.') + '</div>' : '')
-      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rr(p.r); return '<div class="p" style="--r:' + rc(p.r) + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Открыть', 'Open') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : isDB(p) ? (p.pc ? '<div class="s ok">🎫 ' + T('Промокод:', 'Promo code:') + '</div><button class="bt gh pcd" type="button" data-c="' + p.pc + '" title="' + T('Скопировать', 'Copy') + '">' + p.pc + ' 📋</button><div class="s">' + T('Отправь в техподдержку', 'Send it to support') + '</div>' : '<button class="bt gr dbx" type="button" data-i="' + a.indexOf(p) + '">' + T('Активировать', 'Activate') + '</button>') : (p.k ? '<div class="s dn">🔑 ' + T('Ключ добавлен', 'Key added') + '</div>' : p.x ? '<div class="s dn">🔄 ' + T('Обменяно на ключ', 'Swapped for a key') + '</div>' : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>')) + '</div>'; }).join('') + '</div>'
+      + (a.length ? '<div class="il">' + a.map(function(p){ var q = rr(p.r); return '<div class="p" style="--r:' + rc(p.r) + '"><img src="' + ic(p.r[2]) + '" alt=""><div>' + T(p.r[0], p.r[1]) + '</div><div class="d">' + CASES[p.c].n + ' · ' + ldate(p.t) + '</div>' + (p.sp ? (p.sp - (p.u || 0) > 0 ? '<div class="s ok">🎟 ' + T('Осталось: ', 'Left: ') + (p.sp - (p.u || 0)) + '</div><button class="bt gr us" type="button" data-i="' + a.indexOf(p) + '">' + T('Открыть', 'Open') + '</button>' : '<div class="s dn">✅ ' + T('Использовано', 'Used') + '</div>') : isDB(p) && !p.srv ? (p.pc ? '<div class="s ok">🎫 ' + T('Промокод:', 'Promo code:') + '</div><button class="bt gh pcd" type="button" data-c="' + p.pc + '" title="' + T('Скопировать', 'Copy') + '">' + p.pc + ' 📋</button><div class="s">' + T('Отправь в техподдержку', 'Send it to support') + '</div>' : '<button class="bt gr dbx" type="button" data-i="' + a.indexOf(p) + '">' + T('Активировать', 'Activate') + '</button>') : (p.k ? '<div class="s dn">🔑 ' + T('Ключ добавлен', 'Key added') + '</div>' : p.x ? '<div class="s dn">🔄 ' + T('Обменяно на ключ', 'Swapped for a key') + '</div>' : (p.srv ? svSt(p.srv) : '<div class="s">⏳ ' + T('Ожидает зачисления (демо)', 'Pending (demo)') + '</div>'))) + '</div>'; }).join('') + '</div>'
         : '<div class="em">' + T('Пока пусто — открой сундук!', 'Nothing yet — open a chest!') + '</div>')
-      + '<div class="nt">' + T('Демо: список хранится в этом браузере. В рабочей версии призы, ключи и статусы будут с сервера.', 'Demo: kept in this browser. In the live version prizes, keys and statuses come from the server.') + '</div>';
+      + '<div class="nt">' + (SV ? T('Призы, ключи и статусы — с сервера, на твоём аккаунте.', 'Prizes, keys and statuses come from the server, on your account.') : T('Демо: список хранится в этом браузере. В рабочей версии призы, ключи и статусы будут с сервера.', 'Demo: kept in this browser. In the live version prizes, keys and statuses come from the server.')) + '</div>';
   }
   function openM(i){
     if (CLOCK) { clockToast(); return; }
@@ -4351,8 +4352,8 @@ window.__phxTestFile = true;
       .then(function(j){ j = j || { ok: false }; if (j.ok == null && j.success != null) j.ok = !!j.success; try { if (p === 'open' || p === 'buy') console.log('[phx-cases] ' + p, JSON.stringify(j)); } catch (e) {} cb(j); }, function(){ cb({ ok: false, error: T('Нет связи с сервером', 'No connection to the server') }); });
   }
   function svApply(j){ if (!j) return; SV = SV || {}; ['keys', 'spins', 'pity', 'odds', 'chests'].forEach(function(k){ if (Array.isArray(j[k])) SV[k] = j[k]; }); if (typeof j.daily_free === 'boolean') SV.daily_free = j.daily_free; }
-  function sync(cb){ apiPost('state', {}, function(j){ if (j && j.ok) { svApply(j); try { if (M) { M.querySelector('.ls').innerHTML = list(); goTxt(); } } catch (e) {} } if (cb) cb(j); }); feedSync(); }
-  function feedSync(){ apiPost('feed', {}, function(j){ if (!j || !j.ok || !Array.isArray(j.items)) return; window.__phxCaseFeed = j.items.map(function(x){ return { u: x.user || x.login || x.u || '***', c: (+(x.chest || x.chest_id || 1)) - 1, n: x.name || x.prize || '', e: x.name_en || x.name || x.prize || '' }; }); try { feedR(); } catch (e) {} }); }
+  function sync(cb){ apiPost('state', {}, function(j){ if (j && j.ok) { svApply(j); if (Array.isArray(j.prizes)) { SV.prizes = j.prizes; SV.inv = null; } try { if (M) { if (M.classList.contains('i')) showInv(); badge(); M.querySelector('.ls').innerHTML = list(); goTxt(); } } catch (e) {} } if (cb) cb(j); }); feedSync(); }
+  function feedSync(){ apiPost('feed', {}, function(j){ if (!j || !j.ok || !Array.isArray(j.items)) return; window.__phxCaseFeed = j.items.map(function(x){ return { u: x.user || x.login || x.u || '***', c: x.chest != null ? +x.chest : (+x.chest_id || 1) - 1, n: x.name || x.prize || '', e: x.name_en || x.name || x.prize || '' }; }); try { feedR(); } catch (e) {} }); }
   function svBox(){ var o = M.querySelector('.pcm'); if (!o) { o = document.createElement('div'); o.className = 'pcm'; M.appendChild(o); } o.classList.add('on'); return o; }
   function svClose(o){ [].forEach.call(o.querySelectorAll('.pcx'), function(x){ x.onclick = function(e){ e.stopPropagation(); o.classList.remove('on'); }; }); }
   function svMsg(t){ var o = svBox(); o.innerHTML = '<div class="pcb"><h4>PHOINEXES TREASURY</h4><p>' + fe(t) + '</p><div class="ac" style="margin:0;justify-content:center"><button class="bt gh pcx" type="button">' + T('Закрыть', 'Close') + '</button></div></div>'; svClose(o); }
@@ -4379,7 +4380,7 @@ window.__phxTestFile = true;
       svApply(j); multi = ws.length; run(ws, [], []); sync();
     });
   }
-  function svWallets(cb){ if (WAL) return cb(WAL); fetch('/invest/', { credentials: 'include' }).then(function(r){ return r.text(); }).then(function(h){ var d = new DOMParser().parseFromString(h, 'text/html'), s = d.querySelector('select[name="DepositForm[id_wallet]"]'), a = []; if (s) [].forEach.call(s.options, function(o){ var ic = ''; try { ic = JSON.parse(o.getAttribute('data-custom-properties') || '{}').icon || ''; } catch (e) {} var m = /_ps\/([^\/.]+)\.svg/.exec(ic), cu = o.getAttribute('data-currency') || o.textContent.trim(); a.push({ id: o.value, sum: parseFloat(String(o.getAttribute('data-sum') || '0').replace(/,/g, '')) || 0, cur: cu, nm: m ? m[1].replace(/_/g, ' ') : cu }); }); WAL = a; cb(a); }, function(){ cb([]); }); }
+  function svWallets(cb){ if (WAL) return cb(WAL); fetch('/invest/', { credentials: 'include' }).then(function(r){ return r.text(); }).then(function(h){ var d = new DOMParser().parseFromString(h, 'text/html'), s = d.querySelector('select[name="DepositForm[id_wallet]"]'), a = []; if (s) [].forEach.call(s.options, function(o){ var ic = ''; try { ic = JSON.parse(o.getAttribute('data-custom-properties') || '{}').icon || ''; } catch (e) {} var m = /_ps\/([^\/.]+)\.svg/.exec(ic), cu = o.getAttribute('data-currency') || o.textContent.trim(); a.push({ id: o.value, sum: parseFloat(String(o.getAttribute('data-sum') || '0').replace(/,/g, '')) || 0, cur: cu, nm: m ? m[1].split('_').filter(function(z, q, y){ return y.indexOf(z) === q; }).join(' ') : cu }); }); WAL = a; cb(a); }, function(){ cb([]); }); }
   function svBuy(i, n, ws){
     var cost = CASES[i].p * n, L = ws.filter(function(w){ return w.sum > 0; }), o = svBox(), hd = '<h4>🔑 ' + T('Ключи ', '') + CASES[i].n + T('', ' keys') + ' ×' + n + '</h4>';
     o.innerHTML = '<div class="pcb">' + hd + '<p>' + T('К оплате: ', 'To pay: ') + '<b>' + money(cost) + '</b>. ' + T('Выбери кошелёк — сумма спишется с его баланса.', 'Choose a wallet — the amount is charged to its balance.') + '</p><div style="display:grid;gap:8px;margin:10px 0">'
@@ -4406,12 +4407,29 @@ window.__phxTestFile = true;
   function buyK(i, n){
     if (busy) return; ac();
     if (SV) { svWallets(function(ws){ svBuy(i, n, ws); }); return; }
+    if (SVB) { svMsg(T('Подключаемся к серверу… Попробуй ещё раз через пару секунд.', 'Connecting to the server… Try again in a couple of seconds.')); sync(); return; }
     addKeys(i, n); /* DEMO: no payment */
     tone(1320, .12, 'triangle', .1); tone(1760, .16, 'sine', .08, .08);
     goTxt();
     var q = M.querySelector('.kr[data-i="' + i + '"] .kc'); if (q) { q.classList.remove('pl'); void q.offsetWidth; q.classList.add('pl'); }
   }
   setTimeout(function(){ try { if (SVB && csrf()) sync(function(){ try { mount(); } catch (e) {} }); } catch (e) {} }, 1200);
+  /* server prizes for «My prizes» */
+  function svRow(x, ci){ var so = SV && SV.odds && SV.odds[ci], id = +(x.prize_id || x.id_prize), nm = x.name || '', r = null; if (so) for (var q = 0; q < so.length; q++) if (+so[q].prize_id === id) { nm = nm || so[q].name; if (ODDS[ci] && ODDS[ci][q] && ODDS[ci][q][1] === so[q].name) r = ODDS[ci][q]; break; } if (!r && nm && ODDS[ci]) ODDS[ci].forEach(function(o){ if (!r && (o[1] === nm || o[0] === nm)) r = o; }); return r || [nm || '?', nm || '?', x.code || 'f02', +x.chance || 1, x.rarity != null ? +x.rarity : 0]; }
+  function svT(x){ var t = x.time || x.created_at || x.date; if (typeof t === 'number') return t < 1e12 ? t * 1000 : t; var d = Date.parse(String(t || '').replace(' ', 'T')); return isNaN(d) ? Date.now() : d; }
+  function inv(){ if (SV && Array.isArray(SV.prizes)) { if (!SV.inv) SV.inv = SV.prizes.map(function(x){ var ci = x.chest != null ? +x.chest : (+x.chest_id || 1) - 1; if (!(ci >= 0 && ci < 4)) ci = 0; return { r: svRow(x, ci), c: ci, t: svT(x), srv: x }; }); return SV.inv; } return getJ('phxCaseInv', []); }
+  function save(r, ci){ if (SV) return; var km = /^k(\d)$/.exec(r[2]); if (km) { try { addKeys(+km[1] - 1, 1); } catch (e) {} } var a = getJ('phxCaseInv', []), sp = spinN(r[0]); a.unshift(sp ? { r: r, c: ci, t: Date.now(), sp: sp, u: 0 } : { r: r, c: ci, t: Date.now() }); if (km) a[0].k = 1; if (a.length > 300) a.length = 300; setJ('phxCaseInv', a); }
+  function svSt(x){
+    var pc = x.promo_code || x.promocode || x.promo || x.voucher || '', ty = String(x.type || ''), used = x.is_used === true || x.is_used === 1 || x.is_used === '1';
+    if (pc) return '<div class="s ok">🎫 ' + T('Промокод:', 'Promo code:') + '</div><button class="bt gh pcd" type="button" data-c="' + fe(pc) + '">' + fe(pc) + ' 📋</button>' + (used ? '<div class="s dn">✅ ' + T('Использован', 'Used') + '</div>' : '');
+    if (/deposit.?bonus|bonus/i.test(ty) && !/cash/i.test(ty)) return used ? '<div class="s dn">✅ ' + T('Использован в депозите', 'Used in a deposit') + '</div>' : '<div class="s ok">🎫 ' + T('Выбери этот бонус при создании депозита', 'Pick this bonus when you create a deposit') + '</div>';
+    if (/physical|item|gift/i.test(ty)) return '<div class="s">📦 ' + T('С тобой свяжутся по выдаче приза', 'We will contact you about delivery') + '</div>';
+    if (/subscr|plus|gep|game/i.test(ty)) return used ? '<div class="s dn">✅ ' + T('Использован', 'Used') + '</div>' : '<div class="s">🎮 ' + T('Промокод для игры появится здесь', 'The game promo code will appear here') + '</div>';
+    if (/spin|free|restart|double/i.test(ty)) return '<div class="s dn">🎟 ' + T('Добавлено бесплатное открытие', 'Free opening added') + '</div>';
+    if (/key/i.test(ty)) return '<div class="s dn">🔑 ' + T('Ключ добавлен', 'Key added') + '</div>';
+    if (/plan|deposit/i.test(ty)) return '<div class="s dn">✅ ' + T('План открыт на аккаунте', 'Plan opened on your account') + '</div>';
+    return '<div class="s dn">✅ ' + T('Начислено на баланс', 'Credited to balance') + '</div>';
+  }
   /* /PHX-CASES-API */
 })();
 
