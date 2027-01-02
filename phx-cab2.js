@@ -2514,7 +2514,7 @@
       var day2 = v * pd2 / 100, all2 = t ? day2 * t.n : 0, back2 = inc ? all2 : all2 + v;
       var so = selOf(fm), oo = so && so.options[so.selectedIndex], net = oo ? tx(oo).replace(c, '').replace(/[\d.,\s]+$/, '').trim() : '';
       /* first accrual: in 24 h, Monday if that falls on a weekend; times shown in the visitor's own clock */
-      var lon = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
+      var lon = function (ms) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; }); return p; };
       var fa = Date.now() + 864e5, wd = new Date(fa).getUTCDay(); if (!/^(vacuum|skyline|immortal|radiance|aurora|eternity)$/i.test(nameOf(fm))) { if (wd === 6) fa += 2 * 864e5; else if (wd === 0) fa += 864e5; } /* New Year plans: every day, weekends too */
       var fp = lon(fa), faS = fp.day + '.' + fp.month + ' ' + fp.hour + ':' + fp.minute; if (oldOf(fm)) faS = '15.01.2027'; /* 14.12.2026: old plans accrue from 15.01.2027 */
       var im = fm.querySelector('.imageContainer img, img'), src = im ? (im.currentSrc || im.src) : '';
@@ -3429,7 +3429,7 @@
       var tmm = /(\d{2})\.(\d{2})\.(\d{4})\s+(\d{1,2}):(\d{2})/.exec(tm), t0 = tmm ? Date.UTC(+tmm[3], +tmm[2] - 1, +tmm[1], +tmm[4], +tmm[5]) : lonNow();
       var fa = t0 + 864e5, w = new Date(fa).getUTCDay(); if (!/\b(vacuum|skyline|immortal|radiance|aurora|eternity)\b/i.test(String(pn || pl || ''))) { if (w === 6) fa += 2 * 864e5; else if (w === 0) fa += 864e5; } /* New Year plans: every day, weekends too */
       /* shown in the visitor's own clock (the count itself runs on site time) */
-      var lnF = new Date(), dLoc = Date.UTC(lnF.getFullYear(), lnF.getMonth(), lnF.getDate(), lnF.getHours(), lnF.getMinutes(), lnF.getSeconds()) - lonNow(), fd = new Date(fa + Math.round(dLoc / 9e5) * 9e5), faS = ('0' + fd.getUTCDate()).slice(-2) + '.' + ('0' + (fd.getUTCMonth() + 1)).slice(-2) + ' ' + ('0' + fd.getUTCHours()).slice(-2) + ':' + ('0' + fd.getUTCMinutes()).slice(-2);
+      /* 02.01.2027 PHX-FAFIX: first accrual in the same site time as the «opened» line (no shift to the visitor's clock); old plans (Medium, Pulse+, Pulse Pro) start on 15.01.2027 at the opening time */ if (!/\b(vacuum|skyline|immortal|radiance|aurora|eternity)\b/i.test(String(pn || pl || ''))) { var f15 = Date.UTC(2027, 0, 15, new Date(t0).getUTCHours(), new Date(t0).getUTCMinutes()); if (fa < f15) fa = f15; } var fd = new Date(fa), faS = ('0' + fd.getUTCDate()).slice(-2) + '.' + ('0' + (fd.getUTCMonth() + 1)).slice(-2) + ' ' + ('0' + fd.getUTCHours()).slice(-2) + ':' + ('0' + fd.getUTCMinutes()).slice(-2);
 
       var box = link.closest('.modal__container, .modalContainer, .modal-content, [role=dialog]') || M;
       [].forEach.call(box.children, function (ch) { if (!ch.matches('[data-micromodal-close], .modal__close, .close, button')) ch.classList.add('phx-sxh'); });
