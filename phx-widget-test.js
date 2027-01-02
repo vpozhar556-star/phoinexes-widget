@@ -4523,3 +4523,26 @@ window.__phxTestFile = true;
     }, 250);
   } catch (e) {}
 })();
+/* PHX-OPNAMES 02.01.2027 (test): Treasury operations in the history get readable names instead of the server codes CHEST_CASHBACK / BUY_KEY; the chest is found from the amount (keys are bought ×1 or ×5: SPARK $1/$5, FLAME $100/$500, BLAZE $1 000/$5 000, PHOENIX $10 000/$50 000; each cashback amount belongs to one chest, $1 000 is BLAZE or PHOENIX so it stays without a name). */
+;(function(){ try {
+  if (window.__phxOpNames) return; window.__phxOpNames = 1;
+  var RU = /^ru/i.test(document.documentElement.lang || ''); function T(r, e){ return RU ? r : e; }
+  var CH = ['SPARK', 'FLAME', 'BLAZE', 'PHOENIX'];
+  var KEY = { '1': [0, 1], '5': [0, 5], '100': [1, 1], '500': [1, 5], '1000': [2, 1], '5000': [2, 5], '10000': [3, 1], '50000': [3, 5] };
+  var CB = { '0.1': 0, '0.2': 0, '0.3': 0, '0.5': 0, '1': 0, '20': 1, '30': 1, '50': 1, '100': 1, '200': 2, '300': 2, '500': 2, '2500': 3, '5000': 3, '10000': 3 };
+  function amt(el){ for (var n = el, i = 0; n && i < 8; n = n.parentElement, i++) { var t = n.textContent || ''; if (/ID/.test(t) && /USDT/i.test(t)) { var m = /(?:Сумма|Amount|Sum)[^\d]*([\d\s,]*\.?\d+)/i.exec(t) || /([\d,]+\.\d+)\s*USDT/i.exec(t); return m ? String(+m[1].replace(/[\s,]/g, '')) : ''; } } return ''; }
+  function name(code, el, generic){
+    if (code === 'BUY_KEY') { var k = generic ? null : KEY[amt(el)]; return k ? T('Покупка ключей ', 'Key purchase · ') + CH[k[0]] + (k[1] > 1 ? ' ×' + k[1] : '') : T('Покупка ключей', 'Key purchase'); }
+    var c = generic ? null : CB[amt(el)]; return c != null ? T('Кешбэк из сундука ', 'Cashback from chest ') + CH[c] : T('Кешбэк из сундука', 'Chest cashback');
+  }
+  function run(){
+    if (!document.body) return;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, L = [];
+    while ((n = w.nextNode())) { var v = n.nodeValue; if (v && v.indexOf('_') > 0) { var s = v.trim(); if (s === 'CHEST_CASHBACK' || s === 'BUY_KEY') L.push(n); } }
+    L.forEach(function(x){ var s = x.nodeValue.trim(), p = x.parentElement, g = !p || !!p.closest('select, option, .choices, a[href*="Filter"]'); x.nodeValue = x.nodeValue.replace(s, name(s, p, g)); });
+    [].forEach.call(document.querySelectorAll('option'), function(o){ var s = (o.textContent || '').trim(); if (s === 'CHEST_CASHBACK' || s === 'BUY_KEY') o.textContent = name(s, o, true); });
+  }
+  var tm = 0; function later(){ clearTimeout(tm); tm = setTimeout(run, 200); }
+  run(); document.addEventListener('DOMContentLoaded', run); window.addEventListener('load', run);
+  try { new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+} catch (e) {} })();
