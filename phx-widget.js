@@ -2787,7 +2787,7 @@ try { if (window.innerWidth > 600 && /^\/(account|settings|wallets|withdraw|inve
   var G = 'https://vpozhar556-star.github.io/phoinexes-widget/';
   var slot = function () {
     var p = {}; try { new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); } catch (e) { var d = new Date(); p = { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours() }; }
-    return p.year + '-' + p.month + '-' + p.day + (+p.hour < 12 ? 'a' : 'b');
+    return p.year + '-' + p.month + '-' + p.day; /* 02.01.2027: once a day (London), was twice */
   };
   var K = 'phxP7seen', s = slot();
   try { if (/[?&]phxp7=1/.test(location.search)) localStorage.removeItem(K); if (localStorage.getItem(K) === s) return; } catch (e) {}
