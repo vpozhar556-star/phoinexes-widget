@@ -3255,7 +3255,7 @@ var __phxTreeGo = function(){
     h += '<div class="star" style="left:' + star[0] + '%;top:' + star[1] + '%"></div>' + lights(n, mob);
     for (var i = 0; i < N; i++) { var d = i + 1, on = g.indexOf(d) >= 0;
       h += '<span class="s' + (!on && d === TD ? ' td' : '') + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%">' + (on ? '<img src="' + img(i) + '" alt="' + T(NAMES[i][0], NAMES[i][1]) + '">' : '<em>' + d + '</em>') + '</span>'; }
-    var G12 = SRV && g.indexOf(12) < 0 ? gday(12) : null, G12here = G12 && new RegExp(G12[0]).test(location.pathname);
+    var G12 = SRV && g.indexOf(12) < 0 ? gday(12) : null, G12here = G12 && (G12[1] === 'TREE' || new RegExp(G12[0]).test(location.pathname)); /* 02.01.2027: tree gift shows wherever the tree opens */
     if (!ENDED && TD >= 12 && g.indexOf(12) < 0 && (!SRV || G12here)) { var U = mob ? [32.8, 74.3] : [63.0, 79.7]; h += '<button type="button" class="phx-gift ut" data-d="12" aria-label="Gift" style="left:' + U[0] + '%;top:' + U[1] + '%"><img src="' + img(11) + '" alt=""></button>'; }
     h += '<div class="pn"><div class="k">PHOINEXES TREE</div><div class="h1">' + (all ? T('Ёлка собрана!', 'Tree complete!') : T('Моя ёлка', 'My tree')) + '</div>';
     h += '<div class="cn">' + n + '<small> / ' + N + '</small></div><div class="lb">' + T('игрушек на ёлке · собери все 18 до 08.01 — Secret Plan и 10 ключей SPARK в подарок', 'ornaments on the tree · collect all 18 by 08.01 — get the Secret Plan and 10 SPARK keys') + '</div>';
